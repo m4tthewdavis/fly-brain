@@ -5,11 +5,14 @@ produced? This document runs that search in this model. It rewires five ways, in
 every candidate against the original connectome on held-out seeds, and records what came out.
 
 **Short answer.** Round 1 found large gains, and each one was a loophole. Round 2 closed the loopholes
-and found one rewiring that is a fair gain, and it is a trade rather than an upgrade: a whole-brain
-re-balancing that makes the fly better at taste, escape and resting energy, and worse at telling odours
-apart. Nothing beat the original on every job at once.
+and found one fair gain, and it was a trade: better taste, escape and resting energy, worse odour
+discrimination. Round 3 closed round 2's loopholes and searched twice as long. It found brains that beat
+the original on **all four jobs at once**. The best is the evolved whole brain plus the evolved smell
+circuit: C = 1.82 ± 0.14 held-out, odour ×1.93, escape ×1.35, taste ×2.00, resting energy ×2.72, and a
+higher physiology score (0.728 against 0.696). It still has one side effect the objective does not
+penalise: the giant fibre fires 9.75 spikes per loom, where a real one fires 1–3.
 
-![Round 2](evolve-chart-v2.png)
+![Round 3](evolve-chart-v3.png)
 
 ## What "better" means here
 
@@ -122,16 +125,76 @@ recurrent excitation. Held-out, against the original:
 
 It beats all three shuffles (0.00, 0.00, 0.40), so the specific assignment of gains matters.
 
+## Round 3: resting guards, longer search
+
+Objective v3 (`CAPABILITY_V=3`, the default; `CAPABILITY_V=2` restores v2) adds two guards, one per
+round-2 lesson:
+
+1. **resting proboscis**: MN9 at rest may rise at most 3 Hz above the original's, and the guard falls
+   to 0 by 23 Hz above. This closes the feeding winner's always-out tongue.
+2. **resting descending neurons**: the takeoff DNs (DNp02, DNp04) at rest may rise at most 3 Hz, and
+   the mean rate of all descending neurons at rest at most 15%. This closes the removed-brake route
+   that PVLP010's knockout used.
+
+Under v3, round 2's feeding winner scores 0 and its escape winner 0.67. The round-2 global winner keeps
+1.35 (`public/data/evolve/rescore_v2_under_v3.json`), so the guards catch the loopholes and leave the
+fair gain alone. Five agents then searched for 20 generations of 24 each, twice round 2's
+length: the four regions, plus a second whole-brain search started from the round-2 winner. Held-out,
+paired (`public/data/evolve/rescore_v3.json`):
+
+| brain | C | odour | escape | feeding | energy | fly score | shuffles | verdict |
+|---|---|---|---|---|---|---|---|---|
+| original | 1.000 | 1.00 | 1.00 | 1.00 | 1.00 | 0.696 | | |
+| **whole brain** | **1.66 ± 0.07** | 1.32 | 1.37 | 2.50 | 1.72 | 0.694 | 0.00, 0.31, 0.03 | **better on all four jobs** |
+| whole brain, started from round 2 | 1.64 ± 0.08 | 1.28 | 1.22 | 2.42 | 1.91 | 0.681 | 0.00, 0.00, 0.00 | replicates it |
+| smell | 1.37 ± 0.16 | **2.29** | 1.24 | 1.22 | 1.87 | 0.702 | 0.54, 0.00, 0.08 | better on all four, just over 2 sem |
+| taste | 1.32 ± 0.09 | 0.77 | 1.27 | 2.90 | 1.16 | **0.756** | 0.26, 0.46, 0.31 | a trade: odour falls |
+| escape | 1.14 ± 0.09 | 1.00 | 1.66 | 1.20 | 0.99 | 0.712 | 0.33, 0.55, 0.49 | escape only; C within noise |
+| **whole brain + smell** | **1.82 ± 0.14** | 1.93 | 1.35 | 2.00 | 2.72 | 0.728 | | **best: better on all four jobs** |
+| whole brain + smell + escape | 1.52 ± 0.22 | 1.93 | 1.46 | 1.98 | 2.73 | 0.726 | | escape adds false alarms (guard 0.77) |
+| all four combined | 0.00 | 1.78 | 0.89 | 2.85 | 3.00 | 0.686 | | **fails**: drinks the sugar + bitter mix (55 Hz), and false alarms |
+
+Combinations were not searched. They are the region winners' rules applied together, and their
+shuffle controls were not run, but each part beat its own shuffles. Two independent whole-brain searches,
+one fresh and one started from round 2's winner, arrive at the same score with similar gains: excitation
+onto the brain's inhibitory cells ×1.6–1.9, recurrent central excitation ×0.8–0.9 and inhibition onto
+central excitatory cells ×0.8, with stronger sensory input. That is the round-2 re-balancing, found
+again under stricter rules.
+
+**The whole brain + smell fly**, held-out, against the original:
+
+- **odour decoding** ×1.93, **escape** ×1.35, **sugar response** ×2.00, **resting spikes** ×2.72 fewer
+- **proboscis at rest** 28.4 → 16.4 Hz, and bitter and the sugar + bitter mixture both at 0
+- **physiology score** 0.696 → 0.728
+- Kenyon cells keep 0.47 evoked spikes per odour against 0.63 (guard: at least half)
+- **side effects the objective does not penalise**: the giant fibre fires **9.75 spikes per loom**
+  (original 1.75, real 1–3), and resting descending-neuron activity falls to 2.4 Hz from 8.3, with the
+  takeoff DNs nearly silent at rest (0.2 Hz from 5.6). One held-out seed in twelve gives a false alarm
+  to optic flow.
+
+Every round-3 winner over-drives the giant fibre (2.75–6.4 spikes per loom alone, more when combined).
+The escape term caps credit at 3 spikes but does not penalise more. That is round 3's loophole, and a v4
+would bound giant-fibre spikes per loom and resting DN activity from below as well as above.
+
+A fifth search evolved all 48 pathways at once, on this machine. It was interrupted after 3
+generations, and its continuation was still running when this was written (training-seed best
+1.7–1.9). It is not in the table.
+
 ## What it says
 
-- **Evolution's wiring was hard to beat on everything at once.** Within this search, every gain was a
-  trade, a loophole or a removed brake. That fits a wiring already tuned for trade-offs the objective
-  only partly sees.
+- **Evolution's wiring can be beaten on these four jobs at once, in this model.** Round 3's whole brain
+  and smell winners each beat the original on every job, beat their shuffles, and keep the physiology
+  score. Two independent searches found the same whole-brain re-balancing. Rounds 1 and 2 found only
+  trades and loopholes, and the difference was a longer search under tighter rules.
+- **It is not yet a strictly better fly.** Round 3's winners over-drive the giant fibre and quieten
+  the descending neurons at rest, and the objective does not see either. A real fly's quiet DNs at rest
+  might cost it spontaneous behaviour. That is untested here.
 - **The objective is the experiment.** Each round's winners found what it failed to penalise: poison,
-  silence and over-triggering in round 1, a hot proboscis in round 2. A v3 would guard resting MN9 and
-  resting descending-neuron rates (the PVLP010 lesson).
-- **The searches were short** (6–11 generations, stopped early on request). The 48-gene search never
-  moved, which is what a short search in a large space should do.
+  silence and over-triggering in round 1, a hot proboscis and a removed brake in round 2, an
+  over-driven giant fibre in round 3.
+- **Combining is not free.** Whole brain + smell adds up. Adding the escape and taste circuits breaks
+  guards that each passed alone. Evolved circuits interact, and a whole fly would have to be evolved
+  as one.
 - **Not tested:** learning and memory ([doc 42](42-engram.md)'s engram harness), faint odours, closed-
   loop behaviour in the arena. "Smarter" in any broader sense is untested. None of these brains is
   promoted.
@@ -143,8 +206,8 @@ node scripts/evolve/evolve.mjs --reference                       # original on s
 node scripts/evolve/evolve.mjs global --gens 10 --pop 24         # one region (olfactory|escape|feeding|global|all)
 node scripts/evolve/defects.mjs --n 160 --confirm 15             # knockout screen
 node scripts/evolve/evolve.mjs --rescore a.json,b.json --combine --out public/data/evolve/rescore_v2.json
-node scripts/evolve/chart.mjs public/data/evolve/rescore_v2.json --png
+node scripts/evolve/chart.mjs public/data/evolve/rescore_v3.json --png    # v1/v2/v3 picked from the file name
 ```
 
-The agents' branches are `claude/evolve-{olfactory,escape,feeding,global,defects}` (round 1) and
-`claude/evolve-v2-*` (round 2). Their result files are copied into `public/data/evolve/`.
+The agents' branches are `claude/evolve-{olfactory,escape,feeding,global,defects}` (round 1),
+`claude/evolve-v2-*` (round 2) and `claude/evolve-v3-*` (round 3). Their result files are copied into `public/data/evolve/`.

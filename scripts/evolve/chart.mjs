@@ -6,8 +6,8 @@ import { createRequire } from 'node:module';
 const file = process.argv[2] || 'public/data/evolve/rescore.json';
 const ROUND = /v3/.test(file) ? 3 : /v2/.test(file) ? 2 : 1, OUTN = ['evolve-chart', 'evolve-chart-v2', 'evolve-chart-v3'][ROUND - 1];
 const R = JSON.parse(fs.readFileSync(file)).results;
-const NAMES = { original: 'Original fly', olfactory: 'Smell circuit evolved', escape: 'Escape circuit evolved', feeding: 'Taste circuit evolved', global: 'Whole brain evolved', defects: 'Defect knockouts', 'super fly (all combined)': 'Super fly (all combined)' };
-const rows = Object.entries(R).map(([k, v]) => ({ key: k, label: NAMES[k] || k, group: k === 'original' ? 0 : /super/.test(k) ? 2 : 1, v }));
+const NAMES = { original: 'Original fly', olfactory: 'Smell circuit evolved', escape: 'Escape circuit evolved', feeding: 'Taste circuit evolved', global: 'Whole brain evolved', defects: 'Defect knockouts', 'super fly (all combined)': 'Super fly (all combined)', 'whole brain + smell': 'Whole brain + smell', 'whole brain + smell + escape': '… + escape', 'super fly (all four combined)': 'All four combined' };
+const rows = Object.entries(R).map(([k, v]) => ({ key: k, label: NAMES[k] || k, group: k === 'original' ? 0 : /super|\+/.test(k) ? 2 : 1, v }));
 const PANELS = [
   { title: 'Overall capability', note: 'mean of the four jobs, with safety guards; 1 = original fly', get: v => v.C, ref: 1, zoomFrom0: true },
   { title: 'Telling odours apart', note: '6 odours decoded from learning-centre neurons', get: v => v.ratio.odour, ref: 1 },
@@ -41,7 +41,7 @@ table.sr { position:absolute; left:-9999px; }
 <body><div class="viz-root">
 <h1>Evolving a "super fly", ${['round 1', 'round 2 (loopholes closed)', 'round 3 (all loopholes closed, longer search)'][ROUND - 1]}: rewired brains vs the fly evolution made</h1>
 <p class="sub">Each region's wiring was evolved by a separate agent (pathway strengths re-weighted or deleted; no new connections), then every brain was scored on 12 random seeds none of them trained on, paired with the original fly on the same seeds (mean ± standard error). Above 1 on a job means better at it than the original wiring, in this model.</p>
-<div class="legend"><span><i style="background:var(--g0)"></i>Original fly</span><span><i style="background:var(--g1)"></i>One circuit evolved</span><span><i style="background:var(--g2)"></i>All combined</span></div>
+<div class="legend"><span><i style="background:var(--g0)"></i>Original fly</span><span><i style="background:var(--g1)"></i>One circuit evolved</span><span><i style="background:var(--g2)"></i>Circuits combined</span></div>
 <div class="grid" id="grid"></div>
 <p class="foot">⚠ panels are the side effects the capability score under-penalised: they are why this is not yet a strictly better fly. Dashed line: the original fly. Capability ratios are capped at 3 per job. Source: scripts/evolve/evolve.mjs --rescore --combine → ${file.replace(/^.*public\//, 'public/')}; objective in scripts/evolve/capability.mjs; write-up in docs/56-evolve.md.</p>
 <div id="tip"></div><table class="sr" id="sr"></table>
