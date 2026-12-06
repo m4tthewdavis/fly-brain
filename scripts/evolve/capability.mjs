@@ -13,7 +13,7 @@
 // Guards (multiplicative penalties, 1 when satisfied):
 //   fly     calib_eval's 17-term physiology score may not fall more than 0.03 below the original's
 //   alarm   no giant-fibre spikes to optic flow; activity returns to baseline after a stimulus
-//   (v2: poison, kcSignal; v3: restMN9, restDN -- see below)
+//   (v2: poison, kcSignal; v3: restMN9, restDN; v4: gfReal, dnFloor -- see below)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { D, sim, evaluate, ORN_ALL } from '../calib_eval.mjs';
@@ -47,9 +47,9 @@ export function raw(cfg) {
 const REF_FILE = new URL('./reference.json', import.meta.url);
 export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
 export const CAP = 3;
-// objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found.
-// CAPABILITY_V=1 or 2 restores an earlier version.
-export const VERSION = +(process.env.CAPABILITY_V || 3);
+// objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found;
+// 4 those v3 found. CAPABILITY_V=1, 2 or 3 restores an earlier version.
+export const VERSION = +(process.env.CAPABILITY_V || 4);
 export function capability(r, ref = REF) {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const pos = x => Math.max(1e-6, x);
@@ -78,6 +78,15 @@ export function capability(r, ref = REF) {
     //           the whole DN population by more than 15% (zero at +65%). Knocking out PVLP010 raised both:
     //           escape bought by sitting closer to takeoff all the time.
     restDN: VERSION >= 3 && ref.baseDN != null ? clamp(1 - Math.max(0, r.restTO - ref.restTO - 3) / 10, 0, 1) * clamp(1 - Math.max(0, r.baseDN / ref.baseDN - 1.15) / 0.5, 0, 1) : 1,
+    // v4 guards, added after v3's winners exploited their absence:
+    // gfReal  -- the giant fibre may fire at most 3 spikes per loom (the real cell fires 1-3); zero at 9.
+    //            v3 capped the credit at 3 but did not penalise more, and every v3 winner over-drove it
+    //            (whole brain + smell: 9.75 per loom).
+    gfReal: VERSION >= 4 ? clamp(1 - Math.max(0, r.loomGF - 3) / 6, 0, 1) : 1,
+    // dnFloor -- the descending neurons may not fall silent at rest: their mean resting rate must stay at
+    //            least 60% of the original's (zero at 30%). v3's whole brain + smell idled them at 29%,
+    //            energy bought by a body that is never told to do anything.
+    dnFloor: VERSION >= 4 && ref.baseDN != null ? clamp((r.baseDN / ref.baseDN - 0.3) / 0.3, 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };

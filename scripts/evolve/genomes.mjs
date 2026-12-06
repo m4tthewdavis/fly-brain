@@ -70,6 +70,8 @@ export const GENOMES = {
 };
 // every region at once: the whole super-fly genome
 GENOMES.all = [...GENOMES.olfactory, ...GENOMES.escape, ...GENOMES.feeding, ...GENOMES.global];
+// round 4: the whole-brain balances and the smell circuit evolved together (round 3's best pair)
+GENOMES.brainsmell = [...GENOMES.global, ...GENOMES.olfactory];
 /** genome values (log2 gains) -> rewire rules; genes at 0 are omitted, so an all-zero genome is the original brain */
 export function toRules(genes, values) {
   const out = [];
