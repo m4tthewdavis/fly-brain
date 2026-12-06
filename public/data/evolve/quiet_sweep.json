@@ -1,0 +1,1190 @@
+{
+ "seeds": [
+  3000,
+  3001,
+  3002,
+  3003
+ ],
+ "results": {
+  "original": [
+   {
+    "odourMargin": 0.1961050511152402,
+    "odourAcc": 1,
+    "odourEvoked": 0.5617208005249344,
+    "flyScore": 0.7634958690488057,
+    "loomGF": 3,
+    "flowGF": 0,
+    "loomTO": 36.875,
+    "flowTO": 7.5,
+    "sugarMN9ev": 41.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 11894,
+    "afterSugar": 9248,
+    "pnHz": 77.23760932944606,
+    "kcHz": 8.6595718503937,
+    "baseMN9": 22.5,
+    "C": 1.227179325850257,
+    "ratio": {
+     "odour": 0.9147349538455725,
+     "escape": 1.361904761904762,
+     "feeding": 1.6112570992625244,
+     "energy": 1.0208204883881695
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.23505155515868723,
+    "odourAcc": 1,
+    "odourEvoked": 0.5038549868766404,
+    "flyScore": 0.685827741429052,
+    "loomGF": 1.5,
+    "flowGF": 0,
+    "loomTO": 34.375,
+    "flowTO": 8.125,
+    "sugarMN9ev": 17.500000000000007,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 12260.333333333334,
+    "afterSugar": 9862,
+    "pnHz": 79.24562682215743,
+    "kcHz": 9.016363188976378,
+    "baseMN9": 30,
+    "C": 0.906856701365699,
+    "ratio": {
+     "odour": 1.0964015064204655,
+     "escape": 0.8571428571428571,
+     "feeding": 0.68356361786895,
+     "energy": 0.990318824030523
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.19857985055141425,
+    "odourAcc": 1,
+    "odourEvoked": 0.5026656824146981,
+    "flyScore": 0.7008179279462987,
+    "loomGF": 2,
+    "flowGF": 0,
+    "loomTO": 35,
+    "flowTO": 8.125,
+    "sugarMN9ev": 18.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 12274,
+    "afterSugar": 9944,
+    "pnHz": 79.4569970845481,
+    "kcHz": 9.07111220472441,
+    "baseMN9": 32.5,
+    "C": 0.9167330103696261,
+    "ratio": {
+     "odour": 0.9262786929545431,
+     "escape": 1.019047619047619,
+     "feeding": 0.7323895905738748,
+     "energy": 0.9892161389024677
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.211921605597054,
+    "odourAcc": 1,
+    "odourEvoked": 0.5732037401574803,
+    "flyScore": 0.7324129700201173,
+    "loomGF": 1.5,
+    "flowGF": 0,
+    "loomTO": 35,
+    "flowTO": 6.875,
+    "sugarMN9ev": 41.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 12137.333333333334,
+    "afterSugar": 9688,
+    "pnHz": 79.56997084548104,
+    "kcHz": 8.96961122047244,
+    "baseMN9": 27.5,
+    "C": 1.1214594077732905,
+    "ratio": {
+     "odour": 0.9885115095826089,
+     "escape": 0.8857142857142857,
+     "feeding": 1.6112570992625244,
+     "energy": 1.0003547365337433
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   }
+  ],
+  "winner": [
+   {
+    "odourMargin": 0.4495963926022646,
+    "odourAcc": 1,
+    "odourEvoked": 0.213746719160105,
+    "flyScore": 0.7280456337169577,
+    "loomGF": 8.5,
+    "flowGF": 0,
+    "loomTO": 29.375,
+    "flowTO": 5,
+    "sugarMN9ev": 36.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8429.666666666666,
+    "afterSugar": 5789,
+    "pnHz": 27.634839650145768,
+    "kcHz": 0.5567175196850394,
+    "baseMN9": 0,
+    "C": 1.9788383386304238,
+    "ratio": {
+     "odour": 2.097149120317622,
+     "escape": 2.961904761904762,
+     "feeding": 1.4159532084428246,
+     "energy": 1.4403462638564857
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.4425516660683007,
+    "odourAcc": 1,
+    "odourEvoked": 0.21842191601049868,
+    "flyScore": 0.6547819675221785,
+    "loomGF": 7,
+    "flowGF": 0,
+    "loomTO": 30.625,
+    "flowTO": 3.75,
+    "sugarMN9ev": 15,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 7928.333333333333,
+    "afterSugar": 7291,
+    "pnHz": 27.769679300291543,
+    "kcHz": 0.653912401574803,
+    "baseMN9": 10,
+    "C": 1.4862236341517725,
+    "ratio": {
+     "odour": 2.064288887680813,
+     "escape": 2.5428571428571427,
+     "feeding": 0.5859116724590998,
+     "energy": 1.5314238665825801
+    },
+    "guard": {
+     "fly": 0.8840673403732326,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.4351921842864566,
+    "odourAcc": 1,
+    "odourEvoked": 0.21239337270341208,
+    "flyScore": 0.7267274667811991,
+    "loomGF": 6,
+    "flowGF": 0,
+    "loomTO": 30,
+    "flowTO": 5,
+    "sugarMN9ev": 43.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8173.333333333333,
+    "afterSugar": 6968,
+    "pnHz": 28.192419825072886,
+    "kcHz": 0.5794783464566929,
+    "baseMN9": 0,
+    "C": 1.8584779882288194,
+    "ratio": {
+     "odour": 2.0299604744667827,
+     "escape": 2.2095238095238097,
+     "feeding": 1.7089090446723745,
+     "energy": 1.485518624252311
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.44770797124190215,
+    "odourAcc": 1,
+    "odourEvoked": 0.223753280839895,
+    "flyScore": 0.7228391629613742,
+    "loomGF": 7.5,
+    "flowGF": 0,
+    "loomTO": 31.25,
+    "flowTO": 5.625,
+    "sugarMN9ev": 33.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8283.666666666666,
+    "afterSugar": 5163,
+    "pnHz": 28.5167638483965,
+    "kcHz": 0.5561023622047243,
+    "baseMN9": 2.5,
+    "C": 1.8871411804318918,
+    "ratio": {
+     "odour": 2.088340550542961,
+     "escape": 2.676190476190476,
+     "feeding": 1.3183012630329745,
+     "energy": 1.4657324319611553
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   }
+  ],
+  "A inh x1.41": [
+   {
+    "odourMargin": 0.370949372978521,
+    "odourAcc": 1,
+    "odourEvoked": 0.098999343832021,
+    "flyScore": 0.6383604144423153,
+    "loomGF": 3,
+    "flowGF": 0,
+    "loomTO": 23.125,
+    "flowTO": 5,
+    "sugarMN9ev": 17.5,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10551.333333333334,
+    "afterSugar": 8182,
+    "pnHz": 59.839650145772595,
+    "kcHz": 0.8569143700787402,
+    "baseMN9": 23.75,
+    "C": 0.8557345536306076,
+    "ratio": {
+     "odour": 1.7302989170388652,
+     "escape": 1.1904761904761905,
+     "feeding": 0.6835636178689497,
+     "energy": 1.150720814641646
+    },
+    "guard": {
+     "fly": 0.7198518095746,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.3848990826533423,
+    "odourAcc": 1,
+    "odourEvoked": 0.09998359580052493,
+    "flyScore": 0.6577175070264889,
+    "loomGF": 3,
+    "flowGF": 0,
+    "loomTO": 32.5,
+    "flowTO": 3.75,
+    "sugarMN9ev": 32.50000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10864,
+    "afterSugar": 7475,
+    "pnHz": 61.147959183673464,
+    "kcHz": 0.9153543307086615,
+    "baseMN9": 20,
+    "C": 1.2639091544466943,
+    "ratio": {
+     "odour": 1.7953675471582304,
+     "escape": 1.3523809523809525,
+     "feeding": 1.2694752903280497,
+     "energy": 1.1176029905089184
+    },
+    "guard": {
+     "fly": 0.9134227354163362,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.36958806947165024,
+    "odourAcc": 1,
+    "odourEvoked": 0.1078986220472441,
+    "flyScore": 0.6426461475961988,
+    "loomGF": 3,
+    "flowGF": 0,
+    "loomTO": 35.625,
+    "flowTO": 6.875,
+    "sugarMN9ev": 23.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10458.666666666666,
+    "afterSugar": 8485,
+    "pnHz": 61.607142857142854,
+    "kcHz": 0.9110482283464567,
+    "baseMN9": 26.25,
+    "C": 0.9848367469990419,
+    "ratio": {
+     "odour": 1.7239490964021928,
+     "escape": 1.3523809523809525,
+     "feeding": 0.9276934813935747,
+     "energy": 1.1609165179330274
+    },
+    "guard": {
+     "fly": 0.7627091411134348,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.37815870464854684,
+    "odourAcc": 1,
+    "odourEvoked": 0.09452919947506562,
+    "flyScore": 0.6280306318119092,
+    "loomGF": 4.5,
+    "flowGF": 0,
+    "loomTO": 36.875,
+    "flowTO": 5.625,
+    "sugarMN9ev": 33.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10321.333333333334,
+    "afterSugar": 7795,
+    "pnHz": 62.35787172011662,
+    "kcHz": 0.9307332677165354,
+    "baseMN9": 27.5,
+    "C": 0.9412021285482156,
+    "ratio": {
+     "odour": 1.7639269528030395,
+     "escape": 1.8476190476190477,
+     "feeding": 1.3183012630329745,
+     "energy": 1.1763634112733066
+    },
+    "guard": {
+     "fly": 0.6165539832705393,
+     "alarm": 1
+    }
+   }
+  ],
+  "A inh x2.00": [
+   {
+    "odourMargin": 0.31589947725076467,
+    "odourAcc": 1,
+    "odourEvoked": 0.027887139107611546,
+    "flyScore": 0.6530103440375193,
+    "loomGF": 4,
+    "flowGF": 0,
+    "loomTO": 23.125,
+    "flowTO": 3.125,
+    "sugarMN9ev": 33.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 9140,
+    "afterSugar": 7451,
+    "pnHz": 44.83600583090379,
+    "kcHz": 0.078125,
+    "baseMN9": 11.25,
+    "C": 1.222429103043122,
+    "ratio": {
+     "odour": 1.473517852291373,
+     "escape": 1.5238095238095237,
+     "feeding": 1.3183012630329745,
+     "energy": 1.3284068806224167
+    },
+    "guard": {
+     "fly": 0.8663511055266406,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.3974508648753398,
+    "odourAcc": 1,
+    "odourEvoked": 0.022965879265091863,
+    "flyScore": 0.606939492646477,
+    "loomGF": 6.5,
+    "flowGF": 0.5,
+    "loomTO": 35,
+    "flowTO": 4.375,
+    "sugarMN9ev": 40,
+    "bitterMN9": 1.25,
+    "mixMN9ev": 0,
+    "baseActive": 8560.666666666666,
+    "afterSugar": 7404,
+    "pnHz": 45.54300291545189,
+    "kcHz": 0.09288877952755906,
+    "baseMN9": 21.25,
+    "C": 0.5348578663166558,
+    "ratio": {
+     "odour": 1.8539155236954157,
+     "escape": 2.295238095238095,
+     "feeding": 1.4647791811477495,
+     "energy": 1.4183052981335826
+    },
+    "guard": {
+     "fly": 0.40564259161621674,
+     "alarm": 0.75
+    }
+   },
+   {
+    "odourMargin": 0.31661038258682234,
+    "odourAcc": 1,
+    "odourEvoked": 0.02587762467191601,
+    "flyScore": 0.6511469232204561,
+    "loomGF": 4.5,
+    "flowGF": 0,
+    "loomTO": 34.375,
+    "flowTO": 4.375,
+    "sugarMN9ev": 46.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 9245.333333333334,
+    "afterSugar": 7002,
+    "pnHz": 44.71938775510204,
+    "kcHz": 0.10150098425196849,
+    "baseMN9": 15,
+    "C": 1.3616958032083024,
+    "ratio": {
+     "odour": 1.4768338808998618,
+     "escape": 1.8285714285714285,
+     "feeding": 1.8065609900822244,
+     "energy": 1.3132721613306413
+    },
+    "guard": {
+     "fly": 0.8477168973560081,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.3972663673071993,
+    "odourAcc": 1,
+    "odourEvoked": 0.020874343832020997,
+    "flyScore": 0.6352439941489768,
+    "loomGF": 6,
+    "flowGF": 0,
+    "loomTO": 36.25,
+    "flowTO": 5,
+    "sugarMN9ev": 38.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8554.333333333334,
+    "afterSugar": 7363,
+    "pnHz": 46.96064139941691,
+    "kcHz": 0.09904035433070865,
+    "baseMN9": 15,
+    "C": 1.220832621131158,
+    "ratio": {
+     "odour": 1.8530549320200973,
+     "escape": 2.3047619047619046,
+     "feeding": 1.5136051538526745,
+     "energy": 1.4193553624543764
+    },
+    "guard": {
+     "fly": 0.6886876066412153,
+     "alarm": 1
+    }
+   }
+  ],
+  "A inh x2.83": [
+   {
+    "odourMargin": 0.21640166461013857,
+    "odourAcc": 0.8333333333333334,
+    "odourEvoked": 0.012508202099737534,
+    "flyScore": 0.6286398840844328,
+    "loomGF": 4.5,
+    "flowGF": 0,
+    "loomTO": 33.125,
+    "flowTO": 3.125,
+    "sugarMN9ev": 40.00000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8165.333333333333,
+    "afterSugar": 7492,
+    "pnHz": 34.803206997084544,
+    "kcHz": 0.12118602362204724,
+    "baseMN9": 18.75,
+    "C": 0.9164399920160284,
+    "ratio": {
+     "odour": 1.009408812080703,
+     "escape": 1.8285714285714285,
+     "feeding": 1.5624311265575996,
+     "energy": 1.486974063792728
+    },
+    "guard": {
+     "fly": 0.6226465059957755,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.19588303147018224,
+    "odourAcc": 0.8333333333333334,
+    "odourEvoked": 0.02567257217847769,
+    "flyScore": 0.6261883732628537,
+    "loomGF": 5.5,
+    "flowGF": 0,
+    "loomTO": 29.375,
+    "flowTO": 1.25,
+    "sugarMN9ev": 40.00000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8453.333333333334,
+    "afterSugar": 6818,
+    "pnHz": 28.79737609329446,
+    "kcHz": 0.043061023622047244,
+    "baseMN9": 18.75,
+    "C": 0.8997699768041952,
+    "ratio": {
+     "odour": 0.9136993398793847,
+     "escape": 2.104761904761905,
+     "feeding": 1.5624311265575996,
+     "energy": 1.436313748685594
+    },
+    "guard": {
+     "fly": 0.5981313977799843,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.2410519759162745,
+    "odourAcc": 1,
+    "odourEvoked": 0.020956364829396328,
+    "flyScore": 0.6273108727555119,
+    "loomGF": 4,
+    "flowGF": 0,
+    "loomTO": 31.875,
+    "flowTO": 3.125,
+    "sugarMN9ev": 33.75000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8290.333333333334,
+    "afterSugar": 7229,
+    "pnHz": 32.23760932944606,
+    "kcHz": 0.026451771653543305,
+    "baseMN9": 22.5,
+    "C": 0.8476739173655057,
+    "ratio": {
+     "odour": 1.1243905590916288,
+     "escape": 1.6571428571428573,
+     "feeding": 1.318301263032975,
+     "energy": 1.4645537640893678
+    },
+    "guard": {
+     "fly": 0.6093563927065662,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.2516493585138281,
+    "odourAcc": 0.8333333333333334,
+    "odourEvoked": 0.011605971128608924,
+    "flyScore": 0.6127388513543603,
+    "loomGF": 5,
+    "flowGF": 0,
+    "loomTO": 33.75,
+    "flowTO": 3.125,
+    "sugarMN9ev": 31.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8444.333333333334,
+    "afterSugar": 6668,
+    "pnHz": 30.72886297376093,
+    "kcHz": 0.09104330708661416,
+    "baseMN9": 17.5,
+    "C": 0.674914292160596,
+    "ratio": {
+     "odour": 1.1738222092512187,
+     "escape": 1.9904761904761905,
+     "feeding": 1.2206493176231246,
+     "energy": 1.4378445769023276
+    },
+    "guard": {
+     "fly": 0.4636361786950507,
+     "alarm": 1
+    }
+   }
+  ],
+  "A inh x4.00": [
+   {
+    "odourMargin": 0.07994943539209713,
+    "odourAcc": 0.5,
+    "odourEvoked": 0.03178313648293963,
+    "flyScore": 0.6758431879396087,
+    "loomGF": 6.5,
+    "flowGF": 0,
+    "loomTO": 25.625,
+    "flowTO": 0.625,
+    "sugarMN9ev": 50.00000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 8388,
+    "afterSugar": 6346,
+    "pnHz": 20.178571428571427,
+    "kcHz": 0.14087106299212596,
+    "baseMN9": 8.75,
+    "C": 1.5338425177480237,
+    "ratio": {
+     "odour": 0.3729253411753966,
+     "escape": 2.361904761904762,
+     "feeding": 1.9530389081969997,
+     "energy": 1.4475010597149367
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.07748520830528317,
+    "odourAcc": 0.6666666666666666,
+    "odourEvoked": 0.02169455380577428,
+    "flyScore": 0.5788468086412742,
+    "loomGF": 5.5,
+    "flowGF": 0,
+    "loomTO": 24.375,
+    "flowTO": 1.875,
+    "sugarMN9ev": 18.750000000000007,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 6005.666666666667,
+    "afterSugar": 6423,
+    "pnHz": 16.22084548104956,
+    "kcHz": 0.0578248031496063,
+    "baseMN9": 15,
+    "C": 0.1378199521592671,
+    "ratio": {
+     "odour": 0.3614309169486736,
+     "escape": 2.019047619047619,
+     "feeding": 0.732389590573875,
+     "energy": 2.0216971008862
+    },
+    "guard": {
+     "fly": 0.12471575156418968,
+     "alarm": 0.860888888888889
+    }
+   },
+   {
+    "odourMargin": 0.11139396195511493,
+    "odourAcc": 0.8333333333333334,
+    "odourEvoked": 0.024401246719160104,
+    "flyScore": 0.619653784991523,
+    "loomGF": 7.5,
+    "flowGF": 0,
+    "loomTO": 24.375,
+    "flowTO": 1.25,
+    "sugarMN9ev": 46.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 5586.666666666667,
+    "afterSugar": 6131,
+    "pnHz": 14.121720116618075,
+    "kcHz": 0.04798228346456693,
+    "baseMN9": 5,
+    "C": 0.7782005470885274,
+    "ratio": {
+     "odour": 0.5195988072117981,
+     "escape": 2.638095238095238,
+     "feeding": 1.8065609900822244,
+     "energy": 2.1733243834526648
+    },
+    "guard": {
+     "fly": 0.5327855150666774,
+     "alarm": 0.8185555555555557
+    }
+   },
+   {
+    "odourMargin": 0.060917090562683594,
+    "odourAcc": 0.6666666666666666,
+    "odourEvoked": 0.0276000656167979,
+    "flyScore": 0.6145024275906114,
+    "loomGF": 5,
+    "flowGF": 0,
+    "loomTO": 25,
+    "flowTO": 0,
+    "sugarMN9ev": 32.5,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 5625,
+    "afterSugar": 6044,
+    "pnHz": 14.788629737609329,
+    "kcHz": 0.042445866141732284,
+    "baseMN9": 8.75,
+    "C": 0.5814253339361329,
+    "ratio": {
+     "odour": 0.2841486831031067,
+     "escape": 1.9047619047619047,
+     "feeding": 1.2694752903280495,
+     "energy": 2.1585135802469138
+    },
+    "guard": {
+     "fly": 0.48127194105756077,
+     "alarm": 0.8603333333333334
+    }
+   }
+  ],
+  "B exc x0.84": [
+   {
+    "odourMargin": 0.3364261898937487,
+    "odourAcc": 1,
+    "odourEvoked": 0.10949803149606299,
+    "flyScore": 0.677788071684659,
+    "loomGF": 3.5,
+    "flowGF": 0,
+    "loomTO": 36.875,
+    "flowTO": 6.25,
+    "sugarMN9ev": 40,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10607.666666666666,
+    "afterSugar": 7758,
+    "pnHz": 58.39285714285714,
+    "kcHz": 0.8962844488188976,
+    "baseMN9": 22.5,
+    "C": 1.4524098099906837,
+    "ratio": {
+     "odour": 1.5692650114558118,
+     "escape": 1.5333333333333334,
+     "feeding": 1.5624311265575994,
+     "energy": 1.1446097686159906
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.30911602719655423,
+    "odourAcc": 1,
+    "odourEvoked": 0.14333169291338582,
+    "flyScore": 0.6799314406653073,
+    "loomGF": 3,
+    "flowGF": 0,
+    "loomTO": 35,
+    "flowTO": 5.625,
+    "sugarMN9ev": 25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10495.666666666666,
+    "afterSugar": 7833,
+    "pnHz": 59.424198250728864,
+    "kcHz": 0.921505905511811,
+    "baseMN9": 30,
+    "C": 1.23428113599639,
+    "ratio": {
+     "odour": 1.44187634771531,
+     "escape": 1.361904761904762,
+     "feeding": 0.9765194540984996,
+     "energy": 1.1568239802669886
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.32575228836038356,
+    "odourAcc": 1,
+    "odourEvoked": 0.10871883202099737,
+    "flyScore": 0.6204441091539102,
+    "loomGF": 3.5,
+    "flowGF": 0,
+    "loomTO": 36.25,
+    "flowTO": 6.875,
+    "sugarMN9ev": 31.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10712.333333333334,
+    "afterSugar": 7787,
+    "pnHz": 60.7798833819242,
+    "kcHz": 0.9781003937007874,
+    "baseMN9": 23.75,
+    "C": 0.7282858079681466,
+    "ratio": {
+     "odour": 1.519476437571821,
+     "escape": 1.5142857142857142,
+     "feeding": 1.2206493176231246,
+     "energy": 1.1334261650641524
+    },
+    "guard": {
+     "fly": 0.5406887566905496,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.3812807979265316,
+    "odourAcc": 1,
+    "odourEvoked": 0.10277230971128609,
+    "flyScore": 0.6749722750009921,
+    "loomGF": 2.5,
+    "flowGF": 0,
+    "loomTO": 35,
+    "flowTO": 6.25,
+    "sugarMN9ev": 36.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10143.666666666666,
+    "afterSugar": 7661,
+    "pnHz": 60.9365889212828,
+    "kcHz": 0.9817913385826772,
+    "baseMN9": 25,
+    "C": 1.3978526671563225,
+    "ratio": {
+     "odour": 1.7784900037509759,
+     "escape": 1.2,
+     "feeding": 1.4159532084428246,
+     "energy": 1.1969674564314898
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   }
+  ],
+  "B exc x0.71": [
+   {
+    "odourMargin": 0.2435727171954812,
+    "odourAcc": 0.8333333333333334,
+    "odourEvoked": 0.016445209973753278,
+    "flyScore": 0.6868169111114599,
+    "loomGF": 6,
+    "flowGF": 0,
+    "loomTO": 34.375,
+    "flowTO": 3.125,
+    "sugarMN9ev": 48.750000000000014,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 10148.333333333334,
+    "afterSugar": 6764,
+    "pnHz": 40.24052478134111,
+    "kcHz": 0.08858267716535433,
+    "baseMN9": 18.75,
+    "C": 1.6353851177640795,
+    "ratio": {
+     "odour": 1.1361485946168677,
+     "escape": 2.3047619047619046,
+     "feeding": 1.904212935492075,
+     "energy": 1.196417036185471
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.32649626367890605,
+    "odourAcc": 1,
+    "odourEvoked": 0.015501968503937008,
+    "flyScore": 0.5167225318297299,
+    "loomGF": 4.5,
+    "flowGF": 0,
+    "loomTO": 32.5,
+    "flowTO": 3.75,
+    "sugarMN9ev": 0,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 9380,
+    "afterSugar": 8243,
+    "pnHz": 33.19606413994169,
+    "kcHz": 0.06889763779527558,
+    "baseMN9": 13.75,
+    "C": 0,
+    "ratio": {
+     "odour": 1.522946721609793,
+     "escape": 1.8095238095238095,
+     "feeding": 3.906077816393998e-8,
+     "energy": 1.294417791992419
+    },
+    "guard": {
+     "fly": 0,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.2622682245549504,
+    "odourAcc": 1,
+    "odourEvoked": 0.01947998687664042,
+    "flyScore": 0.6763095085443864,
+    "loomGF": 4.5,
+    "flowGF": 0,
+    "loomTO": 35,
+    "flowTO": 2.5,
+    "sugarMN9ev": 41.25000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 9172,
+    "afterSugar": 7269,
+    "pnHz": 30.193148688046644,
+    "kcHz": 0.05536417322834645,
+    "baseMN9": 16.25,
+    "C": 1.5062625161689114,
+    "ratio": {
+     "odour": 1.2233540692557339,
+     "escape": 1.8666666666666667,
+     "feeding": 1.6112570992625248,
+     "energy": 1.3237722294907206
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1
+    }
+   },
+   {
+    "odourMargin": 0.3000884160378278,
+    "odourAcc": 1,
+    "odourEvoked": 0.02202263779527559,
+    "flyScore": 0.6360047216212982,
+    "loomGF": 5.5,
+    "flowGF": 0,
+    "loomTO": 35.625,
+    "flowTO": 3.75,
+    "sugarMN9ev": 42.500000000000014,
+    "bitterMN9": 1.25,
+    "mixMN9ev": 0,
+    "baseActive": 8972.666666666666,
+    "afterSugar": 7093,
+    "pnHz": 38.815597667638485,
+    "kcHz": 0.08673720472440945,
+    "baseMN9": 23.75,
+    "C": 1.1264624140239756,
+    "ratio": {
+     "odour": 1.3997669199894496,
+     "escape": 2.1619047619047618,
+     "feeding": 1.5563278799694844,
+     "energy": 1.3531806473982713
+    },
+    "guard": {
+     "fly": 0.696294881364429,
+     "alarm": 1
+    }
+   }
+  ],
+  "B exc x0.59": [
+   {
+    "odourMargin": 0.11298521880805752,
+    "odourAcc": 0.6666666666666666,
+    "odourEvoked": 0.003772965879265092,
+    "flyScore": 0.5967525236670574,
+    "loomGF": 4.5,
+    "flowGF": 2.5,
+    "loomTO": 23.75,
+    "flowTO": 0.625,
+    "sugarMN9ev": 61.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1316,
+    "afterSugar": 6266,
+    "pnHz": 0.6559766763848396,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.5270212486820972,
+     "escape": 0.9619047619047619,
+     "feeding": 2.392472662541324,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0.30377290182202166,
+     "alarm": 0
+    }
+   },
+   {
+    "odourMargin": 0.04310054176017782,
+    "odourAcc": 0.5,
+    "odourEvoked": 0.010990813648293962,
+    "flyScore": 0.4754361479806135,
+    "loomGF": 13.5,
+    "flowGF": 3,
+    "loomTO": 21.875,
+    "flowTO": 2.5,
+    "sugarMN9ev": 7.5,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1257.3333333333333,
+    "afterSugar": 5399,
+    "pnHz": 0.49562682215743437,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.20104312384359327,
+     "escape": 3,
+     "feeding": 0.2929558362295499,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0,
+     "alarm": 0
+    }
+   },
+   {
+    "odourMargin": 0.013660827939591003,
+    "odourAcc": 0.6666666666666666,
+    "odourEvoked": 0.01033464566929134,
+    "flyScore": 0.6466964454813233,
+    "loomGF": 6.5,
+    "flowGF": 2,
+    "loomTO": 25.625,
+    "flowTO": 1.875,
+    "sugarMN9ev": 47.50000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1254.3333333333333,
+    "afterSugar": 1127,
+    "pnHz": 0.44825072886297374,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.06372113693017956,
+     "escape": 1.7333333333333334,
+     "feeding": 1.8553869627871495,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0.8032121199646804,
+     "alarm": 0
+    }
+   },
+   {
+    "odourMargin": 0.0847722419664756,
+    "odourAcc": 0.6666666666666666,
+    "odourEvoked": 0.006151574803149607,
+    "flyScore": 0.5721047884807874,
+    "loomGF": 6.5,
+    "flowGF": 1.5,
+    "loomTO": 29.375,
+    "flowTO": 1.25,
+    "sugarMN9ev": 45.00000000000001,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 5594.333333333333,
+    "afterSugar": 6739,
+    "pnHz": 12.959183673469386,
+    "kcHz": 0.006766732283464566,
+    "baseMN9": 7.5,
+    "C": 0.013898773099895094,
+    "ratio": {
+     "odour": 0.39542139481670624,
+     "escape": 1.9523809523809523,
+     "feeding": 1.7577350173772996,
+     "energy": 2.170345985024529
+    },
+    "guard": {
+     "fly": 0.05729554995932107,
+     "alarm": 0.1546111111111111
+    }
+   }
+  ],
+  "B exc x0.50": [
+   {
+    "odourMargin": -0.07596736834454715,
+    "odourAcc": 0.16666666666666666,
+    "odourEvoked": 0.006479658792650918,
+    "flyScore": 0.6090667879313216,
+    "loomGF": 14.5,
+    "flowGF": 2.5,
+    "loomTO": 23.75,
+    "flowTO": 0.625,
+    "sugarMN9ev": 46.25,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1243.6666666666667,
+    "afterSugar": 1589,
+    "pnHz": 0.3462099125364432,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.000004664515006847186,
+     "escape": 3,
+     "feeding": 1.8065609900822244,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0.4269155444646635,
+     "alarm": 0
+    }
+   },
+   {
+    "odourMargin": -0.14666082264565342,
+    "odourAcc": 0.5,
+    "odourEvoked": 0.009350393700787402,
+    "flyScore": 0.5184492110436767,
+    "loomGF": 14.5,
+    "flowGF": 3,
+    "loomTO": 21.875,
+    "flowTO": 1.875,
+    "sugarMN9ev": 12.5,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1203,
+    "afterSugar": 5538,
+    "pnHz": 0.18950437317784258,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.000004664515006847186,
+     "escape": 3,
+     "feeding": 0.4882597270492498,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0,
+     "alarm": 0
+    }
+   },
+   {
+    "odourMargin": -0.13702907501651448,
+    "odourAcc": 0.3333333333333333,
+    "odourEvoked": 0.013246391076115487,
+    "flyScore": 0.616214163199041,
+    "loomGF": 14.5,
+    "flowGF": 2,
+    "loomTO": 22.5,
+    "flowTO": 2.5,
+    "sugarMN9ev": 43.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1210.3333333333333,
+    "afterSugar": 1487,
+    "pnHz": 0.20772594752186588,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.000004664515006847186,
+     "escape": 3,
+     "feeding": 1.7089090446723745,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0.4983892971418571,
+     "alarm": 0
+    }
+   },
+   {
+    "odourMargin": 0.01372666275888997,
+    "odourAcc": 0.6666666666666666,
+    "odourEvoked": 0.007874015748031496,
+    "flyScore": 0.6189364417556839,
+    "loomGF": 15,
+    "flowGF": 3,
+    "loomTO": 23.75,
+    "flowTO": 0.625,
+    "sugarMN9ev": 43.75,
+    "bitterMN9": 0,
+    "mixMN9ev": 0,
+    "baseActive": 1270.3333333333333,
+    "afterSugar": 1308,
+    "pnHz": 0.28061224489795916,
+    "kcHz": 0,
+    "baseMN9": 0,
+    "C": 0,
+    "ratio": {
+     "odour": 0.06402822443277266,
+     "escape": 3,
+     "feeding": 1.7089090446723745,
+     "energy": 3
+    },
+    "guard": {
+     "fly": 0.5256120827082857,
+     "alarm": 0
+    }
+   }
+  ]
+ }
+}
