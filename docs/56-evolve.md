@@ -239,6 +239,23 @@ Evolving the two genomes together mattered. Round 3's separately evolved pair, a
 over-drove the giant fibre (9.75 per loom). Evolved jointly under v4, the same pathways reach the same C
 inside every bound. Adding a third, separately evolved circuit (taste) breaks the poison guard again.
 
+## Outside the objective: memory, which genes matter, sparseness
+
+The [research log](56-evolve-log.md) has the tables.
+- **Memory.** One odour–shock pairing (doc 42's rule):
+  - the round-4 winner stores an odour-specific trace of **+7.0 ± 0.4 Hz**, on 8 of 8 seeds;
+  - the original model stores none (−0.2 ± 0.3 Hz);
+  - rep1, which scores 1.73 on the four jobs, stores it on the wrong odour (−2.7 Hz).
+
+  No brain shows a reliable behavioural shift at this readout.
+- **Ablation.** Four of the winner's 25 genes carry it: sensory → central up, recurrent E→E down,
+  central → DN up, and iLN → PN up. These are exactly the genes the independent replicate also
+  changed the same way.
+- **Sparseness.**
+  - The original model's Kenyon cells answer each odour at 20.7%, the fly at about 5–10%.
+  - The winner answers at 12.4%; rep1 at 25.7%.
+  - Objective v5 adds `kcSparse`. The winner passes it in full.
+
 ## What it says
 
 - **Evolution's wiring can be beaten on these four jobs at once, in this model, with every side effect

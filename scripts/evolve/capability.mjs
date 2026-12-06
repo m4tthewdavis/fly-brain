@@ -13,7 +13,7 @@
 // Guards (multiplicative penalties, 1 when satisfied):
 //   fly     calib_eval's 17-term physiology score may not fall more than 0.03 below the original's
 //   alarm   no giant-fibre spikes to optic flow; activity returns to baseline after a stimulus
-//   (v2: poison, kcSignal; v3: restMN9, restDN; v4: gfReal, dnFloor -- see below)
+//   (v2: poison, kcSignal; v3: restMN9, restDN; v4: gfReal, dnFloor; v5: kcSparse -- see below)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { D, sim, evaluate, ORN_ALL } from '../calib_eval.mjs';
@@ -50,8 +50,8 @@ const REF_FILE = new URL('./reference.json', import.meta.url);
 export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
 export const CAP = 3;
 // objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found;
-// 4 those v3 found. CAPABILITY_V=1, 2 or 3 restores an earlier version.
-export const VERSION = +(process.env.CAPABILITY_V || 4);
+// 4 those v3 found; 5 the one the memory test found. CAPABILITY_V=1-4 restores an earlier version.
+export const VERSION = +(process.env.CAPABILITY_V || 5);
 export function capability(r, ref = REF) {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const pos = x => Math.max(1e-6, x);
@@ -89,6 +89,12 @@ export function capability(r, ref = REF) {
     //            least 60% of the original's (zero at 30%). v3's whole brain + smell idled them at 29%,
     //            energy bought by a body that is never told to do anything.
     dnFloor: VERSION >= 4 && ref.baseDN != null ? clamp((r.baseDN / ref.baseDN - 0.3) / 0.3, 0, 1) : 1,
+    // v5 guard, added after the memory test (scripts/evolve/memory.mjs):
+    // kcSparse -- the share of Kenyon cells answering an odour may not exceed the original's by more
+    //             than 10% (zero at +60%). The fly's code is sparse (~5-10% of KCs per odour) and the
+    //             original model's is already 20%. Round 4's replicate 1 coded at 26% and stored a
+    //             one-pairing memory on the wrong odour, while scoring 1.73 under v4.
+    kcSparse: VERSION >= 5 && ref.kcFrac != null && r.kcFrac != null ? clamp(1 - Math.max(0, r.kcFrac / ref.kcFrac - 1.1) / 0.5, 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };

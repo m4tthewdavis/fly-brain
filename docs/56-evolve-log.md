@@ -59,6 +59,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v3 | `restMN9`: resting MN9 ≤ original + 3 Hz | proboscis always out (105 Hz at rest) | round 2 |
 | v3 | `restDN`: takeoff DNs at rest ≤ original + 3 Hz, all DNs ≤ +15% | escape bought by removing a brake (PVLP010 knockout) | round 2 |
 | v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
+| v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
 | v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
 
 ## Entries
@@ -250,6 +251,80 @@ version n, so every earlier result can be recomputed under any later objective.
   coding sparseness directly.
 - **Cost:** two agents, about $1.01.
 
+### 2026-12-06 · Outside the objective: memory, ablation, Kenyon-cell sparseness (objective v5)
+
+**1. Memory** (`scripts/evolve/memory.mjs`, `public/data/evolve/memory_v4.json`).
+- **Protocol:** none of this was in any objective. One aversive pairing per brain. Vinegar (CS+) is
+  paired with the γ4 dopamine neurons under doc 42's three-factor rule, η 0.7. Banana is the CS−,
+  geosmin the novel odour. Seeds 3000–3007.
+- **Readouts:**
+  - *trace*: the drop in γ4 MBON rate to CS+, minus the same drop to CS−. This is an odour-specific
+    depression, in Hz.
+  - *behaviour*: the DN approach/avoid preference shift to CS+, minus the shift to CS−.
+
+| brain | trace (Hz) | trace sign | behaviour | naive γ4 MBON to CS+ | KC Hz to CS+ |
+|---|---|---|---|---|---|
+| original | −0.16 ± 0.27 | mixed | −0.018 ± 0.021 | 67.8 | 13.1 |
+| **round-4 brainsmell** | **+7.03 ± 0.40** | **8/8 positive** | −0.000 ± 0.021 | 29.5 | 5.7 |
+| round-4 olfactory | +2.40 ± 0.32 | 8/8 positive | −0.029 ± 0.025 | 77.8 | 30.4 |
+| rep1 | **−2.66 ± 0.31** | 8/8 negative: CS− depressed more | −0.079 ± 0.038 | 58.6 | 21.4 |
+
+- **Memory storage:** the round-4 winner stores a strong, odour-specific one-pairing memory, which
+  the original model does not. Rep1 stores the memory on the wrong odour.
+- **Behaviour:** no brain, the original included, turns the memory into a reliable approach/avoid
+  shift at this readout, so behavioural memory is untested.
+- **Caveat:** the original model's lobe and Kenyon layer run hot (doc 55). Its null trace is a model
+  error, not the real fly's ability, and part of the winner's advantage is repair of that error.
+
+**2. Ablation of the round-4 winner** (`public/data/evolve/ablate_v4_brainsmell.json`, 6 held-out seeds;
+the full winner scores 1.75 ± 0.10 on these 6).
+- **Essential genes:**
+
+  | gene | winner's gain | C without it | why |
+  |---|---|---|---|
+  | central → DN | ×2.51 | 0.13 | giant fibre 7.9 per loom, resting DN 3.7 Hz |
+  | E→E central | ×0.75 | 0.13 | resting DN 12.7 Hz, physiology falls |
+  | sensory → central | ×2.82 | 0.65 | all four ratios drop; giant fibre 9.9 per loom, false alarms |
+  | iLN → PN | ×2.19 | 0.96 | |
+  | I→E central | | 1.26 ± 0.26 | noisy |
+  | exc PN → KC | | 1.49 | |
+  | E→I central | | 1.49 | |
+
+- **Dispensable:** each of the remaining 18 moves C by less than 0.2.
+- **The essential genes are the replicated ones.** Rep1 agrees in direction on all four: ×1.80,
+  ×1.75, ×0.71 and ×2.86. The two successful searches differ only in dispensable genes.
+- **Mechanism:**
+  - more sensory drive into the brain, balanced by less recurrent excitation;
+  - more brain output onto the descending neurons, which keeps the giant fibre in range and the DNs
+    above their floor;
+  - stronger lateral inhibition onto the antennal-lobe PNs.
+
+**3. Kenyon-cell coding fraction** (`public/data/evolve/rescore_kc.json`, held-out).
+- **Fraction of KCs answering an odour:**
+
+  | brain | fraction |
+  |---|---|
+  | original | 20.7% |
+  | round-4 brainsmell | 12.4% |
+  | rep1 | 25.7% |
+  | rep2 | 6.1% |
+  | olfactory | 24.6% |
+  | global | 9.2% |
+  | feeding | 23.5% |
+
+- Reference, seeds 1000–1011: 19.7%. The fly's figure is about 5–10%.
+- **The sparseness hypothesis is partly supported.** Rep1 is the densest coder and stores the
+  inverted memory. The round-4 winner is sparser than the original and stores the strongest memory.
+  But the olfactory winner is as dense as rep1 (24.6%) and still stores a correct trace (+2.4 Hz).
+  Density is not the whole explanation.
+
+**Objective v5:** `kcSparse` guard. The KC coding fraction may not exceed the original's by more than
+10%, falling to zero at +60%.
+- Estimates from mean raw values: the round-4 winner passes in full (guard 1.00); rep1 0.59,
+  olfactory 0.70, feeding 0.81.
+- No new search is needed for the lead candidate. The round-4 winner stays the candidate under v5.
+- `scripts/evolve/reference.json` now includes `kcFrac`. Every other reference value is unchanged.
+
 ## Reproducibility
 
 ```sh
@@ -268,7 +343,10 @@ its held-out table. The agents' branches keep their raw logs.
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
 - [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
 - [ ] more fresh-start replicates (5 or more) and longer searches, to estimate how often the full result is reached
-- [ ] a direct Kenyon-cell sparseness guard (rep1's KCs respond 3.5× the original)
+- [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
+- [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
+- [x] gene ablation of the winner (4 essential genes, all replicated)
+- [ ] a behavioural memory readout strong enough to show approach/avoid in the original model
 - [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
 - [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
       arena behaviour, spontaneous walking (the DN floor is a stand-in)
