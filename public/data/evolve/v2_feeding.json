@@ -179,5 +179,69 @@
    "genBest": 1.5717673558962013,
    "genMean": 1.484501279349187
   }
- ]
+ ],
+ "heldOut": [
+  {
+   "name": "original",
+   "C": 1,
+   "sem": 0,
+   "ratio": {
+    "odour": 1,
+    "escape": 1,
+    "feeding": 1,
+    "energy": 1
+   },
+   "fly": 0.696
+  },
+  {
+   "name": "feeding",
+   "C": 1.502,
+   "sem": 0.028,
+   "ratio": {
+    "odour": 0.94,
+    "escape": 1.16,
+    "feeding": 2.94,
+    "energy": 1.03
+   },
+   "fly": 0.732
+  },
+  {
+   "name": "feeding shuffled 1",
+   "C": 0.407,
+   "sem": 0.193,
+   "ratio": {
+    "odour": 1,
+    "escape": 1.13,
+    "feeding": 2.85,
+    "energy": 0.99
+   },
+   "fly": 0.747
+  },
+  {
+   "name": "feeding shuffled 2",
+   "C": 0.813,
+   "sem": 0.077,
+   "ratio": {
+    "odour": 1.02,
+    "escape": 1.07,
+    "feeding": 0.89,
+    "energy": 0.99
+   },
+   "fly": 0.654
+  },
+  {
+   "name": "feeding shuffled 3",
+   "C": 0.355,
+   "sem": 0.113,
+   "ratio": {
+    "odour": 0.94,
+    "escape": 1.18,
+    "feeding": 0.37,
+    "energy": 1.02
+   },
+   "fly": 0.599
+  }
+ ],
+ "heldOutSource": "parsed from v2_feeding.log (resume run crashed writing results: --out was omitted)",
+ "stoppedAtGen": 6
 }
