@@ -1,0 +1,211 @@
+{
+ "genome": "olfactory",
+ "genes": [
+  "ORN->sister PN",
+  "ORN->other PN",
+  "eLN->PN",
+  "iLN->PN",
+  "PN->PN",
+  "PN->LN",
+  "eLN->iLN",
+  "iLN->LN",
+  "exc PN->KC",
+  "inh PN->KC",
+  "APL->KC",
+  "KC->APL",
+  "KC->KC"
+ ],
+ "best": {
+  "C": 1.59469648439398,
+  "values": [
+   0.4815370946239482,
+   -0.42114258802956084,
+   -1.0192483392346547,
+   0.620278312832446,
+   -0.459958901583857,
+   -0.8958200980792197,
+   -1.416291016979541,
+   -0.8485672637809868,
+   0.6734303649669731,
+   0.8723467903410946,
+   -0.041429549341692906,
+   0.1436404560828956,
+   -0.5282790764283986
+  ],
+  "gains": [
+   1.3962,
+   0.7468,
+   0.4934,
+   1.5372,
+   0.727,
+   0.5374,
+   0.3747,
+   0.5553,
+   1.5949,
+   1.8306,
+   0.9717,
+   1.1047,
+   0.6934
+  ],
+  "rules": [
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": true,
+    "scale": 1.3962
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": false,
+    "scale": 0.7468
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 0.4934
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.5372
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 0.727
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 0.5374
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "scale": 0.3747
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 0.5553
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.5949
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.8306
+   },
+   {
+    "pre": {
+     "type": "APL"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.9717
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "type": "APL"
+    },
+    "scale": 1.1047
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.6934
+   }
+  ]
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": 0.9687446058410825,
+   "genBest": 0.9687446058410825,
+   "genMean": 0.23589244350549154
+  },
+  {
+   "gen": 1,
+   "best": 1.4717039954383333,
+   "genBest": 1.4717039954383333,
+   "genMean": 0.6921378030208127
+  },
+  {
+   "gen": 2,
+   "best": 1.6018824662401263,
+   "genBest": 1.6018824662401263,
+   "genMean": 1.1885540566456536
+  },
+  {
+   "gen": 3,
+   "best": 1.5311222787647571,
+   "genBest": 1.5311222787647571,
+   "genMean": 1.0133000059183155
+  },
+  {
+   "gen": 4,
+   "best": 1.59469648439398,
+   "genBest": 1.59469648439398,
+   "genMean": 1.333065929380332
+  }
+ ]
+}
