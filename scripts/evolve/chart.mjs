@@ -4,20 +4,20 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const file = process.argv[2] || 'public/data/evolve/rescore.json';
-const ROUND = /v3/.test(file) ? 3 : /v2/.test(file) ? 2 : 1, OUTN = ['evolve-chart', 'evolve-chart-v2', 'evolve-chart-v3'][ROUND - 1];
+const ROUND = /v4/.test(file) ? 4 : /v3/.test(file) ? 3 : /v2/.test(file) ? 2 : 1, OUTN = ['evolve-chart', 'evolve-chart-v2', 'evolve-chart-v3', 'evolve-chart-v4'][ROUND - 1];
 const R = JSON.parse(fs.readFileSync(file)).results;
-const NAMES = { original: 'Original fly', olfactory: 'Smell circuit evolved', escape: 'Escape circuit evolved', feeding: 'Taste circuit evolved', global: 'Whole brain evolved', defects: 'Defect knockouts', 'super fly (all combined)': 'Super fly (all combined)', 'whole brain + smell': 'Whole brain + smell', 'whole brain + smell + escape': '… + escape', 'super fly (all four combined)': 'All four combined' };
-const rows = Object.entries(R).map(([k, v]) => ({ key: k, label: NAMES[k] || k, group: k === 'original' ? 0 : /super|\+/.test(k) ? 2 : 1, v }));
+const NAMES = { original: 'Original fly', olfactory: 'Smell circuit evolved', escape: 'Escape circuit evolved', feeding: 'Taste circuit evolved', global: 'Whole brain evolved', defects: 'Defect knockouts', 'super fly (all combined)': 'Super fly (all combined)', 'whole brain + smell': 'Whole brain + smell', 'whole brain + smell + escape': '… + escape', 'super fly (all four combined)': 'All four combined', brainsmell: 'Whole brain + smell', 'whole brain + smell + taste': '… + taste' };
+const rows = Object.entries(R).map(([k, v]) => ({ key: k, label: NAMES[k] || k, group: k === 'original' ? 0 : /super|\+|brainsmell/.test(k) ? 2 : 1, v }));
 const PANELS = [
   { title: 'Overall capability', note: 'mean of the four jobs, with safety guards; 1 = original fly', get: v => v.C, ref: 1, zoomFrom0: true },
   { title: 'Telling odours apart', note: '6 odours decoded from learning-centre neurons', get: v => v.ratio.odour, ref: 1 },
   { title: 'Escape from a looming object', note: 'giant fibre + takeoff neurons, minus false alarms', get: v => v.ratio.escape, ref: 1 },
   { title: 'Taste response', note: 'sugar response, gated by bitter rejection', get: v => v.ratio.feeding, ref: 1 },
   { title: 'Energy efficiency at rest', note: 'fewer spikes spent doing nothing', get: v => v.ratio.energy, ref: 1 },
-  ...(ROUND === 3 ? [] : [{ title: '⚠ Eats bitter-laced sugar', note: 'MN9 Hz to sugar + bitter mixed; a real fly: ~0. Lower is safer', get: v => ({ mean: v.raw.mixMN9ev, sem: 0 }), ref: R.original.raw.mixMN9ev, refLabel: 'original' }]),
+  ...(ROUND >= 3 ? [] : [{ title: '⚠ Eats bitter-laced sugar', note: 'MN9 Hz to sugar + bitter mixed; a real fly: ~0. Lower is safer', get: v => ({ mean: v.raw.mixMN9ev, sem: 0 }), ref: R.original.raw.mixMN9ev, refLabel: 'original' }]),
   ...(ROUND === 1 ? [{ title: '⚠ Learning-centre signal per odour', note: 'evoked spikes per Kenyon cell; far below original = fragile code', get: v => ({ mean: v.raw.odourEvoked, sem: 0 }), ref: R.original.raw.odourEvoked, refLabel: 'original' }]
-    : [{ title: '⚠ Proboscis firing at rest', note: 'MN9 Hz with nothing applied; should stay under 10', get: v => ({ mean: v.raw.baseMN9, sem: 0 }), ref: 10, refLabel: '10 Hz' }, ...(ROUND === 3 ? [{ title: '⚠ Takeoff neurons at rest', note: 'DNp02/DNp04 Hz with no threat; high = jumpy, a removed brake', get: v => ({ mean: v.raw.restTO, sem: 0 }), ref: R.original.raw.restTO, refLabel: 'original' }] : [])]),
-  { title: '⚠ Giant-fibre spikes per loom', note: 'real giant fibre: 1–3 spikes; many more = over-triggered', get: v => ({ mean: v.raw.loomGF, sem: 0 }), ref: R.original.raw.loomGF, refLabel: 'original' },
+    : [{ title: '⚠ Proboscis firing at rest', note: 'MN9 Hz with nothing applied; should stay under 10', get: v => ({ mean: v.raw.baseMN9, sem: 0 }), ref: 10, refLabel: '10 Hz' }, ...(ROUND === 4 ? [{ title: '⚠ Brain-to-body neurons at rest', note: 'mean descending-neuron Hz; v4 floor: at least 60% of the original', get: v => ({ mean: v.raw.baseDN, sem: 0 }), ref: R.original.raw.baseDN * 0.6, refLabel: '60% floor' }] : ROUND === 3 ? [{ title: '⚠ Takeoff neurons at rest', note: 'DNp02/DNp04 Hz with no threat; high = jumpy, a removed brake', get: v => ({ mean: v.raw.restTO, sem: 0 }), ref: R.original.raw.restTO, refLabel: 'original' }] : [])]),
+  { title: '⚠ Giant-fibre spikes per loom', note: 'real giant fibre: 1–3 spikes; many more = over-triggered', get: v => ({ mean: v.raw.loomGF, sem: 0 }), ref: ROUND === 4 ? 3 : R.original.raw.loomGF, refLabel: ROUND === 4 ? 'v4 limit: 3' : 'original' },
   { title: 'Still behaves like a fly', note: '17-test physiology score (guard: may drop ≤ 0.03)', get: v => ({ mean: v.raw.flyScore, sem: 0 }), ref: R.original.raw.flyScore, refLabel: 'original' },
 ];
 const data = PANELS.map(p => ({ title: p.title, note: p.note, ref: p.ref, refLabel: p.refLabel || '1 = original fly', rows: rows.map(r => ({ label: r.label, group: r.group, ...p.get(r.v) })) }));
@@ -39,11 +39,11 @@ svg text { fill:var(--text-secondary); font-size:11px; } svg .val { fill:var(--t
 table.sr { position:absolute; left:-9999px; }
 </style></head>
 <body><div class="viz-root">
-<h1>Evolving a "super fly", ${['round 1', 'round 2 (loopholes closed)', 'round 3 (all loopholes closed, longer search)'][ROUND - 1]}: rewired brains vs the fly evolution made</h1>
+<h1>Evolving a "super fly", ${['round 1', 'round 2 (loopholes closed)', 'round 3 (all loopholes closed, longer search)', 'round 4 (giant fibre and resting DNs bounded)'][ROUND - 1]}: rewired brains vs the fly evolution made</h1>
 <p class="sub">Each region's wiring was evolved by a separate agent (pathway strengths re-weighted or deleted; no new connections), then every brain was scored on 12 random seeds none of them trained on, paired with the original fly on the same seeds (mean ± standard error). Above 1 on a job means better at it than the original wiring, in this model.</p>
 <div class="legend"><span><i style="background:var(--g0)"></i>Original fly</span><span><i style="background:var(--g1)"></i>One circuit evolved</span><span><i style="background:var(--g2)"></i>Circuits combined</span></div>
 <div class="grid" id="grid"></div>
-<p class="foot">⚠ panels are the side effects the capability score under-penalised: they are why this is not yet a strictly better fly. Dashed line: the original fly. Capability ratios are capped at 3 per job. Source: scripts/evolve/evolve.mjs --rescore --combine → ${file.replace(/^.*public\//, 'public/')}; objective in scripts/evolve/capability.mjs; write-up in docs/56-evolve.md.</p>
+<p class="foot">⚠ panels are the side effects the capability score under-penalised: they are why this is not yet a strictly better fly. Dashed line: the original fly${ROUND === 4 ? " (on the giant-fibre and brain-to-body panels: the round-4 limit)" : ""}. Capability ratios are capped at 3 per job. Source: scripts/evolve/evolve.mjs --rescore --combine → ${file.replace(/^.*public\//, 'public/')}; objective in scripts/evolve/capability.mjs; write-up in docs/56-evolve.md.</p>
 <div id="tip"></div><table class="sr" id="sr"></table>
 </div>
 <script>
