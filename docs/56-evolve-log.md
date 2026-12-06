@@ -59,8 +59,8 @@ version n, so every earlier result can be recomputed under any later objective.
 | v3 | `restMN9`: resting MN9 ≤ original + 3 Hz | proboscis always out (105 Hz at rest) | round 2 |
 | v3 | `restDN`: takeoff DNs at rest ≤ original + 3 Hz, all DNs ≤ +15% | escape bought by removing a brake (PVLP010 knockout) | round 2 |
 | v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
-| v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
 | v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
+| v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
 
 ## Entries
 
