@@ -33,3 +33,13 @@ gen 10 best 1.884 gen-best 1.884 mean 1.630  ORN->sister PN=1.30 ORN->other PN=1
    ratios {"odour":2,"escape":2.55,"feeding":0.93,"energy":1.44} guard {"fly":1,"alarm":1}
 
 held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
+
+original               C 1.000±0.000 odour 1.00 escape 1.00 feeding 1.00 energy 1.00 fly 0.696
+
+olfactory              C 1.673±0.131 odour 2.12 escape 2.49 feeding 1.56 energy 1.48 fly 0.694
+
+olfactory shuffled 1   C 1.586±0.109 odour 2.40 escape 2.49 feeding 1.04 energy 1.42 fly 0.691
+
+olfactory shuffled 2   C 1.367±0.085 odour 2.04 escape 1.69 feeding 0.91 energy 1.14 fly 0.696
+
+olfactory shuffled 3   C 0.171±0.063 odour 1.26 escape 0.92 feeding 0.91 energy 0.84 fly 0.572
