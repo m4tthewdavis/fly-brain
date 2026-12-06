@@ -1,0 +1,753 @@
+{
+ "params": "public/data/brain_params.json",
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011
+ ],
+ "variants": {
+  "base": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "wSyn": 0.562,
+    "sizeAlpha": 0.572,
+    "kcThreshold": 7.319,
+    "inhGain": 0.577,
+    "eInh": -69.079,
+    "minSyn": 6,
+    "adaptInc": 0.072,
+    "tRef": 3.682,
+    "laminaBias": 2.86,
+    "scaffolds": {},
+    "rewire": []
+   },
+   "score": {
+    "mean": 0.6964,
+    "sem": 0.0085
+   },
+   "pnHz": {
+    "mean": 79.1815,
+    "sem": 0.3956
+   },
+   "kcHz": {
+    "mean": 9.1125,
+    "sem": 0.1069
+   },
+   "baseMN9": {
+    "mean": 26.5625,
+    "sem": 1.6723
+   },
+   "dm1PN": {
+    "mean": 48.2292,
+    "sem": 1.0026
+   },
+   "pnFrac": {
+    "mean": 0.0028,
+    "sem": 0.0008
+   },
+   "kcFrac": {
+    "mean": 0.0132,
+    "sem": 0.0009
+   },
+   "kcEff": {
+    "mean": 0.1191,
+    "sem": 0.0068
+   },
+   "kcJaccard": {
+    "mean": 0.0712,
+    "sem": 0.0052
+   },
+   "sugarMN9ev": {
+    "mean": 26.1458,
+    "sem": 2.3958
+   },
+   "tarsalMN9ev": {
+    "mean": 1.4583,
+    "sem": 0.6498
+   },
+   "baseActive": {
+    "mean": 12141.6389,
+    "sem": 49.478
+   },
+   "loomGF": {
+    "mean": 1.875,
+    "sem": 0.1523
+   },
+   "terms": {
+    "sugar": 0.4521,
+    "bitter": 0.9792,
+    "mix": 0.9167,
+    "kcSparse": 0.806,
+    "kcSpecific": 0.7274,
+    "pnSpecific": 0.9319,
+    "dm1PN": 0.8038,
+    "baseline": 0.3929,
+    "offset": 1,
+    "legs": 1,
+    "rhythm": 0.3973,
+    "tarsalPER": 0.0486,
+    "sugarStop": 0.823,
+    "noMDN": 0.9219,
+    "quietMN9": 0,
+    "loom": 0.9,
+    "noFalseAlarm": 1
+   }
+  },
+  "moveELN_orn4": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "wSyn": 0.562,
+    "sizeAlpha": 0.572,
+    "kcThreshold": 7.319,
+    "inhGain": 0.577,
+    "eInh": -69.079,
+    "minSyn": 6,
+    "adaptInc": 0.072,
+    "tRef": 3.682,
+    "laminaBias": 2.86,
+    "scaffolds": {},
+    "rewire": [
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 0,
+      "moveTo": {
+       "cls": "ALLN",
+       "sign": "-"
+      }
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 4,
+      "sameGlom": true
+     }
+    ]
+   },
+   "score": {
+    "mean": 0.6609,
+    "sem": 0.0152
+   },
+   "pnHz": {
+    "mean": 5.6238,
+    "sem": 0.0762
+   },
+   "kcHz": {
+    "mean": 0.0418,
+    "sem": 0.0075
+   },
+   "baseMN9": {
+    "mean": 2.8125,
+    "sem": 1.9287
+   },
+   "dm1PN": {
+    "mean": 200.1042,
+    "sem": 1.6317
+   },
+   "pnFrac": {
+    "mean": 0.0227,
+    "sem": 0.0012
+   },
+   "kcFrac": {
+    "mean": 0.0172,
+    "sem": 0.0005
+   },
+   "kcEff": {
+    "mean": 0.0185,
+    "sem": 0.0006
+   },
+   "kcJaccard": {
+    "mean": 0.02,
+    "sem": 0.0027
+   },
+   "sugarMN9ev": {
+    "mean": 24.375,
+    "sem": 4.6069
+   },
+   "tarsalMN9ev": {
+    "mean": 2.5,
+    "sem": 1.7203
+   },
+   "baseActive": {
+    "mean": 4973.8056,
+    "sem": 560.8403
+   },
+   "loomGF": {
+    "mean": 8.5,
+    "sem": 1.3817
+   },
+   "terms": {
+    "sugar": 0.5417,
+    "bitter": 1,
+    "mix": 0.75,
+    "kcSparse": 0.2909,
+    "kcSpecific": 0.9667,
+    "pnSpecific": 0.4459,
+    "dm1PN": 1,
+    "baseline": 0.7513,
+    "offset": 0.9481,
+    "legs": 1,
+    "rhythm": 0.3973,
+    "tarsalPER": 0.0833,
+    "sugarStop": 0.7025,
+    "noMDN": 0,
+    "quietMN9": 0.8333,
+    "loom": 0.8604,
+    "noFalseAlarm": 0.4583
+   },
+   "pairedScore": {
+    "mean": -0.0355,
+    "sem": 0.0209
+   }
+  },
+  "ctrlRand1": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "wSyn": 0.562,
+    "sizeAlpha": 0.572,
+    "kcThreshold": 7.319,
+    "inhGain": 0.577,
+    "eInh": -69.079,
+    "minSyn": 6,
+    "adaptInc": 0.072,
+    "tRef": 3.682,
+    "laminaBias": 2.86,
+    "scaffolds": {},
+    "rewire": [
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 0,
+      "shuffleSeed": 1
+     }
+    ]
+   },
+   "score": {
+    "mean": 0.6698,
+    "sem": 0.0094
+   },
+   "pnHz": {
+    "mean": 46.1385,
+    "sem": 0.635
+   },
+   "kcHz": {
+    "mean": 1.5472,
+    "sem": 0.0242
+   },
+   "baseMN9": {
+    "mean": 23.3333,
+    "sem": 1.4705
+   },
+   "dm1PN": {
+    "mean": 78.125,
+    "sem": 1.2261
+   },
+   "pnFrac": {
+    "mean": 0.0096,
+    "sem": 0.0009
+   },
+   "kcFrac": {
+    "mean": 0.0119,
+    "sem": 0.0005
+   },
+   "kcEff": {
+    "mean": 0.0296,
+    "sem": 0.0016
+   },
+   "kcJaccard": {
+    "mean": 0.095,
+    "sem": 0.0077
+   },
+   "sugarMN9ev": {
+    "mean": 30.625,
+    "sem": 4.3696
+   },
+   "tarsalMN9ev": {
+    "mean": 0.625,
+    "sem": 0.3264
+   },
+   "baseActive": {
+    "mean": 9648.0278,
+    "sem": 124.2931
+   },
+   "loomGF": {
+    "mean": 3.4167,
+    "sem": 0.2525
+   },
+   "terms": {
+    "sugar": 0.5766,
+    "bitter": 0.9896,
+    "mix": 0.9167,
+    "kcSparse": 0.5132,
+    "kcSpecific": 0.7656,
+    "pnSpecific": 0.7659,
+    "dm1PN": 1,
+    "baseline": 0.5176,
+    "offset": 1,
+    "legs": 1,
+    "rhythm": 0.4037,
+    "tarsalPER": 0.0208,
+    "sugarStop": 0.3823,
+    "noMDN": 0,
+    "quietMN9": 0,
+    "loom": 0.9799,
+    "noFalseAlarm": 1
+   },
+   "pairedScore": {
+    "mean": -0.0266,
+    "sem": 0.0121
+   }
+  },
+  "orn4": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "wSyn": 0.562,
+    "sizeAlpha": 0.572,
+    "kcThreshold": 7.319,
+    "inhGain": 0.577,
+    "eInh": -69.079,
+    "minSyn": 6,
+    "adaptInc": 0.072,
+    "tRef": 3.682,
+    "laminaBias": 2.86,
+    "scaffolds": {},
+    "rewire": [
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 4,
+      "sameGlom": true
+     }
+    ]
+   },
+   "score": {
+    "mean": 0.5677,
+    "sem": 0.0087
+   },
+   "pnHz": {
+    "mean": 95.7562,
+    "sem": 0.1273
+   },
+   "kcHz": {
+    "mean": 17.5632,
+    "sem": 0.0619
+   },
+   "baseMN9": {
+    "mean": 36.9792,
+    "sem": 0.5431
+   },
+   "dm1PN": {
+    "mean": 29.4792,
+    "sem": 0.391
+   },
+   "pnFrac": {
+    "mean": 0.0021,
+    "sem": 0.0008
+   },
+   "kcFrac": {
+    "mean": 0.0031,
+    "sem": 0.0004
+   },
+   "kcEff": {
+    "mean": 0.1771,
+    "sem": 0.0066
+   },
+   "kcJaccard": {
+    "mean": 0.0288,
+    "sem": 0.0054
+   },
+   "sugarMN9ev": {
+    "mean": 15.2083,
+    "sem": 1.4088
+   },
+   "tarsalMN9ev": {
+    "mean": 0.8333,
+    "sem": 0.3203
+   },
+   "baseActive": {
+    "mean": 13301.4722,
+    "sem": 29.5608
+   },
+   "loomGF": {
+    "mean": 1.6667,
+    "sem": 0.1777
+   },
+   "terms": {
+    "sugar": 0.2714,
+    "bitter": 0.9375,
+    "mix": 0.8333,
+    "kcSparse": 0.6036,
+    "kcSpecific": 0,
+    "pnSpecific": 0.9496,
+    "dm1PN": 0.4913,
+    "baseline": 0.3349,
+    "offset": 1,
+    "legs": 1,
+    "rhythm": 0.3973,
+    "tarsalPER": 0.0278,
+    "sugarStop": 0,
+    "noMDN": 0.9948,
+    "quietMN9": 0,
+    "loom": 0.8403,
+    "noFalseAlarm": 1
+   },
+   "pairedScore": {
+    "mean": -0.1287,
+    "sem": 0.0078
+   }
+  },
+  "refit_base": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "scaffolds": {},
+    "wSyn": 0.57,
+    "sizeAlpha": 0.661,
+    "kcThreshold": 3.36,
+    "inhGain": 0.66,
+    "eInh": -70.729,
+    "minSyn": 6,
+    "adaptInc": 0.232,
+    "tRef": 4.152,
+    "laminaBias": 2.195
+   },
+   "score": {
+    "mean": 0.7207,
+    "sem": 0.0113
+   },
+   "pnHz": {
+    "mean": 53.1848,
+    "sem": 0.4982
+   },
+   "kcHz": {
+    "mean": 7.946,
+    "sem": 0.0857
+   },
+   "baseMN9": {
+    "mean": 2.0833,
+    "sem": 0.3872
+   },
+   "dm1PN": {
+    "mean": 59.0625,
+    "sem": 1.2417
+   },
+   "pnFrac": {
+    "mean": 0.0044,
+    "sem": 0.0005
+   },
+   "kcFrac": {
+    "mean": 0.0159,
+    "sem": 0.0005
+   },
+   "kcEff": {
+    "mean": 0.1061,
+    "sem": 0.0063
+   },
+   "kcJaccard": {
+    "mean": 0.0544,
+    "sem": 0.0034
+   },
+   "sugarMN9ev": {
+    "mean": 11.25,
+    "sem": 1.3762
+   },
+   "tarsalMN9ev": {
+    "mean": 0.3125,
+    "sem": 0.1632
+   },
+   "baseActive": {
+    "mean": 7450.7778,
+    "sem": 43.6419
+   },
+   "loomGF": {
+    "mean": 4.5,
+    "sem": 0.2303
+   },
+   "terms": {
+    "sugar": 0.3813,
+    "bitter": 1,
+    "mix": 0.5833,
+    "kcSparse": 0.857,
+    "kcSpecific": 0.9094,
+    "pnSpecific": 0.8933,
+    "dm1PN": 0.9635,
+    "baseline": 0.6275,
+    "offset": 1,
+    "legs": 1,
+    "rhythm": 0.4137,
+    "tarsalPER": 0.0104,
+    "sugarStop": 0.9519,
+    "noMDN": 0.9792,
+    "quietMN9": 0.7917,
+    "loom": 0.7792,
+    "noFalseAlarm": 1
+   },
+   "pairedScore": {
+    "mean": 0.0244,
+    "sem": 0.0144
+   }
+  },
+  "refit_rewired": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "scaffolds": {},
+    "rewire": [
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 0,
+      "moveTo": {
+       "cls": "ALLN",
+       "sign": "-"
+      }
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 4,
+      "sameGlom": true
+     }
+    ],
+    "wSyn": 0.532,
+    "sizeAlpha": 0.53,
+    "kcThreshold": 2.51,
+    "inhGain": 0.65,
+    "eInh": -69.501,
+    "minSyn": 6,
+    "adaptInc": 0.066,
+    "tRef": 3.76,
+    "laminaBias": 3.785
+   },
+   "score": {
+    "mean": 0.6855,
+    "sem": 0.01
+   },
+   "pnHz": {
+    "mean": 4.5013,
+    "sem": 0.0697
+   },
+   "kcHz": {
+    "mean": 0.1379,
+    "sem": 0.012
+   },
+   "baseMN9": {
+    "mean": 2.7083,
+    "sem": 1.6052
+   },
+   "dm1PN": {
+    "mean": 203.8542,
+    "sem": 1.3097
+   },
+   "pnFrac": {
+    "mean": 0.0181,
+    "sem": 0.0015
+   },
+   "kcFrac": {
+    "mean": 0.027,
+    "sem": 0.0006
+   },
+   "kcEff": {
+    "mean": 0.0253,
+    "sem": 0.0006
+   },
+   "kcJaccard": {
+    "mean": 0.0367,
+    "sem": 0.003
+   },
+   "sugarMN9ev": {
+    "mean": 30.4167,
+    "sem": 2.1116
+   },
+   "tarsalMN9ev": {
+    "mean": 0.4167,
+    "sem": 0.1777
+   },
+   "baseActive": {
+    "mean": 3363.8611,
+    "sem": 440.7441
+   },
+   "loomGF": {
+    "mean": 9.0833,
+    "sem": 1.1478
+   },
+   "terms": {
+    "sugar": 0.6224,
+    "bitter": 1,
+    "mix": 1,
+    "kcSparse": 0.4425,
+    "kcSpecific": 0.9389,
+    "pnSpecific": 0.5585,
+    "dm1PN": 1,
+    "baseline": 0.8318,
+    "offset": 0.9293,
+    "legs": 1,
+    "rhythm": 0.4296,
+    "tarsalPER": 0.0139,
+    "sugarStop": 0.7139,
+    "noMDN": 0,
+    "quietMN9": 0.8021,
+    "loom": 0.8667,
+    "noFalseAlarm": 0.2708
+   },
+   "pairedScore": {
+    "mean": -0.0108,
+    "sem": 0.0123
+   }
+  },
+  "refit_ctrl": {
+   "cfg": {
+    "coba": true,
+    "neuromod": true,
+    "scaffolds": {},
+    "rewire": [
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 0,
+      "shuffleSeed": 1
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 4,
+      "sameGlom": true
+     }
+    ],
+    "wSyn": 0.726,
+    "sizeAlpha": 0.762,
+    "kcThreshold": 4.33,
+    "inhGain": 0.66,
+    "eInh": -68.776,
+    "minSyn": 7,
+    "adaptInc": 0.135,
+    "tRef": 2.86,
+    "laminaBias": 3.798
+   },
+   "score": {
+    "mean": 0.7097,
+    "sem": 0.0077
+   },
+   "pnHz": {
+    "mean": 65.5879,
+    "sem": 0.0673
+   },
+   "kcHz": {
+    "mean": 5.6837,
+    "sem": 0.0429
+   },
+   "baseMN9": {
+    "mean": 1.6667,
+    "sem": 0.3203
+   },
+   "dm1PN": {
+    "mean": 149.8958,
+    "sem": 1.3007
+   },
+   "pnFrac": {
+    "mean": 0.0143,
+    "sem": 0.0007
+   },
+   "kcFrac": {
+    "mean": 0.0474,
+    "sem": 0.0009
+   },
+   "kcEff": {
+    "mean": 0.0661,
+    "sem": 0.001
+   },
+   "kcJaccard": {
+    "mean": 0.0912,
+    "sem": 0.0044
+   },
+   "sugarMN9ev": {
+    "mean": 23.75,
+    "sem": 2.6472
+   },
+   "tarsalMN9ev": {
+    "mean": 0.3125,
+    "sem": 0.1632
+   },
+   "baseActive": {
+    "mean": 9863.5833,
+    "sem": 205.5763
+   },
+   "loomGF": {
+    "mean": 6.6667,
+    "sem": 0.3158
+   },
+   "terms": {
+    "sugar": 0.5578,
+    "bitter": 1,
+    "mix": 1,
+    "kcSparse": 0.9112,
+    "kcSpecific": 0.848,
+    "pnSpecific": 0.6504,
+    "dm1PN": 1,
+    "baseline": 0.5068,
+    "offset": 1,
+    "legs": 1,
+    "rhythm": 0.3819,
+    "tarsalPER": 0.0104,
+    "sugarStop": 0.6644,
+    "noMDN": 0,
+    "quietMN9": 0.8333,
+    "loom": 0.8903,
+    "noFalseAlarm": 0.8333
+   },
+   "pairedScore": {
+    "mean": 0.0133,
+    "sem": 0.014
+   }
+  }
+ }
+}

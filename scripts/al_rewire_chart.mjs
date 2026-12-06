@@ -52,12 +52,14 @@ const tip = document.getElementById('tip');
 for (const p of DATA) {
   const vals = p.rows.flatMap(r => [r.mean + r.sem]); let lo = 0, hi = Math.max(...vals, p.target ?? 0, p.band ? p.band[1] : 0) * 1.08;
   if (p.zoom) { const m = p.rows.map(r => r.mean); lo = Math.floor((Math.min(...m) - 0.04) * 50) / 50; hi = Math.ceil((Math.max(...m) + 0.03) * 50) / 50; }
+  const nice = r => { const e = 10 ** Math.floor(Math.log10(r)), f = r / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; };
+  const step = p.zoom ? 0.02 : nice((hi - lo) / 4); if (!p.zoom) hi = Math.ceil(hi / step) * step; const ticks = Math.round((hi - lo) / step);
   const x = t => L + (t - lo) / (hi - lo) * (W - L - RPAD);
   let s = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="' + p.title + '">';
   if (p.band) s += '<rect x="' + x(p.band[0]) + '" y="' + T + '" width="' + (x(p.band[1]) - x(p.band[0])) + '" height="' + (3 * BH + 2 * GAP) + '" fill="var(--band)"/>';
-  const ticks = 4; for (let i = 0; i <= ticks; i++) { const t = lo + (hi - lo) * i / ticks, xx = x(t);
+  for (let i = 0; i <= ticks; i++) { const t = lo + step * i, xx = x(t);
     s += '<line x1="' + xx + '" x2="' + xx + '" y1="' + T + '" y2="' + (T + 3 * BH + 2 * GAP) + '" stroke="var(--grid)" stroke-width="1"/>';
-    s += '<text x="' + xx + '" y="' + (T + 3 * BH + 2 * GAP + 14) + '" text-anchor="' + (i === 0 ? 'start' : i === ticks ? 'end' : 'middle') + '">' + (p.zoom || hi < 1 ? t.toFixed(2) : Math.round(t)) + '</text>'; }
+    s += '<text x="' + xx + '" y="' + (T + 3 * BH + 2 * GAP + 14) + '" text-anchor="' + (i === 0 ? 'start' : i === ticks ? 'end' : 'middle') + '">' + (step < 1 ? +t.toFixed(3) : Math.round(t)) + '</text>'; }
   if (p.target != null) s += '<line x1="' + x(p.target) + '" x2="' + x(p.target) + '" y1="' + (T - 4) + '" y2="' + (T + 3 * BH + 2 * GAP + 2) + '" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>';
   const lab = p.bandLabel || p.targetLabel; if (lab) s += '<text x="' + (W - 4) + '" y="' + (H - 4) + '" text-anchor="end" style="font-style:italic">' + lab + '</text>';
   p.rows.forEach((r, i) => { const y = T + i * (BH + GAP), c = 'var(--series-' + (i + 1) + ')';
@@ -79,7 +81,7 @@ document.getElementById('sr').innerHTML = '<tr><th>measure</th>' + DATA[0].rows.
 fs.writeFileSync('docs/al-rewire-chart.html', html);
 console.log('wrote docs/al-rewire-chart.html');
 if (process.argv.includes('--png')) {
-  const { chromium } = await import('playwright');
+  const { createRequire } = await import('node:module'); const { chromium } = createRequire(import.meta.url)('playwright');
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1040, height: 800 }, deviceScaleFactor: 2 });
   await pg.goto('file://' + process.cwd() + '/docs/al-rewire-chart.html'); const el = await pg.$('.viz-root');
   await el.screenshot({ path: 'docs/al-rewire-chart.png' }); await b.close(); console.log('wrote docs/al-rewire-chart.png');

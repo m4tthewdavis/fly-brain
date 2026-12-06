@@ -16,6 +16,9 @@
   presynaptic divisive inhibition (`preInh`) moves the lobe from 77 Hz to 67, and to only 53 in the
   limit, because 605 of 2,639 receptor neurons receive no local-neuron inhibition at all in v1.0 and the
   lobe sustains itself once ignited.
+  What sustains it is the excitatory local neurons' chemical synapses onto PNs. Moving those onto the
+  eLNs' inhibitory partners puts the lobe at 5 Hz, but costs the Kenyon cells their drive
+  ([doc 55](55-al-rewire.md)).
 - **Tarsal sugar does not reach MN9 at all.** Paired over eight seeds, the tarsal-evoked component of
   MN9 is **−0.16 ± 1.57 Hz**. The `tarsalPER` benchmark term scored 0.85 on it until the term was
   changed to read the evoked increase, at which point it reads 0.05 ([M3](20-roadmap.md)).
