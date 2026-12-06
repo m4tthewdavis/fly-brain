@@ -1,3 +1,35 @@
 
 gen 0 best 2.046 gen-best 2.046 mean 0.615  ORN->sister PN=1.24 ORN->other PN=1.31 eLN->PN=0.56 iLN->PN=1.23 PN->PN=1.55 PN->LN=1.36 eLN->iLN=1.12 iLN->LN=0.95 exc PN->KC=1.48 inh PN->KC=1.08 APL->KC=1.26 KC->APL=0.76 KC->KC=1.10
    ratios {"odour":2.33,"escape":3,"feeding":2.44,"energy":1.49} guard {"fly":1,"alarm":1}
+
+gen 1 best 1.833 gen-best 1.833 mean 1.092  ORN->sister PN=1.02 ORN->other PN=1.50 eLN->PN=0.44 iLN->PN=1.29 PN->PN=1.48 PN->LN=1.43 eLN->iLN=0.78 iLN->LN=1.76 exc PN->KC=1.63 inh PN->KC=1.01 APL->KC=1.84 KC->APL=0.62 KC->KC=1.36
+   ratios {"odour":1.92,"escape":2.8,"feeding":1.12,"energy":1.58} guard {"fly":1,"alarm":1}
+
+gen 2 best 1.811 gen-best 1.811 mean 1.389  ORN->sister PN=0.96 ORN->other PN=1.68 eLN->PN=0.44 iLN->PN=1.31 PN->PN=1.45 PN->LN=1.46 eLN->iLN=0.91 iLN->LN=1.67 exc PN->KC=1.50 inh PN->KC=0.94 APL->KC=1.72 KC->APL=0.66 KC->KC=1.62
+   ratios {"odour":2.26,"escape":2.59,"feeding":1.27,"energy":1.39} guard {"fly":1,"alarm":1}
+
+gen 3 best 1.885 gen-best 1.885 mean 1.222  ORN->sister PN=0.97 ORN->other PN=1.65 eLN->PN=0.40 iLN->PN=1.28 PN->PN=1.48 PN->LN=1.29 eLN->iLN=0.56 iLN->LN=1.76 exc PN->KC=1.44 inh PN->KC=0.79 APL->KC=1.78 KC->APL=0.74 KC->KC=1.73
+   ratios {"odour":1.95,"escape":2.83,"feeding":1.22,"energy":1.44} guard {"fly":1,"alarm":1}
+
+gen 4 best 1.862 gen-best 1.862 mean 1.405  ORN->sister PN=1.15 ORN->other PN=1.74 eLN->PN=0.35 iLN->PN=1.14 PN->PN=1.68 PN->LN=1.51 eLN->iLN=0.47 iLN->LN=1.73 exc PN->KC=1.43 inh PN->KC=0.61 APL->KC=1.58 KC->APL=0.72 KC->KC=1.67
+   ratios {"odour":1.88,"escape":2.85,"feeding":1.37,"energy":1.48} guard {"fly":1,"alarm":1}
+
+gen 5 best 1.870 gen-best 1.870 mean 1.484  ORN->sister PN=1.23 ORN->other PN=1.78 eLN->PN=0.32 iLN->PN=1.13 PN->PN=1.66 PN->LN=1.82 eLN->iLN=0.48 iLN->LN=1.80 exc PN->KC=1.56 inh PN->KC=0.75 APL->KC=1.57 KC->APL=0.46 KC->KC=1.84
+   ratios {"odour":2.17,"escape":2.65,"feeding":1.07,"energy":1.4} guard {"fly":1,"alarm":1}
+
+gen 6 best 1.957 gen-best 1.957 mean 1.476  ORN->sister PN=1.32 ORN->other PN=1.75 eLN->PN=0.34 iLN->PN=1.16 PN->PN=2.01 PN->LN=1.70 eLN->iLN=0.48 iLN->LN=1.59 exc PN->KC=1.49 inh PN->KC=0.57 APL->KC=1.54 KC->APL=0.54 KC->KC=1.35
+   ratios {"odour":2.34,"escape":2.38,"feeding":1.32,"energy":1.44} guard {"fly":1,"alarm":1}
+
+gen 7 best 1.815 gen-best 1.815 mean 1.477  ORN->sister PN=1.29 ORN->other PN=1.72 eLN->PN=0.34 iLN->PN=1.21 PN->PN=2.04 PN->LN=1.83 eLN->iLN=0.42 iLN->LN=1.71 exc PN->KC=1.53 inh PN->KC=0.73 APL->KC=1.49 KC->APL=0.73 KC->KC=1.24
+   ratios {"odour":2.27,"escape":1.92,"feeding":1.66,"energy":1.36} guard {"fly":1,"alarm":1}
+
+gen 8 best 1.874 gen-best 1.874 mean 1.648  ORN->sister PN=1.26 ORN->other PN=1.75 eLN->PN=0.31 iLN->PN=1.13 PN->PN=2.11 PN->LN=1.89 eLN->iLN=0.43 iLN->LN=1.85 exc PN->KC=1.50 inh PN->KC=0.82 APL->KC=1.43 KC->APL=0.63 KC->KC=1.20
+   ratios {"odour":2.3,"escape":2.43,"feeding":1.32,"energy":1.42} guard {"fly":1,"alarm":1}
+
+gen 9 best 1.983 gen-best 1.983 mean 1.700  ORN->sister PN=1.29 ORN->other PN=1.65 eLN->PN=0.31 iLN->PN=1.15 PN->PN=2.18 PN->LN=1.92 eLN->iLN=0.47 iLN->LN=1.85 exc PN->KC=1.44 inh PN->KC=0.62 APL->KC=1.46 KC->APL=0.72 KC->KC=1.29
+   ratios {"odour":2.12,"escape":2.35,"feeding":1.56,"energy":1.59} guard {"fly":1,"alarm":1}
+
+gen 10 best 1.884 gen-best 1.884 mean 1.630  ORN->sister PN=1.30 ORN->other PN=1.68 eLN->PN=0.31 iLN->PN=1.16 PN->PN=1.98 PN->LN=2.15 eLN->iLN=0.50 iLN->LN=2.19 exc PN->KC=1.45 inh PN->KC=0.60 APL->KC=1.41 KC->APL=0.74 KC->KC=1.21
+   ratios {"odour":2,"escape":2.55,"feeding":0.93,"energy":1.44} guard {"fly":1,"alarm":1}
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
