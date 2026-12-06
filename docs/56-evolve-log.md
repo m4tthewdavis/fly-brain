@@ -194,6 +194,20 @@ version n, so every earlier result can be recomputed under any later objective.
   simulator before this experiment. Cite v1.1.0 or later for the evolution results.
 - **v1.1.0 version DOI:** [10.5281/zenodo.24903292](https://doi.org/10.5281/zenodo.24903292), checked on the Zenodo record: software, open access, authors "Davis, Matthew; lulzx", with the title and abstract taken from `CITATION.cff`.
 
+### 2026-12-06 · Replication of round 4 (whole brain + smell), launched
+
+- **Design:** two independent brainsmell searches from a fresh start. No `--init`, so every gene
+  starts at 0, the original wiring. Objective v4, 20 generations × 24, different random streams. Same
+  held-out seeds (2000–2011) and shuffle controls as round 4. Branches
+  `claude/evolve-v4-brainsmell-rep{1,2}`, files `public/data/evolve/v4_brainsmell_rep{1,2}.json`.
+- **Pre-registered expectations,** written before any result:
+  1. **Replicates:** each fresh search reaches held-out C ≥ 1.5, with every ratio above 1, every guard
+     passed and all three shuffles below it.
+  2. **Same solution:** the main gains agree in direction with round 4's winner, namely sensory →
+     central up, central → DN up, E→E central down, and in the lobe iLN → PN up with eLN → iLN down.
+  3. **Fails to replicate:** C ≤ 1.2, or a different ratio falls below 1 (a trade). Then round 4's 1.83
+     depended on the round-3 starting point and on its luck. That would be reported as such.
+
 ## Reproducibility
 
 ```sh
