@@ -1,0 +1,33 @@
+
+gen 0 best 0.947 gen-best 0.947 mean 0.077  E->E central=1.11 I->E central=1.68 I->I central=0.98 E->I central=0.89 sensory->central=1.00 visual proj->central=0.93 visual proj->DN=0.76 central->DN=1.27 ascending->brain=0.83 DN->cord=1.35 cord E->E=0.82 cord I->all=1.06
+   ratios {"odour":1.06,"escape":0.72,"feeding":0.88,"energy":1.03} guard {"fly":0.97,"alarm":1}
+
+gen 1 best 1.935 gen-best 1.935 mean 0.244  E->E central=0.92 I->E central=1.54 I->I central=1.28 E->I central=0.75 sensory->central=2.04 visual proj->central=0.90 visual proj->DN=1.07 central->DN=1.12 ascending->brain=0.86 DN->cord=1.02 cord E->E=0.96 cord I->all=1.13
+   ratios {"odour":2.09,"escape":1.9,"feeding":2.98,"energy":1.46} guard {"fly":1,"alarm":1}
+
+gen 2 best 1.878 gen-best 1.878 mean 0.453  E->E central=1.00 I->E central=1.75 I->I central=0.88 E->I central=0.62 sensory->central=2.77 visual proj->central=0.86 visual proj->DN=0.83 central->DN=1.12 ascending->brain=0.78 DN->cord=0.91 cord E->E=0.95 cord I->all=1.05
+   ratios {"odour":2.07,"escape":1.03,"feeding":2.98,"energy":1.38} guard {"fly":1,"alarm":1}
+
+gen 3 best 1.795 gen-best 1.795 mean 0.694  E->E central=0.97 I->E central=1.66 I->I central=0.57 E->I central=0.59 sensory->central=2.71 visual proj->central=0.67 visual proj->DN=0.92 central->DN=1.14 ascending->brain=0.83 DN->cord=1.04 cord E->E=0.91 cord I->all=1.10
+   ratios {"odour":1.96,"escape":0.85,"feeding":2.93,"energy":1.42} guard {"fly":1,"alarm":1}
+
+gen 4 best 2.016 gen-best 2.016 mean 1.296  E->E central=0.98 I->E central=2.09 I->I central=0.56 E->I central=0.51 sensory->central=2.97 visual proj->central=0.56 visual proj->DN=0.93 central->DN=1.12 ascending->brain=0.88 DN->cord=0.99 cord E->E=0.79 cord I->all=1.18
+   ratios {"odour":1.86,"escape":2.02,"feeding":2.59,"energy":2.02} guard {"fly":1,"alarm":1}
+
+gen 5 best 2.241 gen-best 2.241 mean 1.222  E->E central=0.98 I->E central=2.25 I->I central=0.51 E->I central=0.55 sensory->central=2.85 visual proj->central=0.79 visual proj->DN=0.82 central->DN=1.08 ascending->brain=0.95 DN->cord=1.00 cord E->E=0.87 cord I->all=1.25
+   ratios {"odour":2.12,"escape":3,"feeding":1.76,"energy":1.94} guard {"fly":1,"alarm":1}
+
+gen 6 best 2.499 gen-best 2.499 mean 1.366  E->E central=0.90 I->E central=2.14 I->I central=0.51 E->I central=0.56 sensory->central=3.41 visual proj->central=0.83 visual proj->DN=0.82 central->DN=1.02 ascending->brain=0.95 DN->cord=0.89 cord E->E=0.80 cord I->all=1.26
+   ratios {"odour":2.53,"escape":2.75,"feeding":1.61,"energy":3} guard {"fly":0.98,"alarm":1}
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
+
+original               C 1.000±0.000 odour 1.00 escape 1.00 feeding 1.00 energy 1.00 fly 0.696
+
+global                 C 2.324±0.123 odour 2.75 escape 2.62 feeding 2.07 energy 3.00 fly 0.669
+
+global shuffled 1      C 0.000±0.000 odour 0.34 escape 1.05 feeding 0.07 energy 0.38 fly 0.388
+
+global shuffled 2      C 0.676±0.295 odour 1.88 escape 2.50 feeding 1.54 energy 3.00 fly 0.597
+
+global shuffled 3      C 0.766±0.205 odour 1.70 escape 1.95 feeding 1.59 energy 1.69 fly 0.623
