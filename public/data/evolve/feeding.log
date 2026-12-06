@@ -1,0 +1,34 @@
+
+gen 0 best 1.526 gen-best 1.526 mean 0.782  sugar GRN->all=0.75 bitter GRN->all=2.02 leg sugar GRN->all=0.98 relay->all=1.35 exc->MN9=1.23 inh->MN9=1.00 GNG120->MN9=0.89 GNG494->GNG120=0.89 exc->relay=1.38 inh->relay=0.51 ALPN->non-AL=0.74
+   ratios {"odour":0.87,"escape":0.87,"feeding":3,"energy":1.14} guard {"fly":1,"alarm":1}
+
+gen 1 best 1.630 gen-best 1.630 mean 1.048  sugar GRN->all=0.78 bitter GRN->all=1.84 leg sugar GRN->all=0.92 relay->all=1.89 exc->MN9=1.69 inh->MN9=0.68 GNG120->MN9=0.76 GNG494->GNG120=0.67 exc->relay=1.25 inh->relay=0.34 ALPN->non-AL=0.66
+   ratios {"odour":0.79,"escape":1.59,"feeding":3,"energy":1.09} guard {"fly":1,"alarm":1}
+
+gen 2 best 1.824 gen-best 1.824 mean 1.510  sugar GRN->all=0.80 bitter GRN->all=2.38 leg sugar GRN->all=1.17 relay->all=2.06 exc->MN9=2.72 inh->MN9=0.70 GNG120->MN9=0.65 GNG494->GNG120=0.68 exc->relay=1.13 inh->relay=0.25 ALPN->non-AL=0.52
+   ratios {"odour":0.97,"escape":0.88,"feeding":3,"energy":1.16} guard {"fly":1,"alarm":1}
+
+gen 3 best 1.803 gen-best 1.803 mean 1.498  sugar GRN->all=0.82 bitter GRN->all=2.46 leg sugar GRN->all=0.98 relay->all=1.85 exc->MN9=3.08 inh->MN9=1.06 GNG120->MN9=0.62 GNG494->GNG120=0.63 exc->relay=1.12 inh->relay=0.24 ALPN->non-AL=0.52
+   ratios {"odour":0.94,"escape":2.12,"feeding":3,"energy":1.47} guard {"fly":1,"alarm":0.99}
+
+gen 4 best 1.750 gen-best 1.750 mean 1.531  sugar GRN->all=0.85 bitter GRN->all=2.89 leg sugar GRN->all=0.87 relay->all=1.91 exc->MN9=3.22 inh->MN9=1.30 GNG120->MN9=0.65 GNG494->GNG120=0.77 exc->relay=1.17 inh->relay=0.27 ALPN->non-AL=0.44
+   ratios {"odour":0.89,"escape":1.78,"feeding":3,"energy":1.13} guard {"fly":1,"alarm":1}
+
+gen 5 best 1.786 gen-best 1.786 mean 1.432  sugar GRN->all=0.76 bitter GRN->all=3.11 leg sugar GRN->all=0.89 relay->all=1.97 exc->MN9=3.34 inh->MN9=1.52 GNG120->MN9=0.62 GNG494->GNG120=1.02 exc->relay=1.10 inh->relay=0.31 ALPN->non-AL=0.43
+   ratios {"odour":0.91,"escape":1.68,"feeding":3,"energy":1.16} guard {"fly":1,"alarm":1}
+
+gen 6 best 1.709 gen-best 1.709 mean 1.348  sugar GRN->all=0.76 bitter GRN->all=2.83 leg sugar GRN->all=0.99 relay->all=1.90 exc->MN9=3.46 inh->MN9=1.18 GNG120->MN9=0.60 GNG494->GNG120=0.73 exc->relay=1.02 inh->relay=0.33 ALPN->non-AL=0.40
+   ratios {"odour":0.79,"escape":1.3,"feeding":2.34,"energy":1.17} guard {"fly":1,"alarm":1}
+--- search stopped after gen 6 (7 generations) at coordinator request; --resume held-out rescoring follows ---
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
+
+original               C 1.000±0.000 odour 1.00 escape 1.00 feeding 1.00 energy 1.00 fly 0.696
+
+feeding                C 1.459±0.071 odour 0.82 escape 2.16 feeding 2.63 energy 1.28 fly 0.754
+
+feeding shuffled 1     C 0.099±0.039 odour 0.83 escape 0.26 feeding 0.00 energy 0.84 fly 0.582
+
+feeding shuffled 2     C 0.066±0.045 odour 0.84 escape 0.28 feeding 0.87 energy 0.85 fly 0.557
+
+feeding shuffled 3     C 1.007±0.125 odour 0.82 escape 2.06 feeding 1.52 energy 1.29 fly 0.732
