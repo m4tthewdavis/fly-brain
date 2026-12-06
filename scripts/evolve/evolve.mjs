@@ -12,7 +12,7 @@ import { fork } from 'node:child_process';
 import { GENOMES, LO, HI, toRules } from './genomes.mjs';
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; }, flag = k => { const i = args.indexOf(k); return i >= 0 ? (args.splice(i, 1), true) : false; };
 const GENS = +opt('--gens', 15), POP = +opt('--pop', 24), NW = +opt('--workers', 4), RESCORE = opt('--rescore', null), HELD = +opt('--held', 12);
-const REFERENCE = flag('--reference');
+const REFERENCE = flag('--reference'), RESUME = opt('--resume', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
 const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/capability.mjs', ['--worker']));
@@ -65,8 +65,10 @@ const genes = GENOMES[NAME], K = genes.length, OUT = opt('--out', `public/data/e
 const gauss = () => { const u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const clampV = v => Math.max(LO, Math.min(HI, v));
 let mu = new Array(K).fill(0), sd = new Array(K).fill(1.0), best = null; const history = [];
+// --resume file: stop a search early -- take its saved leader and go straight to the held-out stage
+if (RESUME) { const j = JSON.parse(fs.readFileSync(RESUME)); best = { values: j.best.values, C: j.best.C }; mu = j.best.values.slice(); history.push(...(j.history || [])); }
 const p = pool();
-for (let g = 0; g < GENS; g++) {
+for (let g = 0; g < (RESUME ? 0 : GENS); g++) {
   const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => clampV(m + sd[i] * gauss())));
   // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
   const seeds = V.map(() => (Math.random() * 1e9) | 0);
@@ -84,7 +86,7 @@ for (let g = 0; g < GENS; g++) {
   fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history }, null, 1));
 }
 // final pick between the last leader and the distribution mean, on six fresh seeds each
-{ const cands = [best.values, mu.map(clampV)], sd0 = (Math.random() * 1e9) | 0;
+if (!RESUME) { const cands = [best.values, mu.map(clampV)], sd0 = (Math.random() * 1e9) | 0;
   const rs = await p.run(cands.flatMap(v => [...Array(6)].map((_, k) => ({ ...BASE, seed: sd0 + k, rewire: toRules(genes, v) }))));
   const sc = cands.map((v, n) => mean(rs.slice(6 * n, 6 * n + 6).map(r => capability(r).C)));
   console.log(`\nfinal pick: leader ${sc[0].toFixed(3)} vs mean ${sc[1].toFixed(3)}`);
