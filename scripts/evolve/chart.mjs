@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const file = process.argv[2] || 'public/data/evolve/rescore.json';
-const ROUND = /v2/.test(file) ? 2 : 1, OUTN = ROUND === 2 ? 'evolve-chart-v2' : 'evolve-chart';
+const ROUND = /v3/.test(file) ? 3 : /v2/.test(file) ? 2 : 1, OUTN = ['evolve-chart', 'evolve-chart-v2', 'evolve-chart-v3'][ROUND - 1];
 const R = JSON.parse(fs.readFileSync(file)).results;
 const NAMES = { original: 'Original fly', olfactory: 'Smell circuit evolved', escape: 'Escape circuit evolved', feeding: 'Taste circuit evolved', global: 'Whole brain evolved', defects: 'Defect knockouts', 'super fly (all combined)': 'Super fly (all combined)' };
 const rows = Object.entries(R).map(([k, v]) => ({ key: k, label: NAMES[k] || k, group: k === 'original' ? 0 : /super/.test(k) ? 2 : 1, v }));
@@ -14,9 +14,9 @@ const PANELS = [
   { title: 'Escape from a looming object', note: 'giant fibre + takeoff neurons, minus false alarms', get: v => v.ratio.escape, ref: 1 },
   { title: 'Taste response', note: 'sugar response, gated by bitter rejection', get: v => v.ratio.feeding, ref: 1 },
   { title: 'Energy efficiency at rest', note: 'fewer spikes spent doing nothing', get: v => v.ratio.energy, ref: 1 },
-  { title: '⚠ Eats bitter-laced sugar', note: 'MN9 Hz to sugar + bitter mixed; a real fly: ~0. Lower is safer', get: v => ({ mean: v.raw.mixMN9ev, sem: 0 }), ref: R.original.raw.mixMN9ev, refLabel: 'original' },
+  ...(ROUND === 3 ? [] : [{ title: '⚠ Eats bitter-laced sugar', note: 'MN9 Hz to sugar + bitter mixed; a real fly: ~0. Lower is safer', get: v => ({ mean: v.raw.mixMN9ev, sem: 0 }), ref: R.original.raw.mixMN9ev, refLabel: 'original' }]),
   ...(ROUND === 1 ? [{ title: '⚠ Learning-centre signal per odour', note: 'evoked spikes per Kenyon cell; far below original = fragile code', get: v => ({ mean: v.raw.odourEvoked, sem: 0 }), ref: R.original.raw.odourEvoked, refLabel: 'original' }]
-    : [{ title: '⚠ Proboscis firing at rest', note: 'MN9 Hz with nothing applied; should stay under 10', get: v => ({ mean: v.raw.baseMN9, sem: 0 }), ref: 10, refLabel: '10 Hz' }]),
+    : [{ title: '⚠ Proboscis firing at rest', note: 'MN9 Hz with nothing applied; should stay under 10', get: v => ({ mean: v.raw.baseMN9, sem: 0 }), ref: 10, refLabel: '10 Hz' }, ...(ROUND === 3 ? [{ title: '⚠ Takeoff neurons at rest', note: 'DNp02/DNp04 Hz with no threat; high = jumpy, a removed brake', get: v => ({ mean: v.raw.restTO, sem: 0 }), ref: R.original.raw.restTO, refLabel: 'original' }] : [])]),
   { title: '⚠ Giant-fibre spikes per loom', note: 'real giant fibre: 1–3 spikes; many more = over-triggered', get: v => ({ mean: v.raw.loomGF, sem: 0 }), ref: R.original.raw.loomGF, refLabel: 'original' },
   { title: 'Still behaves like a fly', note: '17-test physiology score (guard: may drop ≤ 0.03)', get: v => ({ mean: v.raw.flyScore, sem: 0 }), ref: R.original.raw.flyScore, refLabel: 'original' },
 ];
@@ -39,7 +39,7 @@ svg text { fill:var(--text-secondary); font-size:11px; } svg .val { fill:var(--t
 table.sr { position:absolute; left:-9999px; }
 </style></head>
 <body><div class="viz-root">
-<h1>Evolving a "super fly"${ROUND === 2 ? ', round 2 (loopholes closed)' : ', round 1'}: rewired brains vs the fly evolution made</h1>
+<h1>Evolving a "super fly", ${['round 1', 'round 2 (loopholes closed)', 'round 3 (all loopholes closed, longer search)'][ROUND - 1]}: rewired brains vs the fly evolution made</h1>
 <p class="sub">Each region's wiring was evolved by a separate agent (pathway strengths re-weighted or deleted; no new connections), then every brain was scored on 12 random seeds none of them trained on, paired with the original fly on the same seeds (mean ± standard error). Above 1 on a job means better at it than the original wiring, in this model.</p>
 <div class="legend"><span><i style="background:var(--g0)"></i>Original fly</span><span><i style="background:var(--g1)"></i>One circuit evolved</span><span><i style="background:var(--g2)"></i>All combined</span></div>
 <div class="grid" id="grid"></div>
