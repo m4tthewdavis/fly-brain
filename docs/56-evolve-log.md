@@ -5,7 +5,7 @@ be written up and published later. Every result here is on held-out seeds and is
 commit and a data file listed in the entry. Entries are appended, never edited after the fact; a
 correction goes in a later entry that names the one it corrects.
 
-**Status:** round 4 running. **Last updated:** 2026-12-06.
+**Status:** round 4 complete. **Last updated:** 2026-12-06.
 
 ## Working abstract (draft)
 
@@ -19,8 +19,11 @@ round's winners exposed something the objective failed to penalise: drinking poi
 Kenyon cells, over-driving the giant fibre, an always-extended proboscis, removed brakes on descending
 neurons. That gap was closed before the next round. By round 3 two independent searches found the same
 whole-brain re-balancing, and it beat the original on all four jobs at once. It still over-drove the
-giant fibre and quieted descending neurons at rest. Round 4 closes those gaps. *The result of round 4
-goes here.*
+giant fibre and quieted descending neurons at rest. Round 4 bounds both, and evolves the whole-brain
+balances and the smell circuit jointly. The joint winner beats the original on all four jobs (C = 1.83 ±
+0.07 on held-out seeds: odour ×2.04, escape ×1.19, taste ×2.56, resting energy ×1.74). It passes all
+eight guards and beats all three shuffle controls. Separately evolved circuits, combined after the fact,
+repeatedly broke guards that each passed alone.
 
 **Working claim:** the main finding is the sequence of loopholes, not any one super fly. An optimiser
 pointed at "better than evolution" finds every degree of freedom the objective leaves open. Each one it
@@ -151,6 +154,36 @@ version n, so every earlier result can be recomputed under any later objective.
 - **So far:** under v4, only the round-3 feeding winner still beats the original. Whether a v4 search
   recovers an all-four gain is expectation 2 against 3, and round 4 decides it.
 
+### 2026-12-06 · Round 4 (objective v4), results
+
+- **Result:** held-out on seeds 2000–2011, `public/data/evolve/rescore_v4.json`, chart
+  `docs/evolve-chart-v4.png`. The all-48 row comes from that agent's own held-out run, on the same seeds
+  and objective. The re-run reproduced every agent's numbers exactly, since the simulator is
+  deterministic per seed.
+
+  | brain | C | odour | escape | feeding | energy | fly | GF/loom | resting DN | shuffles |
+  |---|---|---|---|---|---|---|---|---|---|
+  | brainsmell (joint) | **1.83 ± 0.07** | 2.04 | 1.19 | 2.56 | 1.74 | 0.732 | 2.83 | 8.0 | 0.00 / 0.22 / 0.00 |
+  | global | 1.48 ± 0.07 | 1.59 | 1.03 | 2.65 | 1.43 | 0.690 | 2.08 | 8.2 | 0.00 / 0.00 / 0.00 |
+  | all 48 | 1.37 ± 0.18 | 2.14 | 1.01 | 2.83 | 1.46 | 0.691 | 1.50 | 4.8 | 0.00 / 0.00 / 0.00 |
+  | olfactory | 1.36 ± 0.08 | 2.26 | 1.33 | 1.52 | 1.11 | 0.747 | 2.96 | 6.3 | 0.12 / 0.00 / 0.00 |
+  | feeding (round 3) | 1.27 ± 0.11 | 0.77 | 1.27 | 2.90 | 1.16 | 0.756 | 2.75 | 6.0 | (round 3) |
+  | escape | 1.04 ± 0.07 | 1.01 | 1.48 | 1.08 | 1.00 | 0.706 | 2.46 | 8.4 | 0.29 / 0.68 / 0.98 |
+  | brainsmell + feeding (not searched) | 0.00 | 1.78 | 1.22 | 2.89 | 2.29 | 0.742 | 6.13 | 5.0 | — |
+
+- **Expectation 2 confirmed** for brainsmell and olfactory: C above 1.3, every ratio above 1, every
+  guard passed. The round-3 gain was not the giant-fibre side effect.
+- **Expectation 3 partly seen** in global and all-48: inside the bounds, escape falls back to about 1.0.
+- **Null:** escape. Its gain is within noise and one shuffle reaches 0.98. Once the giant fibre is
+  bounded, the escape circuit alone has little left to give.
+- **Combination failure, third time:** brainsmell + round-3 feeding drinks the sugar + bitter mixture
+  at 66 Hz and over-drives the giant fibre. Circuits must be evolved together, not stacked.
+- **All 48 vs 25 genes:** the bigger genome scored lower, with a wider sem, at equal budget (12
+  generations). That is consistent with search difficulty, not a ceiling.
+- **Cost:** five agents, about $1.00 in total.
+- **Candidate for the paper:** brainsmell (`public/data/evolve/v4_brainsmell.json`, branch
+  `claude/evolve-v4-brainsmell`).
+
 ## Reproducibility
 
 ```sh
@@ -166,7 +199,8 @@ its held-out table. The agents' branches keep their raw logs.
 
 ## Before publishing
 
-- [ ] shuffle controls for the combined brains, which so far have only the region-wise shuffles
+- [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
+- [ ] a second, independent brainsmell search from a fresh start, to replicate round 4 the way round 3's two global searches replicated each other
 - [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
 - [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
       arena behaviour, spontaneous walking (the DN floor is a stand-in)
