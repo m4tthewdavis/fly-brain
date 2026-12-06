@@ -31,10 +31,12 @@ export function odourTask(cfg, seed, ms = 400, hz = 40) {
   const trial = t => { const s = seed + 7919 * t; const z = sim({ ...cfg, seed: s }, base, ms).sp;
     return ODOURS.map(ix => { const sp = sim({ ...cfg, seed: s }, [...base, [ix, hz]], ms).sp; return Float32Array.from(KC, i => Math.max(0, sp[i] - z[i])); }); };
   const A = trial(1), B = trial(2);
-  let margin = 0, acc = 0, evoked = 0;
+  let margin = 0, acc = 0, evoked = 0, frac = 0;
   for (let o = 0; o < ODOURS.length; o++) { const c = A.map(t => corr(B[o], t)); const own = c[o], other = Math.max(...c.filter((_, k) => k !== o));
-    margin += own - other; acc += own > other ? 1 : 0; evoked += B[o].reduce((x, y) => x + y, 0); }
-  return { odourMargin: margin / ODOURS.length, odourAcc: acc / ODOURS.length, odourEvoked: evoked / ODOURS.length / KC.length };
+    margin += own - other; acc += own > other ? 1 : 0; evoked += B[o].reduce((x, y) => x + y, 0); frac += B[o].reduce((x, y) => x + (y >= 1 ? 1 : 0), 0) / KC.length; }
+  // kcFrac: share of Kenyon cells answering an odour with at least one spike above blank -- coding
+  // sparseness, ~5-10% in the fly (Turner et al. 2008; Honegger et al. 2011)
+  return { odourMargin: margin / ODOURS.length, odourAcc: acc / ODOURS.length, odourEvoked: evoked / ODOURS.length / KC.length, kcFrac: frac / ODOURS.length };
 }
 export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
