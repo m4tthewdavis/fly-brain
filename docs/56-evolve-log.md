@@ -184,6 +184,16 @@ version n, so every earlier result can be recomputed under any later objective.
 - **Candidate for the paper:** brainsmell (`public/data/evolve/v4_brainsmell.json`, branch
   `claude/evolve-v4-brainsmell`).
 
+### 2026-12-06 · Archived release
+
+- **GitHub release `v1.1.0`,** published 2026-12-06 19:20 UTC at commit `4064a37` on `main`. It holds
+  the full experiment, rounds 1–4, this log, and `CITATION.cff` (authors: Matthew Davis, lulzx).
+- **Zenodo concept DOI** (all versions): [10.5281/zenodo.24902013](https://doi.org/10.5281/zenodo.24902013).
+  The README badge points here.
+- **Release `v1.0.0`** (DOI 10.5281/zenodo.24902014) archived an earlier commit, `ba0b4f8`, the
+  simulator before this experiment. Cite v1.1.0 or later for the evolution results.
+- **v1.1.0 version DOI:** _to be filled in from the Zenodo record_.
+
 ## Reproducibility
 
 ```sh
