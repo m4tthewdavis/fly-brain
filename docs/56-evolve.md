@@ -14,6 +14,9 @@ penalise: the giant fibre fires 9.75 spikes per loom, where a real one fires 1â€
 
 ![Round 3](evolve-chart-v3.png)
 
+The dated research log, with every objective version and the round-4 pre-registration, is
+[56-evolve-log.md](56-evolve-log.md).
+
 ## What "better" means here
 
 [doc 55](55-al-rewire.md) used the physiology benchmark, which rewards matching a real fly, so a real
