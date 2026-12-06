@@ -130,6 +130,27 @@ version n, so every earlier result can be recomputed under any later objective.
 - **Proper held-out rescoring** of the round-3 winners under v4 runs locally, to
   `public/data/evolve/rescore_v3_under_v4.json`.
 
+### 2026-12-06 · Round 3 winners under objective v4 (pre-registered expectation 1)
+
+- **Result:** held-out on seeds 2000–2011, `public/data/evolve/rescore_v3_under_v4.json`.
+
+  | round-3 brain | C under v3 | C under v4 | gfReal | dnFloor | giant-fibre spikes per loom | resting DN Hz (orig 8.3) |
+  |---|---|---|---|---|---|---|
+  | global | 1.66 | 0.97 ± 0.07 | 0.60 | 0.97 | 5.38 | 5.2 |
+  | olfactory | 1.37 | 0.48 ± 0.08 | 0.51 | 0.54 | 6.38 | 3.8 |
+  | escape | 1.14 | 0.82 ± 0.08 | 0.72 | 1.00 | 4.67 | 8.4 |
+  | feeding | 1.32 | **1.27 ± 0.11** | 0.98 | 0.97 | 2.75 | 6.0 |
+  | global + olfactory | 1.82 | 0.05 ± 0.02 | 0.11 | 0.18 | 9.75 | 2.4 |
+  | all 48 (interrupted local search) | — | 0.00 | 0.04 | 0.00 | 10.42 | 1.7 |
+
+- **Expectation 1 confirmed:** global + olfactory falls to near 0, global to about 1.0, olfactory to
+  about 0.5, and feeding keeps about 1.3. The quick estimate from mean raw values matched within 0.15.
+- **New datum:** the 48-pathway brain is the strongest yet on the raw jobs (odour 2.18, escape 1.59,
+  taste 2.83, energy 2.70, physiology 0.737). It is also the most extreme on both new guards. The bigger
+  the search space, the further the winner pushed into the unguarded side effects.
+- **So far:** under v4, only the round-3 feeding winner still beats the original. Whether a v4 search
+  recovers an all-four gain is expectation 2 against 3, and round 4 decides it.
+
 ## Reproducibility
 
 ```sh
