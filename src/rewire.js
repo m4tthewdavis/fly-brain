@@ -5,7 +5,7 @@
 // and the graph build is byte-identical to the unrewired one.
 //
 // A rule is { pre, post, scale, moveTo?, shuffleSeed? }:
-//   pre / post  selectors: { cls, type, sign, notCls, notType }. `cls` and `type` are an exact name or
+//   pre / post  selectors: { cls, type, sc, sign, notCls, notType } (sc = superclass). `cls` and `type` are an exact name or
 //               a regular-expression source (anchored); `sign` is '+' or '-' on the presynaptic graded
 //               sign; `notCls`/`notType` exclude.
 //   scale       multiplier on every selected edge (0 cuts it).
@@ -33,6 +33,7 @@ function matcher(sel, data, sign) {
     if (sel.type != null && !m(t, sel.type)) return false;
     if (sel.notCls != null && m(c, sel.notCls)) return false;
     if (sel.notType != null && m(t, sel.notType)) return false;
+    if (sel.sc != null && !m(data.meta.superclasses[(data.superclass ?? data.sc)[i]], sel.sc)) return false;
     if (sel.sign === '+' && !(sign[i] > 0)) return false;
     if (sel.sign === '-' && !(sign[i] < 0)) return false;
     return true;

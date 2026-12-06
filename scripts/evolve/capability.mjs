@@ -1,0 +1,71 @@
+// Capability objective for evolving the connectome (docs/56-evolve.md). Unlike calib_eval's score,
+// which rewards matching a real fly, every term here is "more is better" and is reported as a ratio to
+// the unrewired connectome at the shipped parameters -- the brain evolution produced. A ratio above 1
+// on a term means the rewired brain does that job better than the original in this model.
+//
+// Terms (each a ratio to the original, capped at CAP so no one job can carry the rest):
+//   odour   decoding margin of six glomerular-combination odours from Kenyon-cell responses: trial-2
+//           responses classified against trial-1 templates (different noise seeds); margin = corr(own)
+//           - max corr(other), averaged
+//   escape  giant-fibre spikes and takeoff-DN rate to a looming disc, minus the same to optic flow
+//   feeding sugar-evoked MN9 rise, gated by bitter suppression of it and of a sugar+bitter mixture
+//   energy  spikes the whole brain spends at rest, inverted (fewer is better)
+// Guards (multiplicative penalties, 1 when satisfied):
+//   fly     calib_eval's 17-term physiology score may not fall more than 0.03 below the original's
+//   alarm   no giant-fibre spikes to optic flow; activity returns to baseline after a stimulus
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { D, sim, evaluate, ORN_ALL } from '../calib_eval.mjs';
+const SN = Object.fromEntries(D.bodymap.sensors.map(s => [s.name, s.idx]));
+const orn = g => [...(SN[`ORN_${g} left`] || []), ...(SN[`ORN_${g} right`] || [])];
+// Six odours as overlapping three-glomerulus combinations; overlap makes the task harder than single
+// glomeruli and is how real odours activate the lobe.
+export const ODOURS = [['DM1', 'DM2', 'VA2'], ['DM1', 'DL5', 'VM2'], ['VA2', 'DM4', 'DL1'], ['DM2', 'VA6', 'DC1'], ['DL5', 'DA2', 'DM4'], ['VM2', 'DC1', 'VA6']].map(gs => gs.flatMap(orn));
+const KC = []; for (let i = 0; i < D.N; i++) if (D.meta.classes[D.cls[i]] === 'Kenyon_Cell') KC.push(i);
+const corr = (a, b) => { const n = a.length; let ma = 0, mb = 0; for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n;
+  let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; sab += x * y; saa += x * x; sbb += y * y; }
+  return saa > 0 && sbb > 0 ? sab / Math.sqrt(saa * sbb) : 0; };
+export function odourTask(cfg, seed, ms = 400, hz = 40) {
+  const base = [[ORN_ALL, 6]];
+  const trial = t => { const s = seed + 7919 * t; const z = sim({ ...cfg, seed: s }, base, ms).sp;
+    return ODOURS.map(ix => { const sp = sim({ ...cfg, seed: s }, [...base, [ix, hz]], ms).sp; return Float32Array.from(KC, i => Math.max(0, sp[i] - z[i])); }); };
+  const A = trial(1), B = trial(2);
+  let margin = 0, acc = 0, evoked = 0;
+  for (let o = 0; o < ODOURS.length; o++) { const c = A.map(t => corr(B[o], t)); const own = c[o], other = Math.max(...c.filter((_, k) => k !== o));
+    margin += own - other; acc += own > other ? 1 : 0; evoked += B[o].reduce((x, y) => x + y, 0); }
+  return { odourMargin: margin / ODOURS.length, odourAcc: acc / ODOURS.length, odourEvoked: evoked / ODOURS.length / KC.length };
+}
+export function raw(cfg) {
+  const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
+  const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
+  return { ...od, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
+    baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, flyTerms: o.terms };
+}
+// Reference values of the unrewired connectome at the shipped parameters, measured by
+// `node scripts/evolve/capability.mjs --reference` over seeds 1000-1011 and stored next to this file.
+const REF_FILE = new URL('./reference.json', import.meta.url);
+export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
+export const CAP = 3;
+export function capability(r, ref = REF) {
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const pos = x => Math.max(1e-6, x);
+  const escRaw = x => pos(x.loomGF - x.flowGF + (x.loomTO - x.flowTO) / 20);
+  const feedRaw = x => pos(x.sugarMN9ev) * clamp(1 - x.bitterMN9 / 20, 0, 1) * clamp(1 - x.mixMN9ev / Math.max(1, x.sugarMN9ev), 0, 1);
+  const ratio = {
+    odour: clamp(pos(r.odourMargin) / pos(ref.odourMargin), 0, CAP),
+    escape: clamp(escRaw(r) / escRaw(ref), 0, CAP),
+    feeding: clamp(feedRaw(r) / feedRaw(ref), 0, CAP),
+    energy: clamp(ref.baseActive / Math.max(1, r.baseActive), 0, CAP),
+  };
+  const guard = {
+    fly: clamp(1 - Math.max(0, ref.flyScore - 0.03 - r.flyScore) * 10, 0, 1),
+    alarm: clamp(1 - r.flowGF / 2, 0, 1) * clamp(1 - Math.max(0, r.afterSugar - r.baseActive) / Math.max(3000, ref.afterSugar - ref.baseActive + 3000), 0, 1),
+  };
+  const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
+  return { C: mean * guard.fly * guard.alarm, ratio, guard };
+}
+export function evaluateCapability(cfg) { const r = raw(cfg); return { ...r, ...(REF ? capability(r) : {}) }; }
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  process.on('message', msg => { try { process.send({ id: msg.id, cfg: msg.cfg, out: evaluateCapability(msg.cfg) }); } catch (e) { process.send({ id: msg.id, cfg: msg.cfg, error: String(e.stack) }); } });
+  if (process.argv[2] && process.argv[2] !== '--worker') { const t0 = Date.now(); const o = evaluateCapability(JSON.parse(process.argv[2])); console.log(JSON.stringify(o, (k, v) => typeof v === 'number' ? +v.toFixed(4) : v), (Date.now() - t0) / 1000 + 's'); }
+}
