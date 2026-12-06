@@ -192,7 +192,7 @@ version n, so every earlier result can be recomputed under any later objective.
   The README badge points here.
 - **Release `v1.0.0`** (DOI 10.5281/zenodo.24902014) archived an earlier commit, `ba0b4f8`, the
   simulator before this experiment. Cite v1.1.0 or later for the evolution results.
-- **v1.1.0 version DOI:** _to be filled in from the Zenodo record_.
+- **v1.1.0 version DOI:** [10.5281/zenodo.24903292](https://doi.org/10.5281/zenodo.24903292), checked on the Zenodo record: software, open access, authors "Davis, Matthew; lulzx", with the title and abstract taken from `CITATION.cff`.
 
 ## Reproducibility
 
