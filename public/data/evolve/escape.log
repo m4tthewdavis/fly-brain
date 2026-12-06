@@ -1,0 +1,6 @@
+
+gen 0 best 1.563 gen-best 1.563 mean 0.390  T4/T5->LPLC2=1.36 T4/T5->LC4=0.94 LC4->GF=1.20 LPLC2->GF=0.93 LC4->takeoff DNs=1.28 LPLC2->takeoff DNs=1.07 inh->GF=0.71 inh->takeoff DNs=1.00 inh->LPLC2=0.90 inh->LC4=1.28 other exc->GF=0.92 LPLC2->LPLC2=0.60
+   ratios {"odour":1.06,"escape":2.8,"feeding":1.1,"energy":1.01} guard {"fly":1,"alarm":1}
+
+gen 1 best 1.499 gen-best 1.499 mean 0.930  T4/T5->LPLC2=0.98 T4/T5->LC4=1.14 LC4->GF=2.18 LPLC2->GF=0.61 LC4->takeoff DNs=1.42 LPLC2->takeoff DNs=1.13 inh->GF=0.68 inh->takeoff DNs=1.04 inh->LPLC2=1.42 inh->LC4=1.30 other exc->GF=1.05 LPLC2->LPLC2=0.57
+   ratios {"odour":0.93,"escape":2.83,"feeding":1.12,"energy":1} guard {"fly":1,"alarm":1}
