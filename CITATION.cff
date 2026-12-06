@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or its results, please cite it as below. The "super fly" evolution
+  experiment (docs/56-evolve.md, docs/56-evolve-log.md, scripts/evolve/, public/data/evolve/) is by
+  Matthew Davis. The whole-CNS simulator it runs on is by lulzx. The connectome data are from the
+  Janelia FlyEM male CNS project; cite their release as well.
+title: "fly-brain: a whole-CNS Drosophila connectome simulation, and evolving its wiring past the original"
+abstract: >-
+  A leaky integrate-and-fire simulation of the Janelia male CNS connectome of Drosophila melanogaster
+  (165,122 neurons, about 10.5 million connections) in a simulated body, running in the browser.
+  This version adds an in-silico evolution experiment. Pathway gains on existing synapses were evolved
+  against a four-job capability objective: odour discrimination, looming escape, feeding with bitter
+  rejection, and resting energy. Over four rounds the objective was tightened to close each loophole
+  the previous winners exploited. All results are scored on held-out seeds against the original wiring
+  and against shuffled-gain controls.
+type: software
+authors:
+  - given-names: Matthew
+    family-names: Davis
+  - name: lulzx
+repository-code: "https://github.com/m4tthewdavis/fly-brain"
+license: MIT
+version: 1.1.0
+keywords:
+  - Drosophila
+  - connectome
+  - spiking neural network
+  - computational neuroscience
+  - evolutionary optimisation
+  - objective misspecification
+references:
+  - type: data
+    title: "Male CNS connectome of Drosophila melanogaster"
+    authors:
+      - name: "Janelia Research Campus FlyEM project team"
+    notes: "Connectome tables used by the simulation; see docs/21-references.md."
