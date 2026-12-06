@@ -1,0 +1,181 @@
+{
+ "genome": "global",
+ "genes": [
+  "E->E central",
+  "I->E central",
+  "I->I central",
+  "E->I central",
+  "sensory->central",
+  "visual proj->central",
+  "visual proj->DN",
+  "central->DN",
+  "ascending->brain",
+  "DN->cord",
+  "cord E->E",
+  "cord I->all"
+ ],
+ "best": {
+  "C": 1.9346679547269627,
+  "values": [
+   0.034466590324022356,
+   1.3445954500020658,
+   -0.48165991937620845,
+   -1.4232368971571219,
+   2,
+   -1.088400532243364,
+   0.48992746908260604,
+   0.17104337647817086,
+   0.020367828554586076,
+   -0.17882834649799828,
+   -1.006670488120303,
+   0.3109393354746251
+  ],
+  "gains": [
+   1.0242,
+   2.5396,
+   0.7162,
+   0.3729,
+   4,
+   0.4703,
+   1.4044,
+   1.1259,
+   1.0142,
+   0.8834,
+   0.4977,
+   1.2405
+  ],
+  "rules": [
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 1.0242
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "+"
+    },
+    "scale": 2.5396
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 0.7162
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 0.3729
+   },
+   {
+    "pre": {
+     "sc": "cb_sensory|ol_sensory"
+    },
+    "post": {
+     "notCls": "Kenyon_Cell"
+    },
+    "scale": 4
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 0.4703
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.4044
+   },
+   {
+    "pre": {
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.1259
+   },
+   {
+    "pre": {
+     "sc": "ascending_neuron"
+    },
+    "post": {
+     "sc": "cb_intrinsic|descending_neuron"
+    },
+    "scale": 1.0142
+   },
+   {
+    "pre": {
+     "sc": "descending_neuron"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 0.8834
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic"
+    },
+    "scale": 0.4977
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 1.2405
+   }
+  ]
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": 0.9468779722041614,
+   "genBest": 0.9468779722041614,
+   "genMean": 0.07688594546274663
+  },
+  {
+   "gen": 1,
+   "best": 1.9346679547269627,
+   "genBest": 1.9346679547269627,
+   "genMean": 0.24392049813452432
+  }
+ ]
+}
