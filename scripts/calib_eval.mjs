@@ -66,6 +66,7 @@ export const FRONT_SUGAR = LEGSUGAR(['T1 left', 'T1 right']), ALL_SUGAR = LEGSUG
 const FWD_POP = Object.entries({ DNg100: 1, DNg97: 1, DNp09: 1, DNa05: 0.7, DNa07: 0.7, DNp26: 0.7, DNg25: 0.7, DNa01: 0.4, DNa02: 0.4 }).flatMap(([t, w]) => D.byType(t).map(i => [i, w]));
 const fwdRate = (net, ms) => FWD_POP.reduce((a, [i, w]) => a + w * net.spikeCount[i], 0) / FWD_POP.reduce((a, [, w]) => a + w, 0) / (ms / 1000);
 const MDN = T('MDN'); const GF = T('DNp01');
+const DNALL = []; for (let i = 0; i < D.N; i++) if (/^descending/.test(D.meta.superclasses[(D.superclass ?? D.sc)[i]] || '')) DNALL.push(i);
 // Poisson sigmas above its own baseline before a neuron counts as odour-responsive. Three is the
 // conventional level, and the null is empty at three: `kcNull`/`pnFracNull` below report how much of
 // each layer clears the same bar when the stimulus is a second baseline run.
@@ -117,6 +118,7 @@ export function evaluate(cfg) {
   o.baseActive = mean(r.trace.slice(1)); o.baseMN9 = rate(r.net, MN9, 400); o.baseFwd = fwdRate(r.net, 400);
   o.baseKC = KC.filter(i => spBase[i] > 1).length / KC.length; o.basePN = PN.filter(i => spBase[i] > 1).length;
   o.pnHz = mean(PN.map(i => spBase[i])) / 0.4; o.kcHz = mean(KC.map(i => spBase[i])) / 0.4;   // resting rates, reported, not scored
+  o.baseDN = mean(DNALL.map(i => spBase[i])) / 0.4;   // mean descending-neuron rate at rest, reported, not scored
   const baseMN9 = o.baseMN9, evoked = x => Math.max(0, x - baseMN9);
   r = sim(C, [...base, [SUGAR, 100]], 400, 300, 100); o.sugarMN9 = rate(r.net, MN9, 700) * 700 / 400; o.relay = rate(r.net, RELAY, 700) * 700 / 400; o.relay2 = rate(r.net, RELAY2, 700) * 700 / 400; o.sugarPeak = Math.max(...r.trace.slice(0, 4)); o.afterSugar = r.trace[6];
   o.sugarMN9ev = evoked(o.sugarMN9);
@@ -178,7 +180,7 @@ export function evaluate(cfg) {
     const prev = new Uint32Array(D.N); const TK = pop => pop.reduce((a, [i, w]) => a + w * net.spikeCount[i], 0);
     for (let s = 0; s < 1200; s++) {                        // 200 ms grey, then 400 ms stimulus
       if (s % 40 === 0) { const t = (s - 400) / 2000; for (let e = 0; e < 2; e++) { eyes[e].setInput(t < 0 ? new Float32Array(721).fill(0.5) : stim(e, t)); eyes[e].step(); } driveFromEyes(net, eyes, vRest); }
-      if (s === 400) prev.set(net.spikeCount); net.step(); }
+      if (s === 400) { prev.set(net.spikeCount); if (label === 'loom') o.restTO = ['DNp02', 'DNp04'].flatMap(t => D.byType(t)).reduce((a, i) => a + net.spikeCount[i], 0) / 4 / 0.2; } net.step(); }
     // Spikes per giant-fibre neuron over the 400 ms stimulus, through the trained optic lobe. von Reyn
     // et al. 2014 record 1-3 spikes per loom and none to translation, so the unit is spikes/neuron and
     // 2 is as many as the benchmark asks for. Reporting the raw population count here and then dividing

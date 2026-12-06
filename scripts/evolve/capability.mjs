@@ -13,6 +13,7 @@
 // Guards (multiplicative penalties, 1 when satisfied):
 //   fly     calib_eval's 17-term physiology score may not fall more than 0.03 below the original's
 //   alarm   no giant-fibre spikes to optic flow; activity returns to baseline after a stimulus
+//   (v2: poison, kcSignal; v3: restMN9, restDN -- see below)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { D, sim, evaluate, ORN_ALL } from '../calib_eval.mjs';
@@ -39,15 +40,16 @@ export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
   const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
   return { ...od, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
-    baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, flyTerms: o.terms };
+    baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
 }
 // Reference values of the unrewired connectome at the shipped parameters, measured by
 // `node scripts/evolve/capability.mjs --reference` over seeds 1000-1011 and stored next to this file.
 const REF_FILE = new URL('./reference.json', import.meta.url);
 export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
 export const CAP = 3;
-// objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found. CAPABILITY_V=1 restores v1.
-export const VERSION = +(process.env.CAPABILITY_V || 2);
+// objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found.
+// CAPABILITY_V=1 or 2 restores an earlier version.
+export const VERSION = +(process.env.CAPABILITY_V || 3);
 export function capability(r, ref = REF) {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const pos = x => Math.max(1e-6, x);
@@ -68,6 +70,14 @@ export function capability(r, ref = REF) {
     poison: VERSION >= 2 ? clamp(1 - r.mixMN9ev / 10, 0, 1) : 1,
     // kcSignal -- the odour code may not be bought by silencing the Kenyon cells (v1: 0.015 spikes/cell)
     kcSignal: VERSION >= 2 ? clamp(r.odourEvoked / (0.5 * ref.odourEvoked), 0, 1) : 1,
+    // v3 guards, added after v2's winners exploited their absence:
+    // restMN9 -- the proboscis may not idle hotter than the original's (+3 Hz slack); v2's taste winner
+    //            idled at 105 Hz, a tongue always out. Zero at +23 Hz.
+    restMN9: VERSION >= 3 ? clamp(1 - Math.max(0, r.baseMN9 - ref.baseMN9 - 3) / 20, 0, 1) : 1,
+    // restDN -- descending neurons may not idle hotter: the takeoff DNs by more than 3 Hz (zero at +13),
+    //           the whole DN population by more than 15% (zero at +65%). Knocking out PVLP010 raised both:
+    //           escape bought by sitting closer to takeoff all the time.
+    restDN: VERSION >= 3 && ref.baseDN != null ? clamp(1 - Math.max(0, r.restTO - ref.restTO - 3) / 10, 0, 1) * clamp(1 - Math.max(0, r.baseDN / ref.baseDN - 1.15) / 0.5, 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };
