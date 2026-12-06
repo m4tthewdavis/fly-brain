@@ -1,0 +1,634 @@
+{
+ "genome": "all",
+ "genes": [
+  "ORN->sister PN",
+  "ORN->other PN",
+  "eLN->PN",
+  "iLN->PN",
+  "PN->PN",
+  "PN->LN",
+  "eLN->iLN",
+  "iLN->LN",
+  "exc PN->KC",
+  "inh PN->KC",
+  "APL->KC",
+  "KC->APL",
+  "KC->KC",
+  "T4/T5->LPLC2",
+  "T4/T5->LC4",
+  "LC4->GF",
+  "LPLC2->GF",
+  "LC4->takeoff DNs",
+  "LPLC2->takeoff DNs",
+  "inh->GF",
+  "inh->takeoff DNs",
+  "inh->LPLC2",
+  "inh->LC4",
+  "other exc->GF",
+  "LPLC2->LPLC2",
+  "sugar GRN->all",
+  "bitter GRN->all",
+  "leg sugar GRN->all",
+  "relay->all",
+  "exc->MN9",
+  "inh->MN9",
+  "GNG120->MN9",
+  "GNG494->GNG120",
+  "exc->relay",
+  "inh->relay",
+  "ALPN->non-AL",
+  "E->E central",
+  "I->E central",
+  "I->I central",
+  "E->I central",
+  "sensory->central",
+  "visual proj->central",
+  "visual proj->DN",
+  "central->DN",
+  "ascending->brain",
+  "DN->cord",
+  "cord E->E",
+  "cord I->all"
+ ],
+ "best": {
+  "C": 2.3571415867848815,
+  "values": [
+   0.30868703737034775,
+   1.570205121208176,
+   -0.9364542599555818,
+   0.2322622127800404,
+   0.11451568125820283,
+   -1.16804607538984,
+   -0.22745081440919007,
+   -0.34937081950806576,
+   0.6795060942351732,
+   -0.5895879450183447,
+   -0.24045297130093019,
+   -0.23226362268921297,
+   -1.3396845964766675,
+   -0.6971688099805035,
+   0.595069780702654,
+   -0.7022209755000519,
+   -0.4924060210439987,
+   1.2426228635847276,
+   0.6905191939023496,
+   0.22754153569704827,
+   -0.6521212804422933,
+   0.8355493161886325,
+   0.4210814760997641,
+   1.1311306088352533,
+   -0.11716015642683572,
+   -0.3605758101152306,
+   0.10620750921529463,
+   -0.01389613137894934,
+   0.40928408997004123,
+   0.5276780379441084,
+   0.5023300894935949,
+   1.155066548655276,
+   -0.5069315905468661,
+   0.0690076438427892,
+   -0.21085655033649503,
+   -0.7810353233815261,
+   -0.3149886010266947,
+   -0.09479627731005041,
+   0.3188058834006508,
+   0.5796438706527627,
+   0.40845351492704385,
+   -0.5982694043097188,
+   0.2293595194091476,
+   0.8955069107920215,
+   0.310104245448688,
+   1.0901545520131743,
+   0.5135474974004414,
+   0.5806132290937436
+  ],
+  "gains": [
+   1.2386,
+   2.9695,
+   0.5225,
+   1.1747,
+   1.0826,
+   0.445,
+   0.8541,
+   0.7849,
+   1.6016,
+   0.6645,
+   0.8465,
+   0.8513,
+   0.3951,
+   0.6168,
+   1.5105,
+   0.6146,
+   0.7108,
+   2.3663,
+   1.6139,
+   1.1708,
+   0.6363,
+   1.7845,
+   1.3389,
+   2.1903,
+   0.922,
+   0.7789,
+   1.0764,
+   0.9904,
+   1.328,
+   1.4416,
+   1.4165,
+   2.2269,
+   0.7037,
+   1.049,
+   0.864,
+   0.5819,
+   0.8039,
+   0.9364,
+   1.2473,
+   1.4945,
+   1.3273,
+   0.6605,
+   1.1723,
+   1.8603,
+   1.2398,
+   2.129,
+   1.4276,
+   1.4955
+  ],
+  "rules": [
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": true,
+    "scale": 1.2386
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": false,
+    "scale": 2.9695
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 0.5225
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.1747
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.0826
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 0.445
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "scale": 0.8541
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 0.7849
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.6016
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.6645
+   },
+   {
+    "pre": {
+     "type": "APL"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.8465
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "type": "APL"
+    },
+    "scale": 0.8513
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.3951
+   },
+   {
+    "pre": {
+     "type": "T4[a-d]|T5[a-d]"
+    },
+    "post": {
+     "type": "LPLC2"
+    },
+    "scale": 0.6168
+   },
+   {
+    "pre": {
+     "type": "T4[a-d]|T5[a-d]"
+    },
+    "post": {
+     "type": "LC4"
+    },
+    "scale": 1.5105
+   },
+   {
+    "pre": {
+     "type": "LC4"
+    },
+    "post": {
+     "type": "DNp01"
+    },
+    "scale": 0.6146
+   },
+   {
+    "pre": {
+     "type": "LPLC2"
+    },
+    "post": {
+     "type": "DNp01"
+    },
+    "scale": 0.7108
+   },
+   {
+    "pre": {
+     "type": "LC4"
+    },
+    "post": {
+     "type": "DNp02|DNp04|DNp11"
+    },
+    "scale": 2.3663
+   },
+   {
+    "pre": {
+     "type": "LPLC2"
+    },
+    "post": {
+     "type": "DNp02|DNp04|DNp11"
+    },
+    "scale": 1.6139
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "DNp01"
+    },
+    "scale": 1.1708
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "DNp02|DNp04|DNp11"
+    },
+    "scale": 0.6363
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "LPLC2"
+    },
+    "scale": 1.7845
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "LC4"
+    },
+    "scale": 1.3389
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "notType": "LC4|LPLC2"
+    },
+    "post": {
+     "type": "DNp01"
+    },
+    "scale": 2.1903
+   },
+   {
+    "pre": {
+     "type": "LPLC2"
+    },
+    "post": {
+     "type": "LPLC2"
+    },
+    "scale": 0.922
+   },
+   {
+    "pre": {
+     "type": "LB3b|LB3c"
+    },
+    "post": {},
+    "scale": 0.7789
+   },
+   {
+    "pre": {
+     "type": "LB1[a-d]"
+    },
+    "post": {},
+    "scale": 1.0764
+   },
+   {
+    "pre": {
+     "type": "LgLG3|LgLG4|LgAG2"
+    },
+    "post": {},
+    "scale": 0.9904
+   },
+   {
+    "pre": {
+     "type": "GNG232|DNge080"
+    },
+    "post": {},
+    "scale": 1.328
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "notType": "GNG120"
+    },
+    "post": {
+     "type": "MN9"
+    },
+    "scale": 1.4416
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "MN9"
+    },
+    "scale": 1.4165
+   },
+   {
+    "pre": {
+     "type": "GNG120"
+    },
+    "post": {
+     "type": "MN9"
+    },
+    "scale": 2.2269
+   },
+   {
+    "pre": {
+     "type": "GNG494"
+    },
+    "post": {
+     "type": "GNG120"
+    },
+    "scale": 0.7037
+   },
+   {
+    "pre": {
+     "sign": "+"
+    },
+    "post": {
+     "type": "GNG232|DNge080"
+    },
+    "scale": 1.049
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "GNG232|DNge080"
+    },
+    "scale": 0.864
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "notCls": "ALPN|ALLN|Kenyon_Cell"
+    },
+    "scale": 0.5819
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 0.8039
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "+"
+    },
+    "scale": 0.9364
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 1.2473
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 1.4945
+   },
+   {
+    "pre": {
+     "sc": "cb_sensory|ol_sensory"
+    },
+    "post": {
+     "notCls": "Kenyon_Cell"
+    },
+    "scale": 1.3273
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 0.6605
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.1723
+   },
+   {
+    "pre": {
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.8603
+   },
+   {
+    "pre": {
+     "sc": "ascending_neuron"
+    },
+    "post": {
+     "sc": "cb_intrinsic|descending_neuron"
+    },
+    "scale": 1.2398
+   },
+   {
+    "pre": {
+     "sc": "descending_neuron"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 2.129
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic"
+    },
+    "scale": 1.4276
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 1.4955
+   }
+  ]
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": 1.7135599847302572,
+   "genBest": 1.7135599847302572,
+   "genMean": 0.11100218796285388
+  },
+  {
+   "gen": 1,
+   "best": 1.6831766640681811,
+   "genBest": 1.6831766640681811,
+   "genMean": 0.27695567468507803
+  },
+  {
+   "gen": 2,
+   "best": 1.7060007560078456,
+   "genBest": 1.7060007560078456,
+   "genMean": 0.5773206094662958
+  },
+  {
+   "gen": 3,
+   "best": 1.8209082682247537,
+   "genBest": 1.8209082682247537,
+   "genMean": 0.9130481315521918
+  },
+  {
+   "gen": 4,
+   "best": 2.3571415867848815,
+   "genBest": 2.3571415867848815,
+   "genMean": 1.1279361623678947
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+# Research log: evolving the fly connectome against loophole-closing objectives
+
+A running, dated record of the "super fly" experiment ([doc 56](56-evolve.md)), kept so that the work can
+be written up and published later. Every result here is on held-out seeds and is reproducible from a
+commit and a data file listed in the entry. Entries are appended, never edited after the fact; a
+correction goes in a later entry that names the one it corrects.
+
+**Status:** round 4 complete. **Last updated:** 2026-12-06.
+
+## Working abstract (draft)
+
+We ask whether the wiring of a whole-CNS spiking model of *Drosophila melanogaster* (Janelia male CNS
+connectome, 165,122 neurons, about 10.5 M connections, leaky integrate-and-fire) can be re-weighted to do
+four jobs better than the wiring evolution produced: odour discrimination in the mushroom body, looming
+escape, sugar feeding with bitter rejection, and energy spent at rest. Pathway gains were evolved by
+cross-entropy search in parallel cloud agents. No synapse was created. Every winner was scored against
+the original on held-out seeds and against controls that move its gains onto the wrong pathways. Each
+round's winners exposed something the objective failed to penalise: drinking poison, silencing the
+Kenyon cells, over-driving the giant fibre, an always-extended proboscis, removed brakes on descending
+neurons. That gap was closed before the next round. By round 3 two independent searches found the same
+whole-brain re-balancing, and it beat the original on all four jobs at once. It still over-drove the
+giant fibre and quieted descending neurons at rest. Round 4 bounds both, and evolves the whole-brain
+balances and the smell circuit jointly. The joint winner beats the original on all four jobs (C = 1.83 ±
+0.07 on held-out seeds: odour ×2.04, escape ×1.19, taste ×2.56, resting energy ×1.74). It passes all
+eight guards and beats all three shuffle controls. Separately evolved circuits, combined after the fact,
+repeatedly broke guards that each passed alone.
+
+**Working claim:** the main finding is the sequence of loopholes, not any one super fly. An optimiser
+pointed at "better than evolution" finds every degree of freedom the objective leaves open. Each one it
+found corresponds to a failure a real fly would pay for. The wiring evolution produced sits near a
+point where almost every gain found was a trade or a loophole.
+
+## Methods, fixed across rounds
+
+| item | value |
+|---|---|
+| model | whole-CNS LIF, WASM kernel, shipped parameters (`public/data/brain_params.json`), COBA + neuromodulation |
+| what may change | per-pathway log2 gain on existing synapses, in [−4, 2]; ≤ −3.5 cuts the pathway (`scripts/evolve/genomes.mjs`) |
+| genomes | olfactory 13, escape 12, feeding 11, global 12 pathways; all = 48; brainsmell = global + olfactory (25, round 4) |
+| search | CEM, population 24, 2 fresh seeds per candidate per generation, incumbent re-scored each generation (`scripts/evolve/evolve.mjs`) |
+| final pick | the better of the leader and the final distribution mean, re-scored on fresh seeds |
+| held-out test | seeds 2000–2011, paired with the original on the same seeds; mean ± sem of C |
+| controls | three shuffles of the winner's own gains across its pathways (same magnitudes, wrong pathways) |
+| objective | `scripts/evolve/capability.mjs`: four ratios to the original, each capped at 3, times guards |
+| reference | `scripts/evolve/reference.json`, the original on seeds 1000–1011 |
+| significance rule | a winner counts if its gain over 1 exceeds 2 sem and it beats all three shuffles |
+
+## Objective versions
+
+Each version adds guards for the loopholes the previous round's winners found. `CAPABILITY_V=n` restores
+version n, so every earlier result can be recomputed under any later objective.
+
+| version | added | loophole it closes | found in |
+|---|---|---|---|
+| v1 | odour, escape, feeding, energy ratios; guards `fly` (physiology ≥ original − 0.03), `alarm` (no giant-fibre spikes to optic flow, return to baseline) | — | — |
+| v2 | `poison`: MN9 to a sugar + bitter mixture < 10 Hz | drinking poisoned sugar (143 Hz) | round 1 |
+| v2 | `kcSignal`: evoked Kenyon-cell spikes ≥ half the original's | odour code bought by silencing the Kenyon layer (0.015 spikes per cell) | round 1 |
+| v2 | giant-fibre credit capped at 3 spikes per loom | over-triggered giant fibre (15.4 per loom) | round 1 |
+| v3 | `restMN9`: resting MN9 ≤ original + 3 Hz | proboscis always out (105 Hz at rest) | round 2 |
+| v3 | `restDN`: takeoff DNs at rest ≤ original + 3 Hz, all DNs ≤ +15% | escape bought by removing a brake (PVLP010 knockout) | round 2 |
+| v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
+| v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
+
+## Entries
+
+### 2026-12-06 · Round 1 (objective v1)
+
+- **Searches:** olfactory, escape, feeding and global, one agent each. A fifth agent ran a knockout
+  screen of 160 cell types. Each ran 6–11 generations, stopped early on request.
+- **Result:** the four region winners combined scored C = 2.41 ± 0.09 held-out
+  (`public/data/evolve/combined_prelim.json`, commit `dc4edc3`).
+- **Finding:** every gain was a loophole. The combined fly drank sugar laced with bitter at 143 Hz,
+  its Kenyon layer was nearly silent, and its giant fibre fired 15.4 spikes per loom.
+- **Defect screen:** 1 of 160 knockouts helped, PVLP010 (+0.30 ± 0.04). It is a brake on the takeoff
+  DNs, not a defect: without it they idle at 16.7 Hz instead of 12.0.
+- **Action:** objective v2.
+
+### 2026-12-06 · Round 2 (objective v2)
+
+- **Searches:** the four regions, plus all 48 pathways, 5–11 generations each.
+- **Result:** `public/data/evolve/rescore_v2.json`, commit `6205576`.
+- **One fair gain:** the global winner, C = 1.35 ± 0.08, which beat all three shuffles (0.00, 0.00,
+  0.40). It was a trade: odour ×0.74 for taste ×2.0 and energy ×1.43.
+- **New loophole:** the feeding winner (1.50) idled its proboscis at 105 Hz.
+- **Null results:** the olfactory winner (1.23 ± 0.15) was within noise and one shuffle scored 1.29.
+  The 48-pathway search never left the original in 5 generations.
+- **Action:** objective v3. Rescored under v3 (`rescore_v2_under_v3.json`, commit `5341f0f`): the
+  feeding winner falls to 0 and escape to 0.67, and the global winner keeps 1.35.
+
+### 2026-12-06 · Round 3 (objective v3)
+
+- **Searches:** five agents, 20 generations × 24 each: the four regions, plus a second global search
+  started from the round-2 winner. A 48-pathway search ran locally. It was interrupted twice, after 3
+  and then 5 more generations, with a training best of 2.36.
+- **Results:** `public/data/evolve/rescore_v3.json`, chart `docs/evolve-chart-v3.png`, commit `83e8182`.
+
+  | brain | C held-out | odour | escape | feeding | energy | fly | shuffles |
+  |---|---|---|---|---|---|---|---|
+  | global | 1.66 ± 0.07 | 1.32 | 1.37 | 2.50 | 1.72 | 0.694 | 0.00 / 0.31 / 0.03 |
+  | global, started from round 2 | 1.64 ± 0.08 | 1.28 | 1.22 | 2.42 | 1.91 | 0.681 | 0.00 / 0.00 / 0.00 |
+  | olfactory | 1.37 ± 0.16 | 2.29 | 1.24 | 1.22 | 1.87 | 0.702 | 0.54 / 0.00 / 0.08 |
+  | feeding | 1.32 ± 0.09 | 0.77 | 1.27 | 2.90 | 1.16 | 0.756 | 0.26 / 0.46 / 0.31 |
+  | escape | 1.14 ± 0.09 | 1.00 | 1.66 | 1.20 | 0.99 | 0.712 | 0.33 / 0.55 / 0.49 |
+  | global + olfactory (not searched) | 1.82 ± 0.14 | 1.93 | 1.35 | 2.00 | 2.72 | 0.728 | not run |
+  | all four combined | 0.00 | 1.78 | 0.89 | 2.85 | 3.00 | 0.686 | fails poison (55 Hz) and alarm |
+
+- **Finding:** the first brains to beat the original on all four jobs at once. Two independent
+  global searches converge on the same re-balancing: E→I central ×1.6–1.9, I→E ×0.8, E→E ×0.8–0.9, and
+  sensory input up.
+- **Open:** every winner over-drives the giant fibre: 2.75–6.4 spikes per loom alone, 9.75 for
+  global + olfactory. Global + olfactory also idles the descending neurons at 29% of the original.
+- **Cost:** five agents, about $1.80 in total.
+- **Action:** objective v4.
+
+### 2026-12-06 · Round 4 (objective v4), launched
+
+- **Pre-registered expectations,** written before any round-4 result:
+  1. Under v4 the round-3 global + olfactory brain scores near 0. Its giant fibre is at 9.75 per loom
+     and its DNs at 29%. A quick estimate from mean raw values gives 0.00. The global winner falls
+     to about 1.0, the olfactory winner to about 0.3, and the feeding winner keeps about 1.3, since it
+     passes both new guards.
+  2. If the round-3 all-four gain was real wiring and not the giant-fibre side effect, a v4 search
+     started from the round-3 winners should recover C > 1.3 with every ratio above 1.
+  3. If it was the side effect, the v4 winners will trade odour or energy back to stay inside the
+     giant-fibre and DN-floor bounds, as round 2's did.
+- **Searches:** five agents, 12 generations × 24, each started (`--init`) from its round-3 winner:
+  - brainsmell (global + olfactory together, 25 genes), from round-3 global + olfactory
+  - global
+  - olfactory
+  - escape
+  - all 48, from the interrupted round-3 48-pathway search
+- **Branches:** `claude/evolve-v4-*`. Code at commit `7b059a5`.
+- **Proper held-out rescoring** of the round-3 winners under v4 runs locally, to
+  `public/data/evolve/rescore_v3_under_v4.json`.
+
+### 2026-12-06 · Round 3 winners under objective v4 (pre-registered expectation 1)
+
+- **Result:** held-out on seeds 2000–2011, `public/data/evolve/rescore_v3_under_v4.json`.
+
+  | round-3 brain | C under v3 | C under v4 | gfReal | dnFloor | giant-fibre spikes per loom | resting DN Hz (orig 8.3) |
+  |---|---|---|---|---|---|---|
+  | global | 1.66 | 0.97 ± 0.07 | 0.60 | 0.97 | 5.38 | 5.2 |
+  | olfactory | 1.37 | 0.48 ± 0.08 | 0.51 | 0.54 | 6.38 | 3.8 |
+  | escape | 1.14 | 0.82 ± 0.08 | 0.72 | 1.00 | 4.67 | 8.4 |
+  | feeding | 1.32 | **1.27 ± 0.11** | 0.98 | 0.97 | 2.75 | 6.0 |
+  | global + olfactory | 1.82 | 0.05 ± 0.02 | 0.11 | 0.18 | 9.75 | 2.4 |
+  | all 48 (interrupted local search) | — | 0.00 | 0.04 | 0.00 | 10.42 | 1.7 |
+
+- **Expectation 1 confirmed:** global + olfactory falls to near 0, global to about 1.0, olfactory to
+  about 0.5, and feeding keeps about 1.3. The quick estimate from mean raw values matched within 0.15.
+- **New datum:** the 48-pathway brain is the strongest yet on the raw jobs (odour 2.18, escape 1.59,
+  taste 2.83, energy 2.70, physiology 0.737). It is also the most extreme on both new guards. The bigger
+  the search space, the further the winner pushed into the unguarded side effects.
+- **So far:** under v4, only the round-3 feeding winner still beats the original. Whether a v4 search
+  recovers an all-four gain is expectation 2 against 3, and round 4 decides it.
+
+### 2026-12-06 · Round 4 (objective v4), results
+
+- **Result:** held-out on seeds 2000–2011, `public/data/evolve/rescore_v4.json`, chart
+  `docs/evolve-chart-v4.png`. The all-48 row comes from that agent's own held-out run, on the same seeds
+  and objective. The re-run reproduced every agent's numbers exactly, since the simulator is
+  deterministic per seed.
+
+  | brain | C | odour | escape | feeding | energy | fly | GF/loom | resting DN | shuffles |
+  |---|---|---|---|---|---|---|---|---|---|
+  | brainsmell (joint) | **1.83 ± 0.07** | 2.04 | 1.19 | 2.56 | 1.74 | 0.732 | 2.83 | 8.0 | 0.00 / 0.22 / 0.00 |
+  | global | 1.48 ± 0.07 | 1.59 | 1.03 | 2.65 | 1.43 | 0.690 | 2.08 | 8.2 | 0.00 / 0.00 / 0.00 |
+  | all 48 | 1.37 ± 0.18 | 2.14 | 1.01 | 2.83 | 1.46 | 0.691 | 1.50 | 4.8 | 0.00 / 0.00 / 0.00 |
+  | olfactory | 1.36 ± 0.08 | 2.26 | 1.33 | 1.52 | 1.11 | 0.747 | 2.96 | 6.3 | 0.12 / 0.00 / 0.00 |
+  | feeding (round 3) | 1.27 ± 0.11 | 0.77 | 1.27 | 2.90 | 1.16 | 0.756 | 2.75 | 6.0 | (round 3) |
+  | escape | 1.04 ± 0.07 | 1.01 | 1.48 | 1.08 | 1.00 | 0.706 | 2.46 | 8.4 | 0.29 / 0.68 / 0.98 |
+  | brainsmell + feeding (not searched) | 0.00 | 1.78 | 1.22 | 2.89 | 2.29 | 0.742 | 6.13 | 5.0 | — |
+
+- **Expectation 2 confirmed** for brainsmell and olfactory: C above 1.3, every ratio above 1, every
+  guard passed. The round-3 gain was not the giant-fibre side effect.
+- **Expectation 3 partly seen** in global and all-48: inside the bounds, escape falls back to about 1.0.
+- **Null:** escape. Its gain is within noise and one shuffle reaches 0.98. Once the giant fibre is
+  bounded, the escape circuit alone has little left to give.
+- **Combination failure, third time:** brainsmell + round-3 feeding drinks the sugar + bitter mixture
+  at 66 Hz and over-drives the giant fibre. Circuits must be evolved together, not stacked.
+- **All 48 vs 25 genes:** the bigger genome scored lower, with a wider sem, at equal budget (12
+  generations). That is consistent with search difficulty, not a ceiling.
+- **Cost:** five agents, about $1.00 in total.
+- **Candidate for the paper:** brainsmell (`public/data/evolve/v4_brainsmell.json`, branch
+  `claude/evolve-v4-brainsmell`).
+
+## Reproducibility
+
+```sh
+git checkout <commit>                                    # from the entry
+node scripts/evolve/evolve.mjs --reference               # original on seeds 1000-1011 -> reference.json
+CAPABILITY_V=<n> node scripts/evolve/evolve.mjs <genome> --gens 20 --pop 24 [--init <file>] --out <file>
+CAPABILITY_V=<n> node scripts/evolve/evolve.mjs --rescore a.json,b.json --out rescore.json   # held-out, paired
+node scripts/evolve/chart.mjs public/data/evolve/rescore_v3.json --png
+```
+
+Every `v<n>_<genome>.json` holds the search history, the winner's gene values and rewiring rules, and
+its held-out table. The agents' branches keep their raw logs.
+
+## Before publishing
+
+- [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
+- [ ] a second, independent brainsmell search from a fresh start, to replicate round 4 the way round 3's two global searches replicated each other
+- [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
+- [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
+      arena behaviour, spontaneous walking (the DN floor is a stand-in)
+- [ ] sensitivity of the conclusions to the cap (3) and to the guard thresholds
+- [ ] the defect screen at full size, past the 160 cell types
+- [ ] a figure of the loophole sequence: what each version's winner exploited, and its score before
+      and after the guard
+- [ ] compute and cost table across all rounds

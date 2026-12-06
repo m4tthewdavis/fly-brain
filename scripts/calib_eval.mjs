@@ -7,6 +7,7 @@ import { graphBytes, brainBytes, writeGraph, LIFWasm } from '../src/lifwasm.js';
 import { DEFAULTS as LIF_DEFAULTS } from '../src/lif.js';
 import { FlyVis, parseFlyVis, flyvisBytes } from '../src/flyvis.js';
 import { Neuromod } from '../src/sim/neuromod.js';
+import { rewireGains } from '../src/rewire.js';
 export const D = loadAll(); const SIZE = new Float32Array(fs.readFileSync('public/data/neuron_size.bin').buffer.slice(0));
 const SIGN = new Float32Array(fs.readFileSync('public/data/ntsign.bin').buffer.slice(0));
 const T = (...ts) => ts.flatMap(t => D.byType(t));
@@ -18,6 +19,7 @@ const MEMB = graphBytes(D.N, D.E) + brainBytes(D.N, 20) + flyvisBytes(FVM.N, FVM
 const MEM = new WebAssembly.Memory({ initial: Math.ceil(MEMB / 65536), maximum: Math.ceil(MEMB / 65536), shared: true });
 const INST = (await WebAssembly.instantiate(WASM, { env: { memory: MEM } })).instance;
 let graphKey = null, GRAPH = null, BRAIN_END = 0;
+export let REWIRE_STATS = [];
 const ALL_EXC = new Float32Array(D.N).fill(1);   // sign-free control: every neuron excitatory
 // Weight ablations for the substitution ladder (scripts/ablation_ladder.mjs): graded synapse counts
 // replaced by their mean (topology only) or permuted among the retained edges (a matched control).
@@ -43,7 +45,10 @@ function weightsFor(o) {
 export function makeBrain(cfg) {
   const o = { ...BRAIN_DEFAULTS, ...cfg }; const { seed: cfgSeed, cutOut, ...gcfg } = o;
   const key = JSON.stringify(gcfg) + (cutOut ? `|cut${cutOut.length}:${cutOut[0]}:${cutOut[cutOut.length - 1]}` : '') + (o.wShuffle ? '|' + cfgSeed : '');
-  if (key !== graphKey) { const { inScale, sensoryMask } = brainScales(DATA, SIZE, o); for (const sd of ['L', 'R']) for (const [i] of FVMAP.eyes[sd].pairs) sensoryMask[i] = 1; GRAPH = writeGraph(MEM, 1024, { ...DATA, weights: weightsFor(o) }, { ...LIF_DEFAULTS, ...o }, inScale, sensoryMask, modulatorySign(DATA, o.signFree ? ALL_EXC : SIGN, o), typeGains(DATA, o)); graphKey = key; }
+  if (key !== graphKey) { const { inScale, sensoryMask } = brainScales(DATA, SIZE, o); for (const sd of ['L', 'R']) for (const [i] of FVMAP.eyes[sd].pairs) sensoryMask[i] = 1; const preSign = modulatorySign(DATA, o.signFree ? ALL_EXC : SIGN, o);
+    // `rewire` (src/rewire.js, docs/55-al-rewire.md): named pathway surgery as a per-edge gain; absent, the build is unchanged.
+    const rw = rewireGains(DATA, preSign, o.rewire, o.minSyn); REWIRE_STATS = rw.stats;
+    GRAPH = writeGraph(MEM, 1024, { ...DATA, weights: weightsFor(o) }, { ...LIF_DEFAULTS, ...o }, inScale, sensoryMask, preSign, typeGains(DATA, o), rw.gain); graphKey = key; }
   const b = new LIFWasm({ instance: INST, memory: MEM, graph: GRAPH, base: (GRAPH.end + 4095) & ~4095, N: D.N, params: o, seed: cfgSeed ?? ((Math.random() * 1e9) | 0) });
   BRAIN_END = b.end;
   applyClassPhysiology(b, DATA, o);
@@ -61,6 +66,7 @@ export const FRONT_SUGAR = LEGSUGAR(['T1 left', 'T1 right']), ALL_SUGAR = LEGSUG
 const FWD_POP = Object.entries({ DNg100: 1, DNg97: 1, DNp09: 1, DNa05: 0.7, DNa07: 0.7, DNp26: 0.7, DNg25: 0.7, DNa01: 0.4, DNa02: 0.4 }).flatMap(([t, w]) => D.byType(t).map(i => [i, w]));
 const fwdRate = (net, ms) => FWD_POP.reduce((a, [i, w]) => a + w * net.spikeCount[i], 0) / FWD_POP.reduce((a, [, w]) => a + w, 0) / (ms / 1000);
 const MDN = T('MDN'); const GF = T('DNp01');
+const DNALL = []; for (let i = 0; i < D.N; i++) if (/^descending/.test(D.meta.superclasses[(D.superclass ?? D.sc)[i]] || '')) DNALL.push(i);
 // Poisson sigmas above its own baseline before a neuron counts as odour-responsive. Three is the
 // conventional level, and the null is empty at three: `kcNull`/`pnFracNull` below report how much of
 // each layer clears the same bar when the stimulus is a second baseline run.
@@ -111,6 +117,8 @@ export function evaluate(cfg) {
   let r = sim(C, base, 400, 0, 100); const spBase = r.sp;
   o.baseActive = mean(r.trace.slice(1)); o.baseMN9 = rate(r.net, MN9, 400); o.baseFwd = fwdRate(r.net, 400);
   o.baseKC = KC.filter(i => spBase[i] > 1).length / KC.length; o.basePN = PN.filter(i => spBase[i] > 1).length;
+  o.pnHz = mean(PN.map(i => spBase[i])) / 0.4; o.kcHz = mean(KC.map(i => spBase[i])) / 0.4;   // resting rates, reported, not scored
+  o.baseDN = mean(DNALL.map(i => spBase[i])) / 0.4;   // mean descending-neuron rate at rest, reported, not scored
   const baseMN9 = o.baseMN9, evoked = x => Math.max(0, x - baseMN9);
   r = sim(C, [...base, [SUGAR, 100]], 400, 300, 100); o.sugarMN9 = rate(r.net, MN9, 700) * 700 / 400; o.relay = rate(r.net, RELAY, 700) * 700 / 400; o.relay2 = rate(r.net, RELAY2, 700) * 700 / 400; o.sugarPeak = Math.max(...r.trace.slice(0, 4)); o.afterSugar = r.trace[6];
   o.sugarMN9ev = evoked(o.sugarMN9);
@@ -172,7 +180,7 @@ export function evaluate(cfg) {
     const prev = new Uint32Array(D.N); const TK = pop => pop.reduce((a, [i, w]) => a + w * net.spikeCount[i], 0);
     for (let s = 0; s < 1200; s++) {                        // 200 ms grey, then 400 ms stimulus
       if (s % 40 === 0) { const t = (s - 400) / 2000; for (let e = 0; e < 2; e++) { eyes[e].setInput(t < 0 ? new Float32Array(721).fill(0.5) : stim(e, t)); eyes[e].step(); } driveFromEyes(net, eyes, vRest); }
-      if (s === 400) prev.set(net.spikeCount); net.step(); }
+      if (s === 400) { prev.set(net.spikeCount); if (label === 'loom') o.restTO = ['DNp02', 'DNp04'].flatMap(t => D.byType(t)).reduce((a, i) => a + net.spikeCount[i], 0) / 4 / 0.2; } net.step(); }
     // Spikes per giant-fibre neuron over the 400 ms stimulus, through the trained optic lobe. von Reyn
     // et al. 2014 record 1-3 spikes per loom and none to translation, so the unit is spikes/neuron and
     // 2 is as many as the benchmark asks for. Reporting the raw population count here and then dividing

@@ -1,0 +1,100 @@
+// In-silico evolution of a connectome region (docs/56-evolve.md). Cross-entropy search over a genome of
+// pathway gains (scripts/evolve/genomes.mjs) on the capability objective (scripts/evolve/capability.mjs),
+// starting from the fly's own wiring (all gains 1), at the shipped global parameters, which are never
+// changed: only the wiring evolves. The winner is then re-scored on held-out seeds against the original
+// connectome and against controls that apply the winner's own gains to the wrong pathways.
+//
+//   node scripts/evolve/evolve.mjs <genome> [--gens 15] [--pop 24] [--workers 4] [--out evolve_<genome>.json]
+//   node scripts/evolve/evolve.mjs --reference          measure the original on seeds 1000-1011
+//   node scripts/evolve/evolve.mjs --rescore file.json  held-out rescoring of a saved genome (or several, comma-joined)
+import fs from 'node:fs';
+import { fork } from 'node:child_process';
+import { GENOMES, LO, HI, toRules } from './genomes.mjs';
+const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; }, flag = k => { const i = args.indexOf(k); return i >= 0 ? (args.splice(i, 1), true) : false; };
+const GENS = +opt('--gens', 15), POP = +opt('--pop', 24), NW = +opt('--workers', 4), RESCORE = opt('--rescore', null), HELD = +opt('--held', 12);
+const REFERENCE = flag('--reference'), RESUME = opt('--resume', null), INIT = opt('--init', null);
+const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
+const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
+const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/capability.mjs', ['--worker']));
+  const run = cfgs => new Promise((res, rej) => { const out = new Array(cfgs.length); let next = 0, done = 0;
+    const give = w => { if (next >= cfgs.length) return; const id = next++; w.once('message', m => { if (m.error) return rej(new Error(m.error)); out[id] = m.out; process.stderr.write(`\r  ${++done}/${cfgs.length}   `); if (done === cfgs.length) res(out); else give(w); }); w.send({ id, cfg: cfgs[id] }); };
+    ws.forEach(give); });
+  return { run, close: () => ws.forEach(w => w.kill()) }; };
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length, sem = a => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1) / a.length); };
+const NUMS = ['odourMargin', 'odourAcc', 'odourEvoked', 'flyScore', 'loomGF', 'flowGF', 'loomTO', 'flowTO', 'sugarMN9ev', 'bitterMN9', 'mixMN9ev', 'baseActive', 'afterSugar', 'pnHz', 'kcHz', 'baseMN9', 'baseDN', 'restTO'];
+
+if (REFERENCE) {
+  const p = pool(); const rs = await p.run([...Array(12)].map((_, s) => ({ ...BASE, seed: 1000 + s }))); p.close();
+  const ref = Object.fromEntries(NUMS.map(k => [k, mean(rs.map(r => r[k]))])); ref.seeds = [1000, 1011];
+  fs.writeFileSync('scripts/evolve/reference.json', JSON.stringify(ref, null, 1)); console.log('\n', ref); process.exit(0);
+}
+const { capability } = await import('./capability.mjs');
+async function rescore(entries) {   // entries: [{ label, rules }]
+  const seeds = [...Array(HELD)].map((_, s) => 2000 + s), p = pool();
+  const rs = await p.run(entries.flatMap(e => seeds.map(seed => ({ ...BASE, seed, rewire: e.rules, ...(e.typeGain ? { typeGain: e.typeGain } : {}) })))); p.close();
+  const per = entries.map((e, k) => rs.slice(k * seeds.length, (k + 1) * seeds.length));
+  // ratios are taken against the original measured on the *same* held-out seeds, paired seed by seed
+  const orig = per[0], out = {};
+  entries.forEach((e, k) => { const caps = per[k].map((r, s) => capability(r, orig[s])), C = caps.map(c => c.C);
+    out[e.label] = { C: { mean: mean(C), sem: sem(C) }, ratio: Object.fromEntries(Object.keys(caps[0].ratio).map(t => [t, { mean: mean(caps.map(c => c.ratio[t])), sem: sem(caps.map(c => c.ratio[t])) }])),
+      guard: Object.fromEntries(Object.keys(caps[0].guard).map(t => [t, mean(caps.map(c => c.guard[t]))])), raw: Object.fromEntries(NUMS.map(n => [n, mean(per[k].map(r => r[n]))])), perSeedC: C, rules: e.rules, typeGain: e.typeGain };
+    console.log('\n' + e.label.padEnd(22), `C ${out[e.label].C.mean.toFixed(3)}±${out[e.label].C.sem.toFixed(3)}`, Object.entries(out[e.label].ratio).map(([t, v]) => `${t} ${v.mean.toFixed(2)}`).join(' '), `fly ${out[e.label].raw.flyScore.toFixed(3)}`); });
+  return { seeds, results: out };
+}
+const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mulberry32 = a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function controlsFor(genes, values, label) {
+  const out = [{ label: 'original', rules: [] }, { label, rules: toRules(genes, values) }];
+  for (let s = 1; s <= 3; s++) out.push({ label: `${label} shuffled ${s}`, rules: toRules(genes, shuffle(values, mulberry32(s * 101))) });
+  return out;
+}
+
+if (RESCORE) {
+  const files = RESCORE.split(','), entries = [{ label: 'original', rules: [] }];
+  // a genome file contributes its winning rules; a defect-screen file its knockout stack (typeGain)
+  for (const f of files) { const j = JSON.parse(fs.readFileSync(f));
+    if (j.best) entries.push({ label: j.label || j.genome, rules: j.best.rules });
+    else if (j.typeGain) entries.push({ label: 'defects', rules: [], typeGain: j.typeGain }); }
+  // --combine: everything at once -- every region's evolved wiring and the knockout stack, the "super fly"
+  if (flag('--combine')) entries.push({ label: 'super fly (all combined)', rules: entries.slice(1).flatMap(e => e.rules), typeGain: Object.assign({}, ...entries.slice(1).map(e => e.typeGain || {})) });
+  const r = await rescore(entries); fs.writeFileSync(opt('--out', 'public/data/evolve/rescore.json'), JSON.stringify(r, null, 1)); process.exit(0);
+}
+
+const NAME = args[0]; if (!GENOMES[NAME]) { console.error('genome must be one of', Object.keys(GENOMES).join(', ')); process.exit(1); }
+const genes = GENOMES[NAME], K = genes.length, OUT = opt('--out', `public/data/evolve/${NAME}.json`);
+const gauss = () => { const u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const clampV = v => Math.max(LO, Math.min(HI, v));
+let mu = new Array(K).fill(0), sd = new Array(K).fill(1.0), best = null; const history = [];
+// --init file: start the search from a previous run's winner instead of the fly's own wiring
+if (INIT) { const j = JSON.parse(fs.readFileSync(INIT)); mu = j.best.values.slice(); sd = sd.map(() => 0.6); }
+// --resume file: stop a search early -- take its saved leader and go straight to the held-out stage
+if (RESUME) { const j = JSON.parse(fs.readFileSync(RESUME)); best = { values: j.best.values, C: j.best.C }; mu = j.best.values.slice(); history.push(...(j.history || [])); }
+const p = pool();
+for (let g = 0; g < (RESUME ? 0 : GENS); g++) {
+  const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => clampV(m + sd[i] * gauss())));
+  // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
+  const seeds = V.map(() => (Math.random() * 1e9) | 0);
+  const rs = await p.run(V.flatMap((v, n) => [0, 1].map(k => ({ ...BASE, seed: seeds[n] + k, rewire: toRules(genes, v) }))));
+  const scored = V.map((v, n) => { const c = [rs[2 * n], rs[2 * n + 1]].map(r => capability(r)); return { values: v, C: mean(c.map(x => x.C)), cap: c[0], raw: rs[2 * n] }; }).sort((a, b) => b.C - a.C);
+  // the incumbent is candidate 0 and is re-scored on fresh seeds every generation, so a lucky draw
+  // cannot hold the lead: the leader is whoever tops *this* generation
+  best = scored[0];
+  const elite = scored.slice(0, Math.max(4, POP >> 2));
+  mu = mu.map((_, i) => mean(elite.map(e => e.values[i])));
+  sd = sd.map((_, i) => Math.max(0.15, Math.sqrt(mean(elite.map(e => (e.values[i] - mu[i]) ** 2)))));
+  history.push({ gen: g, best: best.C, genBest: scored[0].C, genMean: mean(scored.map(s => s.C)) });
+  console.log(`\ngen ${g} best ${best.C.toFixed(3)} gen-best ${scored[0].C.toFixed(3)} mean ${history.at(-1).genMean.toFixed(3)}  ` + genes.map(([n], i) => `${n}=${(2 ** mu[i]).toFixed(2)}`).join(' '));
+  console.log('   ratios', JSON.stringify(scored[0].cap.ratio, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v), 'guard', JSON.stringify(scored[0].cap.guard, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v));
+  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history }, null, 1));
+}
+// final pick between the last leader and the distribution mean, on six fresh seeds each
+if (!RESUME) { const cands = [best.values, mu.map(clampV)], sd0 = (Math.random() * 1e9) | 0;
+  const rs = await p.run(cands.flatMap(v => [...Array(6)].map((_, k) => ({ ...BASE, seed: sd0 + k, rewire: toRules(genes, v) }))));
+  const sc = cands.map((v, n) => mean(rs.slice(6 * n, 6 * n + 6).map(r => capability(r).C)));
+  console.log(`\nfinal pick: leader ${sc[0].toFixed(3)} vs mean ${sc[1].toFixed(3)}`);
+  if (sc[1] > sc[0]) best = { values: cands[1], C: sc[1] }; else best = { ...best, C: sc[0] };
+  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history }, null, 1)); }
+p.close();
+console.log('\nheld-out rescoring (seeds 2000+), with the winner\'s gains shuffled across pathways as controls');
+const rr = await rescore(controlsFor(genes, best.values, NAME));
+const j = JSON.parse(fs.readFileSync(OUT)); fs.writeFileSync(OUT, JSON.stringify({ ...j, heldOut: rr }, null, 1));

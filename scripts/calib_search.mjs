@@ -8,10 +8,14 @@ const fixed = JSON.parse(process.argv[2] || '{"coba":true}'); const GENS = +(pro
 const keys = Object.keys(SPACE);
 const toU = (k, v) => { const [lo, hi, sc] = SPACE[k]; return sc === 'log' ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo); };
 const fromU = (k, u) => { const [lo, hi, sc] = SPACE[k]; u = Math.min(1, Math.max(0, u)); const v = sc === 'log' ? lo * Math.pow(hi / lo, u) : lo + u * (hi - lo); return sc === 'int' ? Math.round(v) : +v.toFixed(3); };
-const seed = fs.existsSync('data/calib_best.json') ? JSON.parse(fs.readFileSync('data/calib_best.json')).cfg : {};
+// CALIB_OUT / CALIB_LOG redirect the result and log so parallel searches do not share a file; CALIB_START
+// seeds the search from a parameter file (a calib_best.json with .cfg, or brain_params.json itself).
+const OUTF = process.env.CALIB_OUT || 'data/calib_best.json', LOGF = process.env.CALIB_LOG || 'data/calib_log.jsonl';
+const START = process.env.CALIB_START || 'data/calib_best.json';
+const seed = fs.existsSync(START) ? (j => j.cfg || j)(JSON.parse(fs.readFileSync(START))) : {};
 let mu = keys.map(k => toU(k, { wSyn: 0.5, sizeAlpha: 0.4, kcThreshold: 10, inhGain: 1.2, eInh: -70, minSyn: 5, adaptInc: 0.5, tRef: 3, laminaBias: 9, ...seed }[k])), sd = keys.map(() => 0.2);
 const workers = [...Array(NW)].map(() => fork('scripts/calib_eval.mjs'));
-const log = fs.createWriteStream('data/calib_log.jsonl', { flags: 'a' });
+const log = fs.createWriteStream(LOGF, { flags: 'a' });
 let best = null;
 function evalAll(cfgs) { return new Promise(res => { const out = new Array(cfgs.length); let next = 0, done = 0;
   const give = w => { if (next >= cfgs.length) return; const id = next++; w.once('message', m => { out[id] = m; done++; log.write(JSON.stringify(m) + '\n'); if (done === cfgs.length) res(out); else give(w); }); w.send({ id, cfg: cfgs[id] }); };
@@ -26,7 +30,7 @@ for (let g = 0; g < GENS; g++) {
   const cfgs = U.map(u => ({ ...fixed, ...Object.fromEntries(keys.map((k, i) => [k, fromU(k, u[i])])) }));
   const t0 = Date.now(); const res = await evalAll(cfgs);
   const scored = res.map((r, i) => ({ u: U[i].map(x => Math.min(1, Math.max(0, x))), s: r.error ? -1 : r.out.score, r })).sort((a, b) => b.s - a.s);
-  if (!best || scored[0].s > best.s) { best = { s: scored[0].s, cfg: scored[0].r.cfg, out: scored[0].r.out }; fs.writeFileSync('data/calib_best.json', JSON.stringify(best, null, 1)); }
+  if (!best || scored[0].s > best.s) { best = { s: scored[0].s, cfg: scored[0].r.cfg, out: scored[0].r.out }; fs.writeFileSync(OUTF, JSON.stringify(best, null, 1)); }
   const elite = scored.slice(0, Math.max(4, POP >> 2));
   mu = keys.map((_, i) => elite.reduce((a, e) => a + e.u[i], 0) / elite.length);
   sd = keys.map((_, i) => Math.max(0.04, Math.sqrt(elite.reduce((a, e) => a + (e.u[i] - mu[i]) ** 2, 0) / elite.length)));

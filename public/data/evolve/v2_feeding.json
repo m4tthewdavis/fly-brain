@@ -1,0 +1,247 @@
+{
+ "genome": "feeding",
+ "genes": [
+  "sugar GRN->all",
+  "bitter GRN->all",
+  "leg sugar GRN->all",
+  "relay->all",
+  "exc->MN9",
+  "inh->MN9",
+  "GNG120->MN9",
+  "GNG494->GNG120",
+  "exc->relay",
+  "inh->relay",
+  "ALPN->non-AL"
+ ],
+ "best": {
+  "C": 1.5717673558962013,
+  "values": [
+   -0.7890126019969605,
+   -0.022670495479726244,
+   -0.8517696398910634,
+   -0.04679398796099621,
+   1.3677638844591533,
+   -0.8127161206757789,
+   2,
+   -0.1030710275086219,
+   1.5880713292815891,
+   -0.0699511534061394,
+   -0.25882180818626216
+  ],
+  "gains": [
+   0.5787,
+   0.9844,
+   0.5541,
+   0.9681,
+   2.5807,
+   0.5693,
+   4,
+   0.931,
+   3.0065,
+   0.9527,
+   0.8358
+  ],
+  "rules": [
+   {
+    "pre": {
+     "type": "LB3b|LB3c"
+    },
+    "post": {},
+    "scale": 0.5787
+   },
+   {
+    "pre": {
+     "type": "LB1[a-d]"
+    },
+    "post": {},
+    "scale": 0.9844
+   },
+   {
+    "pre": {
+     "type": "LgLG3|LgLG4|LgAG2"
+    },
+    "post": {},
+    "scale": 0.5541
+   },
+   {
+    "pre": {
+     "type": "GNG232|DNge080"
+    },
+    "post": {},
+    "scale": 0.9681
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "notType": "GNG120"
+    },
+    "post": {
+     "type": "MN9"
+    },
+    "scale": 2.5807
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "MN9"
+    },
+    "scale": 0.5693
+   },
+   {
+    "pre": {
+     "type": "GNG120"
+    },
+    "post": {
+     "type": "MN9"
+    },
+    "scale": 4
+   },
+   {
+    "pre": {
+     "type": "GNG494"
+    },
+    "post": {
+     "type": "GNG120"
+    },
+    "scale": 0.931
+   },
+   {
+    "pre": {
+     "sign": "+"
+    },
+    "post": {
+     "type": "GNG232|DNge080"
+    },
+    "scale": 3.0065
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "GNG232|DNge080"
+    },
+    "scale": 0.9527
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "notCls": "ALPN|ALLN|Kenyon_Cell"
+    },
+    "scale": 0.8358
+   }
+  ]
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": 1.493597623112699,
+   "genBest": 1.493597623112699,
+   "genMean": 0.46735824776527873
+  },
+  {
+   "gen": 1,
+   "best": 1.529935120855887,
+   "genBest": 1.529935120855887,
+   "genMean": 0.7809411284362885
+  },
+  {
+   "gen": 2,
+   "best": 1.5454430270210144,
+   "genBest": 1.5454430270210144,
+   "genMean": 1.2314879639516563
+  },
+  {
+   "gen": 3,
+   "best": 1.5586738332960084,
+   "genBest": 1.5586738332960084,
+   "genMean": 1.2726490025732542
+  },
+  {
+   "gen": 4,
+   "best": 1.5481038088964987,
+   "genBest": 1.5481038088964987,
+   "genMean": 1.353757527291403
+  },
+  {
+   "gen": 5,
+   "best": 1.5487523079735457,
+   "genBest": 1.5487523079735457,
+   "genMean": 1.4332089104685626
+  },
+  {
+   "gen": 6,
+   "best": 1.5717673558962013,
+   "genBest": 1.5717673558962013,
+   "genMean": 1.484501279349187
+  }
+ ],
+ "heldOut": [
+  {
+   "name": "original",
+   "C": 1,
+   "sem": 0,
+   "ratio": {
+    "odour": 1,
+    "escape": 1,
+    "feeding": 1,
+    "energy": 1
+   },
+   "fly": 0.696
+  },
+  {
+   "name": "feeding",
+   "C": 1.502,
+   "sem": 0.028,
+   "ratio": {
+    "odour": 0.94,
+    "escape": 1.16,
+    "feeding": 2.94,
+    "energy": 1.03
+   },
+   "fly": 0.732
+  },
+  {
+   "name": "feeding shuffled 1",
+   "C": 0.407,
+   "sem": 0.193,
+   "ratio": {
+    "odour": 1,
+    "escape": 1.13,
+    "feeding": 2.85,
+    "energy": 0.99
+   },
+   "fly": 0.747
+  },
+  {
+   "name": "feeding shuffled 2",
+   "C": 0.813,
+   "sem": 0.077,
+   "ratio": {
+    "odour": 1.02,
+    "escape": 1.07,
+    "feeding": 0.89,
+    "energy": 0.99
+   },
+   "fly": 0.654
+  },
+  {
+   "name": "feeding shuffled 3",
+   "C": 0.355,
+   "sem": 0.113,
+   "ratio": {
+    "odour": 0.94,
+    "escape": 1.18,
+    "feeding": 0.37,
+    "energy": 1.02
+   },
+   "fly": 0.599
+  }
+ ],
+ "heldOutSource": "parsed from v2_feeding.log (resume run crashed writing results: --out was omitted)",
+ "stoppedAtGen": 6
+}
