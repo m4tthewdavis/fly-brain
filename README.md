@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902014.svg)](https://doi.org/10.5281/zenodo.24902014)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902013.svg)](https://doi.org/10.5281/zenodo.24902013)
 
 # fly-brain
 
