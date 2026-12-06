@@ -16,3 +16,15 @@ gen 4 best 1.622 gen-best 1.622 mean 1.428  T4/T5->LPLC2=1.02 T4/T5->LC4=1.36 LC
 
 gen 5 best 1.581 gen-best 1.581 mean 1.416  T4/T5->LPLC2=1.05 T4/T5->LC4=1.36 LC4->GF=2.97 LPLC2->GF=0.28 LC4->takeoff DNs=1.41 LPLC2->takeoff DNs=2.11 inh->GF=0.57 inh->takeoff DNs=1.06 inh->LPLC2=1.18 inh->LC4=1.29 other exc->GF=1.16 LPLC2->LPLC2=0.55
    ratios {"odour":0.94,"escape":3,"feeding":1.32,"energy":1.01} guard {"fly":1,"alarm":1}
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
+
+original               C 1.000±0.000 odour 1.00 escape 1.00 feeding 1.00 energy 1.00 fly 0.696
+
+escape                 C 1.441±0.065 odour 0.99 escape 2.97 feeding 1.09 energy 0.99 fly 0.695
+
+escape shuffled 1      C 0.542±0.091 odour 1.01 escape 0.40 feeding 1.01 energy 0.99 fly 0.627
+
+escape shuffled 2      C 0.432±0.087 odour 1.01 escape 0.09 feeding 1.20 energy 0.99 fly 0.616
+
+escape shuffled 3      C 0.000±0.000 odour 0.98 escape 0.00 feeding 1.09 energy 0.99 fly 0.612
