@@ -208,6 +208,48 @@ version n, so every earlier result can be recomputed under any later objective.
   3. **Fails to replicate:** C ≤ 1.2, or a different ratio falls below 1 (a trade). Then round 4's 1.83
      depended on the round-3 starting point and on its luck. That would be reported as such.
 
+### 2026-12-06 · Replication of round 4, results
+
+- **Result:** held-out on seeds 2000–2011 from each agent's own run, the same seeds and objective as
+  round 4. Files `public/data/evolve/v4_brainsmell_rep{1,2}.json`.
+
+  | search | start | gens | C held-out | odour | escape | feeding | energy | fly | GF/loom | resting DN | worst seed | shuffles |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | round 4 | round-3 winners | 12 (+40 before) | **1.83 ± 0.07** | 2.04 | 1.19 | 2.56 | 1.74 | 0.732 | 2.83 | 8.0 | 1.50 | 0.00 / 0.22 / 0.00 |
+  | rep1 | original wiring | 20 | **1.73 ± 0.08** | 2.07 | 1.15 | 2.72 | 1.51 | 0.742 | 3.13 | 7.7 | 0.92 | 0.00 / 0.00 / 0.00 |
+  | rep2 | original wiring | 20 | 1.11 ± 0.12 | 2.22 | 1.28 | 2.33 | 1.50 | 0.702 | 4.42 | 5.7 | 0.28 | 0.00 / 0.28 / 0.00 |
+
+- **Expectation 1, met by one of two:**
+  - **rep1 replicates.** C = 1.73 ≥ 1.5, every ratio above 1, every guard passed, all shuffles at 0.
+  - **rep2 does not.** C = 1.11. Its raw ratios are all above 1 (mean 1.83), but it over-drives the
+    giant fibre again (gfReal 0.76) and gives false alarms on some seeds (alarm 0.88). It is the round-3
+    side effect, and v4 penalises it. Its training best was 1.57, so it had not converged.
+- **Expectation 2, met by rep1 for the whole brain, not for the smell circuit:**
+  - **Whole-brain recipe:** rep1 matches round 4 on the pre-registered whole-brain directions. Sensory →
+    central ×1.80 against ×2.82, central → DN ×1.75 against ×2.51, E→E central ×0.71 against ×0.75.
+  - **Smell circuit:** iLN → PN goes up in both (×2.86 against ×2.19). eLN → iLN is flat in rep1 (×0.96)
+    where round 4 cut it to ×0.21. Elsewhere in the smell circuit the two disagree outright: iLN → LN
+    ×3.25 against ×0.39, KC → KC ×0.47 against ×1.87, inh PN → KC ×1.03 against ×0.46.
+  - **Whole genome:** the gene vectors correlate at only 0.18. The round-4 and rep1 brains reach about
+    the same capability through different smell-circuit wiring: several solutions, not one.
+- **Expectation 3, met by rep2.** C ≤ 1.2. So a fresh 20-generation search does not reliably reach
+  round 4's result.
+- **Verdict:**
+  - **Partial replication.** A jointly evolved whole brain + smell circuit beating the original on all
+    four jobs inside every guard was found twice in three searches: 1.83 and 1.73.
+  - **The whole-brain re-balancing replicates.** More sensory drive, less recurrent excitation, more
+    drive into the descending neurons.
+  - **The smell-circuit wiring does not.** Several different wirings perform about equally. That is
+    consistent with the degeneracy known from real circuits, where many parameter sets give the same
+    function (Prinz, Bucher and Marder 2004).
+  - **The failure mode is the round-3 loophole.** A shorter or unluckier search reaches the four raw
+    gains through the giant fibre, and v4 penalises it.
+- **New check needed:** rep1's Kenyon cells respond 3.5× more strongly than the original's (2.22 against
+  0.63 evoked spikes per cell). The physiology score, which includes Kenyon-cell sparseness, did not
+  fall (0.742). But an over-active mushroom body is the next candidate side effect, and v5 should test
+  coding sparseness directly.
+- **Cost:** two agents, about $1.01.
+
 ## Reproducibility
 
 ```sh
@@ -224,7 +266,9 @@ its held-out table. The agents' branches keep their raw logs.
 ## Before publishing
 
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
-- [ ] a second, independent brainsmell search from a fresh start, to replicate round 4 the way round 3's two global searches replicated each other
+- [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
+- [ ] more fresh-start replicates (5 or more) and longer searches, to estimate how often the full result is reached
+- [ ] a direct Kenyon-cell sparseness guard (rep1's KCs respond 3.5× the original)
 - [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
 - [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
       arena behaviour, spontaneous walking (the DN floor is a stand-in)
