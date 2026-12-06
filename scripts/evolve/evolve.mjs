@@ -31,13 +31,13 @@ if (REFERENCE) {
 const { capability } = await import('./capability.mjs');
 async function rescore(entries) {   // entries: [{ label, rules }]
   const seeds = [...Array(HELD)].map((_, s) => 2000 + s), p = pool();
-  const rs = await p.run(entries.flatMap(e => seeds.map(seed => ({ ...BASE, seed, rewire: e.rules })))); p.close();
+  const rs = await p.run(entries.flatMap(e => seeds.map(seed => ({ ...BASE, seed, rewire: e.rules, ...(e.typeGain ? { typeGain: e.typeGain } : {}) })))); p.close();
   const per = entries.map((e, k) => rs.slice(k * seeds.length, (k + 1) * seeds.length));
   // ratios are taken against the original measured on the *same* held-out seeds, paired seed by seed
   const orig = per[0], out = {};
   entries.forEach((e, k) => { const caps = per[k].map((r, s) => capability(r, orig[s])), C = caps.map(c => c.C);
     out[e.label] = { C: { mean: mean(C), sem: sem(C) }, ratio: Object.fromEntries(Object.keys(caps[0].ratio).map(t => [t, { mean: mean(caps.map(c => c.ratio[t])), sem: sem(caps.map(c => c.ratio[t])) }])),
-      guard: Object.fromEntries(Object.keys(caps[0].guard).map(t => [t, mean(caps.map(c => c.guard[t]))])), raw: Object.fromEntries(NUMS.map(n => [n, mean(per[k].map(r => r[n]))])), rules: e.rules };
+      guard: Object.fromEntries(Object.keys(caps[0].guard).map(t => [t, mean(caps.map(c => c.guard[t]))])), raw: Object.fromEntries(NUMS.map(n => [n, mean(per[k].map(r => r[n]))])), perSeedC: C, rules: e.rules, typeGain: e.typeGain };
     console.log('\n' + e.label.padEnd(22), `C ${out[e.label].C.mean.toFixed(3)}±${out[e.label].C.sem.toFixed(3)}`, Object.entries(out[e.label].ratio).map(([t, v]) => `${t} ${v.mean.toFixed(2)}`).join(' '), `fly ${out[e.label].raw.flyScore.toFixed(3)}`); });
   return { seeds, results: out };
 }
@@ -51,7 +51,12 @@ function controlsFor(genes, values, label) {
 
 if (RESCORE) {
   const files = RESCORE.split(','), entries = [{ label: 'original', rules: [] }];
-  for (const f of files) { const j = JSON.parse(fs.readFileSync(f)); entries.push({ label: j.label || j.genome, rules: j.best.rules }); }
+  // a genome file contributes its winning rules; a defect-screen file its knockout stack (typeGain)
+  for (const f of files) { const j = JSON.parse(fs.readFileSync(f));
+    if (j.best) entries.push({ label: j.label || j.genome, rules: j.best.rules });
+    else if (j.typeGain) entries.push({ label: 'defects', rules: [], typeGain: j.typeGain }); }
+  // --combine: everything at once -- every region's evolved wiring and the knockout stack, the "super fly"
+  if (flag('--combine')) entries.push({ label: 'super fly (all combined)', rules: entries.slice(1).flatMap(e => e.rules), typeGain: Object.assign({}, ...entries.slice(1).map(e => e.typeGain || {})) });
   const r = await rescore(entries); fs.writeFileSync(opt('--out', 'public/data/evolve/rescore.json'), JSON.stringify(r, null, 1)); process.exit(0);
 }
 
