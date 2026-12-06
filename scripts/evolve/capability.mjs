@@ -46,10 +46,13 @@ export function raw(cfg) {
 const REF_FILE = new URL('./reference.json', import.meta.url);
 export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
 export const CAP = 3;
+// objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found. CAPABILITY_V=1 restores v1.
+export const VERSION = +(process.env.CAPABILITY_V || 2);
 export function capability(r, ref = REF) {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const pos = x => Math.max(1e-6, x);
-  const escRaw = x => pos(x.loomGF - x.flowGF + (x.loomTO - x.flowTO) / 20);
+  // v2: giant-fibre spikes count up to 3 per loom (the real cell's 1-3); more is over-triggering, not escape
+  const escRaw = x => pos((VERSION >= 2 ? Math.min(3, x.loomGF) : x.loomGF) - x.flowGF + (x.loomTO - x.flowTO) / 20);
   const feedRaw = x => pos(x.sugarMN9ev) * clamp(1 - x.bitterMN9 / 20, 0, 1) * clamp(1 - x.mixMN9ev / Math.max(1, x.sugarMN9ev), 0, 1);
   const ratio = {
     odour: clamp(pos(r.odourMargin) / pos(ref.odourMargin), 0, CAP),
@@ -60,9 +63,14 @@ export function capability(r, ref = REF) {
   const guard = {
     fly: clamp(1 - Math.max(0, ref.flyScore - 0.03 - r.flyScore) * 10, 0, 1),
     alarm: clamp(1 - r.flowGF / 2, 0, 1) * clamp(1 - Math.max(0, r.afterSugar - r.baseActive) / Math.max(3000, ref.afterSugar - ref.baseActive + 3000), 0, 1),
+    // v2 guards, added after v1's evolved brains exploited their absence (docs/56-evolve.md):
+    // poison -- the proboscis must stay shut to sugar laced with bitter (v1's super fly drank it at 143 Hz)
+    poison: VERSION >= 2 ? clamp(1 - r.mixMN9ev / 10, 0, 1) : 1,
+    // kcSignal -- the odour code may not be bought by silencing the Kenyon cells (v1: 0.015 spikes/cell)
+    kcSignal: VERSION >= 2 ? clamp(r.odourEvoked / (0.5 * ref.odourEvoked), 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
-  return { C: mean * guard.fly * guard.alarm, ratio, guard };
+  return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };
 }
 export function evaluateCapability(cfg) { const r = raw(cfg); return { ...r, ...(REF ? capability(r) : {}) }; }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

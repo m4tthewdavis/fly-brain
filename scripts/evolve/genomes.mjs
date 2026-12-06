@@ -68,6 +68,8 @@ export const GENOMES = {
     ['cord I->all', { pre: { ...I, sc: 'vnc_intrinsic' }, post: { sc: 'vnc_intrinsic|vnc_motor' } }],
   ],
 };
+// every region at once: the whole super-fly genome
+GENOMES.all = [...GENOMES.olfactory, ...GENOMES.escape, ...GENOMES.feeding, ...GENOMES.global];
 /** genome values (log2 gains) -> rewire rules; genes at 0 are omitted, so an all-zero genome is the original brain */
 export function toRules(genes, values) {
   const out = [];

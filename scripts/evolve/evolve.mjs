@@ -12,7 +12,7 @@ import { fork } from 'node:child_process';
 import { GENOMES, LO, HI, toRules } from './genomes.mjs';
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; }, flag = k => { const i = args.indexOf(k); return i >= 0 ? (args.splice(i, 1), true) : false; };
 const GENS = +opt('--gens', 15), POP = +opt('--pop', 24), NW = +opt('--workers', 4), RESCORE = opt('--rescore', null), HELD = +opt('--held', 12);
-const REFERENCE = flag('--reference'), RESUME = opt('--resume', null);
+const REFERENCE = flag('--reference'), RESUME = opt('--resume', null), INIT = opt('--init', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
 const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/capability.mjs', ['--worker']));
@@ -65,6 +65,8 @@ const genes = GENOMES[NAME], K = genes.length, OUT = opt('--out', `public/data/e
 const gauss = () => { const u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const clampV = v => Math.max(LO, Math.min(HI, v));
 let mu = new Array(K).fill(0), sd = new Array(K).fill(1.0), best = null; const history = [];
+// --init file: start the search from a previous run's winner instead of the fly's own wiring
+if (INIT) { const j = JSON.parse(fs.readFileSync(INIT)); mu = j.best.values.slice(); sd = sd.map(() => 0.6); }
 // --resume file: stop a search early -- take its saved leader and go straight to the held-out stage
 if (RESUME) { const j = JSON.parse(fs.readFileSync(RESUME)); best = { values: j.best.values, C: j.best.C }; mu = j.best.values.slice(); history.push(...(j.history || [])); }
 const p = pool();
