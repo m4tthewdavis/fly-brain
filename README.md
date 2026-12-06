@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902014.svg)](https://doi.org/10.5281/zenodo.24902014)
+
 # fly-brain
 
 The complete wiring diagram of a male fruit fly's nervous system is now a file: 165,122
