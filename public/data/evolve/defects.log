@@ -1,0 +1,13 @@
+stage 1: 160 single-type knockouts, 2 seeds each
+
+top of screen: PVLP010 +0.273, lLN2T_e +0.188, lLN8 +0.155, PVLP151 +0.142, lLN12A +0.142, CB1432 +0.138, LHPV2a1_c +0.130, SAD073 +0.128, lLN15 +0.113, PAM05 +0.102, PLP095 +0.101, PPL101 +0.101, mALB1 +0.088, v2LN31 +0.081, lLN10 +0.079, lLN2X04 +0.077, lLN13 +0.076, lLN1_a +0.067, lLN2T_c +0.062, CB1048 +0.061
+
+stage 2: 15 confirmations on 12 held-out seeds
+
+confirmed: PVLP010 +0.300±0.044
+
+stage 3: greedy stack
+
+  +PVLP010: stack dC 0.300±0.044 (was 0.000)
+
+final knockout stack: PVLP010 {"dC":0.300090037840256,"sem":0.044266415596278426,"ratio":{"odour":1.0174317935041124,"escape":2.0751780611729465,"feeding":1.1378744996069556,"energy":0.9807046935572212},"guard":{"fly":0.9975063953732967,"alarm":1},"flyScore":0.7127384350898088}
