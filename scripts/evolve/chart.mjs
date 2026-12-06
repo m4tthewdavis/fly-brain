@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const file = process.argv[2] || 'public/data/evolve/rescore.json';
+const ROUND = /v2/.test(file) ? 2 : 1, OUTN = ROUND === 2 ? 'evolve-chart-v2' : 'evolve-chart';
 const R = JSON.parse(fs.readFileSync(file)).results;
 const NAMES = { original: 'Original fly', olfactory: 'Smell circuit evolved', escape: 'Escape circuit evolved', feeding: 'Taste circuit evolved', global: 'Whole brain evolved', defects: 'Defect knockouts', 'super fly (all combined)': 'Super fly (all combined)' };
 const rows = Object.entries(R).map(([k, v]) => ({ key: k, label: NAMES[k] || k, group: k === 'original' ? 0 : /super/.test(k) ? 2 : 1, v }));
@@ -14,7 +15,8 @@ const PANELS = [
   { title: 'Taste response', note: 'sugar response, gated by bitter rejection', get: v => v.ratio.feeding, ref: 1 },
   { title: 'Energy efficiency at rest', note: 'fewer spikes spent doing nothing', get: v => v.ratio.energy, ref: 1 },
   { title: '⚠ Eats bitter-laced sugar', note: 'MN9 Hz to sugar + bitter mixed; a real fly: ~0. Lower is safer', get: v => ({ mean: v.raw.mixMN9ev, sem: 0 }), ref: R.original.raw.mixMN9ev, refLabel: 'original' },
-  { title: '⚠ Learning-centre signal per odour', note: 'evoked spikes per Kenyon cell; far below original = fragile code', get: v => ({ mean: v.raw.odourEvoked, sem: 0 }), ref: R.original.raw.odourEvoked, refLabel: 'original' },
+  ...(ROUND === 1 ? [{ title: '⚠ Learning-centre signal per odour', note: 'evoked spikes per Kenyon cell; far below original = fragile code', get: v => ({ mean: v.raw.odourEvoked, sem: 0 }), ref: R.original.raw.odourEvoked, refLabel: 'original' }]
+    : [{ title: '⚠ Proboscis firing at rest', note: 'MN9 Hz with nothing applied; should stay under 10', get: v => ({ mean: v.raw.baseMN9, sem: 0 }), ref: 10, refLabel: '10 Hz' }]),
   { title: '⚠ Giant-fibre spikes per loom', note: 'real giant fibre: 1–3 spikes; many more = over-triggered', get: v => ({ mean: v.raw.loomGF, sem: 0 }), ref: R.original.raw.loomGF, refLabel: 'original' },
   { title: 'Still behaves like a fly', note: '17-test physiology score (guard: may drop ≤ 0.03)', get: v => ({ mean: v.raw.flyScore, sem: 0 }), ref: R.original.raw.flyScore, refLabel: 'original' },
 ];
@@ -37,7 +39,7 @@ svg text { fill:var(--text-secondary); font-size:11px; } svg .val { fill:var(--t
 table.sr { position:absolute; left:-9999px; }
 </style></head>
 <body><div class="viz-root">
-<h1>Evolving a "super fly": rewired brains vs the fly evolution made</h1>
+<h1>Evolving a "super fly"${ROUND === 2 ? ', round 2 (loopholes closed)' : ', round 1'}: rewired brains vs the fly evolution made</h1>
 <p class="sub">Each region's wiring was evolved by a separate agent (pathway strengths re-weighted or deleted; no new connections), then every brain was scored on 12 random seeds none of them trained on, paired with the original fly on the same seeds (mean ± standard error). Above 1 on a job means better at it than the original wiring, in this model.</p>
 <div class="legend"><span><i style="background:var(--g0)"></i>Original fly</span><span><i style="background:var(--g1)"></i>One circuit evolved</span><span><i style="background:var(--g2)"></i>All combined</span></div>
 <div class="grid" id="grid"></div>
@@ -71,9 +73,9 @@ for (const p of DATA) {
 document.querySelectorAll('.hit').forEach(h => { h.addEventListener('mousemove', e => { tip.textContent = h.dataset.t; tip.style.display = 'block'; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; }); h.addEventListener('mouseleave', () => { tip.style.display = 'none'; }); });
 document.getElementById('sr').innerHTML = '<tr><th>brain</th>' + DATA.map(p => '<th>' + p.title + '</th>').join('') + '</tr>' + DATA[0].rows.map((r, i) => '<tr><td>' + r.label + '</td>' + DATA.map(p => '<td>' + p.rows[i].mean.toFixed(3) + ' ± ' + p.rows[i].sem.toFixed(3) + '</td>').join('') + '</tr>').join('');
 </script></body></html>`;
-fs.writeFileSync('docs/evolve-chart.html', html); console.log('wrote docs/evolve-chart.html');
+fs.writeFileSync(`docs/${OUTN}.html`, html); console.log(`wrote docs/${OUTN}.html`);
 if (process.argv.includes('--png')) {
   const { chromium } = createRequire(import.meta.url)('playwright');
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1180, height: 900 }, deviceScaleFactor: 2 });
-  await pg.goto('file://' + process.cwd() + '/docs/evolve-chart.html'); await (await pg.$('.viz-root')).screenshot({ path: 'docs/evolve-chart.png' }); await b.close(); console.log('wrote docs/evolve-chart.png');
+  await pg.goto('file://' + process.cwd() + `/docs/${OUTN}.html`); await (await pg.$('.viz-root')).screenshot({ path: `docs/${OUTN}.png` }); await b.close(); console.log(`wrote docs/${OUTN}.png`);
 }
