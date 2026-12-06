@@ -38,7 +38,12 @@ export const VARIANTS = {
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
 const NS = +opt('--seeds', 12), NW = +opt('--workers', 4), OUT = opt('--out', 'public/data/al_rewire.json');
 const names = args.length ? args : Object.keys(VARIANTS);
-const jobs = []; for (const v of names) for (let s = 0; s < NS; s++) jobs.push({ id: jobs.length, v, seed: 1000 + s, cfg: { ...BASE, seed: 1000 + s, rewire: VARIANTS[v] } });
+// A name of the form label=path scores a whole parameter file (a calib_search result, .cfg, or a
+// brain_params.json) as it stands, rewiring included, so refitted brains are rescored on the same seeds.
+const cfgOf = v => { const m = /^([^=]+)=(.+)$/.exec(v); if (!m) return { label: v, cfg: { ...BASE, rewire: VARIANTS[v] } };
+  const j = JSON.parse(fs.readFileSync(m[2])), c = j.cfg || j; return { label: m[1], cfg: Object.fromEntries(Object.entries(c).filter(([k]) => !k.startsWith('_') && k !== 'seed')) }; };
+const specs = names.map(cfgOf); names.splice(0, names.length, ...specs.map(x => x.label)); const CFG = Object.fromEntries(specs.map(x => [x.label, x.cfg]));
+const jobs = []; for (const v of names) for (let s = 0; s < NS; s++) jobs.push({ id: jobs.length, v, seed: 1000 + s, cfg: { ...CFG[v], seed: 1000 + s } });
 const res = {}; let next = 0, done = 0;
 await new Promise((resolve, reject) => {
   for (let w = 0; w < Math.min(NW, jobs.length); w++) {
@@ -55,10 +60,10 @@ const stat = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; const sd 
 const seeds = Object.keys(res[names[0]]);
 const summary = {};
 for (const v of names) {
-  const r = res[v], row = { rules: VARIANTS[v] };
+  const r = res[v], row = { cfg: CFG[v] };
   for (const k of KEYS) row[k] = stat(seeds.map(s => r[s][k]));
   row.terms = Object.fromEntries(Object.keys(r[seeds[0]].terms).map(k => [k, stat(seeds.map(s => r[s].terms[k])).mean]));
-  if (res.base && v !== 'base') row.pairedScore = stat(seeds.map(s => r[s].score - res.base[s].score));
+  const ref = res.base ? 'base' : names[0]; if (v !== ref) row.pairedScore = stat(seeds.map(s => r[s].score - res[ref][s].score));
   summary[v] = row;
   console.log(v.padEnd(18), `score ${row.score.mean.toFixed(3)}±${row.score.sem.toFixed(3)}`, row.pairedScore ? `paired ${row.pairedScore.mean >= 0 ? '+' : ''}${row.pairedScore.mean.toFixed(3)}±${row.pairedScore.sem.toFixed(3)}` : ''.padEnd(19),
     `PN ${row.pnHz.mean.toFixed(1)}Hz KC ${row.kcHz.mean.toFixed(1)}Hz MN9idle ${row.baseMN9.mean.toFixed(1)} dm1PN ${row.dm1PN.mean.toFixed(1)} kcEff ${row.kcEff.mean.toFixed(3)} kcJ ${row.kcJaccard.mean.toFixed(3)} sugarEv ${row.sugarMN9ev.mean.toFixed(1)} tarsEv ${row.tarsalMN9ev.mean.toFixed(1)}`);
