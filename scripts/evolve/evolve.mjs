@@ -6,7 +6,7 @@
 //
 //   node scripts/evolve/evolve.mjs <genome> [--gens 15] [--pop 24] [--workers 4] [--out evolve_<genome>.json]
 //   node scripts/evolve/evolve.mjs --reference          measure the original on seeds 1000-1011
-//   node scripts/evolve/evolve.mjs --rescore file.json  held-out rescoring of a saved genome (or several, comma-joined)
+//   node scripts/evolve/evolve.mjs --rescore file.json[:label]  held-out rescoring of a saved genome (or several, comma-joined)
 import fs from 'node:fs';
 import { fork } from 'node:child_process';
 import { GENOMES, LO, HI, toRules } from './genomes.mjs';
@@ -52,8 +52,8 @@ function controlsFor(genes, values, label) {
 if (RESCORE) {
   const files = RESCORE.split(','), entries = [{ label: 'original', rules: [] }];
   // a genome file contributes its winning rules; a defect-screen file its knockout stack (typeGain)
-  for (const f of files) { const j = JSON.parse(fs.readFileSync(f));
-    if (j.best) entries.push({ label: j.label || j.genome, rules: j.best.rules });
+  for (const fl of files) { const [f, lab] = fl.split(':'), j = JSON.parse(fs.readFileSync(f));   // file.json:label names an entry
+    if (j.best) entries.push({ label: lab || j.label || j.genome, rules: j.best.rules });
     else if (j.typeGain) entries.push({ label: 'defects', rules: [], typeGain: j.typeGain }); }
   // --combine: everything at once -- every region's evolved wiring and the knockout stack, the "super fly"
   if (flag('--combine')) entries.push({ label: 'super fly (all combined)', rules: entries.slice(1).flatMap(e => e.rules), typeGain: Object.assign({}, ...entries.slice(1).map(e => e.typeGain || {})) });

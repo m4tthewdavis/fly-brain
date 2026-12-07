@@ -326,6 +326,30 @@ the full winner scores 1.75 ± 0.10 on these 6).
 - No new search is needed for the lead candidate. The round-4 winner stays the candidate under v5.
 - `scripts/evolve/reference.json` now includes `kcFrac`. Every other reference value is unchanged.
 
+### 2026-12-07 · Daily round 1: the lead under v5 on 24 held-out seeds, and three fresh v5 searches, launched
+
+The first of the daily rounds, each delivered as its own pull request.
+
+**1. Rescore under v5, 24 held-out seeds** (2000–2023, double the usual 12). The brains are the
+original, the round-4 brainsmell lead, rep1 and rep2. This is the first full held-out score of the lead
+under v5; the v5 check so far came from mean raw values.
+- **Pre-stated test:** the lead's paired per-seed C exceeds 1 (the original) with a one-sided paired
+  t-test at p < 0.01, and its mean `kcSparse` guard is at least 0.9.
+- **Expectations:**
+  - lead C about 1.8;
+  - rep1 drops below its v4 score of 1.73, because its KC coding is dense (kcSparse about 0.6);
+  - rep2 stays near 1.1.
+
+**2. Three fresh-start brainsmell searches under v5** (`v5_brainsmell_rep{3,4,5}`). Settings: 20
+generations, population 24, no `--init`, the round-4 settings. With rep1 and rep2 this brings the
+fresh replicates to five, the checklist's count.
+- **Expectation:** v5 removes rep1's dense-coding route, so at most 2 of 3 reach held-out C ≥ 1.6, and
+  any that do use the four essential genes in the same direction (sensory→central up, central→DN up,
+  E→E down, iLN→PN up).
+- **Improvement rule:** a run counts as an improvement only if its held-out C beats the lead's
+  (rescored under v5 on the same 12 seeds) by more than the combined SEM, it passes every guard, and
+  its shuffled controls stay low.
+
 ## Reproducibility
 
 ```sh
