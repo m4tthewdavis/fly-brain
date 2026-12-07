@@ -228,9 +228,33 @@ Held-out, against the original:
 - Kenyon-cell evoked signal 0.65 against 0.63
 - takeoff DNs at rest 5.6 → 1.8 Hz
 
+**Replication.** Two more brainsmell searches started from the original wiring, 20 generations each
+([research log](56-evolve-log.md)). One replicates at **C = 1.73 ± 0.08**, better on all four jobs,
+every guard passed, shuffles at 0. The other reaches the same raw gains (mean ratio 1.83) but partly
+through the over-driven giant fibre, and v4 holds it to 1.11. The whole-brain re-balancing is the same
+in both successful searches: sensory → central up, central → DN up, recurrent excitation down. The
+smell-circuit wiring differs between them, so several wirings perform about equally.
+
 Evolving the two genomes together mattered. Round 3's separately evolved pair, applied together,
 over-drove the giant fibre (9.75 per loom). Evolved jointly under v4, the same pathways reach the same C
 inside every bound. Adding a third, separately evolved circuit (taste) breaks the poison guard again.
+
+## Outside the objective: memory, which genes matter, sparseness
+
+The [research log](56-evolve-log.md) has the tables.
+- **Memory.** One odour–shock pairing (doc 42's rule):
+  - the round-4 winner stores an odour-specific trace of **+7.0 ± 0.4 Hz**, on 8 of 8 seeds;
+  - the original model stores none (−0.2 ± 0.3 Hz);
+  - rep1, which scores 1.73 on the four jobs, stores it on the wrong odour (−2.7 Hz).
+
+  No brain shows a reliable behavioural shift at this readout.
+- **Ablation.** Four of the winner's 25 genes carry it: sensory → central up, recurrent E→E down,
+  central → DN up, and iLN → PN up. These are exactly the genes the independent replicate also
+  changed the same way.
+- **Sparseness.**
+  - The original model's Kenyon cells answer each odour at 20.7%, the fly at about 5–10%.
+  - The winner answers at 12.4%; rep1 at 25.7%.
+  - Objective v5 adds `kcSparse`. The winner passes it in full.
 
 ## What it says
 

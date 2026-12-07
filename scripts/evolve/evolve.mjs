@@ -21,7 +21,7 @@ const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/ca
     ws.forEach(give); });
   return { run, close: () => ws.forEach(w => w.kill()) }; };
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length, sem = a => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1) / a.length); };
-const NUMS = ['odourMargin', 'odourAcc', 'odourEvoked', 'flyScore', 'loomGF', 'flowGF', 'loomTO', 'flowTO', 'sugarMN9ev', 'bitterMN9', 'mixMN9ev', 'baseActive', 'afterSugar', 'pnHz', 'kcHz', 'baseMN9', 'baseDN', 'restTO'];
+const NUMS = ['odourMargin', 'odourAcc', 'odourEvoked', 'flyScore', 'loomGF', 'flowGF', 'loomTO', 'flowTO', 'sugarMN9ev', 'bitterMN9', 'mixMN9ev', 'baseActive', 'afterSugar', 'pnHz', 'kcHz', 'baseMN9', 'baseDN', 'restTO', 'kcFrac'];
 
 if (REFERENCE) {
   const p = pool(); const rs = await p.run([...Array(12)].map((_, s) => ({ ...BASE, seed: 1000 + s }))); p.close();

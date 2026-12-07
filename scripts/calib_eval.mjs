@@ -43,11 +43,14 @@ function weightsFor(o) {
   return cut(w);
 }
 export function makeBrain(cfg) {
-  const o = { ...BRAIN_DEFAULTS, ...cfg }; const { seed: cfgSeed, cutOut, ...gcfg } = o;
-  const key = JSON.stringify(gcfg) + (cutOut ? `|cut${cutOut.length}:${cutOut[0]}:${cutOut[cutOut.length - 1]}` : '') + (o.wShuffle ? '|' + cfgSeed : '');
+  const o = { ...BRAIN_DEFAULTS, ...cfg }; const { seed: cfgSeed, cutOut, extraGain, ...gcfg } = o;
+  const key = JSON.stringify(gcfg) + (cutOut ? `|cut${cutOut.length}:${cutOut[0]}:${cutOut[cutOut.length - 1]}` : '') + (o.wShuffle ? '|' + cfgSeed : '') + (extraGain ? '|xg:' + o.extraGainId : '');
   if (key !== graphKey) { const { inScale, sensoryMask } = brainScales(DATA, SIZE, o); for (const sd of ['L', 'R']) for (const [i] of FVMAP.eyes[sd].pairs) sensoryMask[i] = 1; const preSign = modulatorySign(DATA, o.signFree ? ALL_EXC : SIGN, o);
     // `rewire` (src/rewire.js, docs/55-al-rewire.md): named pathway surgery as a per-edge gain; absent, the build is unchanged.
     const rw = rewireGains(DATA, preSign, o.rewire, o.minSyn); REWIRE_STATS = rw.stats;
+    // `extraGain` (with a unique `extraGainId`): a second per-edge multiplier stacked on the rewiring,
+    // e.g. a mushroom-body engram from src/mb/teach.js (scripts/evolve/memory.mjs)
+    if (extraGain) { const g = rw.gain ? rw.gain : new Float32Array(D.E).fill(1); for (let k = 0; k < g.length; k++) g[k] *= extraGain[k]; rw.gain = g; }
     GRAPH = writeGraph(MEM, 1024, { ...DATA, weights: weightsFor(o) }, { ...LIF_DEFAULTS, ...o }, inScale, sensoryMask, preSign, typeGains(DATA, o), rw.gain); graphKey = key; }
   const b = new LIFWasm({ instance: INST, memory: MEM, graph: GRAPH, base: (GRAPH.end + 4095) & ~4095, N: D.N, params: o, seed: cfgSeed ?? ((Math.random() * 1e9) | 0) });
   BRAIN_END = b.end;

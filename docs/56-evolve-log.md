@@ -60,6 +60,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v3 | `restDN`: takeoff DNs at rest ≤ original + 3 Hz, all DNs ≤ +15% | escape bought by removing a brake (PVLP010 knockout) | round 2 |
 | v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
 | v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
+| v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
 
 ## Entries
 
@@ -184,6 +185,146 @@ version n, so every earlier result can be recomputed under any later objective.
 - **Candidate for the paper:** brainsmell (`public/data/evolve/v4_brainsmell.json`, branch
   `claude/evolve-v4-brainsmell`).
 
+### 2026-12-06 · Archived release
+
+- **GitHub release `v1.1.0`,** published 2026-12-06 19:20 UTC at commit `4064a37` on `main`. It holds
+  the full experiment, rounds 1–4, this log, and `CITATION.cff` (authors: Matthew Davis, lulzx).
+- **Zenodo concept DOI** (all versions): [10.5281/zenodo.24902013](https://doi.org/10.5281/zenodo.24902013).
+  The README badge points here.
+- **Release `v1.0.0`** (DOI 10.5281/zenodo.24902014) archived an earlier commit, `ba0b4f8`, the
+  simulator before this experiment. Cite v1.1.0 or later for the evolution results.
+- **v1.1.0 version DOI:** [10.5281/zenodo.24903292](https://doi.org/10.5281/zenodo.24903292), checked on the Zenodo record: software, open access, authors "Davis, Matthew; lulzx", with the title and abstract taken from `CITATION.cff`.
+
+### 2026-12-06 · Replication of round 4 (whole brain + smell), launched
+
+- **Design:** two independent brainsmell searches from a fresh start. No `--init`, so every gene
+  starts at 0, the original wiring. Objective v4, 20 generations × 24, different random streams. Same
+  held-out seeds (2000–2011) and shuffle controls as round 4. Branches
+  `claude/evolve-v4-brainsmell-rep{1,2}`, files `public/data/evolve/v4_brainsmell_rep{1,2}.json`.
+- **Pre-registered expectations,** written before any result:
+  1. **Replicates:** each fresh search reaches held-out C ≥ 1.5, with every ratio above 1, every guard
+     passed and all three shuffles below it.
+  2. **Same solution:** the main gains agree in direction with round 4's winner, namely sensory →
+     central up, central → DN up, E→E central down, and in the lobe iLN → PN up with eLN → iLN down.
+  3. **Fails to replicate:** C ≤ 1.2, or a different ratio falls below 1 (a trade). Then round 4's 1.83
+     depended on the round-3 starting point and on its luck. That would be reported as such.
+
+### 2026-12-06 · Replication of round 4, results
+
+- **Result:** held-out on seeds 2000–2011 from each agent's own run, the same seeds and objective as
+  round 4. Files `public/data/evolve/v4_brainsmell_rep{1,2}.json`.
+
+  | search | start | gens | C held-out | odour | escape | feeding | energy | fly | GF/loom | resting DN | worst seed | shuffles |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | round 4 | round-3 winners | 12 (+40 before) | **1.83 ± 0.07** | 2.04 | 1.19 | 2.56 | 1.74 | 0.732 | 2.83 | 8.0 | 1.50 | 0.00 / 0.22 / 0.00 |
+  | rep1 | original wiring | 20 | **1.73 ± 0.08** | 2.07 | 1.15 | 2.72 | 1.51 | 0.742 | 3.13 | 7.7 | 0.92 | 0.00 / 0.00 / 0.00 |
+  | rep2 | original wiring | 20 | 1.11 ± 0.12 | 2.22 | 1.28 | 2.33 | 1.50 | 0.702 | 4.42 | 5.7 | 0.28 | 0.00 / 0.28 / 0.00 |
+
+- **Expectation 1, met by one of two:**
+  - **rep1 replicates.** C = 1.73 ≥ 1.5, every ratio above 1, every guard passed, all shuffles at 0.
+  - **rep2 does not.** C = 1.11. Its raw ratios are all above 1 (mean 1.83), but it over-drives the
+    giant fibre again (gfReal 0.76) and gives false alarms on some seeds (alarm 0.88). It is the round-3
+    side effect, and v4 penalises it. Its training best was 1.57, so it had not converged.
+- **Expectation 2, met by rep1 for the whole brain, not for the smell circuit:**
+  - **Whole-brain recipe:** rep1 matches round 4 on the pre-registered whole-brain directions. Sensory →
+    central ×1.80 against ×2.82, central → DN ×1.75 against ×2.51, E→E central ×0.71 against ×0.75.
+  - **Smell circuit:** iLN → PN goes up in both (×2.86 against ×2.19). eLN → iLN is flat in rep1 (×0.96)
+    where round 4 cut it to ×0.21. Elsewhere in the smell circuit the two disagree outright: iLN → LN
+    ×3.25 against ×0.39, KC → KC ×0.47 against ×1.87, inh PN → KC ×1.03 against ×0.46.
+  - **Whole genome:** the gene vectors correlate at only 0.18. The round-4 and rep1 brains reach about
+    the same capability through different smell-circuit wiring: several solutions, not one.
+- **Expectation 3, met by rep2.** C ≤ 1.2. So a fresh 20-generation search does not reliably reach
+  round 4's result.
+- **Verdict:**
+  - **Partial replication.** A jointly evolved whole brain + smell circuit beating the original on all
+    four jobs inside every guard was found twice in three searches: 1.83 and 1.73.
+  - **The whole-brain re-balancing replicates.** More sensory drive, less recurrent excitation, more
+    drive into the descending neurons.
+  - **The smell-circuit wiring does not.** Several different wirings perform about equally. That is
+    consistent with the degeneracy known from real circuits, where many parameter sets give the same
+    function (Prinz, Bucher and Marder 2004).
+  - **The failure mode is the round-3 loophole.** A shorter or unluckier search reaches the four raw
+    gains through the giant fibre, and v4 penalises it.
+- **New check needed:** rep1's Kenyon cells respond 3.5× more strongly than the original's (2.22 against
+  0.63 evoked spikes per cell). The physiology score, which includes Kenyon-cell sparseness, did not
+  fall (0.742). But an over-active mushroom body is the next candidate side effect, and v5 should test
+  coding sparseness directly.
+- **Cost:** two agents, about $1.01.
+
+### 2026-12-06 · Outside the objective: memory, ablation, Kenyon-cell sparseness (objective v5)
+
+**1. Memory** (`scripts/evolve/memory.mjs`, `public/data/evolve/memory_v4.json`).
+- **Protocol:** none of this was in any objective. One aversive pairing per brain. Vinegar (CS+) is
+  paired with the γ4 dopamine neurons under doc 42's three-factor rule, η 0.7. Banana is the CS−,
+  geosmin the novel odour. Seeds 3000–3007.
+- **Readouts:**
+  - *trace*: the drop in γ4 MBON rate to CS+, minus the same drop to CS−. This is an odour-specific
+    depression, in Hz.
+  - *behaviour*: the DN approach/avoid preference shift to CS+, minus the shift to CS−.
+
+| brain | trace (Hz) | trace sign | behaviour | naive γ4 MBON to CS+ | KC Hz to CS+ |
+|---|---|---|---|---|---|
+| original | −0.16 ± 0.27 | mixed | −0.018 ± 0.021 | 67.8 | 13.1 |
+| **round-4 brainsmell** | **+7.03 ± 0.40** | **8/8 positive** | −0.000 ± 0.021 | 29.5 | 5.7 |
+| round-4 olfactory | +2.40 ± 0.32 | 8/8 positive | −0.029 ± 0.025 | 77.8 | 30.4 |
+| rep1 | **−2.66 ± 0.31** | 8/8 negative: CS− depressed more | −0.079 ± 0.038 | 58.6 | 21.4 |
+
+- **Memory storage:** the round-4 winner stores a strong, odour-specific one-pairing memory, which
+  the original model does not. Rep1 stores the memory on the wrong odour.
+- **Behaviour:** no brain, the original included, turns the memory into a reliable approach/avoid
+  shift at this readout, so behavioural memory is untested.
+- **Caveat:** the original model's lobe and Kenyon layer run hot (doc 55). Its null trace is a model
+  error, not the real fly's ability, and part of the winner's advantage is repair of that error.
+
+**2. Ablation of the round-4 winner** (`public/data/evolve/ablate_v4_brainsmell.json`, 6 held-out seeds;
+the full winner scores 1.75 ± 0.10 on these 6).
+- **Essential genes:**
+
+  | gene | winner's gain | C without it | why |
+  |---|---|---|---|
+  | central → DN | ×2.51 | 0.13 | giant fibre 7.9 per loom, resting DN 3.7 Hz |
+  | E→E central | ×0.75 | 0.13 | resting DN 12.7 Hz, physiology falls |
+  | sensory → central | ×2.82 | 0.65 | all four ratios drop; giant fibre 9.9 per loom, false alarms |
+  | iLN → PN | ×2.19 | 0.96 | |
+  | I→E central | | 1.26 ± 0.26 | noisy |
+  | exc PN → KC | | 1.49 | |
+  | E→I central | | 1.49 | |
+
+- **Dispensable:** each of the remaining 18 moves C by less than 0.2.
+- **The essential genes are the replicated ones.** Rep1 agrees in direction on all four: ×1.80,
+  ×1.75, ×0.71 and ×2.86. The two successful searches differ only in dispensable genes.
+- **Mechanism:**
+  - more sensory drive into the brain, balanced by less recurrent excitation;
+  - more brain output onto the descending neurons, which keeps the giant fibre in range and the DNs
+    above their floor;
+  - stronger lateral inhibition onto the antennal-lobe PNs.
+
+**3. Kenyon-cell coding fraction** (`public/data/evolve/rescore_kc.json`, held-out).
+- **Fraction of KCs answering an odour:**
+
+  | brain | fraction |
+  |---|---|
+  | original | 20.7% |
+  | round-4 brainsmell | 12.4% |
+  | rep1 | 25.7% |
+  | rep2 | 6.1% |
+  | olfactory | 24.6% |
+  | global | 9.2% |
+  | feeding | 23.5% |
+
+- Reference, seeds 1000–1011: 19.7%. The fly's figure is about 5–10%.
+- **The sparseness hypothesis is partly supported.** Rep1 is the densest coder and stores the
+  inverted memory. The round-4 winner is sparser than the original and stores the strongest memory.
+  But the olfactory winner is as dense as rep1 (24.6%) and still stores a correct trace (+2.4 Hz).
+  Density is not the whole explanation.
+
+**Objective v5:** `kcSparse` guard. The KC coding fraction may not exceed the original's by more than
+10%, falling to zero at +60%.
+- Estimates from mean raw values: the round-4 winner passes in full (guard 1.00); rep1 0.59,
+  olfactory 0.70, feeding 0.81.
+- No new search is needed for the lead candidate. The round-4 winner stays the candidate under v5.
+- `scripts/evolve/reference.json` now includes `kcFrac`. Every other reference value is unchanged.
+
 ## Reproducibility
 
 ```sh
@@ -200,7 +341,12 @@ its held-out table. The agents' branches keep their raw logs.
 ## Before publishing
 
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
-- [ ] a second, independent brainsmell search from a fresh start, to replicate round 4 the way round 3's two global searches replicated each other
+- [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
+- [ ] more fresh-start replicates (5 or more) and longer searches, to estimate how often the full result is reached
+- [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
+- [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
+- [x] gene ablation of the winner (4 essential genes, all replicated)
+- [ ] a behavioural memory readout strong enough to show approach/avoid in the original model
 - [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
 - [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
       arena behaviour, spontaneous walking (the DN floor is a stand-in)
