@@ -194,6 +194,7 @@ version n, so every earlier result can be recomputed under any later objective.
 - **Release `v1.0.0`** (DOI 10.5281/zenodo.24902014) archived an earlier commit, `ba0b4f8`, the
   simulator before this experiment. Cite v1.1.0 or later for the evolution results.
 - **v1.1.0 version DOI:** [10.5281/zenodo.24903292](https://doi.org/10.5281/zenodo.24903292), checked on the Zenodo record: software, open access, authors "Davis, Matthew; lulzx", with the title and abstract taken from `CITATION.cff`.
+- **v1.2.0 version DOI:** [10.5281/zenodo.24913941](https://doi.org/10.5281/zenodo.24913941). GitHub release `v1.2.0`, published 2026-12-07 03:38 UTC at commit `d13b993` on `main`, adds the replications, memory test, ablation and Kenyon-cell sparseness guard. Checked on the Zenodo record: software, open access, authors "Davis, Matthew; lulzx", listed as the latest of three versions under the concept DOI.
 
 ### 2026-12-06 · Replication of round 4 (whole brain + smell), launched
 
