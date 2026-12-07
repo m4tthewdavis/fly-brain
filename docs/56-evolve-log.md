@@ -350,6 +350,27 @@ fresh replicates to five, the checklist's count.
   (rescored under v5 on the same 12 seeds) by more than the combined SEM, it passes every guard, and
   its shuffled controls stay low.
 
+### 2026-12-07 · Daily round 1, part 1: rescore under v5 on 24 held-out seeds, results
+
+`public/data/evolve/rescore_v5_24.json`, seeds 2000–2023, paired seed by seed with the original.
+
+| brain | C (24 seeds) | worst seed | odour | escape | feeding | energy | kcSparse | KC fraction | GF/loom | resting DN Hz |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | 1.00 | | 1 | 1 | 1 | 1 | 1 | 20.4% | 1.77 | 8.2 |
+| **lead (round-4 brainsmell)** | **1.81 ± 0.04** | 1.50 | 2.02 | 1.22 | 2.49 | 1.76 | **1.00** | 12.4% | 2.96 | 7.9 |
+| rep1 | 1.08 ± 0.11 | 0.03 | 2.04 | 1.09 | 2.67 | 1.52 | 0.65 | 25.7% | 3.02 | 7.7 |
+| rep2 | 1.17 ± 0.07 | 0.28 | 2.19 | 1.31 | 2.20 | 1.50 | 1.00 | 6.2% | 4.29 | 5.6 |
+
+- **Pre-stated test: passed.** The lead's paired C beats the original on every one of 24 seeds
+  (worst 1.50). One-sided paired t = 19.7, df 23, p far below 0.01. Its mean `kcSparse` guard is 1.00.
+- **Guards on the lead:** all at 1.00 except `gfReal` 0.97 (giant fibre 2.96 per loom, at the limit of 3).
+- **Expectations met:** lead about 1.8 (1.81); rep1 falls under v5, from 1.73 to 1.08, through its
+  dense KC coding (kcSparse 0.65); rep2 stays near 1.1 (1.17, held back by giant-fibre over-drive,
+  gfReal 0.78).
+- **Conclusion:** the round-4 lead holds up under the stricter objective on twice the held-out seeds.
+  Rep1's v4 success depended on the loophole v5 closes, so only one of the two earlier fresh searches
+  reproduces the result under v5.
+
 ## Reproducibility
 
 ```sh
@@ -372,7 +393,7 @@ its held-out table. The agents' branches keep their raw logs.
 - [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
 - [x] gene ablation of the winner (4 essential genes, all replicated)
 - [ ] a behavioural memory readout strong enough to show approach/avoid in the original model
-- [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
+- [x] more held-out seeds (24 or more) for the final candidates, with a pre-stated test (daily round 1: lead 1.81 ± 0.04, t = 19.7)
 - [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
       arena behaviour, spontaneous walking (the DN floor is a stand-in)
 - [ ] sensitivity of the conclusions to the cap (3) and to the guard thresholds
