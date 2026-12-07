@@ -10,9 +10,11 @@ abstract: >-
   (165,122 neurons, about 10.5 million connections) in a simulated body, running in the browser.
   This version adds an in-silico evolution experiment. Pathway gains on existing synapses were evolved
   against a four-job capability objective: odour discrimination, looming escape, feeding with bitter
-  rejection, and resting energy. Over four rounds the objective was tightened to close each loophole
+  rejection, and resting energy. Over five versions the objective was tightened to close each loophole
   the previous winners exploited. All results are scored on held-out seeds against the original wiring
-  and against shuffled-gain controls.
+  and against shuffled-gain controls. Version 1.2.0 adds two fresh-start replications of the round-4
+  winner, a gene-by-gene ablation, a one-pairing mushroom-body memory test, and a Kenyon-cell
+  sparseness guard.
 type: software
 authors:
   - given-names: Matthew
@@ -20,7 +22,7 @@ authors:
   - name: lulzx
 repository-code: "https://github.com/m4tthewdavis/fly-brain"
 license: MIT
-version: 1.1.0
+version: 1.2.0
 keywords:
   - Drosophila
   - connectome
