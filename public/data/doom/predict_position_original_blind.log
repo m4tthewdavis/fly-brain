@@ -3,3 +3,8 @@ predict_position original blind seed 2: reward -0.05900000000000004 kills 0 surv
 predict_position original blind seed 3: reward -0.06100000000000004 kills 0 survived 0 tics dead false | L 8 R 2 fire 10 of 31 | 18 s
 predict_position original blind seed 4: reward -0.06100000000000004 kills 0 survived 0 tics dead false | L 2 R 8 fire 1 of 31 | 18 s
 predict_position original blind seed 5: reward -0.06500000000000004 kills 0 survived 0 tics dead false | L 10 R 7 fire 9 of 33 | 23 s
+predict_position original blind seed 6: reward -0.06500000000000004 kills 0 survived 0 tics dead false | L 8 R 5 fire 12 of 33 | 20 s
+predict_position original blind seed 7: reward -0.10900000000000008 kills 0 survived 0 tics dead false | L 4 R 8 fire 6 of 55 | 27 s
+predict_position original blind seed 8: reward -0.05900000000000004 kills 0 survived 0 tics dead false | L 5 R 4 fire 3 of 30 | 18 s
+predict_position original blind seed 9: reward -0.06900000000000005 kills 0 survived 0 tics dead false | L 5 R 1 fire 8 of 35 | 20 s
+predict_position original blind seed 10: reward -0.06300000000000004 kills 0 survived 0 tics dead false | L 2 R 8 fire 12 of 32 | 19 s
