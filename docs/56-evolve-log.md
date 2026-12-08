@@ -326,6 +326,102 @@ the full winner scores 1.75 ± 0.10 on these 6).
 - No new search is needed for the lead candidate. The round-4 winner stays the candidate under v5.
 - `scripts/evolve/reference.json` now includes `kcFrac`. Every other reference value is unchanged.
 
+### 2026-12-07 · Daily round 1: the lead under v5 on 24 held-out seeds, and three fresh v5 searches, launched
+
+The first of the daily rounds, each delivered as its own pull request.
+
+**1. Rescore under v5, 24 held-out seeds** (2000–2023, double the usual 12). The brains are the
+original, the round-4 brainsmell lead, rep1 and rep2. This is the first full held-out score of the lead
+under v5; the v5 check so far came from mean raw values.
+- **Pre-stated test:** the lead's paired per-seed C exceeds 1 (the original) with a one-sided paired
+  t-test at p < 0.01, and its mean `kcSparse` guard is at least 0.9.
+- **Expectations:**
+  - lead C about 1.8;
+  - rep1 drops below its v4 score of 1.73, because its KC coding is dense (kcSparse about 0.6);
+  - rep2 stays near 1.1.
+
+**2. Three fresh-start brainsmell searches under v5** (`v5_brainsmell_rep{3,4,5}`). Settings: 20
+generations, population 24, no `--init`, the round-4 settings. With rep1 and rep2 this brings the
+fresh replicates to five, the checklist's count.
+- **Expectation:** v5 removes rep1's dense-coding route, so at most 2 of 3 reach held-out C ≥ 1.6, and
+  any that do use the four essential genes in the same direction (sensory→central up, central→DN up,
+  E→E down, iLN→PN up).
+- **Improvement rule:** a run counts as an improvement only if its held-out C beats the lead's
+  (rescored under v5 on the same 12 seeds) by more than the combined SEM, it passes every guard, and
+  its shuffled controls stay low.
+
+### 2026-12-07 · Daily round 1, part 1: rescore under v5 on 24 held-out seeds, results
+
+`public/data/evolve/rescore_v5_24.json`, seeds 2000–2023, paired seed by seed with the original.
+
+| brain | C (24 seeds) | worst seed | odour | escape | feeding | energy | kcSparse | KC fraction | GF/loom | resting DN Hz |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | 1.00 | | 1 | 1 | 1 | 1 | 1 | 20.4% | 1.77 | 8.2 |
+| **lead (round-4 brainsmell)** | **1.81 ± 0.04** | 1.50 | 2.02 | 1.22 | 2.49 | 1.76 | **1.00** | 12.4% | 2.96 | 7.9 |
+| rep1 | 1.08 ± 0.11 | 0.03 | 2.04 | 1.09 | 2.67 | 1.52 | 0.65 | 25.7% | 3.02 | 7.7 |
+| rep2 | 1.17 ± 0.07 | 0.28 | 2.19 | 1.31 | 2.20 | 1.50 | 1.00 | 6.2% | 4.29 | 5.6 |
+
+- **Pre-stated test: passed.** The lead's paired C beats the original on every one of 24 seeds
+  (worst 1.50). One-sided paired t = 19.7, df 23, p far below 0.01. Its mean `kcSparse` guard is 1.00.
+- **Guards on the lead:** all at 1.00 except `gfReal` 0.97 (giant fibre 2.96 per loom, at the limit of 3).
+- **Expectations met:** lead about 1.8 (1.81); rep1 falls under v5, from 1.73 to 1.08, through its
+  dense KC coding (kcSparse 0.65); rep2 stays near 1.1 (1.17, held back by giant-fibre over-drive,
+  gfReal 0.78).
+- **Conclusion:** the round-4 lead holds up under the stricter objective on twice the held-out seeds.
+  Rep1's v4 success depended on the loophole v5 closes, so only one of the two earlier fresh searches
+  reproduces the result under v5.
+
+### 2026-12-08 · Daily round 1, part 2: three fresh-start searches under v5, results
+
+`public/data/evolve/v5_brainsmell_rep{3,4,5}.json`: 20 generations, population 24, no `--init`.
+Each was rescored on held-out seeds 2000–2011, paired with the original. On those same 12 seeds the
+lead scores 1.83 ± 0.07 under v5. Rep4 lost 3 generations to a container restart and was rerun from
+the start.
+
+| search | C held-out | worst seed | odour | escape | feeding | energy | lowest guards | KC fraction | GF/loom | resting DN Hz | shuffles |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lead (v4 search) | 1.83 ± 0.07 | | 2.02 | 1.22 | 2.49 | 1.76 | gfReal 0.97 | 12.4% | 2.96 | 7.9 | 0.00 / 0.22 / 0.00 |
+| rep3 | 1.44 ± 0.14 | 0.69 | 2.24 | 1.35 | 1.93 | 1.05 | fly 0.89, gfReal 0.96 | 8.2% | 3.21 | 8.4 | 0.00 / 0.00 / 0.00 |
+| rep4 | 1.60 ± 0.10 | 0.97 | 2.30 | 1.03 | 2.48 | 1.60 | alarm 0.90, gfReal 0.97 | 8.1% | 2.75 | 6.2 | 0.00 / 0.00 / 0.00 |
+| rep5 | 1.50 ± 0.06 | 1.16 | 1.49 | 1.06 | 2.47 | 1.21 | fly 0.99, gfReal 0.99 | 18.8% | 2.54 | 6.7 | 0.00 / 0.03 / 0.00 |
+
+The lead's ratios and raw values are from the 24-seed rescore; its shuffles are from round 4. The
+original's KC fraction on these seeds is 20.7%.
+
+**The four essential genes** (the lead's ablation), as gains:
+
+| search | sensory → central | central → DN | E→E central | iLN → PN |
+|---|---|---|---|---|
+| lead | ×2.82 | ×2.51 | ×0.75 | ×2.19 |
+| rep3 | ×0.96 | ×0.89 | ×1.01 | ×1.06 |
+| rep4 | ×1.17 | ×1.24 | ×0.76 | ×1.17 |
+| rep5 | ×2.23 | ×0.66 | ×0.83 | ×1.63 |
+
+- **Verdict: no improvement.** No search beats the lead. The closest, rep4 at 1.60 ± 0.10, falls
+  short of 1.83 ± 0.07 by more than the combined SEM. The lead stays the candidate.
+- **Pre-registered expectation: met.** One of three (rep4) reaches C ≥ 1.6, at 1.601, on the line.
+  It moves all four essential genes the lead's way, but by smaller amounts.
+- **All three fresh searches beat the original under every v5 guard,** at 1.44, 1.50 and 1.60. Every
+  per-seed C is above the original except rep3's two worst seeds (worst 0.69). Shuffled controls are
+  about 0, so the gain is specific to the evolved pathways.
+- **Several routes, not one.** Rep3 reaches 1.44 without touching the four essential genes (all
+  within 11% of 1). Rep5 turns central → DN down, not up. The routes to a better-than-original
+  brain are degenerate, as in other circuits (Prinz, Bucher & Marder 2004). The lead's combination is
+  the strongest found, but not the only one that works.
+- **Sparse coding without the guard asking for it.** Rep3 and rep4 settle at about 8% of Kenyon
+  cells per odour, inside the fly's 5–10% range. The v5 guard only caps density from above.
+- **Loophole check: none found.**
+  - Every guard is at least 0.89.
+  - The giant fibre stays near the limit (2.5–3.2 per loom).
+  - Resting DNs stay at 6.2–8.4 Hz, above the 60% floor (about 4.9 Hz).
+  - No ratio rises while a raw side effect moves out of range.
+  - Rep4's lower resting DN rate and rep3's escape gain at 3.2 giant-fibre spikes per loom are worth
+    watching in later rounds.
+- **Replication count.** Five fresh-start brainsmell searches in all: two under v4 (rep1, rep2) and
+  three under v5 (rep3–5). Scored under v5, they reach 1.08, 1.17, 1.44, 1.60 and 1.50. None
+  reproduces the lead's 1.8. The lead looks like the best of a spread of good solutions, not the
+  typical outcome of a 20-generation search.
+
 ## Reproducibility
 
 ```sh
@@ -343,12 +439,13 @@ its held-out table. The agents' branches keep their raw logs.
 
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
 - [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
-- [ ] more fresh-start replicates (5 or more) and longer searches, to estimate how often the full result is reached
+- [x] more fresh-start replicates (5 or more): five run (v5 scores 1.08, 1.17, 1.44, 1.60, 1.50; the lead 1.81)
+- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably
 - [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
 - [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
 - [x] gene ablation of the winner (4 essential genes, all replicated)
 - [ ] a behavioural memory readout strong enough to show approach/avoid in the original model
-- [ ] more held-out seeds (24 or more) for the final candidates, with a pre-stated test
+- [x] more held-out seeds (24 or more) for the final candidates, with a pre-stated test (daily round 1: lead 1.81 ± 0.04, t = 19.7)
 - [ ] tests outside the objective: learning ([doc 42](42-engram.md)), faint odours, closed-loop
       arena behaviour, spontaneous walking (the DN floor is a stand-in)
 - [ ] sensitivity of the conclusions to the cap (3) and to the guard thresholds
