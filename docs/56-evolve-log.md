@@ -422,6 +422,23 @@ original's KC fraction on these seeds is 20.7%.
   reproduces the lead's 1.8. The lead looks like the best of a spread of good solutions, not the
   typical outcome of a 20-generation search.
 
+### 2026-12-08 · Side experiment: the fly plays Doom, launched
+
+Set-up in [doc 57](57-doom.md): ViZDoom with Freedoom assets. The game screen goes to the fly's eyes;
+the descending neurons press the buttons; nothing is trained.
+
+- **Players:** the original fly, the v4 winner, both also blind, and a random player.
+- **Games:** 10 paired seeds in *defend the center* and in *health gathering*.
+- **Primary measures:** kills and survival time (defend), survival time (health), compared paired by
+  seed (winner minus original).
+- **Expectations, stated before the run:**
+  1. Neither fly plays much better than the random player. These brains were never shaped for
+     Doom, and the button mapping is a reading of existing neurons, not a controller.
+  2. The two flies do not differ reliably (sign test, p > 0.05, on each measure).
+  3. Sighted and blind flies differ in *how* they play (turning and firing rates), more than in score.
+- **Rule:** a better Doom score for the winner counts only if it beats the original on most paired
+  seeds and the winner's blind control does not show the same gain.
+
 ## Reproducibility
 
 ```sh
