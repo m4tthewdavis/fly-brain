@@ -3,3 +3,4 @@ defend_the_center original fly seed 2: reward 5 kills 6 survived 587 tics dead t
 defend_the_center original fly seed 3: reward 3 kills 4 survived 460 tics dead true | L 57 R 5 fire 64 of 225 | 84 s
 defend_the_center original fly seed 4: reward 1 kills 2 survived 342 tics dead true | L 37 R 40 fire 32 of 166 | 63 s
 defend_the_center original fly seed 5: reward 0 kills 1 survived 384 tics dead true | L 54 R 37 fire 49 of 187 | 68 s
+defend_the_center original fly seed 6: reward -1 kills 0 survived 278 tics dead true | L 16 R 24 fire 11 of 134 | 56 s
