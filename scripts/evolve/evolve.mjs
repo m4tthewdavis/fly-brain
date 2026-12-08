@@ -69,8 +69,12 @@ let mu = new Array(K).fill(0), sd = new Array(K).fill(1.0), best = null; const h
 if (INIT) { const j = JSON.parse(fs.readFileSync(INIT)); mu = j.best.values.slice(); sd = sd.map(() => 0.6); }
 // --resume file: stop a search early -- take its saved leader and go straight to the held-out stage
 if (RESUME) { const j = JSON.parse(fs.readFileSync(RESUME)); best = { values: j.best.values, C: j.best.C }; mu = j.best.values.slice(); history.push(...(j.history || [])); }
+// --continue: if OUT already holds a search's state (a restarted machine), carry on from its last generation
+let G0 = 0;
+if (flag('--continue') && fs.existsSync(OUT)) { const j = JSON.parse(fs.readFileSync(OUT));
+  if (j.state && !j.heldOut) { mu = j.state.mu; sd = j.state.sd; G0 = j.state.gen + 1; best = { values: j.best.values, C: j.best.C }; history.push(...(j.history || [])); console.log(`continuing ${OUT} from generation ${G0}`); } }
 const p = pool();
-for (let g = 0; g < (RESUME ? 0 : GENS); g++) {
+for (let g = G0; g < (RESUME ? 0 : GENS); g++) {
   const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => clampV(m + sd[i] * gauss())));
   // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
   const seeds = V.map(() => (Math.random() * 1e9) | 0);
@@ -85,7 +89,7 @@ for (let g = 0; g < (RESUME ? 0 : GENS); g++) {
   history.push({ gen: g, best: best.C, genBest: scored[0].C, genMean: mean(scored.map(s => s.C)) });
   console.log(`\ngen ${g} best ${best.C.toFixed(3)} gen-best ${scored[0].C.toFixed(3)} mean ${history.at(-1).genMean.toFixed(3)}  ` + genes.map(([n], i) => `${n}=${(2 ** mu[i]).toFixed(2)}`).join(' '));
   console.log('   ratios', JSON.stringify(scored[0].cap.ratio, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v), 'guard', JSON.stringify(scored[0].cap.guard, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v));
-  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history }, null, 1));
+  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history, state: { gen: g, mu, sd } }, null, 1));
 }
 // final pick between the last leader and the distribution mean, on six fresh seeds each
 if (!RESUME) { const cands = [best.values, mu.map(clampV)], sd0 = (Math.random() * 1e9) | 0;

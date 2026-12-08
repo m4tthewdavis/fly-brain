@@ -634,6 +634,47 @@ Pong seeds 1–10, vision seeds 1–12.
 - **Pong:** 23.5 ± 2.7% hits, chance level (still paddle 24.5%; original 32.5%).
 - Details and clip in [doc 58](58-benchmarks.md#the-v6-fresh-brain-2026-12-08).
 
+### 2026-12-08 · Round 3: five parallel long searches under v6, launched
+
+Asked for by the user ("do the next evolution and bring in some agents"). Four cloud agents, each on its
+own 4-core machine, and this session run one search each, all under objective v6.
+
+**First, why the lead lost the reflex** (`scripts/evolve/optomotor_ablation.mjs`,
+`public/data/evolve/optomotor_ablation_lead.jsonl`; optomotor index on seeds 60001–60004, original
++2.95, lead −1.76):
+- Resetting any single one of the lead's 25 genes to the original never restores the reflex
+  (means −5.7 to −0.8).
+- Resetting the 12 whole-brain genes gives −0.44. Resetting the 5 motor-side genes (visual proj → DN,
+  central → DN, DN → cord, cord E → E, cord I → all) gives −4.23.
+- Resetting the 13 smell-circuit genes gives +0.81.
+- The reversal is spread across both genomes. The smell circuit carries more of it, plausibly
+  because the test runs with the antennae driven, so a stronger smell circuit adds central drive.
+
+**Searches** (40 generations, population 32, two seeds per candidate; `--continue` now resumes a
+search after a machine restart):
+
+| | genome | start | where |
+|---|---|---|---|
+| A | brainsmell (25) | original wiring | agent |
+| B | brainsmell | the v6 fresh winner (`v6_brainsmell_fresh.json`) | agent |
+| C | all (48: smell, escape, feeding, whole brain) | original wiring | agent |
+| D | brainsmell | the lead with its smell genes reset (`v4_brainsmell_olfreset.json`) | agent |
+| E | brainsmell | original wiring (replicate of A) | this session |
+
+**Rescore:** every winner, the original, the v4 lead and the v6 fresh winner under v6 on 24 held-out
+seeds (2000–2023), paired. Each search also runs its own 12-seed held-out stage with shuffled controls.
+
+**Expectations, stated before the run:**
+1. At least one search beats the original under v6 on 24 held-out seeds (paired t > 2.5) with
+   optomotor guard ≥ 0.9 and every other guard ≥ 0.95. Best guess for the top C: 1.2–1.5, well below
+   the 1.81 the lead reached without the reflex.
+2. B or D beats A and E. Starting near a good solution matters more than generations.
+3. C does not beat the brainsmell searches. 48 genes are too many for 40 × 32.
+4. A and E land within 0.2 of each other.
+
+**Rule:** the new lead is the highest 24-seed C with every guard as in expectation 1 and shuffles low.
+If none beats the original, v6 stays without a lead and the log says so.
+
 ## Reproducibility
 
 ```sh
