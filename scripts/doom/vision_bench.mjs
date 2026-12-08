@@ -9,7 +9,7 @@
 //   loomL / loomR loom: dark disc expanding at az +40 / -40, el 10, 5 -> 75 deg over 400 ms, then held.
 //                 A real fly steers and jumps away (Card & Dickinson 2008): loomL -> turn right.
 //
-//   node scripts/doom/vision_bench.mjs --brain original|winner --seeds 1-12 --out file.json
+//   node scripts/doom/vision_bench.mjs --brain original|winner|file.json --seeds 1-12 --out file.json
 import fs from 'node:fs';
 import { makeBrain, makeEyes, driveFromEyes, COLDIRS, ORN_ALL, D } from '../calib_eval.mjs';
 import { DN_ROLES } from '../../src/sim/motor.js';
@@ -17,7 +17,7 @@ const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k);
 const BRAIN = opt('--brain', 'original'), [s0, s1] = opt('--seeds', '1-12').split('-').map(Number), OUT = opt('--out', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
-const RULES = BRAIN === 'winner' ? JSON.parse(fs.readFileSync('public/data/evolve/v4_brainsmell.json')).best.rules : [];
+const RULES = BRAIN === 'original' ? [] : JSON.parse(fs.readFileSync(BRAIN === 'winner' ? 'public/data/evolve/v4_brainsmell.json' : BRAIN)).best.rules;
 const pop = (roles, side) => Object.entries(roles).flatMap(([t, w]) => D.byType(t, side).map(i => [i, w]));
 const TL = pop(DN_ROLES.turn, 1), TR = pop(DN_ROLES.turn, 2), LOOM = [...pop(DN_ROLES.escape), ...pop(DN_ROLES.takeoff)];
 const AZEL = COLDIRS.map(d => d.map(([x, y, z]) => [Math.atan2(y, x) * 180 / Math.PI, Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI, [x, y, z]]));
