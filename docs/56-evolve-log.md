@@ -468,6 +468,27 @@ The loom response of the looming-escape DNs is reported too.
 3. For the vision tests there is no directional prediction for the winner. The question is whether
    each brain shows a real fly's sign at all, and on how many of 12 seeds.
 
+### 2026-12-08 · Stress benchmarks: injury, sloppy wiring, faint odours, launched
+
+`scripts/bench/stress.mjs`. Original and winner, 8 paired seeds (4000–4007). The same lesion, jitter
+draw and noise go to both brains. Every stressed brain is scored with the four-job C against the
+intact original on the same seed, so 1.0 means "as good as a healthy original fly".
+
+| benchmark | stress |
+|---|---|
+| injury | silence the output of a random 5%, 10% or 20% of central-brain intrinsic neurons |
+| sloppy wiring | scale every synapse by exp(σ·N(0,1)), σ = 0.25 and 0.5, like individual variation |
+| faint odours | six-odour discrimination with receptor drive at 20 and 10 Hz (40 in the objective) |
+
+**Expectations, stated before the run:**
+1. At 5% injury and σ = 0.25 the winner still beats the healthy original (C > 1). Its lead over the
+   equally stressed original holds on at least 6 of 8 seeds.
+2. The winner sits on two guard limits: giant fibre 2.96 per loom against a limit of 3, and resting DN
+   near its floor. Perturbations push it over them more often than the original, so its C falls
+   faster in proportion, and at 20% injury or σ = 0.5 its lead may vanish.
+3. Faint odours: the winner keeps a better odour margin than the original at 20 Hz. At 10 Hz no
+   prediction.
+
 ## Reproducibility
 
 ```sh
