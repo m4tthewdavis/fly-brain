@@ -1,0 +1,76 @@
+{
+ "brain": "original",
+ "mode": "still",
+ "episodes": [
+  {
+   "seed": 1,
+   "hits": 4,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 2,
+   "hits": 8,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 3,
+   "hits": 8,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 4,
+   "hits": 3,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 5,
+   "hits": 4,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 6,
+   "hits": 7,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 7,
+   "hits": 2,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 8,
+   "hits": 4,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 9,
+   "hits": 4,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  },
+  {
+   "seed": 10,
+   "hits": 5,
+   "balls": 20,
+   "moves": 0,
+   "steps": 680
+  }
+ ]
+}

@@ -538,6 +538,25 @@ direction.
   passed and shuffles low. If none beats 1.0, the result is that the four-job gain and the reflex
   could not be had together in this search.
 
+### 2026-12-08 · Pong, launched
+
+`scripts/bench/pong.mjs`: one-player Pong, in the spirit of DishBrain (Kagan et al. 2022).
+- **Court.** The fly is the paddle (0.2 wide on a court 1 wide). A dark ball (radius 0.03) comes at it at
+  0.5 court/s with a random sideways speed and bounces off the side walls. 20 balls per game.
+- **Vision.** The ball is drawn on the ommatidial columns at its true azimuth and angular size, so it
+  drifts across the eye and looms as it arrives.
+- **Steering.** The paddle moves at 0.6 court/s by the same steering rule as Doom (|z| > 1).
+- **Pairing.** 10 paired seeds.
+- **Players:** original and winner, each sighted and blind. A still paddle scores 24.5% hits (chance)
+  and a random paddle 21.5%, both measured.
+
+**Expectations, stated before the run:**
+1. Neither fly beats the still paddle by much. The ball looms as it arrives, and both brains steer
+   away from a loom (vision tests: original 11/12, winner 12/12), so they tend to dodge the ball.
+2. The winner, with the stronger loom avoidance and the reversed optomotor reflex, hits no more often
+   than the original.
+3. The blind flies score at chance (about 22–25%).
+
 ## Reproducibility
 
 ```sh

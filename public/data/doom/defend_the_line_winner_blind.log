@@ -4,3 +4,5 @@ defend_the_line winner blind seed 3: reward 1 kills 2 survived 250 tics dead tru
 defend_the_line winner blind seed 4: reward 9 kills 10 survived 838 tics dead true | L 103 R 56 fire 0 of 414 | 182 s
 defend_the_line winner blind seed 5: reward 2 kills 3 survived 440 tics dead true | L 52 R 27 fire 0 of 215 | 95 s
 defend_the_line winner blind seed 6: reward 8 kills 9 survived 854 tics dead true | L 52 R 93 fire 0 of 422 | 181 s
+defend_the_line winner blind seed 7: reward 5 kills 6 survived 547 tics dead true | L 45 R 41 fire 0 of 269 | 121 s
+defend_the_line winner blind seed 8: reward 0 kills 1 survived 270 tics dead true | L 16 R 29 fire 0 of 130 | 68 s
