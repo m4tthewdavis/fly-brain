@@ -371,6 +371,57 @@ fresh replicates to five, the checklist's count.
   Rep1's v4 success depended on the loophole v5 closes, so only one of the two earlier fresh searches
   reproduces the result under v5.
 
+### 2026-12-08 · Daily round 1, part 2: three fresh-start searches under v5, results
+
+`public/data/evolve/v5_brainsmell_rep{3,4,5}.json`: 20 generations, population 24, no `--init`.
+Each was rescored on held-out seeds 2000–2011, paired with the original. On those same 12 seeds the
+lead scores 1.83 ± 0.07 under v5. Rep4 lost 3 generations to a container restart and was rerun from
+the start.
+
+| search | C held-out | worst seed | odour | escape | feeding | energy | lowest guards | KC fraction | GF/loom | resting DN Hz | shuffles |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lead (v4 search) | 1.83 ± 0.07 | | 2.02 | 1.22 | 2.49 | 1.76 | gfReal 0.97 | 12.4% | 2.96 | 7.9 | 0.00 / 0.22 / 0.00 |
+| rep3 | 1.44 ± 0.14 | 0.69 | 2.24 | 1.35 | 1.93 | 1.05 | fly 0.89, gfReal 0.96 | 8.2% | 3.21 | 8.4 | 0.00 / 0.00 / 0.00 |
+| rep4 | 1.60 ± 0.10 | 0.97 | 2.30 | 1.03 | 2.48 | 1.60 | alarm 0.90, gfReal 0.97 | 8.1% | 2.75 | 6.2 | 0.00 / 0.00 / 0.00 |
+| rep5 | 1.50 ± 0.06 | 1.16 | 1.49 | 1.06 | 2.47 | 1.21 | fly 0.99, gfReal 0.99 | 18.8% | 2.54 | 6.7 | 0.00 / 0.03 / 0.00 |
+
+The lead's ratios and raw values are from the 24-seed rescore; its shuffles are from round 4. The
+original's KC fraction on these seeds is 20.7%.
+
+**The four essential genes** (the lead's ablation), as gains:
+
+| search | sensory → central | central → DN | E→E central | iLN → PN |
+|---|---|---|---|---|
+| lead | ×2.82 | ×2.51 | ×0.75 | ×2.19 |
+| rep3 | ×0.96 | ×0.89 | ×1.01 | ×1.06 |
+| rep4 | ×1.17 | ×1.24 | ×0.76 | ×1.17 |
+| rep5 | ×2.23 | ×0.66 | ×0.83 | ×1.63 |
+
+- **Verdict: no improvement.** No search beats the lead. The closest, rep4 at 1.60 ± 0.10, falls
+  short of 1.83 ± 0.07 by more than the combined SEM. The lead stays the candidate.
+- **Pre-registered expectation: met.** One of three (rep4) reaches C ≥ 1.6, at 1.601, on the line.
+  It moves all four essential genes the lead's way, but by smaller amounts.
+- **All three fresh searches beat the original under every v5 guard,** at 1.44, 1.50 and 1.60. Every
+  per-seed C is above the original except rep3's two worst seeds (worst 0.69). Shuffled controls are
+  about 0, so the gain is specific to the evolved pathways.
+- **Several routes, not one.** Rep3 reaches 1.44 without touching the four essential genes (all
+  within 11% of 1). Rep5 turns central → DN down, not up. The routes to a better-than-original
+  brain are degenerate, as in other circuits (Prinz, Bucher & Marder 2004). The lead's combination is
+  the strongest found, but not the only one that works.
+- **Sparse coding without the guard asking for it.** Rep3 and rep4 settle at about 8% of Kenyon
+  cells per odour, inside the fly's 5–10% range. The v5 guard only caps density from above.
+- **Loophole check: none found.**
+  - Every guard is at least 0.89.
+  - The giant fibre stays near the limit (2.5–3.2 per loom).
+  - Resting DNs stay at 6.2–8.4 Hz, above the 60% floor (about 4.9 Hz).
+  - No ratio rises while a raw side effect moves out of range.
+  - Rep4's lower resting DN rate and rep3's escape gain at 3.2 giant-fibre spikes per loom are worth
+    watching in later rounds.
+- **Replication count.** Five fresh-start brainsmell searches in all: two under v4 (rep1, rep2) and
+  three under v5 (rep3–5). Scored under v5, they reach 1.08, 1.17, 1.44, 1.60 and 1.50. None
+  reproduces the lead's 1.8. The lead looks like the best of a spread of good solutions, not the
+  typical outcome of a 20-generation search.
+
 ## Reproducibility
 
 ```sh
@@ -388,7 +439,8 @@ its held-out table. The agents' branches keep their raw logs.
 
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
 - [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
-- [ ] more fresh-start replicates (5 or more) and longer searches, to estimate how often the full result is reached
+- [x] more fresh-start replicates (5 or more): five run (v5 scores 1.08, 1.17, 1.44, 1.60, 1.50; the lead 1.81)
+- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably
 - [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
 - [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
 - [x] gene ablation of the winner (4 essential genes, all replicated)

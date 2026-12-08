@@ -235,6 +235,12 @@ through the over-driven giant fibre, and v4 holds it to 1.11. The whole-brain re
 in both successful searches: sensory → central up, central → DN up, recurrent excitation down. The
 smell-circuit wiring differs between them, so several wirings perform about equally.
 
+Under objective v5, rep1 falls from 1.73 to 1.08, because its Kenyon cells fire too densely. Three more
+fresh-start searches under v5 reach 1.44, 1.60 and 1.50 (daily round 1). All three beat the original
+with every guard passed and shuffles at 0, but none reaches the lead. They take different routes,
+and one of them leaves the lead's four key genes untouched. On 24 held-out seeds under v5, the lead
+scores **1.81 ± 0.04** and beats the original on every seed.
+
 Evolving the two genomes together mattered. Round 3's separately evolved pair, applied together,
 over-drove the giant fibre (9.75 per loom). Evolved jointly under v4, the same pathways reach the same C
 inside every bound. Adding a third, separately evolved circuit (taste) breaks the poison guard again.
