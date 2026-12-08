@@ -61,6 +61,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
 | v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
+| v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 
 ## Entries
 
@@ -422,6 +423,217 @@ original's KC fraction on these seeds is 20.7%.
   reproduces the lead's 1.8. The lead looks like the best of a spread of good solutions, not the
   typical outcome of a 20-generation search.
 
+### 2026-12-08 · Side experiment: the fly plays Doom, launched
+
+Set-up in [doc 57](57-doom.md): ViZDoom with Freedoom assets. The game screen goes to the fly's eyes;
+the descending neurons press the buttons; nothing is trained.
+
+- **Players:** the original fly, the v4 winner, both also blind, and a random player.
+- **Games:** 10 paired seeds in *defend the center* and in *health gathering*.
+- **Primary measures:** kills and survival time (defend), survival time (health), compared paired by
+  seed (winner minus original).
+- **Expectations, stated before the run:**
+  1. Neither fly plays much better than the random player. These brains were never shaped for
+     Doom, and the button mapping is a reading of existing neurons, not a controller.
+  2. The two flies do not differ reliably (sign test, p > 0.05, on each measure).
+  3. Sighted and blind flies differ in *how* they play (turning and firing rates), more than in score.
+- **Rule:** a better Doom score for the winner counts only if it beats the original on most paired
+  seeds and the winner's blind control does not show the same gain.
+
+### 2026-12-08 · Side experiment, part 2: more Doom levels and classic fly-vision tests, launched
+
+Same players and pairing as part 1 (doc 57). Neither the button rules nor the thresholds change.
+
+**1. Four more ViZDoom scenarios,** 10 paired seeds each; the fly, blind and random players.
+- *basic*: one monster across a room, strafe and shoot. Turning outputs strafe here.
+- *defend the line*: monsters advance from the front. Capped at 60 s; the scenario has no timeout.
+- *predict position*: a moving target, a slow rocket.
+- *my way home*: find the exit of a maze (turn and walk).
+
+**2. Classic fly-vision tests** (`scripts/doom/vision_bench.mjs`), 12 paired brain seeds. Turning is the
+steering-DN left/right difference, stimulus minus grey baseline.
+
+| test | stimulus | what a real fly does |
+|---|---|---|
+| optomotor | rotating 30° grating | turns with the rotation (Götz 1964) |
+| fixation | dark 10° bar at ±30°, jittering | turns toward it (Götz 1987) |
+| loom direction | dark disc expanding at ±40° | steers away (Card & Dickinson 2008) |
+
+The loom response of the looming-escape DNs is reported too.
+
+**Expectations, stated before the run:**
+1. On the four Doom levels, as in part 1, neither fly reliably beats random, and the two flies do not
+   differ reliably (sign test p > 0.05).
+2. The upgraded fly fires less wherever the trigger matters, because of its higher, noisier resting
+   rate in the looming DNs (part 1).
+3. For the vision tests there is no directional prediction for the winner. The question is whether
+   each brain shows a real fly's sign at all, and on how many of 12 seeds.
+
+### 2026-12-08 · Stress benchmarks: injury, sloppy wiring, faint odours, launched
+
+`scripts/bench/stress.mjs`. Original and winner, 8 paired seeds (4000–4007). The same lesion, jitter
+draw and noise go to both brains. Every stressed brain is scored with the four-job C against the
+intact original on the same seed, so 1.0 means "as good as a healthy original fly".
+
+| benchmark | stress |
+|---|---|
+| injury | silence the output of a random 5%, 10% or 20% of central-brain intrinsic neurons |
+| sloppy wiring | scale every synapse by exp(σ·N(0,1)), σ = 0.25 and 0.5, like individual variation |
+| faint odours | six-odour discrimination with receptor drive at 20 and 10 Hz (40 in the objective) |
+
+**Expectations, stated before the run:**
+1. At 5% injury and σ = 0.25 the winner still beats the healthy original (C > 1). Its lead over the
+   equally stressed original holds on at least 6 of 8 seeds.
+2. The winner sits on two guard limits: giant fibre 2.96 per loom against a limit of 3, and resting DN
+   near its floor. Perturbations push it over them more often than the original, so its C falls
+   faster in proportion, and at 20% injury or σ = 0.5 its lead may vanish.
+3. Faint odours: the winner keeps a better odour margin than the original at 20 Hz. At 10 Hz no
+   prediction.
+
+### 2026-12-08 · Classic fly-vision tests, results: the winner lost the optomotor reflex
+
+`public/data/doom/vision_{original,winner}.json`, 12 paired brain seeds. Turning is stimulus minus
+baseline, in Hz of steering-DN left − right. Each index is signed so that positive is a real fly's
+direction.
+
+| test | real fly | original | winner |
+|---|---|---|---|
+| optomotor: turn with a rotating grating | + | **+2.4 ± 0.4** (11/12 positive) | **−2.3 ± 0.8** (3/12) |
+| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | −2.7 ± 0.3 (0/12) |
+| loom: steer away | + | +3.8 ± 0.5 (11/12) | +4.5 ± 0.4 (12/12) |
+| loom: looming-escape DN rise | | +70.0 Hz | +80.6 Hz |
+
+- **Optomotor reversed.** The original model turns with a rotating panorama, the reflex a real fly uses
+  to hold a straight course. The winner turns against it on 9 of 12 seeds. No objective term or guard
+  measures it, so the search was free to break it. This is the sixth unmeasured side effect found;
+  unlike the earlier five, it is not an exploit of a scored term.
+- **Loom avoidance kept and slightly strengthened,** consistent with the escape term it was selected on.
+- **Fixation fails in both** (both turn away from the bar), so it is a limitation of the model, not
+  of the rewiring.
+- **Next step:** an `optomotor` guard for objective v6, requiring the original's sign and at least half
+  its magnitude. Then re-evolve under v6 to ask whether the four-job gain survives with the reflex
+  intact.
+
+### 2026-12-08 · Objective v6 (optomotor guard) and re-evolution, launched
+
+- **Guard.** `optomotorTask` in `capability.mjs` is the vision test's optomotor trial, built into the
+  objective. It reproduces the test seed for seed: original 4.81 / 0.43 / 2.95 Hz and winner
+  4.19 / −1.71 / −3.52 Hz on seeds 60001–60003, identical to `vision_bench.mjs`. The guard gives full
+  credit at half the original's reference mean and zero at none or reversed. Each evaluation costs
+  about 3 s more of brain time.
+- **Reference.** Re-measured under v6 on seeds 1000–1011. Every earlier value should be unchanged, as
+  it was for v5.
+- **Search A (repair):** brainsmell, `--init` from the v4 lead, 20 generations, population 24.
+- **Search B (fresh):** brainsmell from the original wiring, 20 generations, population 24.
+- **Rescore:** the lead, A and B under v6 on held-out seeds 2000–2011, paired, with each search's
+  shuffled controls.
+- **Expectations, stated before the run:**
+  1. The v4 lead scores well under 1.81 under v6. Its optomotor guard is near 0 on most seeds.
+  2. Search A repairs the reflex at a cost. Held-out C between 1.4 and 1.8, optomotor guard ≥ 0.8,
+     every other guard passed. The four essential genes keep their direction; the repair comes from
+     genes that touch the visual-to-steering pathway (visual proj → central, visual proj → DN,
+     central → DN).
+  3. Search B reaches less than A (fresh searches under v5 reached 1.44–1.60).
+- **Rule:** the new lead is whichever brain has the highest held-out C under v6 with every guard
+  passed and shuffles low. If none beats 1.0, the result is that the four-job gain and the reflex
+  could not be had together in this search.
+
+### 2026-12-08 · Pong, launched
+
+`scripts/bench/pong.mjs`: one-player Pong, in the spirit of DishBrain (Kagan et al. 2022).
+- **Court.** The fly is the paddle (0.2 wide on a court 1 wide). A dark ball (radius 0.03) comes at it at
+  0.5 court/s with a random sideways speed and bounces off the side walls. 20 balls per game.
+- **Vision.** The ball is drawn on the ommatidial columns at its true azimuth and angular size, so it
+  drifts across the eye and looms as it arrives.
+- **Steering.** The paddle moves at 0.6 court/s by the same steering rule as Doom (|z| > 1).
+- **Pairing.** 10 paired seeds.
+- **Players:** original and winner, each sighted and blind. A still paddle scores 24.5% hits (chance)
+  and a random paddle 21.5%, both measured.
+
+**Expectations, stated before the run:**
+1. Neither fly beats the still paddle by much. The ball looms as it arrives, and both brains steer
+   away from a loom (vision tests: original 11/12, winner 12/12), so they tend to dodge the ball.
+2. The winner, with the stronger loom avoidance and the reversed optomotor reflex, hits no more often
+   than the original.
+3. The blind flies score at chance (about 22–25%).
+
+### 2026-12-08 · Doom, Pong and stress benchmarks, results
+
+Full tables are in [doc 57](57-doom.md) (Doom) and [doc 58](58-benchmarks.md) (vision tests, stress,
+Pong).
+
+**Doom.**
+- Expectations 1 and 2 met. No fly beats random reliably, and the two flies never differ reliably
+  (closest: defend the line, 2–8, p 0.11, against the winner).
+- Expectation 3 is partly met. Vision changes how the flies play more than their scores; blind flies
+  walk more.
+- The winner fires about half as often. Its looming DNs rest at 137 ± 13 Hz against 106 ± 9, and the
+  trigger is relative to that rest.
+- The winner walks more (40–47% against 24–25%) and finds the maze exit 2/5 against 1/5.
+- Deviation from the plan: my way home was capped at 5 games per player. Each game runs the full
+  60 s, about 15 min of compute.
+- Correction: in *basic*, the game's kill counter misses the kill that ends the game. Kills are
+  counted from the reward instead: 5/10 for both flies.
+
+**Pong.** Expectations met.
+- Original 32.5%, winner 27.5%, still paddle 24.5%, random 21.5%.
+- Blind about the same as sighted, so neither fly tracks the ball.
+- Winner against original: 4–6.
+
+**Stress.**
+- Expectation 1 met: the winner still beats the healthy original at 5% injury (1.48) and at σ 0.25
+  (1.44).
+- Expectation 2 **wrong**: the winner degrades more slowly, not faster. At 10% injury it keeps 0.91
+  against the original's 0.34.
+- Expectation 3 met and exceeded. At 10 Hz odour drive the original is at chance (48%) and the
+  winner is at 92%.
+
+### 2026-12-08 · Objective v6 and re-evolution, results: nothing beats the original
+
+Held-out seeds 2000–2011, paired, under v6 (`public/data/evolve/rescore_v6.json`):
+
+| brain | C ± SEM | odour | escape | feeding | energy | guards below 1 |
+|---|---|---|---|---|---|---|
+| original | 0.937 ± 0.035 | 1.00 | 1.00 | 1.00 | 1.00 | optomotor 0.94 |
+| v4 lead | 0.170 ± 0.170 | 2.04 | 1.19 | 2.56 | 1.74 | optomotor 0.08, gfReal 0.97 |
+| A, repair | 0.197 ± 0.094 | 1.21 | 0.33 | 2.62 | 1.31 | restDN 0.46, optomotor 0.54, fly 0.76, five others 0.94–0.97 |
+| B, fresh | 0.874 ± 0.158 | 1.03 | 1.19 | 1.94 | 1.30 | optomotor 0.75, kcSignal 0.89, four others ≥ 0.97 |
+
+Shuffled controls: repair 0.18 / 0.00 / 0.00; fresh 0.01 / 0.00 / 0.00.
+
+- **Expectation 1 met.** The v4 lead collapses under v6: its turning reflex is reversed (raw −2.7 Hz
+  against the original's +3.2), so the guard is near 0 on 11 of 12 seeds.
+- **Expectation 2 failed.** The repair search did not reach 1.4–1.8. Its best per generation stayed
+  between 0.0 and 0.56, and its held-out C is 0.20. Turning the reflex back on from the v4 lead
+  broke resting DN activity (restDN 0.46) and the giant-fibre escape (ratio 0.33).
+- **Expectation 3 failed the other way.** The fresh search did better than the repair, not worse.
+  It does the four jobs better (mean of ratios about 1.37) but loses on the guards, mostly the
+  reflex (0.75 on average, zero on some seeds), and ties the original within error.
+- **Rule applied:** no brain beats 1.0 with every guard passed. **The original stays the lead under
+  v6.** In 20 generations at population 24, the four-job gain and the optomotor reflex could not be
+  had together.
+- **Loophole check:** no new exploit. The fresh winner's largest changes are DN → cord ×1.88,
+  cord I → all ×1.62 and visual proj → DN ×0.71. The last one weakens the steering input that the
+  reflex needs, which fits its partial guard failure.
+- **Noise in the guard.** The original itself averages 0.94 on the optomotor guard because its
+  reflex varies a lot from seed to seed (0.4–4.8 Hz). The guard is a single two-second trial per
+  direction. A longer or repeated trial would make selection less noisy. Worth trying before the
+  next search.
+- **Next:** longer searches under v6 (60 generations, population 32), started fresh and from the
+  fresh winner. These are the next daily rounds, as the user asked.
+
+### 2026-12-08 · The v6 fresh brain on Pong and the vision tests, results
+
+Run at the user's request, although it did not beat the original. Same tests as the earlier entries:
+Pong seeds 1–10, vision seeds 1–12.
+
+- **Optomotor:** +0.8 ± 0.7 Hz, correct sign on 8/12 seeds. Original +2.4 ± 0.4 (11/12); v4/v5 lead
+  −2.3 ± 0.8 (3/12). Partly restored, as the guard predicted.
+- **Fixation:** −2.6 ± 0.4, 0/12. All three brains fail it.
+- **Loom-away:** +2.9 ± 0.6 (10/12). Loom DN rise +69 Hz, the original's level.
+- **Pong:** 23.5 ± 2.7% hits, chance level (still paddle 24.5%; original 32.5%).
+- Details and clip in [doc 58](58-benchmarks.md#the-v6-fresh-brain-2026-12-08).
+
 ## Reproducibility
 
 ```sh
@@ -440,7 +652,7 @@ its held-out table. The agents' branches keep their raw logs.
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
 - [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
 - [x] more fresh-start replicates (5 or more): five run (v5 scores 1.08, 1.17, 1.44, 1.60, 1.50; the lead 1.81)
-- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably
+- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably (v6 at 20 generations: no brain beats the original; 60-generation runs scheduled daily)
 - [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
 - [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
 - [x] gene ablation of the winner (4 essential genes, all replicated)

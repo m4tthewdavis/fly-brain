@@ -13,10 +13,11 @@
 // Guards (multiplicative penalties, 1 when satisfied):
 //   fly     calib_eval's 17-term physiology score may not fall more than 0.03 below the original's
 //   alarm   no giant-fibre spikes to optic flow; activity returns to baseline after a stimulus
-//   (v2: poison, kcSignal; v3: restMN9, restDN; v4: gfReal, dnFloor; v5: kcSparse -- see below)
+//   (v2: poison, kcSignal; v3: restMN9, restDN; v4: gfReal, dnFloor; v5: kcSparse; v6: optomotor -- see below)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { D, sim, evaluate, ORN_ALL } from '../calib_eval.mjs';
+import { D, sim, evaluate, ORN_ALL, makeBrain, makeEyes, driveFromEyes, COLDIRS } from '../calib_eval.mjs';
+import { DN_ROLES } from '../../src/sim/motor.js';
 const SN = Object.fromEntries(D.bodymap.sensors.map(s => [s.name, s.idx]));
 const orn = g => [...(SN[`ORN_${g} left`] || []), ...(SN[`ORN_${g} right`] || [])];
 // Six odours as overlapping three-glomerulus combinations; overlap makes the task harder than single
@@ -38,10 +39,30 @@ export function odourTask(cfg, seed, ms = 400, hz = 40) {
   // sparseness, ~5-10% in the fly (Turner et al. 2008; Honegger et al. 2011)
   return { odourMargin: margin / ODOURS.length, odourAcc: acc / ODOURS.length, odourEvoked: evoked / ODOURS.length / KC.length, kcFrac: frac / ODOURS.length };
 }
+// Optomotor response (v6): a square-wave grating (30 deg period) rotating at 60 deg/s to the left, then to
+// the right, on both eyes, through the trained optic lobe. A real fly turns with the rotation to hold its
+// course (Goetz 1964). Turning is read from the steering DNs (src/sim/motor.js, ipsilateral): left minus
+// right in Hz, 1 s of stimulus minus 0.5 s of grey before it. The index is (turn to leftward - turn to
+// rightward) / 2, positive in a real fly's direction. Same seed for both directions, so the brain's own
+// steering bias cancels. scripts/doom/vision_bench.mjs found the round-4 winner reversed it.
+const pop = (roles, side) => Object.entries(roles).flatMap(([t, w]) => D.byType(t, side).map(i => [i, w]));
+const TURN_L = pop(DN_ROLES.turn, 1), TURN_R = pop(DN_ROLES.turn, 2);
+const AZ = COLDIRS.map(d => d.map(([x, y]) => Math.atan2(y, x) * 180 / Math.PI));
+export function optomotorTask(cfg, seed) {
+  const grey = new Float32Array(AZ[0].length).fill(0.5);
+  const turn = dir => { const net = makeBrain({ ...cfg, seed }); net.setDrive(ORN_ALL, 6); const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1]; const prev = new Uint32Array(D.N);
+    const wm = ps => { let a = 0, w = 0; for (const [i, wt] of ps) { a += wt * (net.spikeCount[i] - prev[i]); w += wt; } return a / w; };
+    const run = (steps, stim) => { prev.set(net.spikeCount);
+      for (let s = 0; s < steps; s++) { if (s % 40 === 0) { const t = s * net.p.dt / 1000; for (let e = 0; e < 2; e++) { eyes[e].setInput(stim ? Float32Array.from(AZ[e], az => 0.5 + 0.35 * (Math.sin(2 * Math.PI * (az - dir * 60 * t) / 30) >= 0 ? 1 : -1)) : grey); eyes[e].step(); } driveFromEyes(net, eyes, vRest); } net.step(); }
+      return (wm(TURN_L) - wm(TURN_R)) / (steps * net.p.dt / 1000); };
+    const b = run(1000, false); return run(2000, true) - b; };
+  return (turn(1) - turn(-1)) / 2;
+}
 export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
   const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
-  return { ...od, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
+  const opto = VERSION >= 6 || process.env.OPTOMOTOR ? { optomotor: optomotorTask(cfg, seed) } : {};
+  return { ...od, ...opto, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
     baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
 }
 // Reference values of the unrewired connectome at the shipped parameters, measured by
@@ -50,8 +71,9 @@ const REF_FILE = new URL('./reference.json', import.meta.url);
 export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
 export const CAP = 3;
 // objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found;
-// 4 those v3 found; 5 the one the memory test found. CAPABILITY_V=1-4 restores an earlier version.
-export const VERSION = +(process.env.CAPABILITY_V || 5);
+// 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found.
+// CAPABILITY_V=1-5 restores an earlier version.
+export const VERSION = +(process.env.CAPABILITY_V || 6);
 export function capability(r, ref = REF) {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const pos = x => Math.max(1e-6, x);
@@ -95,6 +117,12 @@ export function capability(r, ref = REF) {
     //             original model's is already 20%. Round 4's replicate 1 coded at 26% and stored a
     //             one-pairing memory on the wrong odour, while scoring 1.73 under v4.
     kcSparse: VERSION >= 5 && ref.kcFrac != null && r.kcFrac != null ? clamp(1 - Math.max(0, r.kcFrac / ref.kcFrac - 1.1) / 0.5, 0, 1) : 1,
+    // v6 guard, added after the classic fly-vision tests (scripts/doom/vision_bench.mjs):
+    // optomotor -- the brain must keep turning with a rotating panorama, as a real fly does, at least half
+    //              as strongly as the original (full credit at half, zero at none or reversed). The
+    //              threshold is the reference mean, not the paired seed's value, which is noisy. The
+    //              round-4 winner reversed it (-2.3 Hz against +2.4 Hz): no term or guard measured it.
+    optomotor: VERSION >= 6 && REF?.optomotor > 0 && r.optomotor != null ? clamp(r.optomotor / (0.5 * REF.optomotor), 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };

@@ -1,0 +1,218 @@
+{
+ "brain": "original",
+ "scenario": "health_gathering",
+ "mode": "blind",
+ "z": 1,
+ "episodes": [
+  {
+   "seed": 1,
+   "steps": 240,
+   "left": 35,
+   "right": 22,
+   "attack": 0,
+   "forward": 197,
+   "gfSpikes": 1737,
+   "calib": {
+    "turnMu": -31.19,
+    "turnSd": 15.35,
+    "loomMu": 108.17,
+    "loomSd": 11
+   },
+   "reward": 380,
+   "tics": 481,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 5
+  },
+  {
+   "seed": 2,
+   "steps": 192,
+   "left": 24,
+   "right": 37,
+   "attack": 0,
+   "forward": 156,
+   "gfSpikes": 1384,
+   "calib": {
+    "turnMu": -26.52,
+    "turnSd": 12.37,
+    "loomMu": 111.6,
+    "loomSd": 10.72
+   },
+   "reward": 284,
+   "tics": 385,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  },
+  {
+   "seed": 3,
+   "steps": 240,
+   "left": 17,
+   "right": 52,
+   "attack": 0,
+   "forward": 192,
+   "gfSpikes": 1663,
+   "calib": {
+    "turnMu": -25.49,
+    "turnSd": 13.82,
+    "loomMu": 112.25,
+    "loomSd": 8.84
+   },
+   "reward": 380,
+   "tics": 481,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  },
+  {
+   "seed": 4,
+   "steps": 192,
+   "left": 8,
+   "right": 25,
+   "attack": 0,
+   "forward": 148,
+   "gfSpikes": 1309,
+   "calib": {
+    "turnMu": -26.24,
+    "turnSd": 18.82,
+    "loomMu": 107.03,
+    "loomSd": 8.4
+   },
+   "reward": 284,
+   "tics": 385,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  },
+  {
+   "seed": 5,
+   "steps": 240,
+   "left": 30,
+   "right": 39,
+   "attack": 0,
+   "forward": 114,
+   "gfSpikes": 1172,
+   "calib": {
+    "turnMu": -28.29,
+    "turnSd": 14.07,
+    "loomMu": 98.69,
+    "loomSd": 10.76
+   },
+   "reward": 380,
+   "tics": 481,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 5
+  },
+  {
+   "seed": 6,
+   "steps": 224,
+   "left": 59,
+   "right": 22,
+   "attack": 0,
+   "forward": 165,
+   "gfSpikes": 1349,
+   "calib": {
+    "turnMu": -34.83,
+    "turnSd": 12.04,
+    "loomMu": 103.1,
+    "loomSd": 8.21
+   },
+   "reward": 348,
+   "tics": 449,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  },
+  {
+   "seed": 7,
+   "steps": 256,
+   "left": 56,
+   "right": 39,
+   "attack": 0,
+   "forward": 204,
+   "gfSpikes": 1795,
+   "calib": {
+    "turnMu": -29.79,
+    "turnSd": 10.8,
+    "loomMu": 110.13,
+    "loomSd": 8.67
+   },
+   "reward": 412,
+   "tics": 513,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 5
+  },
+  {
+   "seed": 8,
+   "steps": 240,
+   "left": 21,
+   "right": 28,
+   "attack": 0,
+   "forward": 192,
+   "gfSpikes": 1774,
+   "calib": {
+    "turnMu": -26.8,
+    "turnSd": 17.09,
+    "loomMu": 106.7,
+    "loomSd": 10.26
+   },
+   "reward": 380,
+   "tics": 481,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  },
+  {
+   "seed": 9,
+   "steps": 240,
+   "left": 23,
+   "right": 49,
+   "attack": 0,
+   "forward": 188,
+   "gfSpikes": 1590,
+   "calib": {
+    "turnMu": -24.65,
+    "turnSd": 15.48,
+    "loomMu": 112.91,
+    "loomSd": 8.33
+   },
+   "reward": 380,
+   "tics": 481,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  },
+  {
+   "seed": 10,
+   "steps": 208,
+   "left": 125,
+   "right": 4,
+   "attack": 0,
+   "forward": 54,
+   "gfSpikes": 380,
+   "calib": {
+    "turnMu": -30.53,
+    "turnSd": 10.77,
+    "loomMu": 86.11,
+    "loomSd": 7.98
+   },
+   "reward": 316,
+   "tics": 417,
+   "dead": true,
+   "kills": 0,
+   "ammoLeft": null,
+   "health": 4
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+predict_position winner fly seed 1: reward -0.06900000000000005 kills 0 survived 0 tics dead false | L 8 R 5 fire 7 of 35 | 22 s
+predict_position winner fly seed 2: reward -0.06100000000000004 kills 0 survived 0 tics dead false | L 3 R 6 fire 9 of 31 | 19 s
+predict_position winner fly seed 3: reward -0.07700000000000005 kills 0 survived 0 tics dead false | L 1 R 8 fire 6 of 39 | 22 s
+predict_position winner fly seed 4: reward -0.06500000000000004 kills 0 survived 0 tics dead false | L 7 R 4 fire 4 of 33 | 21 s
+predict_position winner fly seed 5: reward -0.05900000000000004 kills 0 survived 0 tics dead false | L 4 R 7 fire 8 of 30 | 19 s
+predict_position winner fly seed 6: reward -0.06300000000000004 kills 0 survived 0 tics dead false | L 4 R 3 fire 8 of 32 | 19 s
+predict_position winner fly seed 7: reward -0.06300000000000004 kills 0 survived 0 tics dead false | L 1 R 7 fire 9 of 32 | 20 s
+predict_position winner fly seed 8: reward -0.05900000000000004 kills 0 survived 0 tics dead false | L 11 R 6 fire 8 of 30 | 19 s
+predict_position winner fly seed 9: reward -0.06300000000000004 kills 0 survived 0 tics dead false | L 5 R 12 fire 6 of 32 | 19 s
+predict_position winner fly seed 10: reward -0.06100000000000004 kills 0 survived 0 tics dead false | L 2 R 9 fire 6 of 31 | 19 s
