@@ -7,3 +7,4 @@ defend_the_center winner fly seed 6: reward -1 kills 0 survived 278 tics dead tr
 defend_the_center winner fly seed 7: reward 0 kills 1 survived 336 tics dead true | L 20 R 21 fire 22 of 163 | 70 s
 defend_the_center winner fly seed 8: reward 2 kills 3 survived 496 tics dead true | L 77 R 26 fire 48 of 243 | 95 s
 defend_the_center winner fly seed 9: reward 1 kills 2 survived 440 tics dead true | L 89 R 50 fire 28 of 215 | 89 s
+defend_the_center winner fly seed 10: reward 1 kills 2 survived 324 tics dead true | L 33 R 16 fire 18 of 157 | 70 s
