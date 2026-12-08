@@ -2,3 +2,7 @@ defend_the_line winner fly seed 1: reward 3 kills 4 survived 381 tics dead true 
 defend_the_line winner fly seed 2: reward 2 kills 3 survived 342 tics dead true | L 45 R 17 fire 9 of 166 | 97 s
 defend_the_line winner fly seed 3: reward 1 kills 2 survived 250 tics dead true | L 10 R 23 fire 0 of 120 | 58 s
 defend_the_line winner fly seed 4: reward 9 kills 10 survived 840 tics dead true | L 142 R 56 fire 51 of 415 | 238 s
+defend_the_line winner fly seed 5: reward 2 kills 3 survived 370 tics dead true | L 51 R 26 fire 26 of 180 | 97 s
+defend_the_line winner fly seed 6: reward 5 kills 6 survived 461 tics dead true | L 42 R 38 fire 31 of 226 | 114 s
+defend_the_line winner fly seed 7: reward 7 kills 8 survived 602 tics dead true | L 76 R 31 fire 63 of 296 | 196 s
+defend_the_line winner fly seed 8: reward 2 kills 3 survived 394 tics dead true | L 39 R 38 fire 4 of 192 | 101 s
