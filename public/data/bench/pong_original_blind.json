@@ -1,0 +1,116 @@
+{
+ "brain": "original",
+ "mode": "blind",
+ "episodes": [
+  {
+   "seed": 1,
+   "hits": 10,
+   "balls": 20,
+   "moves": 112,
+   "steps": 680,
+   "calib": {
+    "mu": -28.2,
+    "sd": 18.61
+   }
+  },
+  {
+   "seed": 2,
+   "hits": 2,
+   "balls": 20,
+   "moves": 350,
+   "steps": 680,
+   "calib": {
+    "mu": -35.76,
+    "sd": 8.77
+   }
+  },
+  {
+   "seed": 3,
+   "hits": 6,
+   "balls": 20,
+   "moves": 268,
+   "steps": 680,
+   "calib": {
+    "mu": -31.19,
+    "sd": 11.4
+   }
+  },
+  {
+   "seed": 4,
+   "hits": 6,
+   "balls": 20,
+   "moves": 297,
+   "steps": 680,
+   "calib": {
+    "mu": -32.21,
+    "sd": 10.14
+   }
+  },
+  {
+   "seed": 5,
+   "hits": 5,
+   "balls": 20,
+   "moves": 198,
+   "steps": 680,
+   "calib": {
+    "mu": -34.45,
+    "sd": 12.27
+   }
+  },
+  {
+   "seed": 6,
+   "hits": 6,
+   "balls": 20,
+   "moves": 330,
+   "steps": 680,
+   "calib": {
+    "mu": -31.47,
+    "sd": 9.39
+   }
+  },
+  {
+   "seed": 7,
+   "hits": 9,
+   "balls": 20,
+   "moves": 209,
+   "steps": 680,
+   "calib": {
+    "mu": -33.52,
+    "sd": 12.76
+   }
+  },
+  {
+   "seed": 8,
+   "hits": 6,
+   "balls": 20,
+   "moves": 278,
+   "steps": 680,
+   "calib": {
+    "mu": -34.73,
+    "sd": 9.73
+   }
+  },
+  {
+   "seed": 9,
+   "hits": 7,
+   "balls": 20,
+   "moves": 280,
+   "steps": 680,
+   "calib": {
+    "mu": -29.23,
+    "sd": 10.78
+   }
+  },
+  {
+   "seed": 10,
+   "hits": 5,
+   "balls": 20,
+   "moves": 258,
+   "steps": 680,
+   "calib": {
+    "mu": -31.56,
+    "sd": 11.24
+   }
+  }
+ ]
+}
