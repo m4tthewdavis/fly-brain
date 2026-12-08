@@ -11,6 +11,9 @@ import fs from 'node:fs';
 import { fork } from 'node:child_process';
 import { GENOMES, LO, HI, toRules } from './genomes.mjs';
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; }, flag = k => { const i = args.indexOf(k); return i >= 0 ? (args.splice(i, 1), true) : false; };
+// --evals k: seeds per candidate (default 2). --crn: every candidate in a generation gets the same seeds
+// (common random numbers), so ranking compares brains, not luck; standard variance reduction for noisy ES.
+const EVALS = +opt('--evals', 2), CRN = flag('--crn');
 const GENS = +opt('--gens', 15), POP = +opt('--pop', 24), NW = +opt('--workers', 4), RESCORE = opt('--rescore', null), HELD = +opt('--held', 12);
 const REFERENCE = flag('--reference'), RESUME = opt('--resume', null), INIT = opt('--init', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
@@ -77,9 +80,9 @@ const p = pool();
 for (let g = G0; g < (RESUME ? 0 : GENS); g++) {
   const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => clampV(m + sd[i] * gauss())));
   // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
-  const seeds = V.map(() => (Math.random() * 1e9) | 0);
-  const rs = await p.run(V.flatMap((v, n) => [0, 1].map(k => ({ ...BASE, seed: seeds[n] + k, rewire: toRules(genes, v) }))));
-  const scored = V.map((v, n) => { const c = [rs[2 * n], rs[2 * n + 1]].map(r => capability(r)); return { values: v, C: mean(c.map(x => x.C)), cap: c[0], raw: rs[2 * n] }; }).sort((a, b) => b.C - a.C);
+  const g0 = (Math.random() * 1e9) | 0, seeds = V.map(() => CRN ? g0 : (Math.random() * 1e9) | 0), KS = [...Array(EVALS).keys()];
+  const rs = await p.run(V.flatMap((v, n) => KS.map(k => ({ ...BASE, seed: seeds[n] + k, rewire: toRules(genes, v) }))));
+  const scored = V.map((v, n) => { const c = KS.map(k => capability(rs[EVALS * n + k])); return { values: v, C: mean(c.map(x => x.C)), cap: c[0], raw: rs[EVALS * n] }; }).sort((a, b) => b.C - a.C);
   // the incumbent is candidate 0 and is re-scored on fresh seeds every generation, so a lucky draw
   // cannot hold the lead: the leader is whoever tops *this* generation
   best = scored[0];

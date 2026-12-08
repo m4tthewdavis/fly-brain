@@ -675,6 +675,19 @@ seeds (2000–2023), paired. Each search also runs its own 12-seed held-out stag
 **Rule:** the new lead is the highest 24-seed C with every guard as in expectation 1 and shuffles low.
 If none beats the original, v6 stays without a lead and the log says so.
 
+**Addendum (20:10 UTC, before any result): search F.** A literature check on noisy evolution
+strategies (adaptive re-evaluation, Dinu et al. 2024, [arXiv:2409.16757](https://arxiv.org/abs/2409.16757);
+larger populations; uncertainty handling in CMA-ES) points at the objective's noise. Today's searches
+show it: a generation's best jumps between 0.43 and 0.98. Each candidate is scored on its own two random
+seeds, so selection partly picks luck. Search F tests two standard fixes at the same compute as A:
+- `--crn`: every candidate in a generation is scored on the same seeds (common random numbers), so the
+  ranking compares brains, not seeds.
+- `--evals 4`: four seeds per candidate.
+- brainsmell from the original wiring, 20 generations × 32 × 4 seeds, the same number of brain runs
+  as A's 40 × 32 × 2. Agent session.
+- **Expectation 5:** F beats both A and E on the 24-seed rescore. If it does not, the noise fixes do
+  not help at this budget.
+
 ## Reproducibility
 
 ```sh
