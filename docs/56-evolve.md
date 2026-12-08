@@ -241,6 +241,13 @@ with every guard passed and shuffles at 0, but none reaches the lead. They take 
 and one of them leaves the lead's four key genes untouched. On 24 held-out seeds under v5, the lead
 scores **1.81 ± 0.04** and beats the original on every seed.
 
+**Objective v6 undoes it.** Classic fly-vision tests ([doc 58](58-benchmarks.md)) showed the lead had
+reversed the optomotor reflex, the turn that holds a fly's course against a rotating scene. With a guard
+for it (v6), the lead scores 0.17. A 20-generation search starting from the lead and trying to repair
+the reflex reaches 0.20. A fresh search reaches 0.87 ± 0.16: better at the four jobs but with a weaker
+reflex, a tie with the original (0.94 ± 0.04). **Under v6 no rewired brain beats the original yet.**
+Longer searches are next.
+
 Evolving the two genomes together mattered. Round 3's separately evolved pair, applied together,
 over-drove the giant fibre (9.75 per loom). Evolved jointly under v4, the same pathways reach the same C
 inside every bound. Adding a third, separately evolved circuit (taste) breaks the poison guard again.
@@ -264,8 +271,9 @@ The [research log](56-evolve-log.md) has the tables.
 
 ## What it says
 
-- **Evolution's wiring can be beaten on these four jobs at once, in this model, with every side effect
-  found so far bounded.** Round 4's whole brain + smell brain does it at 1.83×, and its shuffles do not.
+- **Evolution's wiring can be beaten on these four jobs at once, in this model, but only so far by
+  giving up the optomotor reflex.** Under v5 the lead beat it 1.81×; under v6, which guards the reflex,
+  nothing does yet. Round 4's whole brain + smell brain scored 1.83× under v4, and its shuffles do not.
   Round 3's gains survived round 4's guards once the search could re-tune inside them, which was the
   log's pre-registered expectation 2.
 - **What it is not:** a better fly. Learning, faint odours, walking, courtship and anything else the

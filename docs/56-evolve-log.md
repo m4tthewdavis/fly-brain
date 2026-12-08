@@ -588,6 +588,40 @@ Pong).
 - Expectation 3 met and exceeded. At 10 Hz odour drive the original is at chance (48%) and the
   winner is at 92%.
 
+### 2026-12-08 · Objective v6 and re-evolution, results: nothing beats the original
+
+Held-out seeds 2000–2011, paired, under v6 (`public/data/evolve/rescore_v6.json`):
+
+| brain | C ± SEM | odour | escape | feeding | energy | guards below 1 |
+|---|---|---|---|---|---|---|
+| original | 0.937 ± 0.035 | 1.00 | 1.00 | 1.00 | 1.00 | optomotor 0.94 |
+| v4 lead | 0.170 ± 0.170 | 2.04 | 1.19 | 2.56 | 1.74 | optomotor 0.08, gfReal 0.97 |
+| A, repair | 0.197 ± 0.094 | 1.21 | 0.33 | 2.62 | 1.31 | restDN 0.46, optomotor 0.54, fly 0.76, five others 0.94–0.97 |
+| B, fresh | 0.874 ± 0.158 | 1.03 | 1.19 | 1.94 | 1.30 | optomotor 0.75, kcSignal 0.89, four others ≥ 0.97 |
+
+Shuffled controls: repair 0.18 / 0.00 / 0.00; fresh 0.01 / 0.00 / 0.00.
+
+- **Expectation 1 met.** The v4 lead collapses under v6: its turning reflex is reversed (raw −2.7 Hz
+  against the original's +3.2), so the guard is near 0 on 11 of 12 seeds.
+- **Expectation 2 failed.** The repair search did not reach 1.4–1.8. Its best per generation stayed
+  between 0.0 and 0.56, and its held-out C is 0.20. Turning the reflex back on from the v4 lead
+  broke resting DN activity (restDN 0.46) and the giant-fibre escape (ratio 0.33).
+- **Expectation 3 failed the other way.** The fresh search did better than the repair, not worse.
+  It does the four jobs better (mean of ratios about 1.37) but loses on the guards, mostly the
+  reflex (0.75 on average, zero on some seeds), and ties the original within error.
+- **Rule applied:** no brain beats 1.0 with every guard passed. **The original stays the lead under
+  v6.** In 20 generations at population 24, the four-job gain and the optomotor reflex could not be
+  had together.
+- **Loophole check:** no new exploit. The fresh winner's largest changes are DN → cord ×1.88,
+  cord I → all ×1.62 and visual proj → DN ×0.71. The last one weakens the steering input that the
+  reflex needs, which fits its partial guard failure.
+- **Noise in the guard.** The original itself averages 0.94 on the optomotor guard because its
+  reflex varies a lot from seed to seed (0.4–4.8 Hz). The guard is a single two-second trial per
+  direction. A longer or repeated trial would make selection less noisy. Worth trying before the
+  next search.
+- **Next:** longer searches under v6 (60 generations, population 32), started fresh and from the
+  fresh winner. These are the next daily rounds, as the user asked.
+
 ## Reproducibility
 
 ```sh
@@ -606,7 +640,7 @@ its held-out table. The agents' branches keep their raw logs.
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
 - [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
 - [x] more fresh-start replicates (5 or more): five run (v5 scores 1.08, 1.17, 1.44, 1.60, 1.50; the lead 1.81)
-- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably
+- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably (v6 at 20 generations: no brain beats the original; 60-generation runs scheduled daily)
 - [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
 - [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
 - [x] gene ablation of the winner (4 essential genes, all replicated)
