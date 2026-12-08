@@ -64,3 +64,4 @@ public/data/cord_kernel.bin
 public/data/cord_ens_tab.bin
 public/data/cord_search.bin
 ext/
+_vizdoom.ini
