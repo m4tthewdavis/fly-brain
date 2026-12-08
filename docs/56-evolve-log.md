@@ -557,6 +557,37 @@ direction.
    than the original.
 3. The blind flies score at chance (about 22–25%).
 
+### 2026-12-08 · Doom, Pong and stress benchmarks, results
+
+Full tables are in [doc 57](57-doom.md) (Doom) and [doc 58](58-benchmarks.md) (vision tests, stress,
+Pong).
+
+**Doom.**
+- Expectations 1 and 2 met. No fly beats random reliably, and the two flies never differ reliably
+  (closest: defend the line, 2–8, p 0.11, against the winner).
+- Expectation 3 is partly met. Vision changes how the flies play more than their scores; blind flies
+  walk more.
+- The winner fires about half as often. Its looming DNs rest at 137 ± 13 Hz against 106 ± 9, and the
+  trigger is relative to that rest.
+- The winner walks more (40–47% against 24–25%) and finds the maze exit 2/5 against 1/5.
+- Deviation from the plan: my way home was capped at 5 games per player. Each game runs the full
+  60 s, about 15 min of compute.
+- Correction: in *basic*, the game's kill counter misses the kill that ends the game. Kills are
+  counted from the reward instead: 5/10 for both flies.
+
+**Pong.** Expectations met.
+- Original 32.5%, winner 27.5%, still paddle 24.5%, random 21.5%.
+- Blind about the same as sighted, so neither fly tracks the ball.
+- Winner against original: 4–6.
+
+**Stress.**
+- Expectation 1 met: the winner still beats the healthy original at 5% injury (1.48) and at σ 0.25
+  (1.44).
+- Expectation 2 **wrong**: the winner degrades more slowly, not faster. At 10% injury it keeps 0.91
+  against the original's 0.34.
+- Expectation 3 met and exceeded. At 10 Hz odour drive the original is at chance (48%) and the
+  winner is at 92%.
+
 ## Reproducibility
 
 ```sh
