@@ -622,6 +622,18 @@ Shuffled controls: repair 0.18 / 0.00 / 0.00; fresh 0.01 / 0.00 / 0.00.
 - **Next:** longer searches under v6 (60 generations, population 32), started fresh and from the
   fresh winner. These are the next daily rounds, as the user asked.
 
+### 2026-12-08 · The v6 fresh brain on Pong and the vision tests, results
+
+Run at the user's request, although it did not beat the original. Same tests as the earlier entries:
+Pong seeds 1–10, vision seeds 1–12.
+
+- **Optomotor:** +0.8 ± 0.7 Hz, correct sign on 8/12 seeds. Original +2.4 ± 0.4 (11/12); v4/v5 lead
+  −2.3 ± 0.8 (3/12). Partly restored, as the guard predicted.
+- **Fixation:** −2.6 ± 0.4, 0/12. All three brains fail it.
+- **Loom-away:** +2.9 ± 0.6 (10/12). Loom DN rise +69 Hz, the original's level.
+- **Pong:** 23.5 ± 2.7% hits, chance level (still paddle 24.5%; original 32.5%).
+- Details and clip in [doc 58](58-benchmarks.md#the-v6-fresh-brain-2026-12-08).
+
 ## Reproducibility
 
 ```sh

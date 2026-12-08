@@ -9,12 +9,12 @@ pre-registrations.
 Turning is steering-DN left − right, stimulus minus baseline. Each index is signed so that positive is
 a real fly's direction.
 
-| test | real fly | original | evolved |
-|---|---|---|---|
-| optomotor: turn with a rotating grating | + | **+2.4 ± 0.4** (11/12) | **−2.3 ± 0.8** (3/12) |
-| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | −2.7 ± 0.3 (0/12) |
-| loom: steer away | + | +3.8 ± 0.5 (11/12) | +4.5 ± 0.4 (12/12) |
-| loom: looming-escape DN rise | | +70 Hz | +81 Hz |
+| test | real fly | original | evolved | v6 fresh |
+|---|---|---|---|---|
+| optomotor: turn with a rotating grating | + | **+2.4 ± 0.4** (11/12) | **−2.3 ± 0.8** (3/12) | +0.8 ± 0.7 (8/12) |
+| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | −2.7 ± 0.3 (0/12) | −2.6 ± 0.4 (0/12) |
+| loom: steer away | + | +3.8 ± 0.5 (11/12) | +4.5 ± 0.4 (12/12) | +2.9 ± 0.6 (10/12) |
+| loom: looming-escape DN rise | | +70 Hz | +81 Hz | +69 Hz |
 
 The evolved fly reverses the optomotor reflex, which nothing in the objective measured. Objective v6
 adds it as a guard.
@@ -60,6 +60,7 @@ The fly is the paddle, and the ball drifts and looms on its eyes. Steering uses 
 | original, blind | 31.0 ± 3.5% |
 | evolved | 27.5 ± 4.8% |
 | evolved, blind | 25.0 ± 4.4% |
+| v6 fresh | 23.5 ± 2.7% |
 | still paddle (chance) | 24.5 ± 3.3% |
 | random paddle | 21.5 ± 3.3% |
 
@@ -79,3 +80,16 @@ Clip: `docs/bench/pong_seed1.gif`.
 | faint odours | the optomotor reflex (reversed) |
 | loom avoidance, slightly | bar fixation (both fail) |
 | the Doom maze, slightly (it walks more) | |
+
+## The v6 "fresh" brain (2026-12-08)
+
+The best brain from the v6 re-evolution ([doc 56 log](56-evolve-log.md)), which ties the original under
+v6, went through the same Pong and vision tests (columns and rows above, "v6 fresh").
+
+- **Optomotor:** partly restored. It turns the right way on 8 of 12 seeds, but at +0.8 ± 0.7 Hz it
+  averages a third of the original's +2.4. This matches its partial guard score (0.75).
+- **Looming:** it steers away less strongly than either the original or the v4/v5 winner. Its
+  looming-escape DN rise equals the original's.
+- **Pong:** 23.5 ± 2.7% hits (47 of 200), the same as a still paddle (24.5%). It hit 9 of 20 on seed 1
+  ([clip](bench/pong_v6fresh_seed1.gif)) and 3–5 on every other seed.
+- **Verdict:** no better than the original on any of these tests.
