@@ -3,3 +3,6 @@ defend_the_center winner blind seed 2: reward 0 kills 1 survived 258 tics dead t
 defend_the_center winner blind seed 3: reward 0 kills 1 survived 336 tics dead true | L 47 R 18 fire 16 of 163 | 74 s
 defend_the_center winner blind seed 4: reward 0 kills 1 survived 344 tics dead true | L 14 R 41 fire 19 of 167 | 76 s
 defend_the_center winner blind seed 5: reward 1 kills 2 survived 388 tics dead true | L 29 R 14 fire 12 of 189 | 84 s
+defend_the_center winner blind seed 6: reward -1 kills 0 survived 278 tics dead true | L 28 R 23 fire 21 of 134 | 60 s
+defend_the_center winner blind seed 7: reward 0 kills 1 survived 304 tics dead true | L 20 R 21 fire 12 of 147 | 66 s
+defend_the_center winner blind seed 8: reward -1 kills 0 survived 288 tics dead true | L 30 R 16 fire 18 of 139 | 63 s

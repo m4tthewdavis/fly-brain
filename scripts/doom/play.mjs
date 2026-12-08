@@ -43,10 +43,12 @@ const rnd = (a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>>
 async function episode(seed) {
   const env = bridge();
   let st = await env.send({ cmd: 'init', scenario: SCEN, seed, dirs: DIRS, ...(RECORD ? { record: `${RECORD}/${SCEN}_${BRAIN}_${MODE}_s${seed}.npz` } : {}) });
-  const fight = SCEN !== 'health_gathering';
+  // button layouts: [left, right, attack] for the fighting scenarios (basic strafes instead of turning);
+  // [left, right, forward] for health_gathering; my_way_home adds two strafe buttons, never pressed
+  const fight = !['health_gathering', 'my_way_home'].includes(SCEN), pad = SCEN === 'my_way_home' ? [0, 0] : [];
   const stats = { seed, steps: 0, left: 0, right: 0, attack: 0, forward: 0, gfSpikes: 0 };
   if (MODE === 'random') { const r = rnd(seed * 7919);
-    while (!st.done) { const b = [r() < 0.5, r() < 0.5, r() < 0.5].map(Number); stats.steps++; stats.left += b[0]; stats.right += b[1]; stats[fight ? 'attack' : 'forward'] += b[2]; const last = st; st = await env.send({ cmd: 'step', buttons: b, tics: 2 }); if (st.done) st.vars = last.vars; }
+    while (!st.done) { const b = [r() < 0.5, r() < 0.5, r() < 0.5, ...pad].map(Number); stats.steps++; stats.left += b[0]; stats.right += b[1]; stats[fight ? 'attack' : 'forward'] += b[2]; const last = st; st = await env.send({ cmd: 'step', buttons: b, tics: 2 }); if (st.done) st.vars = last.vars; }
   } else {
     const net = makeBrain({ ...BASE, seed: 50000 + seed, rewire: RULES }); net.setDrive(ORN_ALL, 6);
     const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1];
@@ -64,7 +66,7 @@ async function episode(seed) {
     while (!st.done) {
       if (MODE === 'fly') see(st.lum);
       const r = window(120), z = (r.turn - mu) / sd;
-      const b = [z > Z ? 1 : 0, z < -Z ? 1 : 0, fight ? ((r.loom - lmu) / lsd > Z ? 1 : 0) : (r.fwd > READOUT.fwdThreshold ? 1 : 0)];
+      const b = [z > Z ? 1 : 0, z < -Z ? 1 : 0, fight ? ((r.loom - lmu) / lsd > Z ? 1 : 0) : (r.fwd > READOUT.fwdThreshold ? 1 : 0), ...pad];
       stats.steps++; stats.left += b[0]; stats.right += b[1]; stats[fight ? 'attack' : 'forward'] += b[2]; stats.gfSpikes += r.gf;
       const last = st; st = await env.send({ cmd: 'step', buttons: b, tics: 2 }); if (st.done) st.vars = last.vars;
     }
@@ -77,5 +79,5 @@ async function episode(seed) {
 
 const res = [];
 for (const s of SEEDS) { const t = Date.now(); const r = await episode(s); res.push(r);
-  console.log(`${SCEN} ${BRAIN} ${MODE} seed ${s}: reward ${r.reward} kills ${r.kills} survived ${r.tics} tics dead ${r.dead} | L ${r.left} R ${r.right} ${SCEN === 'health_gathering' ? 'fwd ' + r.forward : 'fire ' + r.attack} of ${r.steps} | ${((Date.now() - t) / 1000).toFixed(0)} s`); }
+  console.log(`${SCEN} ${BRAIN} ${MODE} seed ${s}: reward ${r.reward} kills ${r.kills} survived ${r.tics} tics dead ${r.dead} | L ${r.left} R ${r.right} ${!['health_gathering', 'my_way_home'].includes(SCEN) ? 'fire ' + r.attack : 'fwd ' + r.forward } of ${r.steps} | ${((Date.now() - t) / 1000).toFixed(0)} s`); }
 if (OUT) fs.writeFileSync(OUT, JSON.stringify({ brain: BRAIN, scenario: SCEN, mode: MODE, z: Z, episodes: res }, null, 1));

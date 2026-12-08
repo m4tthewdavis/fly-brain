@@ -25,6 +25,7 @@ def make(scenario, seed):
     g.set_window_visible(False)
     g.set_sound_enabled(False)
     g.set_seed(int(seed))
+    if g.get_episode_timeout() == 0: g.set_episode_timeout(2100)   # defend_the_line has none: cap at 60 s like the others
     g.init()
     W, H = 160, 120
     return g

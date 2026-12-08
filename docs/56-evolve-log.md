@@ -439,6 +439,35 @@ the descending neurons press the buttons; nothing is trained.
 - **Rule:** a better Doom score for the winner counts only if it beats the original on most paired
   seeds and the winner's blind control does not show the same gain.
 
+### 2026-12-08 · Side experiment, part 2: more Doom levels and classic fly-vision tests, launched
+
+Same players and pairing as part 1 (doc 57). Neither the button rules nor the thresholds change.
+
+**1. Four more ViZDoom scenarios,** 10 paired seeds each; the fly, blind and random players.
+- *basic*: one monster across a room, strafe and shoot. Turning outputs strafe here.
+- *defend the line*: monsters advance from the front. Capped at 60 s; the scenario has no timeout.
+- *predict position*: a moving target, a slow rocket.
+- *my way home*: find the exit of a maze (turn and walk).
+
+**2. Classic fly-vision tests** (`scripts/doom/vision_bench.mjs`), 12 paired brain seeds. Turning is the
+steering-DN left/right difference, stimulus minus grey baseline.
+
+| test | stimulus | what a real fly does |
+|---|---|---|
+| optomotor | rotating 30° grating | turns with the rotation (Götz 1964) |
+| fixation | dark 10° bar at ±30°, jittering | turns toward it (Götz 1987) |
+| loom direction | dark disc expanding at ±40° | steers away (Card & Dickinson 2008) |
+
+The loom response of the looming-escape DNs is reported too.
+
+**Expectations, stated before the run:**
+1. On the four Doom levels, as in part 1, neither fly reliably beats random, and the two flies do not
+   differ reliably (sign test p > 0.05).
+2. The upgraded fly fires less wherever the trigger matters, because of its higher, noisier resting
+   rate in the looming DNs (part 1).
+3. For the vision tests there is no directional prediction for the winner. The question is whether
+   each brain shows a real fly's sign at all, and on how many of 12 seeds.
+
 ## Reproducibility
 
 ```sh
