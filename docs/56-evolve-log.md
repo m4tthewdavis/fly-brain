@@ -489,6 +489,30 @@ intact original on the same seed, so 1.0 means "as good as a healthy original fl
 3. Faint odours: the winner keeps a better odour margin than the original at 20 Hz. At 10 Hz no
    prediction.
 
+### 2026-12-08 · Classic fly-vision tests, results: the winner lost the optomotor reflex
+
+`public/data/doom/vision_{original,winner}.json`, 12 paired brain seeds. Turning is stimulus minus
+baseline, in Hz of steering-DN left − right. Each index is signed so that positive is a real fly's
+direction.
+
+| test | real fly | original | winner |
+|---|---|---|---|
+| optomotor: turn with a rotating grating | + | **+2.4 ± 0.4** (11/12 positive) | **−2.3 ± 0.8** (3/12) |
+| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | −2.7 ± 0.3 (0/12) |
+| loom: steer away | + | +3.8 ± 0.5 (11/12) | +4.5 ± 0.4 (12/12) |
+| loom: looming-escape DN rise | | +70.0 Hz | +80.6 Hz |
+
+- **Optomotor reversed.** The original model turns with a rotating panorama, the reflex a real fly uses
+  to hold a straight course. The winner turns against it on 9 of 12 seeds. No objective term or guard
+  measures it, so the search was free to break it. This is the sixth unmeasured side effect found;
+  unlike the earlier five, it is not an exploit of a scored term.
+- **Loom avoidance kept and slightly strengthened,** consistent with the escape term it was selected on.
+- **Fixation fails in both** (both turn away from the bar), so it is a limitation of the model, not
+  of the rewiring.
+- **Next step:** an `optomotor` guard for objective v6, requiring the original's sign and at least half
+  its magnitude. Then re-evolve under v6 to ask whether the four-job gain survives with the reflex
+  intact.
+
 ## Reproducibility
 
 ```sh
