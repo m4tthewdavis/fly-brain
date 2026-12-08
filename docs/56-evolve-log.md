@@ -61,6 +61,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
 | v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
+| v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 
 ## Entries
 
@@ -512,6 +513,30 @@ direction.
 - **Next step:** an `optomotor` guard for objective v6, requiring the original's sign and at least half
   its magnitude. Then re-evolve under v6 to ask whether the four-job gain survives with the reflex
   intact.
+
+### 2026-12-08 · Objective v6 (optomotor guard) and re-evolution, launched
+
+- **Guard.** `optomotorTask` in `capability.mjs` is the vision test's optomotor trial, built into the
+  objective. It reproduces the test seed for seed: original 4.81 / 0.43 / 2.95 Hz and winner
+  4.19 / −1.71 / −3.52 Hz on seeds 60001–60003, identical to `vision_bench.mjs`. The guard gives full
+  credit at half the original's reference mean and zero at none or reversed. Each evaluation costs
+  about 3 s more of brain time.
+- **Reference.** Re-measured under v6 on seeds 1000–1011. Every earlier value should be unchanged, as
+  it was for v5.
+- **Search A (repair):** brainsmell, `--init` from the v4 lead, 20 generations, population 24.
+- **Search B (fresh):** brainsmell from the original wiring, 20 generations, population 24.
+- **Rescore:** the lead, A and B under v6 on held-out seeds 2000–2011, paired, with each search's
+  shuffled controls.
+- **Expectations, stated before the run:**
+  1. The v4 lead scores well under 1.81 under v6. Its optomotor guard is near 0 on most seeds.
+  2. Search A repairs the reflex at a cost. Held-out C between 1.4 and 1.8, optomotor guard ≥ 0.8,
+     every other guard passed. The four essential genes keep their direction; the repair comes from
+     genes that touch the visual-to-steering pathway (visual proj → central, visual proj → DN,
+     central → DN).
+  3. Search B reaches less than A (fresh searches under v5 reached 1.44–1.60).
+- **Rule:** the new lead is whichever brain has the highest held-out C under v6 with every guard
+  passed and shuffles low. If none beats 1.0, the result is that the four-job gain and the reflex
+  could not be had together in this search.
 
 ## Reproducibility
 
