@@ -26,7 +26,7 @@ import { makeBrain, makeEyes, driveFromEyes, COLDIRS, ORN_ALL, D } from '../cali
 import { DN_ROLES } from '../../src/sim/motor.js';
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const BRAIN = opt('--brain', 'original'), [s0, s1] = opt('--seeds', '1-12').split('-').map(Number), OUT = opt('--out', null);
-const LV = opt('--lv', '10,20,40,80').split(',').map(Number);
+const LV = opt('--lv', '10,20,40,80').split(',').map(Number), EYE_MS = +opt('--eye-ms', 20);   // --eye-ms 5: optic lobe integrated at 5 ms (a check on the 20 ms frame)
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
 const RULES = BRAIN === 'original' ? [] : JSON.parse(fs.readFileSync(BRAIN)).best.rules;
@@ -35,13 +35,13 @@ const TL = pop(DN_ROLES.turn, 1), TR = pop(DN_ROLES.turn, 2);
 const GF = D.byType('DNp01'), TO = ['DNp02', 'DNp04'].flatMap(t => D.byType(t));
 const DIRS = COLDIRS;
 const grey = new Float32Array(DIRS[0].length).fill(0.5);
-const GREY_MS = 300, HOLD_MS = 200, START_DEG = 5, END_DEG = 85, FRAME = 40;   // FRAME: brain steps per eye update (20 ms)
+const GREY_MS = 300, HOLD_MS = 200, START_DEG = 5, END_DEG = 85;
 const halfAngle = (lv, tToColl) => tToColl <= 0 ? END_DEG : Math.min(END_DEG, Math.atan(lv / tToColl) * 180 / Math.PI);
 function disc(e, azc, deg) { const a = azc * Math.PI / 180, el = 10 * Math.PI / 180, c = [Math.cos(el) * Math.cos(a), Math.cos(el) * Math.sin(a), Math.sin(el)], r = deg * Math.PI / 180;
   return Float32Array.from(DIRS[e], d => Math.acos(Math.min(1, d[0] * c[0] + d[1] * c[1] + d[2] * c[2])) < r ? 0.05 : 0.5); }
 function trial(seed, lv, azc) {
   const net = makeBrain({ ...BASE, seed, rewire: RULES }); net.setDrive(ORN_ALL, 6);
-  const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1]; const dt = net.p.dt;
+  const [e0, e1, vRest] = makeEyes(EYE_MS / 1000), eyes = [e0, e1]; const dt = net.p.dt, FRAME = Math.round(EYE_MS / dt);   // brain steps per eye update
   const approachMs = lv / Math.tan(START_DEG * Math.PI / 180), collMs = GREY_MS + approachMs, endMs = collMs + HOLD_MS;
   const steps = Math.round(endMs / dt), greySteps = Math.round(GREY_MS / dt), collStep = Math.round(collMs / dt);
   const sum = ix => ix.reduce((a, i) => a + net.spikeCount[i], 0);

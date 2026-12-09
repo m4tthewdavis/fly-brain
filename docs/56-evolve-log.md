@@ -783,6 +783,32 @@ Asked for by the user. Not part of any objective; details and tables in
   (`sc.onStep`), result hook (`sc.result`) and `firstJumpMs`. Its standard disk condition gives identical
   output before and after the change (seeds 1–4).
 
+### 2026-12-09 · Reaction-time search ("swatter round"), launched
+
+The swatter test showed every brain's giant fibre firing after impact on fast approaches. A probe of the
+stages (l/v 10 ms, original, 3 seeds; ms relative to impact): the optic-lobe columns respond 114 ms
+before impact, but the loom detectors cross threshold only after it (LC4 +38, LPLC2 +63) and the giant
+fibre another 40-50 ms later (+110). Integrating the optic lobe at 5 ms instead of 20 ms moves each stage
+only 10-25 ms earlier. So most of the delay sits in the loom-detector and LC → GF stages, which the
+`escape` genome (12 genes, T4/T5 → LC4/LPLC2 through LC → GF and the inhibition on them) can change.
+
+**Objective: v6 + reaction** (`REACTION=1`, `scripts/evolve/capability.mjs`):
+- a fifth ratio, `reaction` = (swatLead + 120) / (original's swatLead + 120), capped at 3. swatLead is the
+  first giant-fibre spike before impact, ms, averaged over l/v 20 and 40 ms approaches from the front-left
+  (−120 if none by 120 ms after). The original's, on seeds 1000–1011: −62.9 ms.
+- a new guard, `gfRest`: no giant-fibre spikes in the 300 ms of grey before an approach (zero at 2).
+- every v6 guard still applies; gfReal (≤ 3 spikes per loom), alarm (none to optic flow) and restDN (no
+  hotter takeoff DNs at rest) are the ones that bound a trigger-happy giant fibre.
+
+**Search:** `escape` genome, original wiring, 30 generations × population 24, two seeds per candidate,
+4 workers, then the 12-seed held-out stage with shuffles. Then the swatter test on the winner.
+
+**Expectations, stated before the run:**
+1. The winner's giant fibre fires before impact at l/v 40 on most approaches (≥ 18 of 24 in
+   `swatter.mjs`), with every guard ≥ 0.95.
+2. It still fires after impact at l/v 10 (the swatter). The optic lobe alone needs most of the 114 ms.
+3. Held-out C under v6 + reaction beats the original's with paired t > 2.5 on 12 seeds.
+
 ## Reproducibility
 
 ```sh

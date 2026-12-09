@@ -22,5 +22,8 @@
  "seeds": [
   1000,
   1011
- ]
+ ],
+ "swatLead": -62.869264250493075,
+ "swatRestGF": 0,
+ "_swatNote": "swatLead/swatRestGF: original on seeds 1000-1011, capability.mjs swatTask (REACTION=1), measured 2026-12-09"
 }

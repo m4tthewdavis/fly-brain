@@ -58,11 +58,33 @@ export function optomotorTask(cfg, seed) {
     const b = run(1000, false); return run(2000, true) - b; };
   return (turn(1) - turn(-1)) / 2;
 }
+// Reaction to a fast approach (REACTION=1; scripts/bench/swatter.mjs): a dark disc approaching at constant
+// speed from the front-left (az 40, el 10), at half-size/speed l/v 20 and 40 ms, grown from 5 deg to impact
+// as atan((l/v)/time-to-impact). Returns the mean time of the first giant-fibre spike before impact, ms
+// (negative = after it, -120 if none by 120 ms after). A real fly's giant fibre fires before impact at
+// these speeds (von Reyn et al. 2014); the model's fires 34-69 ms after it.
+const GFN = D.byType('DNp01');
+export function swatTask(cfg, seed, lvs = [20, 40], out = {}) {
+  const grey = new Float32Array(AZ[0].length).fill(0.5);
+  const disc = (e, deg) => { const a = 40 * Math.PI / 180, el = 10 * Math.PI / 180, c = [Math.cos(el) * Math.cos(a), Math.cos(el) * Math.sin(a), Math.sin(el)], r = deg * Math.PI / 180;
+    return Float32Array.from(COLDIRS[e], d => Math.acos(Math.min(1, d[0] * c[0] + d[1] * c[1] + d[2] * c[2])) < r ? 0.05 : 0.5); };
+  let tot = 0; out.restGF = 0;
+  for (const lv of lvs) { const net = makeBrain({ ...cfg, seed }); net.setDrive(ORN_ALL, 6); const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1]; const dt = net.p.dt;
+    const coll = 300 + lv / Math.tan(5 * Math.PI / 180), steps = Math.round((coll + 120) / dt); let g0 = 0, first = null;
+    for (let s = 0; s < steps && first === null; s++) { const t = s * dt;
+      if (s % 40 === 0) { for (let e = 0; e < 2; e++) { eyes[e].setInput(t < 300 ? grey : disc(e, Math.min(85, Math.atan(lv / Math.max(1e-9, coll - t)) * 180 / Math.PI))); eyes[e].step(); } driveFromEyes(net, eyes, vRest); }
+      if (s === Math.round(300 / dt)) { g0 = GFN.reduce((a, i) => a + net.spikeCount[i], 0); out.restGF += g0; }
+      net.step();
+      if (t >= 300 && GFN.reduce((a, i) => a + net.spikeCount[i], 0) > g0) first = t; }
+    tot += first === null ? -120 : coll - first; }
+  return tot / lvs.length;
+}
 export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
   const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
   const opto = VERSION >= 6 || process.env.OPTOMOTOR ? { optomotor: optomotorTask(cfg, seed) } : {};
-  return { ...od, ...opto, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
+  const so = {}; const swat = REACTION ? { swatLead: swatTask(cfg, seed, [20, 40], so), swatRestGF: so.restGF } : {};
+  return { ...od, ...opto, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
     baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
 }
 // Reference values of the unrewired connectome at the shipped parameters, measured by
@@ -74,6 +96,11 @@ export const CAP = 3;
 // 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found.
 // CAPABILITY_V=1-5 restores an earlier version.
 export const VERSION = +(process.env.CAPABILITY_V || 6);
+// REACTION=1 adds a fifth ratio, reaction: (swatLead + 120) / (reference swatLead + 120), capped at CAP.
+// The offset makes "fires 120 ms after impact" zero and keeps the ratio defined for the original, whose
+// giant fibre fires after impact at these speeds. The existing guards still apply (gfReal: no more than
+// 3 spikes per loom; alarm: none to optic flow; restDN: no hotter takeoff DNs at rest).
+export const REACTION = !!process.env.REACTION;
 export function capability(r, ref = REF) {
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const pos = x => Math.max(1e-6, x);
@@ -85,6 +112,7 @@ export function capability(r, ref = REF) {
     escape: clamp(escRaw(r) / escRaw(ref), 0, CAP),
     feeding: clamp(feedRaw(r) / feedRaw(ref), 0, CAP),
     energy: clamp(ref.baseActive / Math.max(1, r.baseActive), 0, CAP),
+    ...(REACTION && ref.swatLead != null && r.swatLead != null ? { reaction: clamp((r.swatLead + 120) / (ref.swatLead + 120), 0, CAP) } : {}),
   };
   const guard = {
     fly: clamp(1 - Math.max(0, ref.flyScore - 0.03 - r.flyScore) * 10, 0, 1),
@@ -122,9 +150,12 @@ export function capability(r, ref = REF) {
     //              as strongly as the original (full credit at half, zero at none or reversed). The
     //              threshold is the reference mean, not the paired seed's value, which is noisy. The
     //              round-4 winner reversed it (-2.3 Hz against +2.4 Hz): no term or guard measured it.
+    // REACTION guard: the giant fibre may not fire in the 300 ms of grey before an approach (an idling
+    //   giant fibre would 'react' before any approach); zero at 2 spikes
+    ...(REACTION ? { gfRest: clamp(1 - (r.swatRestGF || 0) / 2, 0, 1) } : {}),
     optomotor: VERSION >= 6 && REF?.optomotor > 0 && r.optomotor != null ? clamp(r.optomotor / (0.5 * REF.optomotor), 0, 1) : 1,
   };
-  const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / 4;
+  const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / Object.keys(ratio).length;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };
 }
 export function evaluateCapability(cfg) { const r = raw(cfg); return { ...r, ...(REF ? capability(r) : {}) }; }
