@@ -245,8 +245,16 @@ scores **1.81 ± 0.04** and beats the original on every seed.
 reversed the optomotor reflex, the turn that holds a fly's course against a rotating scene. With a guard
 for it (v6), the lead scores 0.17. A 20-generation search starting from the lead and trying to repair
 the reflex reaches 0.20. A fresh search reaches 0.87 ± 0.16: better at the four jobs but with a weaker
-reflex, a tie with the original (0.94 ± 0.04). **Under v6 no rewired brain beats the original yet.**
-Longer searches are next.
+reflex, a tie with the original (0.94 ± 0.04).
+
+**Round 3 under v6 (40 generations, six searches).** Two independent fresh-start searches of the whole
+brain + smell genome beat the original with the reflex kept: on 24 held-out seeds, **A 1.56 ± 0.04 and
+E 1.49 ± 0.05 against 0.86 ± 0.06**, each on 24 of 24 seeds (paired t 11.1 and 7.6), optomotor guard
+1.00. Both strengthen the reflex (6.6 and 6.1 Hz against 2.8) and A turns toward a dark bar like a
+real fly. They take different wiring routes (gene cosine 0.27). Starting from earlier winners, all 48
+genes, and noise-reduced ranking all did worse. Two caveats keep A only a provisional lead: its giant
+fibre runs slightly hot (gfReal 0.948, the pre-stated bar 0.95), and neither brain steers away from a
+looming object as well as the original (E turns toward it), which the objective does not measure.
 
 Evolving the two genomes together mattered. Round 3's separately evolved pair, applied together,
 over-drove the giant fibre (9.75 per loom). Evolved jointly under v4, the same pathways reach the same C
@@ -271,9 +279,10 @@ The [research log](56-evolve-log.md) has the tables.
 
 ## What it says
 
-- **Evolution's wiring can be beaten on these four jobs at once, in this model, but only so far by
-  giving up the optomotor reflex.** Under v5 the lead beat it 1.81×; under v6, which guards the reflex,
-  nothing does yet. Round 4's whole brain + smell brain scored 1.83× under v4, and its shuffles do not.
+- **Evolution's wiring can be beaten on these four jobs at once, in this model, with the optomotor
+  reflex kept.** Under v5 the lead beat it 1.81× but reversed the reflex; under v6, which guards it,
+  two independent 40-generation searches beat it 1.8× and 1.7× (24/24 seeds), at the cost of weaker
+  loom steering, which v7 will guard. Round 4's whole brain + smell brain scored 1.83× under v4, and its shuffles do not.
   Round 3's gains survived round 4's guards once the search could re-tune inside them, which was the
   log's pre-registered expectation 2.
 - **What it is not:** a better fly. Learning, faint odours, walking, courtship and anything else the

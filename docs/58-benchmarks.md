@@ -93,3 +93,26 @@ v6, went through the same Pong and vision tests (columns and rows above, "v6 fre
 - **Pong:** 23.5 ± 2.7% hits (47 of 200), the same as a still paddle (24.5%). It hit 9 of 20 on seed 1
   ([clip](bench/pong_v6fresh_seed1.gif)) and 3–5 on every other seed.
 - **Verdict:** no better than the original on any of these tests.
+
+## Round 3 brains A and E (2026-12-09)
+
+The two round 3 winners that beat the original under v6 ([doc 56 log](56-evolve-log.md)), on the
+same tests (`public/data/doom/vision_r3{A,E}_*.json`, `public/data/bench/pong_r3{A,E}_fly_*.json`).
+
+| test | real fly | original | A | E |
+|---|---|---|---|---|
+| optomotor: turn with a rotating grating | + | +2.4 ± 0.4 (11/12) | **+6.2 ± 0.6 (12/12)** | **+5.8 ± 1.4 (12/12)** |
+| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | **+0.8 ± 0.6 (9/12)** | −0.3 ± 0.8 (7/12) |
+| loom: steer away | + | +3.8 ± 0.5 (11/12) | +0.2 ± 0.7 (7/12) | −1.2 ± 0.5 (2/12) |
+| loom: looming-escape DN rise | | +70 Hz | +73 Hz | +66 Hz |
+| Pong hits (10 games) | | 32.5 ± 3.9% | PONG_A | 26.0 ± 3.6% |
+
+- **Optomotor:** both turn the right way on every seed, at more than twice the original's strength.
+- **Fixation:** A is the first brain in this project to turn toward a dark bar, as a real fly does
+  (9 of 12 seeds). The original and every earlier winner turn away.
+- **Looming:** both are worse than the original at steering away. A barely steers; E turns toward the
+  looming object. Their escape neurons still fire as strongly, so the four-job objective, which scores
+  the neurons and not the turn, cannot see it.
+- **Pong:** neither tracks the ball. Clip of E: [`bench/pong_r3E_seed1.gif`](bench/pong_r3E_seed1.gif).
+- **Verdict:** better than the original at the two course-control reflexes (optomotor, and for A
+  fixation), worse at loom steering, no different at Pong.
