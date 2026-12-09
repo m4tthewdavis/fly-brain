@@ -809,6 +809,46 @@ only 10-25 ms earlier. So most of the delay sits in the loom-detector and LC →
 2. It still fires after impact at l/v 10 (the swatter). The optic lobe alone needs most of the 114 ms.
 3. Held-out C under v6 + reaction beats the original's with paired t > 2.5 on 12 seeds.
 
+### 2026-12-09 · Daily round 3: objective v7 (loom steering) and three long searches, launched
+
+**Objective v7** (`scripts/evolve/capability.mjs`, now the default; `CAPABILITY_V=6` restores v6) adds one
+guard, `loomSteer`: a dark disc looming from the front-left or front-right (vision_bench's loom, inside the
+scoring run), and the brain must steer away at least half as strongly as the original's reference mean
+(full credit at half, zero at none or toward it). Reference, original on seeds 1000–1011: **+4.94 Hz**,
+away on 12 of 12. On the same seeds round 3's A scores −1.79 Hz (away on 3/12) and E −1.02 Hz (4/12),
+so both would get loomSteer = 0.
+
+**Considered and not adopted:**
+- *A floor on resting MN9* (A idles it at 2.6 Hz against the original's 27). The physiology benchmark's
+  own `quietMN9` term already scores the original's resting MN9 as too high (0 of 1), so a quieter
+  proboscis is closer to the fly, not a loophole.
+- *The reaction term* (`REACTION=1`) stays a separate switch until the reaction-time search reports.
+
+**Guard tolerance, from v7 on:** a guard averaged over held-out seeds counts as passed at **≥ 0.93**
+(0.95 less 0.02 for seed-to-seed spread). It applies forward only: A's status under v6 stays provisional.
+
+**Searches** (v7, two seeds per candidate, 4 workers each):
+
+| | genome | start | generations × population | where |
+|---|---|---|---|---|
+| G1 | brainsmell (25) | original wiring | 40 × 32 | agent |
+| G2 | brainsmell | original wiring (replicate of G1) | 40 × 32 | agent |
+| G3 | brainsmell | round 3's A (`--init r3_A_brainsmell.json`) | 30 × 32 | this session, after the reaction search |
+
+Rescore: original, A, E and every winner under v7 on 24 held-out seeds (2000–2023), paired.
+An agent rescores original, A and E now.
+
+**Expectations, stated before any result:**
+1. Under v7, A and E score below 0.3 (loomSteer near 0).
+2. At least one of G1/G2 beats the original under v7 on 24 held-out seeds (paired t > 2.5) with every
+   guard ≥ 0.93. Best guess for the top C: 1.2–1.6.
+3. That winner steers away on the vision bench (loomAway ≥ +1.9 Hz, half the original's +3.8, away on ≥ 9
+   of 12 seeds) and keeps the optomotor reflex (≥ +1.2 Hz).
+4. G3 (from A) ends below G1 and G2. Round 3's warm starts lost to fresh ones.
+
+**Rule:** the new lead is the highest 24-seed C under v7 with every guard ≥ 0.93, shuffles low, and paired
+t > 2.5 against the original. If none qualifies, v7 has no lead and the log says so.
+
 ## Reproducibility
 
 ```sh

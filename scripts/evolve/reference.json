@@ -25,5 +25,7 @@
  ],
  "swatLead": -62.869264250493075,
  "swatRestGF": 0,
- "_swatNote": "swatLead/swatRestGF: original on seeds 1000-1011, capability.mjs swatTask (REACTION=1), measured 2026-12-09"
+ "_swatNote": "swatLead/swatRestGF: original on seeds 1000-1011, capability.mjs swatTask (REACTION=1), measured 2026-12-09",
+ "loomAway": 4.94,
+ "_loomAwayNote": "loomAway: original on seeds 1000-1011, capability.mjs loomSteerTask (v7), measured 2026-12-09"
 }
