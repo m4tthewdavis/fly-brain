@@ -96,6 +96,8 @@ async function main() {
     for (let k = 1; k < Math.min(PRESET.flies || 1, FLY_CAP); k++) { const ang = k * 2.4; await addFly([1.2 * Math.cos(ang), 1.2 * Math.sin(ang)], ang + Math.PI); } }
   // periodic threats on simulation time, so the schedule is the same however fast the machine runs the sim
   window.__arena = { camera, controls, flies, env, THREE, renderer, scene, gtao, composer, metrics, resolution, batches, visual, addFly, rebuildEnv, runUntil, FLY_CAP, MAX_FLIES };
+  // ?run=1 starts the simulation as soon as the flies are in (a link that opens straight into a running arena)
+  if (new URLSearchParams(location.search).get('run') === '1' && !running) $('#play').click();
   animate();
 }
 
