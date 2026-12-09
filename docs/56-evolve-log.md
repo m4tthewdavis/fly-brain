@@ -767,6 +767,22 @@ seeds 1–10):
 looming object at least half as strongly as the original), a lower bound on resting MN9, and a
 stated tolerance for guards averaged over seeds. Then rescore A and E under v7 and re-evolve.
 
+### 2026-12-09 · Fly-swatter test of A, E, the lead and the original
+
+Asked for by the user. Not part of any objective; details and tables in
+[doc 58](58-benchmarks.md#fly-swatter-2026-12-09) (`scripts/bench/swatter.mjs`,
+`scripts/bench/swatter_body.mjs`, `public/data/bench/swatter_*`).
+- Swatter-speed approach (l/v 10 ms): every brain's giant fibre fires about 80 ms after impact. The
+  limit is the model's visual latency, which central rewiring does not touch.
+- Slow approach (l/v 80 ms): A and E fire the giant fibre 53 and 78 ms before impact on every trial,
+  the original 31 ms on 20 of 24. Their takeoff DNs warn later than the original's (about 200 against
+  600 ms before impact), a side effect of the more selective takeoff DNs the escape term rewards.
+- Whole animal: no fly escapes the swatter. At slower speeds the body model rarely jumps (the original
+  jumps 0/4 on the standard looming test), so the whole-animal comparison is uninformative.
+- `scripts/loom_protocol.mjs` gains an optional per-scenario threat path (`sc.path`), step hook
+  (`sc.onStep`), result hook (`sc.result`) and `firstJumpMs`. Its standard disk condition gives identical
+  output before and after the change (seeds 1–4).
+
 ## Reproducibility
 
 ```sh

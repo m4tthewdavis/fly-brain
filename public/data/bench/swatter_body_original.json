@@ -1,0 +1,340 @@
+{
+ "brain": "original",
+ "lv": [
+  10,
+  40,
+  80
+ ],
+ "trials": [
+  {
+   "seed": 1,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.13420776540180404,
+   "jumps": 0,
+   "gfMax": 44.97943305969238,
+   "takeoffMax": 59.99211502075195
+  },
+  {
+   "seed": 1,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.1571021834173452,
+   "jumps": 0,
+   "gfMax": 44.97943305969238,
+   "takeoffMax": 59.99211502075195
+  },
+  {
+   "seed": 1,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 1,
+   "distAtHit": 0.3707612094551741,
+   "jumps": 0,
+   "gfMax": 44.97943305969238,
+   "takeoffMax": 59.99211502075195
+  },
+  {
+   "seed": 2,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": -167.26286754330158,
+   "survived": 0,
+   "distAtHit": 0.10001979353023514,
+   "jumps": 1,
+   "gfMax": 120.1196060180664,
+   "takeoffMax": 138.71500968933105
+  },
+  {
+   "seed": 2,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": -139.05147017320587,
+   "survived": 0,
+   "distAtHit": 0.10002938078560325,
+   "jumps": 1,
+   "gfMax": 125.23690414428711,
+   "takeoffMax": 138.71500968933105
+  },
+  {
+   "seed": 2,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": -100.10294034641174,
+   "survived": 0,
+   "distAtHit": 0.12469455926773716,
+   "jumps": 1,
+   "gfMax": 69.30741119384766,
+   "takeoffMax": 138.71500968933105
+  },
+  {
+   "seed": 3,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.1427841651838527,
+   "jumps": 0,
+   "gfMax": 55.12971496582031,
+   "takeoffMax": 52.51058769226074
+  },
+  {
+   "seed": 3,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.3031344189949938,
+   "jumps": 0,
+   "gfMax": 55.12971496582031,
+   "takeoffMax": 52.51058769226074
+  },
+  {
+   "seed": 3,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.2897872744030997,
+   "jumps": 0,
+   "gfMax": 55.12971496582031,
+   "takeoffMax": 52.51058769226074
+  },
+  {
+   "seed": 4,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.11873347424712262,
+   "jumps": 0,
+   "gfMax": 59.910362243652344,
+   "takeoffMax": 85.85193252563477
+  },
+  {
+   "seed": 4,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.2281337291955578,
+   "jumps": 0,
+   "gfMax": 25.567073822021484,
+   "takeoffMax": 52.76167106628418
+  },
+  {
+   "seed": 4,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.22747260083830803,
+   "jumps": 0,
+   "gfMax": 36.136390946717114,
+   "takeoffMax": 55.56507433741308
+  },
+  {
+   "seed": 5,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.25939175447436746,
+   "jumps": 0,
+   "gfMax": 33.02420997619629,
+   "takeoffMax": 29.2932767868042
+  },
+  {
+   "seed": 5,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 1,
+   "distAtHit": 1.0312276973911065,
+   "jumps": 0,
+   "gfMax": 33.02420997619629,
+   "takeoffMax": 42.431623458862305
+  },
+  {
+   "seed": 5,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": -995.1029403464117,
+   "survived": 1,
+   "distAtHit": 1.5994627427504393,
+   "jumps": 1,
+   "gfMax": 33.02420997619629,
+   "takeoffMax": 110.01312446594238
+  },
+  {
+   "seed": 6,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": -694.2628675433016,
+   "survived": 0,
+   "distAtHit": 0.1285745203740357,
+   "jumps": 1,
+   "gfMax": 75.69641323387623,
+   "takeoffMax": 137.1353988647461
+  },
+  {
+   "seed": 6,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": -380.05147017320587,
+   "survived": 0,
+   "distAtHit": 0.16002608127582885,
+   "jumps": 1,
+   "gfMax": 24.646007537841797,
+   "takeoffMax": 109.7761116027832
+  },
+  {
+   "seed": 6,
+   "lv": 80,
+   "jumpedBeforeHit": 1,
+   "leadMs": 38.89705965358826,
+   "survived": 0,
+   "distAtHit": 0.2529508062336252,
+   "jumps": 1,
+   "gfMax": 24.646007537841797,
+   "takeoffMax": 107.77159118652344
+  },
+  {
+   "seed": 7,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.11488088107864441,
+   "jumps": 0,
+   "gfMax": 59.85021214135051,
+   "takeoffMax": 64.48831108076199
+  },
+  {
+   "seed": 7,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.21451929982769533,
+   "jumps": 0,
+   "gfMax": 33.87098503112793,
+   "takeoffMax": 50.22623538970947
+  },
+  {
+   "seed": 7,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.3017875468270785,
+   "jumps": 0,
+   "gfMax": 33.87098503112793,
+   "takeoffMax": 50.22623538970947
+  },
+  {
+   "seed": 8,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": -150.26286754330158,
+   "survived": 0,
+   "distAtHit": 0.12417782392897452,
+   "jumps": 1,
+   "gfMax": 170.79346466064453,
+   "takeoffMax": 162.34034729003906
+  },
+  {
+   "seed": 8,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 1,
+   "distAtHit": 0.3627964518105546,
+   "jumps": 0,
+   "gfMax": 24.849209785461426,
+   "takeoffMax": 30.792313933372498
+  },
+  {
+   "seed": 8,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": -362.10294034641174,
+   "survived": 1,
+   "distAtHit": 0.8466591809198923,
+   "jumps": 1,
+   "gfMax": 32.675357818603516,
+   "takeoffMax": 51.75053596496582
+  },
+  {
+   "seed": 9,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.16314910379544847,
+   "jumps": 0,
+   "gfMax": 72.1551939789424,
+   "takeoffMax": 68.87973574272473
+  },
+  {
+   "seed": 9,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.14125503220522725,
+   "jumps": 0,
+   "gfMax": 72.54493456706405,
+   "takeoffMax": 71.80592844367493
+  },
+  {
+   "seed": 9,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 0,
+   "distAtHit": 0.16302557980839674,
+   "jumps": 0,
+   "gfMax": 73.78391742706299,
+   "takeoffMax": 71.20650420185484
+  },
+  {
+   "seed": 10,
+   "lv": 10,
+   "jumpedBeforeHit": 0,
+   "leadMs": -159.26286754330158,
+   "survived": 0,
+   "distAtHit": 0.10049548340684915,
+   "jumps": 1,
+   "gfMax": 107.16707229614258,
+   "takeoffMax": 118.3434829711914
+  },
+  {
+   "seed": 10,
+   "lv": 40,
+   "jumpedBeforeHit": 0,
+   "leadMs": -146.05147017320587,
+   "survived": 0,
+   "distAtHit": 0.10144416060579782,
+   "jumps": 1,
+   "gfMax": 128.81251907348633,
+   "takeoffMax": 129.56683158874512
+  },
+  {
+   "seed": 10,
+   "lv": 80,
+   "jumpedBeforeHit": 0,
+   "leadMs": null,
+   "survived": 1,
+   "distAtHit": 0.4460447976059528,
+   "jumps": 0,
+   "gfMax": 33.21737861633301,
+   "takeoffMax": 24.014233112335205
+  }
+ ]
+}
