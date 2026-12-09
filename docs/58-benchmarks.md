@@ -175,3 +175,24 @@ every speed: −75 ± 1 ms at l/v 10 (0/24 before impact), −59 ± 2 at 20, −
 (24/24). It kept loom steering (3.6 Hz away, 12/12), but scored below the original on held-out C (0.78
 against 0.94, t = −1.2). The target, firing before impact at l/v 40 on most approaches, was missed: the
 model's optic lobe and loom detectors take about 115 ms to respond, and no central rewiring shortens that.
+
+## Two brains in one arena (2026-12-09)
+
+Video: [`docs/bench/two_flies_original_vs_A.mp4`](bench/two_flies_original_vs_A.mp4), 20 simulated seconds at real
+speed. The 3D arena (`arena.html?env=predator&brains=original,r3_A_brainsmell&gpu=0`) with the original brain
+(orange) and round 3's brain A (blue) side by side: sugar with a vinegar plume, a bitter patch, a block, and
+a dark sphere swooping at one fly every 6 s (at the original at 6 s and 18 s, at A at 12 s). Recorded
+with the `runUntil` hook, one frame every 50 ms of simulation; one run, one seed, so an illustration rather than a result.
+
+| | original | A |
+|---|---|---|
+| distance walked | 32.0 cm | 18.6 cm |
+| fed | no | yes, from 5 s on |
+| energy at 20 s | 42% | 82% |
+| takeoffs | 1 (at 10.3 s, not during a threat) | 0 |
+| response to its threats | none visible | turned and walked off |
+
+A found the food and settled; the original roamed the edge, walked backward more, and took one
+spontaneous flight. Whether A is calmer by wiring or only less hungry needs runs that start both
+equally fed, mirrored, over several seeds. Neither fly jumped away from a threat, in line with the
+whole-body model's weak escape program (see the swatter section).
