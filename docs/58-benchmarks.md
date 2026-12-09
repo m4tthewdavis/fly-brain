@@ -105,7 +105,7 @@ same tests (`public/data/doom/vision_r3{A,E}_*.json`, `public/data/bench/pong_r3
 | fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | **+0.8 ± 0.6 (9/12)** | −0.3 ± 0.8 (7/12) |
 | loom: steer away | + | +3.8 ± 0.5 (11/12) | +0.2 ± 0.7 (7/12) | −1.2 ± 0.5 (2/12) |
 | loom: looming-escape DN rise | | +70 Hz | +73 Hz | +66 Hz |
-| Pong hits (10 games) | | 32.5 ± 3.9% | PONG_A | 26.0 ± 3.6% |
+| Pong hits (10 games) | | 32.5 ± 3.9% | 21.5 ± 3.2% | 26.0 ± 3.6% |
 
 - **Optomotor:** both turn the right way on every seed, at more than twice the original's strength.
 - **Fixation:** A is the first brain in this project to turn toward a dark bar, as a real fly does
@@ -113,6 +113,7 @@ same tests (`public/data/doom/vision_r3{A,E}_*.json`, `public/data/bench/pong_r3
 - **Looming:** both are worse than the original at steering away. A barely steers; E turns toward the
   looming object. Their escape neurons still fire as strongly, so the four-job objective, which scores
   the neurons and not the turn, cannot see it.
-- **Pong:** neither tracks the ball. Clip of E: [`bench/pong_r3E_seed1.gif`](bench/pong_r3E_seed1.gif).
+- **Pong:** neither tracks the ball. E is level with the original (−1.3 ± 1.4 hits per game, paired);
+  A is a little worse (−2.2 ± 1.1), at the level of a random paddle. Clip of E: [`bench/pong_r3E_seed1.gif`](bench/pong_r3E_seed1.gif).
 - **Verdict:** better than the original at the two course-control reflexes (optomotor, and for A
-  fixation), worse at loom steering, no different at Pong.
+  fixation), worse at loom steering, no better at Pong.

@@ -752,14 +752,15 @@ seeds 1–10):
 | fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | **+0.8 ± 0.6 (9/12)** | −0.3 ± 0.8 (7/12) |
 | loom: steer away | + | +3.8 ± 0.5 (11/12) | +0.2 ± 0.7 (7/12) | **−1.2 ± 0.5 (2/12)** |
 | loom: escape DN rise | | +70 Hz | +73 Hz | +66 Hz |
-| Pong hits | | 32.5% | PONG_A | 26.0 ± 3.6% |
+| Pong hits | | 32.5% | 21.5 ± 3.2% | 26.0 ± 3.6% |
 
 - Both keep the optomotor reflex at more than twice the original's strength.
 - A is the first brain in this project to turn toward a dark bar, as a real fly does.
 - **New side effect:** neither steers away from a looming object as well as the original. E turns
   toward it. The objective measures whether the escape neurons fire, not which way the fly turns,
   and evolution used the slack. This is the same pattern as the optomotor reversal last round.
-- Pong: no brain tracks the ball; all are near the 24.5% of a still paddle.
+- Pong: neither tracks the ball. E is level with the original; A hits 2.2 ± 1.1 fewer balls per
+  20-ball game (paired, 10 games), near a random paddle (21.5%).
   Clip: [`docs/bench/pong_r3E_seed1.gif`](bench/pong_r3E_seed1.gif).
 
 **Next (objective v7, to pre-register before running):** a loom-steering guard (turn away from a
