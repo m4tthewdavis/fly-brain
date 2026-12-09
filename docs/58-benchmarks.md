@@ -187,7 +187,7 @@ with the `runUntil` hook, one frame every 50 ms of simulation; one run, one seed
 | | original | A |
 |---|---|---|
 | distance walked | 32.0 cm | 18.6 cm |
-| fed | no | yes, from 5 s on |
+| fed | no | yes, from 2.5 s on |
 | energy at 20 s | 42% | 82% |
 | takeoffs | 1 (at 10.3 s, not during a threat) | 0 |
 | response to its threats | none visible | turned and walked off |
