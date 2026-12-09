@@ -1,0 +1,1259 @@
+{
+ "brain": "original",
+ "lv": [
+  10,
+  20,
+  40,
+  80
+ ],
+ "trials": [
+  {
+   "seed": 1,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -103,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -59,
+    "away": 8.96371937862358,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -76,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": -52.5,
+    "away": -17.295973047759198,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 1,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -74.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": 6,
+    "away": 8.963719378623573,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -58,
+    "gfDeg": 85,
+    "gfAll": 15,
+    "gfSpikes": 0,
+    "toMs": 20,
+    "away": -8.963719378623573,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 1,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -54.5,
+    "gfDeg": 85,
+    "gfAll": 19,
+    "gfSpikes": 0,
+    "toMs": 242,
+    "away": 8.963719378623566,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -19.5,
+    "gfDeg": 85,
+    "gfAll": 22,
+    "gfSpikes": 0,
+    "toMs": 269.5,
+    "away": -2.922835468500246,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 1,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 15,
+    "gfDeg": 79.38034472384487,
+    "gfAll": 25,
+    "gfSpikes": 1,
+    "toMs": 696.5,
+    "away": 10.213557428993909,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 43.5,
+    "gfDeg": 61.46486340130774,
+    "gfAll": 26.5,
+    "gfSpikes": 3,
+    "toMs": 700,
+    "away": 2.0765167329811334,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 2,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -97.5,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -82.5,
+    "away": 5.948278228429629,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -71.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": -66,
+    "away": 7.383327642187361,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 2,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -71,
+    "gfDeg": 85,
+    "gfAll": 18,
+    "gfSpikes": 0,
+    "toMs": -23,
+    "away": -5.300264224903454,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -58.5,
+    "gfDeg": 85,
+    "gfAll": 17.5,
+    "gfSpikes": 0,
+    "toMs": -31,
+    "away": -3.0319894442321775,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 2,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -49,
+    "gfDeg": 85,
+    "gfAll": 20,
+    "gfSpikes": 0,
+    "toMs": 51.5,
+    "away": 4.073521152874122,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -13.5,
+    "gfDeg": 85,
+    "gfAll": 18,
+    "gfSpikes": 0,
+    "toMs": 88,
+    "away": -0.32400700176308916,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 2,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 3.5,
+    "gfDeg": 85,
+    "gfAll": 25,
+    "gfSpikes": 0.5,
+    "toMs": 247.5,
+    "away": 5.739971886701248,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 67.5,
+    "gfDeg": 49.84400037508069,
+    "gfAll": 26.5,
+    "gfSpikes": 4,
+    "toMs": 453,
+    "away": 3.2172008076195446,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 3,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -94.5,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -48.5,
+    "away": 8.487097036754001,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -70.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": -51,
+    "away": -6.820646302926882,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 3,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -77,
+    "gfDeg": 85,
+    "gfAll": 17.5,
+    "gfSpikes": 0,
+    "toMs": 0,
+    "away": 3.0711321518158456,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -57,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": 4,
+    "away": -3.071132151815867,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 3,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -56,
+    "gfDeg": 85,
+    "gfAll": 19,
+    "gfSpikes": 0,
+    "toMs": 237,
+    "away": 6.6123399611984865,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -24.5,
+    "gfDeg": 85,
+    "gfAll": 19,
+    "gfSpikes": 0,
+    "toMs": 233.5,
+    "away": 5.469427859048157,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 3,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 4.5,
+    "gfDeg": 85,
+    "gfAll": 24.5,
+    "gfSpikes": 0.5,
+    "toMs": 651.5,
+    "away": 1.5088345888529204,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 53,
+    "gfDeg": 56.47552675142304,
+    "gfAll": 25.5,
+    "gfSpikes": 3,
+    "toMs": 650.5,
+    "away": 7.135878592875276,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 4,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -89.5,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": -52.5,
+    "away": 4.003509884725872,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -74.5,
+    "gfDeg": 85,
+    "gfAll": 14,
+    "gfSpikes": 0,
+    "toMs": -53,
+    "away": -2.337059150898753,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 4,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -85,
+    "gfDeg": 85,
+    "gfAll": 15.5,
+    "gfSpikes": 0,
+    "toMs": 19.5,
+    "away": -3.9121311009529727,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -62,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": 54,
+    "away": 0.5792296332987199,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 4,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -55.5,
+    "gfDeg": 85,
+    "gfAll": 18.5,
+    "gfSpikes": 0,
+    "toMs": 238.5,
+    "away": -5.995194518236868,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -33,
+    "gfDeg": 85,
+    "gfAll": 17.5,
+    "gfSpikes": 0,
+    "toMs": 279,
+    "away": 4.745356467866522,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 4,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 5,
+    "gfDeg": 85,
+    "gfAll": 22,
+    "gfSpikes": 0.5,
+    "toMs": 689.5,
+    "away": -3.2872120757677834,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 76.5,
+    "gfDeg": 46.28116169464207,
+    "gfAll": 27,
+    "gfSpikes": 4,
+    "toMs": 730,
+    "away": 8.078257935520774,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 5,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -97,
+    "gfDeg": 85,
+    "gfAll": 15.5,
+    "gfSpikes": 0,
+    "toMs": -64.5,
+    "away": -10.240470499330229,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -74.5,
+    "gfDeg": 85,
+    "gfAll": 15,
+    "gfSpikes": 0,
+    "toMs": -60,
+    "away": 10.240470499330211,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 5,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -68,
+    "gfDeg": 85,
+    "gfAll": 17,
+    "gfSpikes": 0,
+    "toMs": -32,
+    "away": -4.824505614392063,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -57.5,
+    "gfDeg": 85,
+    "gfAll": 15.5,
+    "gfSpikes": 0,
+    "toMs": -11,
+    "away": 0.658378779824254,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 5,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -53,
+    "gfDeg": 85,
+    "gfAll": 19.5,
+    "gfSpikes": 0,
+    "toMs": 81.5,
+    "away": 4.340973421657129,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -10.5,
+    "gfDeg": 85,
+    "gfAll": 21,
+    "gfSpikes": 0,
+    "toMs": 144.5,
+    "away": 0.2417660963674706,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 5,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 0,
+    "gfDeg": 85,
+    "gfAll": 24.5,
+    "gfSpikes": 0.5,
+    "toMs": 536,
+    "away": 3.8202075673361513,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 41,
+    "gfDeg": 62.86486037792313,
+    "gfAll": 25.5,
+    "gfSpikes": 3,
+    "toMs": 561,
+    "away": 0.2417660963674635,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 6,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -84,
+    "gfDeg": 85,
+    "gfAll": 15.5,
+    "gfSpikes": 0,
+    "toMs": -69.5,
+    "away": 6.7815035953431995,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -75,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": -68,
+    "away": -15.946982631392377,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 6,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -70.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": -28,
+    "away": 7.614728962256766,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -61,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -18,
+    "away": -11.364243113367795,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 6,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -43.5,
+    "gfDeg": 85,
+    "gfAll": 20,
+    "gfSpikes": 0,
+    "toMs": 61,
+    "away": -1.5507500737924182,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -15.5,
+    "gfDeg": 85,
+    "gfAll": 19.5,
+    "gfSpikes": 0,
+    "toMs": 68,
+    "away": -0.11570066003470103,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 6,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 15.5,
+    "gfDeg": 79.03480331486209,
+    "gfAll": 23,
+    "gfSpikes": 1,
+    "toMs": 384,
+    "away": 6.364890911886416,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 28,
+    "gfDeg": 70.70995378081128,
+    "gfAll": 25.5,
+    "gfSpikes": 2.5,
+    "toMs": 315,
+    "away": -3.7610616402815396,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 7,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -91,
+    "gfDeg": 85,
+    "gfAll": 15,
+    "gfSpikes": 0,
+    "toMs": -43.5,
+    "away": 13.645611262644604,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -63.5,
+    "gfDeg": 85,
+    "gfAll": 15,
+    "gfSpikes": 0,
+    "toMs": -53,
+    "away": -9.479484428076798,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 7,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -83.5,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": 53,
+    "away": 10.729322478447148,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -63.5,
+    "gfDeg": 85,
+    "gfAll": 15,
+    "gfSpikes": 0,
+    "toMs": 48,
+    "away": -21.14463956486667,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 7,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -44,
+    "gfDeg": 85,
+    "gfAll": 19,
+    "gfSpikes": 0,
+    "toMs": 274,
+    "away": 4.063519543138646,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -13.5,
+    "gfDeg": 85,
+    "gfAll": 18.5,
+    "gfSpikes": 0,
+    "toMs": 280,
+    "away": -4.688438568323821,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 7,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": -1.5,
+    "gfDeg": 85,
+    "gfAll": 24,
+    "gfSpikes": 0,
+    "toMs": 738.5,
+    "away": 5.417510764373194,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 62.5,
+    "gfDeg": 52.001267557495346,
+    "gfAll": 27.5,
+    "gfSpikes": 3,
+    "toMs": 715.5,
+    "away": -1.4596902715337805,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 8,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -96,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -46.5,
+    "away": 6.02742737495517,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -78,
+    "gfDeg": 85,
+    "gfAll": 15.5,
+    "gfSpikes": 0,
+    "toMs": -49.5,
+    "away": -1.861300540387358,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 8,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -83.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": 61,
+    "away": 0.1948498065602422,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -73.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": 60.5,
+    "away": -3.5277512742144914,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 8,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -53,
+    "gfDeg": 85,
+    "gfAll": 17,
+    "gfSpikes": 0,
+    "toMs": 293,
+    "away": 1.23638151520219,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -27,
+    "gfDeg": 85,
+    "gfAll": 20,
+    "gfSpikes": 0,
+    "toMs": 289,
+    "away": 1.888213610723664,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 8,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 28,
+    "gfDeg": 70.70995378081128,
+    "gfAll": 25,
+    "gfSpikes": 1.5,
+    "toMs": 744,
+    "away": 6.235733716683573,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 80.5,
+    "gfDeg": 44.8215090524464,
+    "gfAll": 28,
+    "gfSpikes": 4.5,
+    "toMs": 745.5,
+    "away": 5.846034103563081,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 9,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -94.5,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -31,
+    "away": -9.566407156825907,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -79.5,
+    "gfDeg": 85,
+    "gfAll": 13,
+    "gfSpikes": 0,
+    "toMs": -32,
+    "away": 2.900604221517405,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 9,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -77,
+    "gfDeg": 85,
+    "gfAll": 17.5,
+    "gfSpikes": 0,
+    "toMs": 87,
+    "away": -4.150442271887744,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -61.5,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": 82.5,
+    "away": -3.3485860303343102,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 9,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -55,
+    "gfDeg": 85,
+    "gfAll": 17.5,
+    "gfSpikes": 0,
+    "toMs": 285.5,
+    "away": -7.275037397813602,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -19.5,
+    "gfDeg": 85,
+    "gfAll": 19,
+    "gfSpikes": 0,
+    "toMs": 285,
+    "away": 0.817540804233488,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 9,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 13,
+    "gfDeg": 80.77011375627228,
+    "gfAll": 25.5,
+    "gfSpikes": 0.5,
+    "toMs": 769.5,
+    "away": -3.21306373410998,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 47,
+    "gfDeg": 59.56576424655659,
+    "gfAll": 26.5,
+    "gfSpikes": 3.5,
+    "toMs": 743.5,
+    "away": 3.8379827592951585,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 10,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -98.5,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -54,
+    "away": 2.575370321833528,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -76,
+    "gfDeg": 85,
+    "gfAll": 13.5,
+    "gfSpikes": 0,
+    "toMs": -48,
+    "away": 1.5907565127342664,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 10,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -70.5,
+    "gfDeg": 85,
+    "gfAll": 17,
+    "gfSpikes": 0,
+    "toMs": 5,
+    "away": -0.34091846236391987,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -63.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": 25.5,
+    "away": 11.172848232240227,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 10,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -39,
+    "gfDeg": 85,
+    "gfAll": 20.5,
+    "gfSpikes": 0,
+    "toMs": 241.5,
+    "away": -4.923657980388519,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -18,
+    "gfDeg": 85,
+    "gfAll": 20,
+    "gfSpikes": 0,
+    "toMs": 248.5,
+    "away": 3.048900904832994,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 10,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": -6,
+    "gfDeg": 85,
+    "gfAll": 23.5,
+    "gfSpikes": 0,
+    "toMs": 695.5,
+    "away": 0.2840005628212481,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 41,
+    "gfDeg": 62.86486037792313,
+    "gfAll": 27,
+    "gfSpikes": 3,
+    "toMs": 703,
+    "away": 9.193937985820526,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 11,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -94.5,
+    "gfDeg": 85,
+    "gfAll": 15.5,
+    "gfSpikes": 0,
+    "toMs": -61.5,
+    "away": 15.470360289522802,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -79.5,
+    "gfDeg": 85,
+    "gfAll": 15,
+    "gfSpikes": 0,
+    "toMs": -55.5,
+    "away": -6.304881253473624,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 11,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -80,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": 10,
+    "away": 1.7221417354490391,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -54,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": 17.5,
+    "away": 0.36092168183486706,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 11,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -51.5,
+    "gfDeg": 85,
+    "gfAll": 19,
+    "gfSpikes": 0,
+    "toMs": 238,
+    "away": 5.263349544831691,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -8.5,
+    "gfDeg": 85,
+    "gfAll": 21.5,
+    "gfSpikes": 0,
+    "toMs": 237.5,
+    "away": -0.05569100162191987,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 11,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": -9.5,
+    "gfDeg": 85,
+    "gfAll": 22,
+    "gfSpikes": 0,
+    "toMs": 702.5,
+    "away": -5.672733395908814,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 49,
+    "gfDeg": 58.51253063578602,
+    "gfAll": 27,
+    "gfSpikes": 3,
+    "toMs": 727,
+    "away": -1.2013758811280688,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 12,
+   "lv": 10,
+   "left": {
+    "lv": 10,
+    "azc": 40,
+    "gfMs": -95.5,
+    "gfDeg": 85,
+    "gfAll": 14.5,
+    "gfSpikes": 0,
+    "toMs": -73.5,
+    "away": 3.4085956887471163,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 10,
+    "azc": -40,
+    "gfMs": -70.5,
+    "gfDeg": 85,
+    "gfAll": 16,
+    "gfSpikes": 0,
+    "toMs": -75.5,
+    "away": -6.741497156401355,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 12,
+   "lv": 20,
+   "left": {
+    "lv": 20,
+    "azc": 40,
+    "gfMs": -81.5,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": -40.5,
+    "away": 3.4085956887471163,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 20,
+    "azc": -40,
+    "gfMs": -57,
+    "gfDeg": 85,
+    "gfAll": 16.5,
+    "gfSpikes": 0,
+    "toMs": -41.5,
+    "away": -6.3248844729445715,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 12,
+   "lv": 40,
+   "left": {
+    "lv": 40,
+    "azc": 40,
+    "gfMs": -41.5,
+    "gfDeg": 85,
+    "gfAll": 20,
+    "gfSpikes": 0,
+    "toMs": 12.5,
+    "away": 5.283352764302617,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 40,
+    "azc": -40,
+    "gfMs": -11,
+    "gfDeg": 85,
+    "gfAll": 20,
+    "gfSpikes": 0,
+    "toMs": 62.5,
+    "away": -4.45012739738905,
+    "falseGF": 0
+   }
+  },
+  {
+   "seed": 12,
+   "lv": 80,
+   "left": {
+    "lv": 80,
+    "azc": 40,
+    "gfMs": 12.5,
+    "gfDeg": 81.11934084947976,
+    "gfAll": 25.5,
+    "gfSpikes": 1,
+    "toMs": 214,
+    "away": 3.8252083722038925,
+    "falseGF": 0
+   },
+   "right": {
+    "lv": 80,
+    "azc": -40,
+    "gfMs": 84.5,
+    "gfDeg": 43.43302904295145,
+    "gfAll": 26.5,
+    "gfSpikes": 4,
+    "toMs": 295.5,
+    "away": -0.38815373368544215,
+    "falseGF": 0
+   }
+  }
+ ]
+}
