@@ -12,15 +12,24 @@ export function allocBrainMemory(data, size, sign, opts = {}, maxFlies = MAX_FLI
   // vision: { model (parsed flyvis), map (flyvis_map.json) } -> flyvis-driven optic-lobe neurons become externally driven
   const o = { ...BRAIN_DEFAULTS, ...opts };
   const fvPerEye = vision ? (vision.model.N * 4 * 3 + 64 * 4) : 0, fvShared = vision ? flyvisBytes(vision.model.N, vision.model.E) : 0;
-  const pages = Math.ceil((graphBytes(data.N, data.E) + (brainBytes(data.N) + 2 * fvPerEye + 8192) * maxFlies + fvShared + (2 << 20)) / 65536);
+  // `variants` (optional): a list of rewire rule lists, one graph per entry, so flies in one arena can run
+  // different wirings (fly k gets graphs[k % variants.length]). Without it there is one graph, as before.
+  const nG = o.variants && o.variants.length ? o.variants.length : 1;
+  const pages = Math.ceil((nG * (graphBytes(data.N, data.E) + 4096) + (brainBytes(data.N) + 2 * fvPerEye + 8192) * maxFlies + fvShared + (2 << 20)) / 65536);
   const memory = new WebAssembly.Memory({ initial: pages, maximum: pages, shared: true });
   const { inScale, sensoryMask } = brainScales(data, size, o);
   if (vision) for (const sd of ['L', 'R']) for (const [i] of vision.map.eyes[sd].pairs) sensoryMask[i] = 1;
   // `rewire` (src/rewire.js, docs/55-al-rewire.md) is named pathway surgery, compiled to the same per-edge gain
   const preSign = modulatorySign(data, sign, o);
-  const edgeGain = o.edgeGain || (o.rewire && o.rewire.length ? rewireGains(data, preSign, o.rewire, o.minSyn).gain : null);
-  const graph = writeGraph(memory, 1024, data, { ...LIF_DEFAULTS, ...o }, inScale, sensoryMask, preSign, typeGains(data, o), edgeGain);
-  const bases = []; let b = (graph.end + 4095) & ~4095; for (let k = 0; k < maxFlies; k++) { bases.push(b); b = (b + brainBytes(data.N) + 4095) & ~4095; }
+  const graphs = []; let gBase = 1024;
+  for (let v = 0; v < nG; v++) {
+    const rules = o.variants && o.variants.length ? o.variants[v] : o.rewire;
+    const edgeGain = (v === 0 && o.edgeGain) || (rules && rules.length ? rewireGains(data, preSign, rules, o.minSyn).gain : null);
+    const g = writeGraph(memory, gBase, data, { ...LIF_DEFAULTS, ...o }, inScale, sensoryMask, preSign, typeGains(data, o), edgeGain);
+    graphs.push(g); gBase = (g.end + 4095) & ~4095;
+  }
+  const graph = graphs[0];
+  const bases = []; let b = gBase; for (let k = 0; k < maxFlies; k++) { bases.push(b); b = (b + brainBytes(data.N) + 4095) & ~4095; }
   let fv = null;
   if (vision) { // shared flyvis parameters once, then 2 eye-state blocks per fly
     const proto = new FlyVis(null, memory, b, vision.model); const sharedParts = proto.sharedParts; b = (proto.end + 4095) & ~4095;
@@ -28,7 +37,7 @@ export function allocBrainMemory(data, size, sign, opts = {}, maxFlies = MAX_FLI
     fv = { sharedParts: { bias: sharedParts.bias.byteOffset, kdt: sharedParts.kdt.byteOffset, indptr: sharedParts.indptr.byteOffset, target: sharedParts.target.byteOffset, weight: sharedParts.weight.byteOffset },
       eyeBases, N: vision.model.N, E: vision.model.E, inputIdx: vision.model.inputIdx };
   }
-  return { memory, graph, bases, opts: o, fv };
+  return { memory, graph, graphs, bases, opts: o, fv };
 }
 /** worker: attach the two flyvis eyes of a fly slot on the GPU, sharing the brain's device and one
  * parameter pack. Falls back to the WASM eyes on any failure, exactly as the brain kernel does. */
