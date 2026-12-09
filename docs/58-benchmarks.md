@@ -168,3 +168,10 @@ than the sphere's radius from the impact point):
   (`scripts/loom_protocol.mjs --conds=disk`, seeds 1–4) the original jumps 0 of 4 times, against a spec
   of 8 of 10. That is a limit of the body's escape motor program, not of these brains, and it makes
   the whole-animal differences (E 7/10 against 4/10, Fisher p ≈ 0.4) too small to mean anything.
+
+**Reaction-time search (same day).** A search over the 12 escape-pathway gains with a reaction term
+added to the objective ([log entry](56-evolve-log.md)) moved the giant fibre about 10 ms earlier at
+every speed: −75 ± 1 ms at l/v 10 (0/24 before impact), −59 ± 2 at 20, −24 ± 3 at 40 (1/24), +40 ± 5 at 80
+(24/24). It kept loom steering (3.6 Hz away, 12/12), but scored below the original on held-out C (0.78
+against 0.94, t = −1.2). The target, firing before impact at l/v 40 on most approaches, was missed: the
+model's optic lobe and loom detectors take about 115 ms to respond, and no central rewiring shortens that.
