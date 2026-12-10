@@ -93,3 +93,106 @@ v6, went through the same Pong and vision tests (columns and rows above, "v6 fre
 - **Pong:** 23.5 ± 2.7% hits (47 of 200), the same as a still paddle (24.5%). It hit 9 of 20 on seed 1
   ([clip](bench/pong_v6fresh_seed1.gif)) and 3–5 on every other seed.
 - **Verdict:** no better than the original on any of these tests.
+
+## Round 3 brains A and E (2026-12-09)
+
+The two round 3 winners that beat the original under v6 ([doc 56 log](56-evolve-log.md)), on the
+same tests (`public/data/doom/vision_r3{A,E}_*.json`, `public/data/bench/pong_r3{A,E}_fly_*.json`).
+
+| test | real fly | original | A | E |
+|---|---|---|---|---|
+| optomotor: turn with a rotating grating | + | +2.4 ± 0.4 (11/12) | **+6.2 ± 0.6 (12/12)** | **+5.8 ± 1.4 (12/12)** |
+| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | **+0.8 ± 0.6 (9/12)** | −0.3 ± 0.8 (7/12) |
+| loom: steer away | + | +3.8 ± 0.5 (11/12) | +0.2 ± 0.7 (7/12) | −1.2 ± 0.5 (2/12) |
+| loom: looming-escape DN rise | | +70 Hz | +73 Hz | +66 Hz |
+| Pong hits (10 games) | | 32.5 ± 3.9% | 21.5 ± 3.2% | 26.0 ± 3.6% |
+
+- **Optomotor:** both turn the right way on every seed, at more than twice the original's strength.
+- **Fixation:** A is the first brain in this project to turn toward a dark bar, as a real fly does
+  (9 of 12 seeds). The original and every earlier winner turn away.
+- **Looming:** both are worse than the original at steering away. A barely steers; E turns toward the
+  looming object. Their escape neurons still fire as strongly, so the four-job objective, which scores
+  the neurons and not the turn, cannot see it.
+- **Pong:** neither tracks the ball. E is level with the original (−1.3 ± 1.4 hits per game, paired);
+  A is a little worse (−2.2 ± 1.1), at the level of a random paddle. Clip of E: [`bench/pong_r3E_seed1.gif`](bench/pong_r3E_seed1.gif).
+- **Verdict:** better than the original at the two course-control reflexes (optomotor, and for A
+  fixation), worse at loom steering, no better at Pong.
+
+## Fly swatter (2026-12-09)
+
+Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
+An object of half-size l approaching at speed v looks the same to the eye whatever l and v are, as long as
+l/v is the same (Fotowat et al. 2009). A swatter (about 5 cm half-width at about 5 m/s) has l/v ≈ 10 ms;
+slower, predator-like approaches 20–80 ms.
+
+**Brain level** (`scripts/bench/swatter.mjs`, 12 seeds × approaches from left and right; the dark disc
+grows from 5° half-angle to impact, as atan((l/v)/time-to-impact)). First giant-fibre (DNp01) spike,
+ms before impact (negative = after it), mean ± SEM, and how many of 24 approaches it came before impact:
+
+| l/v | original | A | E | v4/v5 lead |
+|---|---|---|---|---|
+| 10 ms (swatter) | −84 ± 2 (0/24) | −79 ± 1 (0/24) | −82 ± 2 (0/24) | −83 ± 2 (0/24) |
+| 20 ms | −69 ± 2 (0/24) | −61 ± 2 (0/24) | −61 ± 2 (0/24) | −62 ± 2 (0/24) |
+| 40 ms | −34 ± 4 (0/24) | −23 ± 4 (3/24) | −19 ± 6 (3/24) | −28 ± 3 (0/24) |
+| 80 ms | **+31 ± 6 (20/24)** | **+53 ± 5 (24/24)** | **+78 ± 16 (24/24)** | +52 ± 6 (24/24) |
+
+Takeoff DNs (DNp02/DNp04, 6 spikes above their resting rate), ms before impact: at l/v 80 the original
+600 ± 37, A 209 ± 10, E 175 ± 18; at l/v 40 the original 198 ± 19, A 31 ± 4, E 11 ± 7.
+No brain fired the giant fibre in the grey period before an approach.
+
+- **Against a swatter, every brain is too late.** The giant fibre fires about 80 ms after impact in all
+  of them. That is the model's visual latency (optic lobe updated every 20 ms, then LC4/LPLC2 → GF),
+  which the rewired central brain cannot shorten.
+- **Against slower approaches, the evolved brains' giant fibre fires earlier and more reliably**: at
+  l/v 80, 53–78 ms before impact on every approach, against 31 ms and 20 of 24 for the original. It
+  fires at a smaller image (53–58° half-angle against 66°).
+- **But their early warning is later.** The original's takeoff DNs start rising hundreds of ms earlier.
+  The evolved brains made the takeoff DNs more selective (they fire less to optic flow, the objective's
+  escape term), and here that costs early detection of slow approaches.
+
+**Whole animal** (`scripts/bench/swatter_body.mjs`: body, legs, eyes and brain of
+`scripts/loom_protocol.mjs`; the model's threat sphere, 0.35 cm radius, flies straight at the fly from
+30° above at constant speed; 10 seeds per speed). Jumped before impact / got out of the way (thorax more
+than the sphere's radius from the impact point):
+
+| l/v | original | A | E |
+|---|---|---|---|
+| 10 ms (swatter) | 0/10 / 0/10 | 0/10 / 0/10 | 0/10 / 0/10 |
+| 40 ms | 0/10 / 2/10 | 0/10 / 3/10 | 1/10 / 3/10 |
+| 80 ms | 1/10 / 4/10 | 0/10 / 4/10 | 2/10 / 7/10 |
+
+- Every fly is swatted by the swatter.
+- Most flies that got away walked out of the way. The same seeds survive across brains, so it is the
+  fly's walking at that moment, not its brain. Jumps mostly came 100–170 ms after impact.
+- The whole-body model barely jumps at all: on its own standard looming test
+  (`scripts/loom_protocol.mjs --conds=disk`, seeds 1–4) the original jumps 0 of 4 times, against a spec
+  of 8 of 10. That is a limit of the body's escape motor program, not of these brains, and it makes
+  the whole-animal differences (E 7/10 against 4/10, Fisher p ≈ 0.4) too small to mean anything.
+
+**Reaction-time search (same day).** A search over the 12 escape-pathway gains with a reaction term
+added to the objective ([log entry](56-evolve-log.md)) moved the giant fibre about 10 ms earlier at
+every speed: −75 ± 1 ms at l/v 10 (0/24 before impact), −59 ± 2 at 20, −24 ± 3 at 40 (1/24), +40 ± 5 at 80
+(24/24). It kept loom steering (3.6 Hz away, 12/12), but scored below the original on held-out C (0.78
+against 0.94, t = −1.2). The target, firing before impact at l/v 40 on most approaches, was missed: the
+model's optic lobe and loom detectors take about 115 ms to respond, and no central rewiring shortens that.
+
+## Two brains in one arena (2026-12-09)
+
+Video: [`docs/bench/two_flies_original_vs_A.mp4`](bench/two_flies_original_vs_A.mp4), 20 simulated seconds at real
+speed. The 3D arena (`arena.html?env=predator&brains=original,r3_A_brainsmell&gpu=0`) with the original brain
+(orange) and round 3's brain A (blue) side by side: sugar with a vinegar plume, a bitter patch, a block, and
+a dark sphere swooping at one fly every 6 s (at the original at 6 s and 18 s, at A at 12 s). Recorded
+with the `runUntil` hook, one frame every 50 ms of simulation; one run, one seed, so an illustration rather than a result.
+
+| | original | A |
+|---|---|---|
+| distance walked | 32.0 cm | 18.6 cm |
+| fed | no | yes, from 2.5 s on |
+| energy at 20 s | 42% | 82% |
+| takeoffs | 1 (at 10.3 s, not during a threat) | 0 |
+| response to its threats | none visible | turned and walked off |
+
+A found the food and settled; the original roamed the edge, walked backward more, and took one
+spontaneous flight. Whether A is calmer by wiring or only less hungry needs runs that start both
+equally fed, mirrored, over several seeds. Neither fly jumped away from a threat, in line with the
+whole-body model's weak escape program (see the swatter section).

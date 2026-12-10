@@ -39,6 +39,7 @@ const FLY_CAP = Math.min(MAX_FLIES, Math.max(1, Math.floor(Number(new URLSearchP
 const NO_VISION = ['0', 'false', 'off', 'no'].includes((new URLSearchParams(location.search).get('vision') || '').toLowerCase());
 const env = PRESET.env();
 const flies = [];          // {id, worker, group, bodies[], last, color, ready}
+let BRAIN_LABELS = null;
 let flyvisMap, shared, meta, bodymap, flyXML, gait, visual, batches, outputPass, running = false, selected = 0, tool = 'none', speed = 2, brainMem, wasmModule, brainParams, neuromodCalib;
 
 function toShared(ta) { const sab = new SharedArrayBuffer(ta.byteLength); const out = new ta.constructor(sab); out.set(ta); return out; }
@@ -68,6 +69,15 @@ async function main() {
   // no file = unfitted model = inert channel
   if (reaf) brainParams.scaffoldParams = { ...(bp.scaffoldParams || {}), reafference: { ...(bp.scaffoldParams?.reafference || {}), model: reaf } };
   if (new URLSearchParams(location.search).get('gpu') === '0') brainParams.gpu = false;   // ?gpu=0 forces the WASM kernel
+  // ?learn=1: reward learning on in every fly (src/mb/online.js); it edits the WASM kernel's weights, so it forces ?gpu=0
+  if (new URLSearchParams(location.search).get('learn') === '1') { brainParams.learn = true; brainParams.gpu = false; }
+  // ?brains=original,r3_A_brainsmell gives each fly its own wiring, fly k the (k mod n)-th entry: 'original'
+  // is the unrewired connectome, any other name the winner's rules in public/data/evolve/<name>.json
+  const brainNames = (new URLSearchParams(location.search).get('brains') || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (brainNames.length) {
+    brainParams.variants = await Promise.all(brainNames.map(n => n === 'original' ? [] : fetch(`${BASE}data/evolve/${n}.json`).then(r => r.json()).then(j => j.best.rules)));
+    BRAIN_LABELS = brainNames;
+  }
   // ?off=cpg,escapeGate disables scaffold plugins at load (docs/37-scaffold-ledger.md); the
   // panel checkboxes below toggle them live afterwards
   const offParam = (new URLSearchParams(location.search).get('off') || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -86,8 +96,10 @@ async function main() {
   if (PRESET.flySpots) for (const s of PRESET.flySpots.slice(0, FLY_CAP)) await addFly(s.pos, s.yaw, s.sex);
   else { await addFly([st0[0], st0[1]], st0[2]);
     for (let k = 1; k < Math.min(PRESET.flies || 1, FLY_CAP); k++) { const ang = k * 2.4; await addFly([1.2 * Math.cos(ang), 1.2 * Math.sin(ang)], ang + Math.PI); } }
-  if (PRESET.autoThreat) setInterval(() => { if (!running || !flies.length) return; const live = flies.filter(f => f.last?.alive !== false); if (!live.length) return; selected = live[Math.floor(Math.random() * live.length)].id; launchThreat(); }, PRESET.autoThreat * 1000);
-  window.__arena = { camera, controls, flies, env, THREE, renderer, scene, gtao, composer, metrics, resolution, batches, visual, addFly, rebuildEnv, FLY_CAP, MAX_FLIES };
+  // periodic threats on simulation time, so the schedule is the same however fast the machine runs the sim
+  window.__arena = { camera, controls, flies, env, THREE, renderer, scene, gtao, composer, metrics, resolution, batches, visual, addFly, rebuildEnv, runUntil, flytok: () => ftState, FLY_CAP, MAX_FLIES };
+  // ?run=1 starts the simulation as soon as the flies are in (a link that opens straight into a running arena)
+  if (new URLSearchParams(location.search).get('run') === '1' && !running) $('#play').click();
   animate();
 }
 
@@ -228,7 +240,7 @@ async function addFly(pos, yaw, sex = 'm') {
   scene.add(f.group); flies.push(f); batches.add(f);
   worker.onmessage = e => onWorker(f, e.data);
   worker.postMessage({ type: 'init', id, graph: shared, meta, bodymap, flyXML, gait, env, pos, yaw, nProxies: FLY_CAP - 1, mode: $('#mode').value, brainOpts: brainParams, neuromod: neuromodCalib, vision: !NO_VISION, sex,
-    brainMem: { memory: brainMem.memory, graph: brainMem.graph, bases: brainMem.bases, opts: brainMem.opts, fv: brainMem.fv }, wasmModule, slot: id, flyvisMap });
+    brainMem: { memory: brainMem.memory, graph: brainMem.graphs[id % brainMem.graphs.length], bases: brainMem.bases, opts: brainMem.opts, fv: brainMem.fv }, wasmModule, slot: id, flyvisMap });
   await new Promise(res => { f.onReady = res; });
   if (running) worker.postMessage({ type: 'run' });
   worker.postMessage({ type: 'speed', speed });
@@ -252,6 +264,11 @@ function broadcastOthers() {
   const now = performance.now(); if (now - lastOthers < 1000 / 30) return; lastOthers = now;
   const poses = flies.filter(o => o.last && o.last.alive !== false).map(o => ({ id:o.id, x:o.last.pos[0], y:o.last.pos[1], z:o.last.pos[2], yaw:o.last.yaw, sex:o.sex }));
   for (const f of flies) if (f.ready) f.worker.postMessage({ type:'others', others:poses.filter(o => o.id !== f.id) });
+}
+// Recorder hook: run every fly to simulation time t (ms), then leave them paused (scripts that film the arena).
+function runUntil(t) {
+  running = true; for (const f of flies) if (f.ready) f.worker.postMessage({ type: 'runUntil', t });
+  return new Promise(res => { const chk = () => flies.every(f => (f.last?.t || 0) >= t) ? (running = false, res()) : setTimeout(chk, 30); chk(); });
 }
 function syncEnv() { for (const f of flies) if (f.ready) f.worker.postMessage({ type: 'env', env }); }
 
@@ -306,7 +323,7 @@ function renderFlyList() {
   $('#nfly').textContent = flies.length;
   $('#flies').innerHTML = flies.map(f => { const s = f.last || {}; const e = s.energy ?? 0, h = s.health ?? 1;
     return `<div class="fly ${f.id === selected ? 'sel' : ''}" data-id="${f.id}"><i class="dot" style="background:${f.color}"></i>
-      <div>${f.sex === 'f' ? '♀' : '♂'} fly ${f.id} <span style="color:var(--acc)">${s.behavior || ''}</span><div class="bar"><i style="width:${e * 100}%;background:#f2c14e"></i></div><div class="bar"><i style="width:${h * 100}%;background:#4ade80"></i></div></div>
+      <div>${f.sex === 'f' ? '♀' : '♂'} fly ${f.id}${BRAIN_LABELS ? ` · ${BRAIN_LABELS[f.id % BRAIN_LABELS.length]}` : ''} <span style="color:var(--acc)">${s.behavior || ''}</span><div class="bar"><i style="width:${e * 100}%;background:#f2c14e"></i></div><div class="bar"><i style="width:${h * 100}%;background:#4ade80"></i></div></div>
       <span style="color:var(--dim)">${s.t ? (s.t / 1000).toFixed(1) + 's' : '…'}</span></div>`; }).join('');
   $('#flies').querySelectorAll('.fly').forEach(el => el.onclick = () => { selected = +el.dataset.id; renderFlyList(); });
   const f = flies.find(x => x.id === selected); $('#selsec').hidden = !f;
@@ -377,19 +394,44 @@ function onActivity(f, m) {
 }
 
 // ---------------- looming threat: a dark sphere swoops toward the selected fly's head from the front-side ----------------
-let threatMesh = null, threatAnim = null;
+let threatMesh = null, threatAnim = null, lastAutoThreat = 0, autoThreatTurn = 0;
+// The swoop runs on simulation time (ms, the furthest-ahead fly's clock), not the wall clock: on a slow
+// machine a wall-clock swoop would be over in a few simulated ms and no fly could see it.
+const simNow = () => flies.reduce((m, f) => Math.max(m, f.last?.t || 0), 0);
+function autoThreatTick() {
+  if (!PRESET.autoThreat || !running || threatAnim || !flies.length) return;
+  const now = simNow(); if (now - lastAutoThreat < PRESET.autoThreat * 1000) return;
+  const live = flies.filter(f => f.last?.alive !== false); if (!live.length) return;
+  lastAutoThreat = now; selected = live[autoThreatTurn++ % live.length].id; launchThreat();
+}
 function launchThreat() {
   const f = flies.find(x => x.id === selected); if (!f?.last) return;
   const p = f.last.pos, yaw = f.last.yaw, a = yaw + 0.6;
   const start = [p[0] + 3.0 * Math.cos(a), p[1] + 3.0 * Math.sin(a), 1.6], end = [p[0] + 0.25 * Math.cos(a), p[1] + 0.25 * Math.sin(a), 0.45];
   if (!threatMesh) { threatMesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 32, 16), new THREE.MeshStandardMaterial({ color: '#0d0d10', roughness: 0.6 })); threatMesh.castShadow = true; scene.add(threatMesh); }
-  threatAnim = { t0: performance.now(), start, end, dur: 700 / speed };
+  threatAnim = { t0: simNow(), start, end, dur: 700, target: f.id };
+}
+// FlyTok preset: sugar "likes" on the feed patch at random moments of simulation time (a fixed-seed
+// variable-ratio schedule), and from switchMs the feed goes dead (no likes, no fly smell)
+let ftNext = 0, ftLikeUntil = -1, ftDead = false, ftState = null;
+const ftRand = (() => { let a = 90001; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+function flytokTick() {
+  const F = PRESET.flytok; if (!F || !flies.length) return;
+  const now = Math.min(...flies.map(f => f.last?.t || 0)), feed = env.food[F.feed]; if (!feed) return;
+  while (ftNext <= now && ftNext < F.switchMs) { if (ftNext >= ftLikeUntil && ftRand() < F.p) ftLikeUntil = ftNext + F.likeMs; ftNext += F.everyMs; }
+  if (now >= F.switchMs && !ftDead) { ftDead = true; env.odors = env.odors.filter(o => o.odor !== 'pheromone'); rebuildEnv(); syncEnv(); }
+  const sugar = !ftDead && now < ftLikeUntil ? 1 : 0;
+  if (sugar !== feed.sugar) { feed.sugar = sugar; syncEnv(); }
+  ftState = { like: sugar > 0, dead: ftDead };
 }
 function updateThreat() {
+  flytokTick();
+  autoThreatTick();
   if (!threatAnim) return;
-  const u = Math.min(1, (performance.now() - threatAnim.t0) / threatAnim.dur), k = u * u;   // accelerating approach
+  const el = simNow() - threatAnim.t0;
+  const u = Math.min(1, el / threatAnim.dur), k = u * u;   // accelerating approach
   const pos = threatAnim.start.map((s, i) => s + (threatAnim.end[i] - s) * k);
-  if (u >= 1 && performance.now() - threatAnim.t0 > threatAnim.dur + 600) { threatAnim = null; env.threat = null; threatMesh.visible = false; shadowDirty = true; syncEnv(); return; }
+  if (u >= 1 && el > threatAnim.dur + 1200) { threatAnim = null; env.threat = null; threatMesh.visible = false; shadowDirty = true; syncEnv(); return; }
   threatMesh.visible = true; threatMesh.position.set(...pos); env.threat = { x: pos[0], y: pos[1], z: pos[2] };
   for (const fl of flies) if (fl.ready) fl.worker.postMessage({ type: 'env', env: { threat: env.threat } });
 }

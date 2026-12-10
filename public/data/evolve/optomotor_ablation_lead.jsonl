@@ -1,0 +1,30 @@
+{"gene":-1,"name":"winner","values":[4.19,-1.714,-3.524,-6],"mean":-1.762}
+{"gene":0,"name":"E->E central","values":[-3.429,1.048,-0.857,0],"mean":-0.809}
+{"gene":1,"name":"I->E central","values":[0,-0.571,-1.762,-3.333],"mean":-1.417}
+{"gene":2,"name":"I->I central","values":[-1.905,-5.381,-2.429,-1.476],"mean":-2.798}
+{"gene":3,"name":"E->I central","values":[-3.667,-5.905,-5.619,-3.619],"mean":-4.702}
+{"gene":4,"name":"sensory->central","values":[-3.667,-2.476,-2.762,-2],"mean":-2.726}
+{"gene":5,"name":"visual proj->central","values":[-3.238,-7.095,-0.095,-2.524],"mean":-3.238}
+{"gene":6,"name":"visual proj->DN","values":[-3.333,-5.143,-5.81,-0.905],"mean":-3.798}
+{"gene":7,"name":"central->DN","values":[-3.81,-5.571,-4.905,-4.048],"mean":-4.584}
+{"gene":8,"name":"ascending->brain","values":[-3.714,-4.714,-2.143,-3.238],"mean":-3.452}
+{"gene":9,"name":"DN->cord","values":[-2.429,-1.524,-4.476,-1.286],"mean":-2.429}
+{"gene":10,"name":"cord E->E","values":[-2.143,-7.048,-4.286,-2.238],"mean":-3.929}
+{"gene":11,"name":"cord I->all","values":[-7.143,-4.333,-0.952,-1.571],"mean":-3.5}
+{"gene":12,"name":"ORN->sister PN","values":[-1.333,-1.333,-3.19,1.714],"mean":-1.035}
+{"gene":13,"name":"ORN->other PN","values":[-1.048,-4.238,-2.952,-3.714],"mean":-2.988}
+{"gene":14,"name":"eLN->PN","values":[-0.667,-1.667,-3.905,-0.429],"mean":-1.667}
+{"gene":15,"name":"iLN->PN","values":[1.048,-2.857,-1.667,-3.667],"mean":-1.786}
+{"gene":16,"name":"PN->PN","values":[-5.905,-2.952,-1.667,-3.857],"mean":-3.595}
+{"gene":17,"name":"PN->LN","values":[-0.667,-4.333,0.238,-0.571],"mean":-1.333}
+{"gene":18,"name":"eLN->iLN","values":[-1.476,-2.381,-4.286,-5.952],"mean":-3.524}
+{"gene":19,"name":"iLN->LN","values":[-3.667,-4.524,-0.238,-2.429],"mean":-2.714}
+{"gene":20,"name":"exc PN->KC","values":[-0.143,-3.571,-2.143,-0.857],"mean":-1.678}
+{"gene":21,"name":"inh PN->KC","values":[4.19,-1.714,-7.143,-6],"mean":-2.667}
+{"gene":22,"name":"APL->KC","values":[-3.095,-1.095,-4.143,-4.429],"mean":-3.191}
+{"gene":23,"name":"KC->APL","values":[-0.333,-3.143,-0.429,-0.952],"mean":-1.214}
+{"gene":24,"name":"KC->KC","values":[-6.143,-8.429,-5.524,-2.619],"mean":-5.679}
+{"group":"global (12) reset","values":[-0.67,-2.71,0.57,1.05],"mean":-0.44}
+{"group":"olfactory (13) reset","values":[0.14,1.19,-0.95,2.86],"mean":0.81}
+{"group":"motor (5) reset","values":[-5,-4.76,-3.48,-3.67],"mean":-4.23}
+{"group":"all reset (original)","values":[4.81,0.43,2.95,3.62],"mean":2.95}

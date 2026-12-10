@@ -90,7 +90,7 @@ export async function runCondition(name, seed, opts = {}) {
   const spikePrev = new Uint32Array(TARGETS.length);
   const ratePre = new Float64Array(TARGETS.length), ratePost = new Float64Array(TARGETS.length);
   let nPre = 0, nPost = 0, lastU = [0, 0, 0, 0, 0];
-  let H = null, escaped = false;
+  let H = null, escaped = false, firstJump = null;
   for (let s = 1; s <= sc.secs * 1000; s++) {
     // the sensitivity-calibration mode: a fixed negative bias on the targets from 3 s on, measuring
     // dRate/dBias in the live animal. The bias persists in the kernel state (nothing else writes it
@@ -103,10 +103,14 @@ export async function runCondition(name, seed, opts = {}) {
     }
     if (sc.threatAt) {
       if (s === sc.threatAt) { const st = fly.state(); H = { p: st.pos, a: Math.atan2(fly.mjd.xmat[fly.bid.thorax * 9 + 3], fly.mjd.xmat[fly.bid.thorax * 9]) + 0.6 }; }
-      const u = H ? Math.min(1, (s - sc.threatAt) / sc.loomMs) : 0, k = u * u;
-      env.threat = H && s < sc.threatAt + sc.loomMs + 600 ? { x: H.p[0] + Math.cos(H.a) * (3 * (1 - k) + 0.3 * k), y: H.p[1] + Math.sin(H.a) * (3 * (1 - k) + 0.3 * k), z: 1.6 * (1 - k) + 0.45 * k } : null;
+      // sc.path(msSinceOnset, H, fly): a scenario's own threat trajectory (scripts/bench/swatter_body.mjs)
+      if (sc.path) env.threat = H ? sc.path(s - sc.threatAt, H, fly) : null;
+      else { const u = H ? Math.min(1, (s - sc.threatAt) / sc.loomMs) : 0, k = u * u;
+        env.threat = H && s < sc.threatAt + sc.loomMs + 600 ? { x: H.p[0] + Math.cos(H.a) * (3 * (1 - k) + 0.3 * k), y: H.p[1] + Math.sin(H.a) * (3 * (1 - k) + 0.3 * k), z: 1.6 * (1 - k) + 0.45 * k } : null; }
     }
     fly.step();
+    if (firstJump === null && (fly.jumps > 0 || fly.flight.active)) firstJump = s;
+    if (sc.onStep) sc.onStep(s, fly, H);
     if (s % 20 === 0) {
       const cmd = fly.motor.cmd, st = fly.state();
       takeoffs.push(cmd.takeoff || 0); gfs.push(cmd.escape || 0);
@@ -125,7 +129,8 @@ export async function runCondition(name, seed, opts = {}) {
   fly.dispose();
   const r = { cond: name, seed, takeoffMax: Math.max(...takeoffs), takeoffP95: quantile(takeoffs, 0.95),
     takeoffMean: takeoffs.reduce((a, x) => a + x, 0) / takeoffs.length,
-    gfMax: Math.max(...gfs), jumps: fly.jumps, escaped: escaped ? 1 : 0, dist: fly.dist, behaves };
+    gfMax: Math.max(...gfs), jumps: fly.jumps, escaped: escaped ? 1 : 0, dist: fly.dist, behaves, firstJumpMs: firstJump,
+    ...(sc.result ? sc.result() : {}) };
   if (trace) r.trace = trace;
   if (opts.biasDelta) { for (let k = 0; k < TARGETS.length; k++) { ratePre[k] /= Math.max(1, nPre); ratePost[k] /= Math.max(1, nPost); }
     r.ratePre = Array.from(ratePre); r.ratePost = Array.from(ratePost); r.biasDelta = opts.biasDelta; }

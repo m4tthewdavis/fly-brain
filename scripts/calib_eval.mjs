@@ -81,8 +81,9 @@ const LC = [Math.cos(0.17) * Math.cos(0.52), Math.cos(0.17) * Math.sin(0.52), Ma
 const ANG = EYE_DIRS.map(([i, az, el]) => [i, Math.acos(Math.min(1, Math.cos(el) * Math.cos(az) * LC[0] + Math.cos(el) * Math.sin(az) * LC[1] + Math.sin(el) * LC[2])) * 180 / Math.PI]);
 const VPN = []; for (let i = 0; i < D.N; i++) if (D.meta.superclasses[D.sc[i]] === 'visual_projection') VPN.push(i);
 export const COLDIRS = ['L', 'R'].map(sd => FVMAP.eyes[sd].dirs);
-export function makeEyes() { let base = (BRAIN_END + 65535) & ~65535; const e0 = new FlyVis(INST, MEM, base, FVM); const e1 = new FlyVis(INST, MEM, (e0.end + 4095) & ~4095, { ...FVM, shared: e0.sharedParts, bias: e0.bias });
-  const grey = new Float32Array(721).fill(0.5); for (const e of [e0, e1]) { e.setInput(grey); for (let k = 0; k < 150; k++) e.step(); } return [e0, e1, e0.v.slice(0)]; }
+// dt: the eye's integration step in s (default the trained 20 ms); a finer step integrates the same model more finely
+export function makeEyes(dt = FVM.dt) { let base = (BRAIN_END + 65535) & ~65535; const e0 = new FlyVis(INST, MEM, base, { ...FVM, dt }); const e1 = new FlyVis(INST, MEM, (e0.end + 4095) & ~4095, { ...FVM, shared: e0.sharedParts, bias: e0.bias });
+  const grey = new Float32Array(721).fill(0.5); for (const e of [e0, e1]) { e.setInput(grey); for (let k = 0; k < Math.round(150 * FVM.dt / dt); k++) e.step(); } return [e0, e1, e0.v.slice(0)]; }
 const FVPAIRS = ['L', 'R'].map(sd => ({ n: Int32Array.from(FVMAP.eyes[sd].pairs, p => p[0]), node: Int32Array.from(FVMAP.eyes[sd].pairs, p => p[1]) }));
 export function driveFromEyes(net, eyes, vRest, gain = 250) { for (let s = 0; s < 2; s++) { const v = eyes[s].v, P = FVPAIRS[s]; for (let k = 0; k < P.n.length; k++) { const a = v[P.node[k]] - vRest[P.node[k]]; net.setDriveOne(P.n[k], a > 0.02 ? Math.min(200, gain * a) : 0); } } }
 // visual stimuli on the flyvis columns: loom = dark disc expanding at (az 40, el 10) on the left eye; flow = front-to-back grating on both eyes

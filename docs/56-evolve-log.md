@@ -634,6 +634,234 @@ Pong seeds 1–10, vision seeds 1–12.
 - **Pong:** 23.5 ± 2.7% hits, chance level (still paddle 24.5%; original 32.5%).
 - Details and clip in [doc 58](58-benchmarks.md#the-v6-fresh-brain-2026-12-08).
 
+### 2026-12-08 · Round 3: five parallel long searches under v6, launched
+
+Asked for by the user ("do the next evolution and bring in some agents"). Four cloud agents, each on its
+own 4-core machine, and this session run one search each, all under objective v6.
+
+**First, why the lead lost the reflex** (`scripts/evolve/optomotor_ablation.mjs`,
+`public/data/evolve/optomotor_ablation_lead.jsonl`; optomotor index on seeds 60001–60004, original
++2.95, lead −1.76):
+- Resetting any single one of the lead's 25 genes to the original never restores the reflex
+  (means −5.7 to −0.8).
+- Resetting the 12 whole-brain genes gives −0.44. Resetting the 5 motor-side genes (visual proj → DN,
+  central → DN, DN → cord, cord E → E, cord I → all) gives −4.23.
+- Resetting the 13 smell-circuit genes gives +0.81.
+- The reversal is spread across both genomes. The smell circuit carries more of it, plausibly
+  because the test runs with the antennae driven, so a stronger smell circuit adds central drive.
+
+**Searches** (40 generations, population 32, two seeds per candidate; `--continue` now resumes a
+search after a machine restart):
+
+| | genome | start | where |
+|---|---|---|---|
+| A | brainsmell (25) | original wiring | agent |
+| B | brainsmell | the v6 fresh winner (`v6_brainsmell_fresh.json`) | agent |
+| C | all (48: smell, escape, feeding, whole brain) | original wiring | agent |
+| D | brainsmell | the lead with its smell genes reset (`v4_brainsmell_olfreset.json`) | agent |
+| E | brainsmell | original wiring (replicate of A) | this session |
+
+**Rescore:** every winner, the original, the v4 lead and the v6 fresh winner under v6 on 24 held-out
+seeds (2000–2023), paired. Each search also runs its own 12-seed held-out stage with shuffled controls.
+
+**Expectations, stated before the run:**
+1. At least one search beats the original under v6 on 24 held-out seeds (paired t > 2.5) with
+   optomotor guard ≥ 0.9 and every other guard ≥ 0.95. Best guess for the top C: 1.2–1.5, well below
+   the 1.81 the lead reached without the reflex.
+2. B or D beats A and E. Starting near a good solution matters more than generations.
+3. C does not beat the brainsmell searches. 48 genes are too many for 40 × 32.
+4. A and E land within 0.2 of each other.
+
+**Rule:** the new lead is the highest 24-seed C with every guard as in expectation 1 and shuffles low.
+If none beats the original, v6 stays without a lead and the log says so.
+
+**Addendum (20:10 UTC, before any result): search F.** A literature check on noisy evolution
+strategies (adaptive re-evaluation, Dinu et al. 2024, [arXiv:2409.16757](https://arxiv.org/abs/2409.16757);
+larger populations; uncertainty handling in CMA-ES) points at the objective's noise. Today's searches
+show it: a generation's best jumps between 0.43 and 0.98. Each candidate is scored on its own two random
+seeds, so selection partly picks luck. Search F tests two standard fixes at the same compute as A:
+- `--crn`: every candidate in a generation is scored on the same seeds (common random numbers), so the
+  ranking compares brains, not seeds.
+- `--evals 4`: four seeds per candidate.
+- brainsmell from the original wiring, 20 generations × 32 × 4 seeds, the same number of brain runs
+  as A's 40 × 32 × 2. Agent session.
+- **Expectation 5:** F beats both A and E on the 24-seed rescore. If it does not, the noise fixes do
+  not help at this budget.
+
+### 2026-12-09 · Round 3 results: two independent searches beat the original with the reflex intact
+
+All six searches finished (`public/data/evolve/r3_{A..F}_*.{json,log}`). Each ran its own 12-seed
+held-out stage; shuffling any winner's gains across pathways drops it to C ≤ 0.014 in every case.
+
+**24-seed rescore under v6** (seeds 2000–2023, paired against the original on the same seed;
+`rescore_r3.json`, merged from `rescore_r3_part{1,2,3}.json`; the original scores the same
+0.857 in all three parts, so the seeds are deterministic and pairing across parts is valid):
+
+| brain | C | − original | paired t | seeds won | optomotor guard (Hz) | lowest other guard |
+|---|---|---|---|---|---|---|
+| original | 0.857 ± 0.063 | | | | 0.86 (2.8) | 1.00 |
+| **A** brainsmell, fresh | **1.563 ± 0.040** | **+0.71** | **11.1** | **24/24** | **1.00 (6.6)** | gfReal 0.948 |
+| **E** brainsmell, fresh | **1.486 ± 0.049** | **+0.63** | **7.6** | **24/24** | **1.00 (6.1)** | gfReal 0.941 |
+| B from v6 fresh | 1.097 ± 0.077 | +0.24 | 2.4 | 19/24 | 0.91 (2.4) | gfReal 0.910 |
+| C all 48, fresh | 0.991 ± 0.115 | +0.13 | 0.9 | 17/24 | 0.76 (3.7) | fly 0.959 |
+| F noise fixes | 0.988 ± 0.089 | +0.13 | 1.1 | 13/24 | 0.88 (2.7) | gfReal 0.861 |
+| D from lead, smell reset | 0.768 ± 0.138 | −0.09 | −0.7 | 12/24 | 0.59 (0.5) | fly 0.885 |
+| v6 fresh (daily round 2) | 0.715 ± 0.114 | −0.14 | −1.2 | 12/24 | 0.64 (1.5) | kcSignal 0.892 |
+| v4/v5 lead | 0.085 ± 0.085 | −0.77 | −7.7 | 1/24 | 0.04 (−3.1) | gfReal 0.969 |
+
+A − E = +0.08 (paired t 1.8): the two replicates do not differ.
+
+**Against the expectations:**
+1. **Met on the main test, missed on one bound by a hair.** A and E beat the original (t 11.1 and
+   7.6, 24/24 seeds each) with the optomotor guard at 1.00, more than the original's own 0.86. But
+   their giant fibre fires slightly more than 3 spikes per loom on some seeds (gfReal 0.948 and
+   0.941 against the 0.95 bar), and the top C (1.56) is just above the guessed 1.2–1.5.
+2. **Wrong.** Starting near a solution did not help. B (from the v6 fresh winner) reached 1.10 and
+   D (from the lead) 0.77, below both fresh starts. D never recovered the reflex (0.5 Hz).
+3. **Met.** C (48 genes) reached 0.99.
+4. **Met.** A and E differ by 0.08.
+5. **Wrong.** F (common random numbers, 4 seeds each, 20 generations) reached 0.99, below A and E
+   at the same number of brain runs. At this budget, more generations beat less noisy ranking.
+
+**Rule:** strictly, no brain passes every bound in expectation 1, so by the pre-stated rule there is
+no new lead. A misses the 0.95 giant-fibre bar by 0.002. The log keeps the rule and names A the
+**provisional lead**; a 0.95 bar on a guard that is itself averaged over 24 seeds is a judgement call
+the next round should settle with a pre-stated tolerance, not after the fact.
+
+**Same jobs, different wiring.** A and E agree on outcome but not on genes (cosine of their log2 gains
+0.27). They share: I→I central down (0.46, 0.54), sensory → central up (1.38, 1.44), ascending →
+brain up, DN → cord up, cord E→E up, and all three PN/APL → KC inputs up. Their antennal-lobe genes
+differ (A: ORN → other PN 0.17, PN→PN 3.1; E: neither changed). Of the lead's four essential genes,
+both raise sensory → central, A alone lowers recurrent E→E (0.76), E alone raises iLN → PN (1.45), and
+neither raises central → DN (the lead's 2.5×; A 1.04, E 0.66).
+
+**Loophole check** (raw values, 24 seeds; original / A / E):
+- feeding: sugar-evoked MN9 28 / 69 / 67 Hz; resting MN9 27 / 2.6 / 11 Hz. Bigger, more specific
+  response. A's resting MN9 is near zero, which no guard bounds from below.
+- escape: giant fibre 1.8 / 3.2 / 3.2 spikes per loom (real cell 1–3); takeoff DNs to optic flow
+  6.6 / 3.3 / 1.4 Hz. Takeoff is more specific to looming.
+- smell: Kenyon cells active 20% / 9% / 11% (fly 5–10%), odour margin 0.21 / 0.39 / 0.39.
+- Nothing silent, saturated or poisoned.
+
+**Outside the objective** (`scripts/doom/vision_bench.mjs`, seeds 1–12; `scripts/bench/pong.mjs`,
+seeds 1–10):
+
+| test | real fly | original | A | E |
+|---|---|---|---|---|
+| optomotor | + | +2.4 ± 0.4 (11/12) | **+6.2 ± 0.6 (12/12)** | **+5.8 ± 1.4 (12/12)** |
+| fixation: turn toward a dark bar | + | −1.8 ± 0.5 (1/12) | **+0.8 ± 0.6 (9/12)** | −0.3 ± 0.8 (7/12) |
+| loom: steer away | + | +3.8 ± 0.5 (11/12) | +0.2 ± 0.7 (7/12) | **−1.2 ± 0.5 (2/12)** |
+| loom: escape DN rise | | +70 Hz | +73 Hz | +66 Hz |
+| Pong hits | | 32.5% | 21.5 ± 3.2% | 26.0 ± 3.6% |
+
+- Both keep the optomotor reflex at more than twice the original's strength.
+- A is the first brain in this project to turn toward a dark bar, as a real fly does.
+- **New side effect:** neither steers away from a looming object as well as the original. E turns
+  toward it. The objective measures whether the escape neurons fire, not which way the fly turns,
+  and evolution used the slack. This is the same pattern as the optomotor reversal last round.
+- Pong: neither tracks the ball. E is level with the original; A hits 2.2 ± 1.1 fewer balls per
+  20-ball game (paired, 10 games), near a random paddle (21.5%).
+  Clip: [`docs/bench/pong_r3E_seed1.gif`](bench/pong_r3E_seed1.gif).
+
+**Next (objective v7, to pre-register before running):** a loom-steering guard (turn away from a
+looming object at least half as strongly as the original), a lower bound on resting MN9, and a
+stated tolerance for guards averaged over seeds. Then rescore A and E under v7 and re-evolve.
+
+### 2026-12-09 · Fly-swatter test of A, E, the lead and the original
+
+Asked for by the user. Not part of any objective; details and tables in
+[doc 58](58-benchmarks.md#fly-swatter-2026-12-09) (`scripts/bench/swatter.mjs`,
+`scripts/bench/swatter_body.mjs`, `public/data/bench/swatter_*`).
+- Swatter-speed approach (l/v 10 ms): every brain's giant fibre fires about 80 ms after impact. The
+  limit is the model's visual latency, which central rewiring does not touch.
+- Slow approach (l/v 80 ms): A and E fire the giant fibre 53 and 78 ms before impact on every trial,
+  the original 31 ms on 20 of 24. Their takeoff DNs warn later than the original's (about 200 against
+  600 ms before impact), a side effect of the more selective takeoff DNs the escape term rewards.
+- Whole animal: no fly escapes the swatter. At slower speeds the body model rarely jumps (the original
+  jumps 0/4 on the standard looming test), so the whole-animal comparison is uninformative.
+- `scripts/loom_protocol.mjs` gains an optional per-scenario threat path (`sc.path`), step hook
+  (`sc.onStep`), result hook (`sc.result`) and `firstJumpMs`. Its standard disk condition gives identical
+  output before and after the change (seeds 1–4).
+
+### 2026-12-09 · Reaction-time search ("swatter round"), launched
+
+The swatter test showed every brain's giant fibre firing after impact on fast approaches. A probe of the
+stages (l/v 10 ms, original, 3 seeds; ms relative to impact): the optic-lobe columns respond 114 ms
+before impact, but the loom detectors cross threshold only after it (LC4 +38, LPLC2 +63) and the giant
+fibre another 40-50 ms later (+110). Integrating the optic lobe at 5 ms instead of 20 ms moves each stage
+only 10-25 ms earlier. So most of the delay sits in the loom-detector and LC → GF stages, which the
+`escape` genome (12 genes, T4/T5 → LC4/LPLC2 through LC → GF and the inhibition on them) can change.
+
+**Objective: v6 + reaction** (`REACTION=1`, `scripts/evolve/capability.mjs`):
+- a fifth ratio, `reaction` = (swatLead + 120) / (original's swatLead + 120), capped at 3. swatLead is the
+  first giant-fibre spike before impact, ms, averaged over l/v 20 and 40 ms approaches from the front-left
+  (−120 if none by 120 ms after). The original's, on seeds 1000–1011: −62.9 ms.
+- a new guard, `gfRest`: no giant-fibre spikes in the 300 ms of grey before an approach (zero at 2).
+- every v6 guard still applies; gfReal (≤ 3 spikes per loom), alarm (none to optic flow) and restDN (no
+  hotter takeoff DNs at rest) are the ones that bound a trigger-happy giant fibre.
+
+**Search:** `escape` genome, original wiring, 30 generations × population 24, two seeds per candidate,
+4 workers, then the 12-seed held-out stage with shuffles. Then the swatter test on the winner.
+
+**Expectations, stated before the run:**
+1. The winner's giant fibre fires before impact at l/v 40 on most approaches (≥ 18 of 24 in
+   `swatter.mjs`), with every guard ≥ 0.95.
+2. It still fires after impact at l/v 10 (the swatter). The optic lobe alone needs most of the 114 ms.
+3. Held-out C under v6 + reaction beats the original's with paired t > 2.5 on 12 seeds.
+
+### 2026-12-09 · Reaction-time search: results (missed all targets that could fail)
+
+The search ran to the end (30 generations, 19:28 UTC). The final pick took the distribution mean (0.833 on six
+fresh seeds) over the last leader (0.783). Winner's gains: T4/T5 → LC4 ×1.61, T4/T5 → LPLC2 ×0.77, LC4 → GF ×0.98,
+LPLC2 → GF ×0.80, LC4 → takeoff DNs ×1.17, LPLC2 → takeoff DNs ×1.08, inh → GF ×0.58, inh → takeoff DNs ×1.48,
+inh → LPLC2 ×0.69, inh → LC4 ×1.01, other exc → GF ×0.20, LPLC2 → LPLC2 ×1.51. So the search made the
+giant fibre listen more to the loom detectors and less to everything else, cut inhibition on it, and
+boosted the fast motion → LC4 input.
+
+**Held-out, v6 + reaction, seeds 2000–2011** (`react_escape.json`, `heldOut`):
+
+| brain | C | escape | reaction | optomotor guard |
+|---|---|---|---|---|
+| original | 0.937 ± 0.035 | 1.00 | 1.00 | 0.94 |
+| reaction winner | 0.782 ± 0.136 | 1.24 | 1.16 | 0.72 |
+| shuffled 1 / 2 / 3 | 0.430 / 0.416 / 0.127 | 0.40 / 0.46 / 0.56 | 0.78 / 0.10 / 1.79 | 0.81 / 0.82 / 0.59 |
+
+Paired against the original: −0.155, t = −1.18, the winner better on 7 of 12 seeds. Two seeds score 0. Its
+ratios are all at or above the original's, but the optomotor guard (1.93 Hz against 3.21 Hz in this
+objective's test) pulls C down. The shuffles score far lower, so the gains are not arbitrary, but they
+did not make a better brain overall.
+
+**Swatter test** (`swatter_react.*`, same protocol as before, 24 approaches per speed). First giant-fibre
+spike, ms before impact, mean ± SEM (approaches where it came before impact):
+
+| l/v | original | reaction winner | change |
+|---|---|---|---|
+| 10 ms (swatter) | −84 ± 2 (0/24) | −75 ± 1 (0/24) | 9 ms earlier |
+| 20 ms | −69 ± 2 (0/24) | −59 ± 2 (0/24) | 10 ms earlier |
+| 40 ms | −34 ± 4 (0/24) | −24 ± 3 (1/24) | 10 ms earlier |
+| 80 ms | +31 ± 6 (20/24) | +40 ± 5 (24/24) | 9 ms earlier |
+
+Takeoff DNs, ms before impact: l/v 40 79 ± 12 (original 198 ± 19), l/v 80 384 ± 35 (original 600 ± 37);
+at l/v 20 the reaction winner's come 42 ms sooner than the original's (−28 ± 2 against +14 ± 8). No giant-fibre spikes in the grey period.
+
+**Vision bench** (`vision_react_{a,b}.*`, seeds 1–12): optomotor 2.6 Hz (11/12 positive; original 2.4,
+11/12), fixation −1.1 (original −1.8), loom-away 3.6 Hz (12/12; original 3.8, 11/12). Unlike A and E, this
+brain still steers away from a looming object. The escape genome alone does not cost loom steering, so A's and E's loss came from the central genes.
+
+**Against the expectations:**
+1. Giant fibre before impact at l/v 40 on ≥ 18 of 24: **wrong**, 1 of 24. The search bought a steady
+   ~10 ms at every speed, not the ~35 ms needed.
+2. Still after impact at l/v 10: **met** (0 of 24, 75 ms after).
+3. Held-out C beats the original with t > 2.5: **wrong** (0.782 against 0.937, t = −1.18).
+
+**What it says.** With only the 12 escape-pathway gains to change, the model's giant fibre cannot be
+made to fire before a fast approach hits. The ~10 ms gained is small next to the ~115 ms the optic lobe
+and loom detectors take to respond at all (see the probe in the launch entry). In real flies the giant fibre
+drives the fast "short-mode" takeoffs to rapid looms (von Reyn et al. 2014). In this model it cannot
+fire in time, and the limit is the visual front end, not the central wiring. A useful reaction-time test needs
+a faster visual front end (or a different loom model) before rewiring can help. Nothing from this round
+goes into the lead.
+
 ## Reproducibility
 
 ```sh
@@ -652,7 +880,8 @@ its held-out table. The agents' branches keep their raw logs.
 - [x] shuffle controls for a jointly evolved brain (round 4 brainsmell: 0.00 / 0.22 / 0.00)
 - [x] independent fresh-start brainsmell searches (two run: one replicates at 1.73, one falls to 1.11 via the giant fibre)
 - [x] more fresh-start replicates (5 or more): five run (v5 scores 1.08, 1.17, 1.44, 1.60, 1.50; the lead 1.81)
-- [ ] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably (v6 at 20 generations: no brain beats the original; 60-generation runs scheduled daily)
+- [x] longer searches (40+ generations) from a fresh start, to see whether the lead's 1.8 is reached reliably (v6 at 40 generations: two fresh replicates reach 1.56 and 1.49 on 24 seeds, 24/24 wins each; warm starts, 48 genes and noise-reduced ranking do worse)
+- [ ] a loom-steering guard (round 3's winners steer away from looming objects less than the original; E turns toward them)
 - [x] a direct Kenyon-cell sparseness guard (v5 `kcSparse`)
 - [x] a first test outside the objective: one-pairing memory (winner +7.0 Hz trace, original none, rep1 inverted)
 - [x] gene ablation of the winner (4 essential genes, all replicated)
