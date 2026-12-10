@@ -960,8 +960,8 @@ the full-brain margin is small and single-gene effects below about 0.3 are withi
 - **visual proj→central ×1.79**, the suspect for G1's restless turning in the arena, is not what drives
   the optomotor turn (4.4 Hz with or without it). It carries G1's escape gain and part of its loom steering.
   The arena restlessness is not measured by the objective, so this ablation cannot assign it to a gene.
-- **G1 and A share no essential gene** (A's lead-style genes: central→DN, sensory→central, iLN→PN).
-  iLN→PN is the one gene that matters in both.
+- **G1 shares one essential gene with the round-4 lead** (whose four were central→DN, E→E central,
+  sensory→central and iLN→PN): iLN→PN. Round 3's A has not been ablated.
 
 **Pong** (`public/data/bench/pong_d3G1_fly_{a,b}.{json,log}`, seeds 1–10, paired): G1 hits 50 of 200
 (25.0 ± 3.7%), original 65 (32.5%), a still paddle 49 (24.5%). Paired −1.5 ± 1.1 hits per game. Like A
