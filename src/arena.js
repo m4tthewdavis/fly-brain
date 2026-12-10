@@ -95,7 +95,7 @@ async function main() {
   else { await addFly([st0[0], st0[1]], st0[2]);
     for (let k = 1; k < Math.min(PRESET.flies || 1, FLY_CAP); k++) { const ang = k * 2.4; await addFly([1.2 * Math.cos(ang), 1.2 * Math.sin(ang)], ang + Math.PI); } }
   // periodic threats on simulation time, so the schedule is the same however fast the machine runs the sim
-  window.__arena = { camera, controls, flies, env, THREE, renderer, scene, gtao, composer, metrics, resolution, batches, visual, addFly, rebuildEnv, runUntil, FLY_CAP, MAX_FLIES };
+  window.__arena = { camera, controls, flies, env, THREE, renderer, scene, gtao, composer, metrics, resolution, batches, visual, addFly, rebuildEnv, runUntil, flytok: () => ftState, FLY_CAP, MAX_FLIES };
   // ?run=1 starts the simulation as soon as the flies are in (a link that opens straight into a running arena)
   if (new URLSearchParams(location.search).get('run') === '1' && !running) $('#play').click();
   animate();
@@ -409,7 +409,21 @@ function launchThreat() {
   if (!threatMesh) { threatMesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 32, 16), new THREE.MeshStandardMaterial({ color: '#0d0d10', roughness: 0.6 })); threatMesh.castShadow = true; scene.add(threatMesh); }
   threatAnim = { t0: simNow(), start, end, dur: 700, target: f.id };
 }
+// FlyTok preset: sugar "likes" on the feed patch at random moments of simulation time (a fixed-seed
+// variable-ratio schedule), and from switchMs the feed goes dead (no likes, no fly smell)
+let ftNext = 0, ftLikeUntil = -1, ftDead = false, ftState = null;
+const ftRand = (() => { let a = 90001; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+function flytokTick() {
+  const F = PRESET.flytok; if (!F || !flies.length) return;
+  const now = Math.min(...flies.map(f => f.last?.t || 0)), feed = env.food[F.feed]; if (!feed) return;
+  while (ftNext <= now && ftNext < F.switchMs) { if (ftNext >= ftLikeUntil && ftRand() < F.p) ftLikeUntil = ftNext + F.likeMs; ftNext += F.everyMs; }
+  if (now >= F.switchMs && !ftDead) { ftDead = true; env.odors = env.odors.filter(o => o.odor !== 'pheromone'); rebuildEnv(); syncEnv(); }
+  const sugar = !ftDead && now < ftLikeUntil ? 1 : 0;
+  if (sugar !== feed.sugar) { feed.sugar = sugar; syncEnv(); }
+  ftState = { like: sugar > 0, dead: ftDead };
+}
 function updateThreat() {
+  flytokTick();
   autoThreatTick();
   if (!threatAnim) return;
   const el = simNow() - threatAnim.t0;
