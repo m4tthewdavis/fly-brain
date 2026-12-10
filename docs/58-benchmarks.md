@@ -196,3 +196,21 @@ A found the food and settled; the original roamed the edge, walked backward more
 spontaneous flight. Whether A is calmer by wiring or only less hungry needs runs that start both
 equally fed, mirrored, over several seeds. Neither fly jumped away from a threat, in line with the
 whole-body model's weak escape program (see the swatter section).
+
+### Original and G1 (2026-12-10)
+
+Video: [`docs/bench/two_flies_original_vs_G1.mp4`](bench/two_flies_original_vs_G1.mp4), same arena, threats and
+recorder as above, with daily round 3's lead G1 (`brains=original,d3_G1_brainsmell`) as fly 1.
+
+| | original | G1 |
+|---|---|---|
+| distance walked | 30.7 cm | 48.4 cm |
+| fed | yes, from 6.1 s | yes, from 11.0 s (less) |
+| energy at 20 s | 76% | 37% |
+| takeoffs | 1 (10.2 s) | 3 (3.0, 7.6 and 15.5 s) |
+| time in the air | 1.5 s | 4.6 s |
+
+G1 is the restless one here: it turns often and takes off three times, none of them in step with the
+threat aimed at it (12 s). The original fed this time, unlike in the run with A beside it: the other fly
+in the arena is part of each fly's world, so the same seed does not give the same run. One run, one
+seed; G1's 2.1× feeding ratio comes from 24 held-out runs of the capability tests, not from this clip.
