@@ -28,60 +28,60 @@
   "KC->KC"
  ],
  "best": {
-  "C": 1.7500548911830718,
+  "C": 1.3918767373523593,
   "values": [
-   -0.5424188488282584,
-   0.03292991762324664,
-   -1.596149643618265,
-   -1.413478044036246,
-   0.8775362532700135,
-   0.1677275839298396,
-   -0.8432771423896012,
-   -1.1589022801258897,
-   0.36235360510505354,
-   0.6874101957003758,
-   0.4945797819794213,
-   0.4676275926701625,
-   1.1791871581409374,
-   -2.852068631812367,
-   0.06864198956607774,
-   1.6466337918771832,
-   2,
-   0.40409897154039986,
-   0.1657701367016525,
-   1.061566178957864,
-   0.7440063065085097,
-   1.8269758218011836,
-   1.3382374341079177,
-   -0.6054314270683456,
-   0.13821625562283585
+   -0.5451447218762502,
+   0.11771377079906564,
+   -1.4488852685061098,
+   -1.4840687958429175,
+   0.9703402656628345,
+   0.2434311806878664,
+   -0.7683803425041921,
+   -0.9490068307222768,
+   0.17409783198042428,
+   0.6599333371438953,
+   0.4318921447043463,
+   0.6310887517003978,
+   1.1996841185915854,
+   -2.859126127327313,
+   0.00025653145662926126,
+   1.5111841824914858,
+   1.9648505416630053,
+   0.22775012633504188,
+   0.06901720405711596,
+   1.1814444467593022,
+   0.9822525127111267,
+   1.7820737458102909,
+   1.2691228126346603,
+   -0.8804445999889805,
+   0.10385885935767808
   ],
   "gains": [
-   0.6866,
-   1.0231,
-   0.3308,
-   0.3754,
-   1.8372,
-   1.1233,
-   0.5574,
-   0.4479,
-   1.2855,
-   1.6104,
-   1.4089,
-   1.3828,
-   2.2645,
-   0.1385,
-   1.0487,
-   3.131,
-   4,
-   1.3233,
-   1.1218,
-   2.0872,
-   1.6748,
-   3.5479,
-   2.5284,
-   0.6573,
-   1.1005
+   0.6853,
+   1.085,
+   0.3663,
+   0.3575,
+   1.9593,
+   1.1838,
+   0.5871,
+   0.518,
+   1.1283,
+   1.58,
+   1.349,
+   1.5487,
+   2.2969,
+   0.1378,
+   1.0002,
+   2.8504,
+   3.9037,
+   1.171,
+   1.049,
+   2.268,
+   1.9755,
+   3.4392,
+   2.4101,
+   0.5432,
+   1.0746
   ],
   "rules": [
    {
@@ -92,7 +92,7 @@
     "post": {
      "sc": "cb_intrinsic"
     },
-    "scale": 0.6866
+    "scale": 0.6853
    },
    {
     "pre": {
@@ -103,7 +103,7 @@
      "sc": "cb_intrinsic",
      "sign": "+"
     },
-    "scale": 1.0231
+    "scale": 1.085
    },
    {
     "pre": {
@@ -114,7 +114,7 @@
      "sc": "cb_intrinsic",
      "sign": "-"
     },
-    "scale": 0.3308
+    "scale": 0.3663
    },
    {
     "pre": {
@@ -125,7 +125,7 @@
      "sc": "cb_intrinsic",
      "sign": "-"
     },
-    "scale": 0.3754
+    "scale": 0.3575
    },
    {
     "pre": {
@@ -134,7 +134,7 @@
     "post": {
      "notCls": "Kenyon_Cell"
     },
-    "scale": 1.8372
+    "scale": 1.9593
    },
    {
     "pre": {
@@ -143,7 +143,7 @@
     "post": {
      "sc": "cb_intrinsic"
     },
-    "scale": 1.1233
+    "scale": 1.1838
    },
    {
     "pre": {
@@ -152,7 +152,7 @@
     "post": {
      "sc": "descending_neuron"
     },
-    "scale": 0.5574
+    "scale": 0.5871
    },
    {
     "pre": {
@@ -161,7 +161,7 @@
     "post": {
      "sc": "descending_neuron"
     },
-    "scale": 0.4479
+    "scale": 0.518
    },
    {
     "pre": {
@@ -170,7 +170,7 @@
     "post": {
      "sc": "cb_intrinsic|descending_neuron"
     },
-    "scale": 1.2855
+    "scale": 1.1283
    },
    {
     "pre": {
@@ -179,7 +179,7 @@
     "post": {
      "sc": "vnc_intrinsic|vnc_motor"
     },
-    "scale": 1.6104
+    "scale": 1.58
    },
    {
     "pre": {
@@ -189,7 +189,7 @@
     "post": {
      "sc": "vnc_intrinsic"
     },
-    "scale": 1.4089
+    "scale": 1.349
    },
    {
     "pre": {
@@ -199,7 +199,7 @@
     "post": {
      "sc": "vnc_intrinsic|vnc_motor"
     },
-    "scale": 1.3828
+    "scale": 1.5487
    },
    {
     "pre": {
@@ -209,7 +209,7 @@
      "cls": "ALPN"
     },
     "sameGlom": true,
-    "scale": 2.2645
+    "scale": 2.2969
    },
    {
     "pre": {
@@ -219,17 +219,7 @@
      "cls": "ALPN"
     },
     "sameGlom": false,
-    "scale": 0.1385
-   },
-   {
-    "pre": {
-     "cls": "ALLN",
-     "sign": "+"
-    },
-    "post": {
-     "cls": "ALPN"
-    },
-    "scale": 1.0487
+    "scale": 0.1378
    },
    {
     "pre": {
@@ -239,7 +229,7 @@
     "post": {
      "cls": "ALPN"
     },
-    "scale": 3.131
+    "scale": 2.8504
    },
    {
     "pre": {
@@ -248,7 +238,7 @@
     "post": {
      "cls": "ALPN"
     },
-    "scale": 4
+    "scale": 3.9037
    },
    {
     "pre": {
@@ -257,7 +247,7 @@
     "post": {
      "cls": "ALLN"
     },
-    "scale": 1.3233
+    "scale": 1.171
    },
    {
     "pre": {
@@ -268,7 +258,7 @@
      "cls": "ALLN",
      "sign": "-"
     },
-    "scale": 1.1218
+    "scale": 1.049
    },
    {
     "pre": {
@@ -278,7 +268,7 @@
     "post": {
      "cls": "ALLN"
     },
-    "scale": 2.0872
+    "scale": 2.268
    },
    {
     "pre": {
@@ -288,7 +278,7 @@
     "post": {
      "cls": "Kenyon_Cell"
     },
-    "scale": 1.6748
+    "scale": 1.9755
    },
    {
     "pre": {
@@ -298,7 +288,7 @@
     "post": {
      "cls": "Kenyon_Cell"
     },
-    "scale": 3.5479
+    "scale": 3.4392
    },
    {
     "pre": {
@@ -307,7 +297,7 @@
     "post": {
      "cls": "Kenyon_Cell"
     },
-    "scale": 2.5284
+    "scale": 2.4101
    },
    {
     "pre": {
@@ -316,7 +306,7 @@
     "post": {
      "type": "APL"
     },
-    "scale": 0.6573
+    "scale": 0.5432
    },
    {
     "pre": {
@@ -325,7 +315,7 @@
     "post": {
      "cls": "Kenyon_Cell"
     },
-    "scale": 1.1005
+    "scale": 1.0746
    }
   ]
  },
@@ -497,63 +487,1357 @@
    "best": 1.7500548911830718,
    "genBest": 1.7500548911830718,
    "genMean": 0.5334381662322202
+  },
+  {
+   "gen": 28,
+   "best": 1.6968804117293592,
+   "genBest": 1.6968804117293592,
+   "genMean": 0.7043610769903423
+  },
+  {
+   "gen": 29,
+   "best": 1.7156201678520562,
+   "genBest": 1.7156201678520562,
+   "genMean": 0.6581802821896506
   }
  ],
- "state": {
-  "gen": 27,
-  "mu": [
-   -0.6228693479184606,
-   -0.010720924954630805,
-   -1.4819942054438515,
-   -1.4774632330660071,
-   1.0918314397757767,
-   0.15818899086571722,
-   -0.8467911723330696,
-   -0.9983675724205976,
-   0.19048384364722298,
-   0.5346420764673148,
-   0.4407741428677819,
-   0.6802223464018379,
-   1.0452074069112114,
-   -2.9325462818492043,
-   -0.06691872149763115,
-   1.4522179078789172,
-   1.9130228544791044,
-   0.22758182471061944,
-   0.18919596993558424,
-   1.1887070059797928,
-   0.8845728706210788,
-   1.901301839128167,
-   1.2569653011050068,
-   -0.8302254690053567,
-   0.17556448774073086
+ "heldOut": {
+  "seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011
   ],
-  "sd": [
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.17599437795902736,
-   0.19135168697911778,
-   0.15,
-   0.16175222338160822,
-   0.15,
-   0.17231483165661768,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15309453153116787,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15,
-   0.15
-  ]
+  "results": {
+   "original": {
+    "C": {
+     "mean": 0.8061739251320347,
+     "sem": 0.0874622465116233
+    },
+    "ratio": {
+     "odour": {
+      "mean": 1,
+      "sem": 0
+     },
+     "escape": {
+      "mean": 1,
+      "sem": 0
+     },
+     "feeding": {
+      "mean": 1,
+      "sem": 0
+     },
+     "energy": {
+      "mean": 1,
+      "sem": 0
+     }
+    },
+    "guard": {
+     "fly": 1,
+     "alarm": 1,
+     "poison": 1,
+     "kcSignal": 1,
+     "restMN9": 1,
+     "restDN": 1,
+     "gfReal": 1,
+     "dnFloor": 1,
+     "kcSparse": 1,
+     "optomotor": 0.9370748299319728,
+     "loomSteer": 0.8578497525865947
+    },
+    "raw": {
+     "odourMargin": 0.20663355514651652,
+     "odourAcc": 1,
+     "odourEvoked": 0.6306662839020123,
+     "flyScore": 0.6957794133940371,
+     "loomGF": 1.75,
+     "flowGF": 0,
+     "loomTO": 34.322916666666664,
+     "flowTO": 6.25,
+     "sugarMN9ev": 27.1875,
+     "bitterMN9": 0.3125,
+     "mixMN9ev": 0,
+     "baseActive": 12049.638888888889,
+     "afterSugar": 9861.583333333334,
+     "pnHz": 79.0075315840622,
+     "kcHz": 9.008981299212596,
+     "baseMN9": 28.4375,
+     "baseDN": 8.287195585996955,
+     "restTO": 5.625,
+     "kcFrac": 0.20694239391951008,
+     "optomotor": 3.2103174603174587,
+     "loomAway": 4.063492063492063,
+     "swatLead": null,
+     "swatRestGF": null
+    },
+    "perSeedC": [
+     0.5036138226256369,
+     0.5807296892151894,
+     0.6940427993059561,
+     1,
+     1,
+     0.8571428571428578,
+     0.03855793329477454,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rules": []
+   },
+   "brainsmell": {
+    "C": {
+     "mean": 1.2122703045244574,
+     "sem": 0.16294835255105988
+    },
+    "ratio": {
+     "odour": {
+      "mean": 2.052277408044512,
+      "sem": 0.040607391351878484
+     },
+     "escape": {
+      "mean": 0.8566780610355557,
+      "sem": 0.0668999910440876
+     },
+     "feeding": {
+      "mean": 2.573488642476215,
+      "sem": 0.18559324790282294
+     },
+     "energy": {
+      "mean": 1.1574668988714631,
+      "sem": 0.008988224793490705
+     }
+    },
+    "guard": {
+     "fly": 0.9801672460430938,
+     "alarm": 0.8958333333333334,
+     "poison": 1,
+     "kcSignal": 1,
+     "restMN9": 1,
+     "restDN": 1,
+     "gfReal": 0.9861111111111112,
+     "dnFloor": 1,
+     "kcSparse": 1,
+     "optomotor": 0.9676870748299318,
+     "loomSteer": 0.8369642053852578
+    },
+    "raw": {
+     "odourMargin": 0.42222685127985415,
+     "odourAcc": 1,
+     "odourEvoked": 0.5225933672353457,
+     "flyScore": 0.6964264038626734,
+     "loomGF": 2.2083333333333335,
+     "flowGF": 0.20833333333333334,
+     "loomTO": 14.947916666666666,
+     "flowTO": 0.052083333333333336,
+     "sugarMN9ev": 68.64583333333333,
+     "bitterMN9": 0,
+     "mixMN9ev": 0,
+     "baseActive": 10413.749999999998,
+     "afterSugar": 8435.083333333334,
+     "pnHz": 58.13471817298347,
+     "kcHz": 2.6579929461942258,
+     "baseMN9": 10.208333333333334,
+     "baseDN": 7.574200913242009,
+     "restTO": 0.5208333333333334,
+     "kcFrac": 0.12020860673665791,
+     "optomotor": 7.37301587301587,
+     "loomAway": 3.9325396825396814,
+     "swatLead": null,
+     "swatRestGF": null
+    },
+    "perSeedC": [
+     1.6794048249462963,
+     1.2555410128333298,
+     1.4878133348641602,
+     0.1785164584036941,
+     1.8078288071166986,
+     1.2480387243617606,
+     0.6344364010053536,
+     1.8507174959765171,
+     1.2853777442565146,
+     0.792304973092707,
+     1.817965479037754,
+     0.5092983983987024
+    ],
+    "rules": [
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 0.6853
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "+"
+      },
+      "scale": 1.085
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 0.3663
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 0.3575
+     },
+     {
+      "pre": {
+       "sc": "cb_sensory|ol_sensory"
+      },
+      "post": {
+       "notCls": "Kenyon_Cell"
+      },
+      "scale": 1.9593
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 1.1838
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 0.5871
+     },
+     {
+      "pre": {
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 0.518
+     },
+     {
+      "pre": {
+       "sc": "ascending_neuron"
+      },
+      "post": {
+       "sc": "cb_intrinsic|descending_neuron"
+      },
+      "scale": 1.1283
+     },
+     {
+      "pre": {
+       "sc": "descending_neuron"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 1.58
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic"
+      },
+      "scale": 1.349
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 1.5487
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": true,
+      "scale": 2.2969
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": false,
+      "scale": 0.1378
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 2.8504
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 3.9037
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 1.171
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "scale": 1.049
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 2.268
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 1.9755
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 3.4392
+     },
+     {
+      "pre": {
+       "type": "APL"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 2.4101
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "type": "APL"
+      },
+      "scale": 0.5432
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 1.0746
+     }
+    ]
+   },
+   "brainsmell shuffled 1": {
+    "C": {
+     "mean": 0,
+     "sem": 0
+    },
+    "ratio": {
+     "odour": {
+      "mean": 0.000004866018034868957,
+      "sem": 1.0829834238090469e-7
+     },
+     "escape": {
+      "mean": 1.3016723876495446,
+      "sem": 0.08916255452392068
+     },
+     "feeding": {
+      "mean": 0.02996727692318348,
+      "sem": 0.011311737175082118
+     },
+     "energy": {
+      "mean": 2.7616414421506548,
+      "sem": 0.16070389655830647
+     }
+    },
+    "guard": {
+     "fly": 0,
+     "alarm": 0.16666666666666666,
+     "poison": 1,
+     "kcSignal": 0,
+     "restMN9": 1,
+     "restDN": 1,
+     "gfReal": 0.3194444444444445,
+     "dnFloor": 0.11252579314603539,
+     "kcSparse": 1,
+     "optomotor": 0.010204081632653067,
+     "loomSteer": 0
+    },
+    "raw": {
+     "odourMargin": 0,
+     "odourAcc": 0,
+     "odourEvoked": 0,
+     "flyScore": 0.47750396050479677,
+     "loomGF": 7.166666666666667,
+     "flowGF": 0,
+     "loomTO": 19.270833333333332,
+     "flowTO": 0,
+     "sugarMN9ev": 0.625,
+     "bitterMN9": 0,
+     "mixMN9ev": 0,
+     "baseActive": 2501.277777777778,
+     "afterSugar": 6397.833333333333,
+     "pnHz": 3.368258017492711,
+     "kcHz": 0,
+     "baseMN9": 0,
+     "baseDN": 0.6868340943683409,
+     "restTO": 0,
+     "kcFrac": 0,
+     "optomotor": 0,
+     "loomAway": -0.07936507936507936,
+     "swatLead": null,
+     "swatRestGF": null
+    },
+    "perSeedC": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rules": [
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 0.3663
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "+"
+      },
+      "scale": 1.9593
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 0.5871
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 2.268
+     },
+     {
+      "pre": {
+       "sc": "cb_sensory|ol_sensory"
+      },
+      "post": {
+       "notCls": "Kenyon_Cell"
+      },
+      "scale": 0.518
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 1.58
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 1.9755
+     },
+     {
+      "pre": {
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 3.9037
+     },
+     {
+      "pre": {
+       "sc": "ascending_neuron"
+      },
+      "post": {
+       "sc": "cb_intrinsic|descending_neuron"
+      },
+      "scale": 0.6853
+     },
+     {
+      "pre": {
+       "sc": "descending_neuron"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 2.8504
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic"
+      },
+      "scale": 2.4101
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 1.349
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": true,
+      "scale": 3.4392
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": false,
+      "scale": 0.5432
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.1838
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.085
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.0746
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 1.171
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "scale": 1.5487
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 0.1378
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 1.1283
+     },
+     {
+      "pre": {
+       "type": "APL"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 2.2969
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "type": "APL"
+      },
+      "scale": 1.049
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 0.3575
+     }
+    ]
+   },
+   "brainsmell shuffled 2": {
+    "C": {
+     "mean": 0,
+     "sem": 0
+    },
+    "ratio": {
+     "odour": {
+      "mean": 0.7200521864897204,
+      "sem": 0.06900087372572536
+     },
+     "escape": {
+      "mean": 1.1946786939983303,
+      "sem": 0.09784034102776464
+     },
+     "feeding": {
+      "mean": 0.3549219725206567,
+      "sem": 0.05290425338550032
+     },
+     "energy": {
+      "mean": 3,
+      "sem": 0
+     }
+    },
+    "guard": {
+     "fly": 0.02771808393715684,
+     "alarm": 0.22950694444444442,
+     "poison": 0.9895833333333334,
+     "kcSignal": 0.0005721324644145388,
+     "restMN9": 1,
+     "restDN": 1,
+     "gfReal": 0,
+     "dnFloor": 0,
+     "kcSparse": 1,
+     "optomotor": 0.04081632653061227,
+     "loomSteer": 0
+    },
+    "raw": {
+     "odourMargin": 0.14878823865541227,
+     "odourAcc": 0.1527777777777778,
+     "odourEvoked": 0.00017771216097987752,
+     "flyScore": 0.5326774468873665,
+     "loomGF": 15.333333333333334,
+     "flowGF": 0.9583333333333334,
+     "loomTO": 40.15625,
+     "flowTO": 8.385416666666666,
+     "sugarMN9ev": 8.333333333333334,
+     "bitterMN9": 0,
+     "mixMN9ev": 0.10416666666666667,
+     "baseActive": 1291.111111111111,
+     "afterSugar": 2981.1666666666665,
+     "pnHz": 0.7546768707482993,
+     "kcHz": 0,
+     "baseMN9": 0,
+     "baseDN": 0.0033295281582952814,
+     "restTO": 0,
+     "kcFrac": 0.00005809820647419072,
+     "optomotor": -0.1865079365079365,
+     "loomAway": -4.835317460317459,
+     "swatLead": null,
+     "swatRestGF": null
+    },
+    "perSeedC": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rules": [
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 1.171
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "+"
+      },
+      "scale": 3.9037
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 0.1378
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 0.6853
+     },
+     {
+      "pre": {
+       "sc": "cb_sensory|ol_sensory"
+      },
+      "post": {
+       "notCls": "Kenyon_Cell"
+      },
+      "scale": 1.0746
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 1.5487
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 3.4392
+     },
+     {
+      "pre": {
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 1.9755
+     },
+     {
+      "pre": {
+       "sc": "ascending_neuron"
+      },
+      "post": {
+       "sc": "cb_intrinsic|descending_neuron"
+      },
+      "scale": 2.8504
+     },
+     {
+      "pre": {
+       "sc": "descending_neuron"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 2.268
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 2.2969
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": true,
+      "scale": 1.1283
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": false,
+      "scale": 1.049
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 0.3663
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.085
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.9593
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 0.5871
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "scale": 1.58
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 2.4101
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 0.518
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 1.349
+     },
+     {
+      "pre": {
+       "type": "APL"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 1.1838
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "type": "APL"
+      },
+      "scale": 0.5432
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 0.3575
+     }
+    ]
+   },
+   "brainsmell shuffled 3": {
+    "C": {
+     "mean": 0,
+     "sem": 0
+    },
+    "ratio": {
+     "odour": {
+      "mean": 0.0022897815169119905,
+      "sem": 0.0016102056163354128
+     },
+     "escape": {
+      "mean": 0.35003939955864577,
+      "sem": 0.111353252147871
+     },
+     "feeding": {
+      "mean": 0,
+      "sem": 0
+     },
+     "energy": {
+      "mean": 0.2794947812311928,
+      "sem": 0.0014573507735502111
+     }
+    },
+    "guard": {
+     "fly": 0,
+     "alarm": 0.4583333333333333,
+     "poison": 0.625,
+     "kcSignal": 1,
+     "restMN9": 0,
+     "restDN": 0,
+     "gfReal": 0.7569444444444445,
+     "dnFloor": 1,
+     "kcSparse": 0,
+     "optomotor": 0.4013605442176879,
+     "loomSteer": 0.06827967354283172
+    },
+    "raw": {
+     "odourMargin": -0.01948874349417175,
+     "odourAcc": 0.37500000000000006,
+     "odourEvoked": 0.6604023129921259,
+     "flyScore": 0.4466414035186166,
+     "loomGF": 4,
+     "flowGF": 2.2083333333333335,
+     "loomTO": 36.197916666666664,
+     "flowTO": 31.041666666666668,
+     "sugarMN9ev": 45.729166666666664,
+     "bitterMN9": 57.8125,
+     "mixMN9ev": 3.75,
+     "baseActive": 43112.166666666664,
+     "afterSugar": 41851.25,
+     "pnHz": 162.2597789115646,
+     "kcHz": 180.17193651574803,
+     "baseMN9": 61.666666666666664,
+     "baseDN": 76.64811643835617,
+     "restTO": 31.25,
+     "kcFrac": 0.494528515966754,
+     "optomotor": 0.6051587301587311,
+     "loomAway": -0.3670634920634903,
+     "swatLead": null,
+     "swatRestGF": null
+    },
+    "perSeedC": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rules": [
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 2.2969
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "+"
+      },
+      "scale": 0.3575
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 1.0746
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "cb_intrinsic",
+       "sign": "-"
+      },
+      "scale": 3.4392
+     },
+     {
+      "pre": {
+       "sc": "cb_sensory|ol_sensory"
+      },
+      "post": {
+       "notCls": "Kenyon_Cell"
+      },
+      "scale": 1.085
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "cb_intrinsic"
+      },
+      "scale": 1.349
+     },
+     {
+      "pre": {
+       "sc": "visual_projection"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 2.8504
+     },
+     {
+      "pre": {
+       "sc": "cb_intrinsic"
+      },
+      "post": {
+       "sc": "descending_neuron"
+      },
+      "scale": 1.9593
+     },
+     {
+      "pre": {
+       "sc": "ascending_neuron"
+      },
+      "post": {
+       "sc": "cb_intrinsic|descending_neuron"
+      },
+      "scale": 0.6853
+     },
+     {
+      "pre": {
+       "sc": "descending_neuron"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 1.58
+     },
+     {
+      "pre": {
+       "sign": "+",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic"
+      },
+      "scale": 3.9037
+     },
+     {
+      "pre": {
+       "sign": "-",
+       "sc": "vnc_intrinsic"
+      },
+      "post": {
+       "sc": "vnc_intrinsic|vnc_motor"
+      },
+      "scale": 1.1838
+     },
+     {
+      "pre": {
+       "cls": "olfactory"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "sameGlom": false,
+      "scale": 1.171
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.1283
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 1.9755
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALPN"
+      },
+      "scale": 0.3663
+     },
+     {
+      "pre": {
+       "cls": "ALPN"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 1.049
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "scale": 0.5871
+     },
+     {
+      "pre": {
+       "cls": "ALLN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "ALLN"
+      },
+      "scale": 0.1378
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "+"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 2.4101
+     },
+     {
+      "pre": {
+       "cls": "ALPN",
+       "sign": "-"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 1.5487
+     },
+     {
+      "pre": {
+       "type": "APL"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 0.518
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "type": "APL"
+      },
+      "scale": 2.268
+     },
+     {
+      "pre": {
+       "cls": "Kenyon_Cell"
+      },
+      "post": {
+       "cls": "Kenyon_Cell"
+      },
+      "scale": 0.5432
+     }
+    ]
+   }
+  }
  }
 }
