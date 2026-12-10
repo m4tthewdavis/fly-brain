@@ -1038,6 +1038,41 @@ the two runs are identical.
    not at the feed (the feed's payouts are brief and the flies rarely sit on it during one).
 3. Still no addiction: no brain spends more than 2 s near the dead feed in the last 10 s.
 
+### 2026-12-10 · FlyTok with reward learning on, results
+
+8 seeds per brain (95001–95008), each paired with its fixed-weight twin from the earlier FlyTok run
+(`public/data/bench/flytokL_*.json` vs `flytok_*.json`). Learned − fixed, mean ± s.e.m. over 8 pairs,
+seconds out of 30:
+
+| | original | G1 | A |
+|---|---|---|---|
+| sugar-taste time (US) | 5.0 s (0–13.9) | 3.7 s (0.5–10.6) | 1.8 s (0–5.6) |
+| mean KC→MBON depression | 0.17 | 0.12 | 0.04 |
+| near real food | **+2.39 ± 1.62** (t 1.48) | +0.64 ± 1.16 | +1.24 ± 1.24 |
+| near feed | −0.07 ± 0.07 | +0.72 ± 0.86 | +0.12 ± 0.12 |
+| feeding at real food | −0.46 ± 0.32 | −0.37 ± 0.32 | −0.23 ± 0.24 |
+| sugar eaten | −0.08 ± 0.06 | −0.10 ± 0.07 | −0.11 ± 0.09 |
+| energy at end | −0.08 ± 0.07 | −0.09 ± 0.08 | −0.11 ± 0.10 |
+| max near dead feed (last 10 s) | 0.84 s | 0.38 s | 0.54 s |
+
+Sanity: runs in which a fly never tasted sugar are bit-identical to their fixed-weight twin (A: 4 of 4;
+original: 1 of 2; the other had a trace of sugar, depression 0.003), so the learner only acts through
+sugar, as designed.
+
+**Against the expectations:**
+1. *Wrong in part.* Time near the real food moved by more than 1 s for the original (+2.4 s) and A
+   (+1.2 s); G1 and every feed number stayed under 1 s. No single difference is significant (all |t| < 1.6).
+2. *Half right.* Where learning acted it pulled flies toward the real food, not the feed, for every brain.
+   But they ate *less* there: feeding time, sugar eaten and end energy all fell for all three brains
+   (each t ≈ −1 to −1.4, same sign 3 of 3). The learned flies hang around the food more and feed less.
+3. *Met.* No addiction: no brain spent more than 0.84 s near the dead feed in the last 10 s.
+
+Untested reading of the eat-less effect: the rule depresses KC→MBON synapses in PAM compartments, which
+the model reads as "approach this", not "stay and feed"; and the 120 Hz PAM drive during tasting may itself
+disturb the feeding motor program. A control that drives PAM without plasticity (or plasticity without the
+drive) would separate the two. As with the fixed-weight run, nobody gets hooked on the feed, and learning
+does not change that.
+
 ## Reproducibility
 
 ```sh
