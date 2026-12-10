@@ -919,6 +919,41 @@ shown to change a choice), so this measures attraction and persistence, not lear
 2. G1 and A reach the real food sooner and eat more of it than the original (their feeding ratio is 2.1–2.5).
 3. No brain spends more than 2 s near the dead feed in the last 10 s (nothing there to hold it).
 
+### 2026-12-10 · FlyTok, results: no brain gets hooked; nothing holds any of them for long
+
+`scripts/bench/flytok.mjs`, 30 s per run, seeds 95001–95008, the same seed paired across brains
+(`public/data/bench/flytok_{original,G1,A}_{a,b}.{json,log}`). Mean ± s.e.m. over 8 runs, seconds within
+0.5 cm of each patch:
+
+| | original | G1 | A |
+|---|---|---|---|
+| near the feed (0–30 s) | 0.38 ± 0.13 | 0.98 ± 0.31 | 0.41 ± 0.21 |
+| near the real food | 1.20 ± 0.43 | 2.44 ± 0.84 | 1.40 ± 0.69 |
+| proboscis out on the feed | 0.00 | 0.29 ± 0.16 | 0.03 ± 0.03 |
+| proboscis out on the real food | 0.61 ± 0.39 | 0.85 ± 0.46 | 0.33 ± 0.22 |
+| near the dead feed (20–30 s) | 0.21 ± 0.12 | 0.26 ± 0.25 | 0.08 ± 0.07 |
+| reached the real food | 8/8, median 14.0 s | 8/8, median 8.7 s | 6/8, median 19.1 s |
+| more time at food than at feed | 5/8 | 4/8 | 3/8 (2 ties) |
+| energy at 30 s | 0.46 | 0.52 | 0.49 |
+| walked | 51 cm | 51 cm | 38 cm |
+
+Paired against the original: G1 time near food +1.2 s (t 1.25, 5/8), sugar eaten t 0.31; A t 0.21 and −0.19.
+No difference is significant at n = 8.
+
+**Expectations:**
+1. More time near the real food than the feed: **met on the means for all three brains, not per run**
+   (3–5 of 8 runs favour the food).
+2. G1 and A reach the real food sooner and eat more than the original: **wrong.** G1 arrives sooner
+   (median 8.7 against 14.0 s) but eats no more; A arrives later and misses it in 2 of 8 runs.
+3. No brain more than 2 s near the dead feed in the last 10 s: **met** (largest 2.0 s, G1, one run).
+
+**Reading:** none of the brains is "addicted". All three spend under 10% of the run at either patch, and
+a variable-ratio sugar reward does not hold them. The model has no reward learning that could make the
+feed's random payouts habit-forming (its mushroom body has no dopamine plasticity here), so this test
+can only show attraction to smells and sugar, not compulsion. G1 is drawn more to both patches, the
+feed's fly smell included, which fits its higher drive in the arena videos. The filmed run
+(`docs/bench/flytok_original_vs_G1.mp4`) happened to show the opposite split to the average and is one seed.
+
 ## Reproducibility
 
 ```sh
