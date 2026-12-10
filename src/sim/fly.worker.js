@@ -3,9 +3,10 @@ import loadMujoco from '@mujoco/mujoco';
 import { FlyAgent } from './fly.js';
 import { attachBrain, attachEyes, attachEyesGpu } from '../brainsetup.js';
 import { buildGroups, GroupMeter } from './groups.js';
+import { OnlineMB } from '../mb/online.js';
 
 let fly = null, meter = null, running = false, speed = 1, others = [], env = null, lastReal = 0, simAhead = 0, timer = null;
-let proxyIds = [], lastPose = -Infinity, loopActive = false, stopAt = null;
+let proxyIds = [], lastPose = -Infinity, loopActive = false, stopAt = null, learner = null;
 const POSE_EVERY = 1000 / 30; // wall ms: twelve workers must not flood the render thread
 
 onmessage = async (e) => {
@@ -23,6 +24,8 @@ onmessage = async (e) => {
     const flyvis = eyes ? { eyes, map: m.flyvisMap, gain: 150, vRest: gpuEyes?.vRest } : null;
     fly = new FlyAgent({ brain, flyvis, mj, flyXML: m.flyXML, env, data, size: g.size, sign: g.sign, bodymap: m.bodymap, gait: m.gait, id: m.id,
       pos: m.pos, yaw: m.yaw, nProxies: m.nProxies, mode: m.mode, brainOpts: m.brainOpts, vision: m.vision, neuromod: { calib: m.neuromod }, sex: m.sex });
+    // ?learn=1 (WASM kernel only: the weights must be the ones the kernel reads): online reward learning
+    if (m.brainOpts?.learn && brain.mem && brain.graph) learner = new OnlineMB(brain, data);
     meter = new GroupMeter(buildGroups(m.bodymap, data.meta.types, data.side), g.N);
     proxyIds = Array.from({ length:m.nProxies }, (_,k) => fly.model.body_mocapid[fly.model.body(`proxy${k}`).id]);
     postMessage({ type: 'ready', id: m.id, nbody: fly.model.nbody, bodyNames: [...Array(fly.model.nbody).keys()].map(i => fly.model.body(i).name), wingPoses: fly.flight.wingPoses(mj) });
@@ -57,7 +60,7 @@ function postPose() {
   const p = fly.pose(); const st = fly.state();
   postMessage({ type: 'pose', id: fly.id, t: fly.t, xpos: p.xpos, xquat: p.xquat, cmd: fly.cmd, energy: fly.energy, health: fly.health, alive: fly.alive, eaten: fly.eaten, takeoffPending:fly.takeoffPending,
     mn9: fly.motor.mean(fly.motor.muscles.find(x => x.name.startsWith('MN9'))?.idx || []), feeding: fly.motor.feeding(), heat: st.heat || 0, nSensory: fly.driven.length,
-    foodEaten: fly.foodEaten.splice(0, fly.foodEaten.length, ...fly.foodEaten.map(() => 0)), behavior: fly.behavior(st), drive: fly.intrinsic?.label(), nm: fly.neuromod?.readout(), flying: fly.flight.active, flights: fly.flights, dist: fly.dist, jumps: fly.jumps, pos: st.pos, yaw: Math.atan2(fly.mjd.xmat[fly.bid.thorax * 9 + 3], fly.mjd.xmat[fly.bid.thorax * 9]) }, [p.xpos.buffer, p.xquat.buffer]);
+    foodEaten: fly.foodEaten.splice(0, fly.foodEaten.length, ...fly.foodEaten.map(() => 0)), behavior: fly.behavior(st), drive: fly.intrinsic?.label(), nm: fly.neuromod?.readout(), flying: fly.flight.active, flights: fly.flights, learn: learner ? learner.summary() : null, dist: fly.dist, jumps: fly.jumps, pos: st.pos, yaw: Math.atan2(fly.mjd.xmat[fly.bid.thorax * 9 + 3], fly.mjd.xmat[fly.bid.thorax * 9]) }, [p.xpos.buffer, p.xquat.buffer]);
 }
 async function loop() {
   if (!running || loopActive) return;
@@ -66,7 +69,7 @@ async function loop() {
   const t0 = performance.now(); let steps = 0;
   // Bound both CPU bursts and GPU work in flight. An unbounded compute queue stalls WebGL
   // and leaves the motor reading increasingly old brain state when many flies share the GPU.
-  while (running && (stopAt === null ? simAhead >= 1 : fly.t < stopAt) && steps < 8 && performance.now() - t0 < 8) { fly.step(); simAhead -= 1; steps++; }
+  while (running && (stopAt === null ? simAhead >= 1 : fly.t < stopAt) && steps < 8 && performance.now() - t0 < 8) { fly.step(); if (learner && fly.t % 20 < 1) learner.tick(fly._sugar); simAhead -= 1; steps++; }
   if (stopAt !== null && fly.t >= stopAt) { stopAt = null; running = false; simAhead = 0; }
   fly.brain.flush?.();
   if (steps && fly.brain.device) await fly.brain.device.queue.onSubmittedWorkDone();

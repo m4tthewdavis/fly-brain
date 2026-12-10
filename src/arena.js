@@ -69,6 +69,8 @@ async function main() {
   // no file = unfitted model = inert channel
   if (reaf) brainParams.scaffoldParams = { ...(bp.scaffoldParams || {}), reafference: { ...(bp.scaffoldParams?.reafference || {}), model: reaf } };
   if (new URLSearchParams(location.search).get('gpu') === '0') brainParams.gpu = false;   // ?gpu=0 forces the WASM kernel
+  // ?learn=1: reward learning on in every fly (src/mb/online.js); it edits the WASM kernel's weights, so it forces ?gpu=0
+  if (new URLSearchParams(location.search).get('learn') === '1') { brainParams.learn = true; brainParams.gpu = false; }
   // ?brains=original,r3_A_brainsmell gives each fly its own wiring, fly k the (k mod n)-th entry: 'original'
   // is the unrewired connectome, any other name the winner's rules in public/data/evolve/<name>.json
   const brainNames = (new URLSearchParams(location.search).get('brains') || '').split(',').map(s => s.trim()).filter(Boolean);
