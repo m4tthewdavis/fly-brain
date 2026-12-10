@@ -260,6 +260,15 @@ Evolving the two genomes together mattered. Round 3's separately evolved pair, a
 over-drove the giant fibre (9.75 per loom). Evolved jointly under v4, the same pathways reach the same C
 inside every bound. Adding a third, separately evolved circuit (taste) breaks the poison guard again.
 
+**Daily round 3 under v7 (loom steering guarded).** v7 drops A to 0.30 and E to 0.21. A fresh
+40-generation agent search, **G1, scores 1.245 ± 0.076 against the original's 0.78** on 24 held-out
+seeds (t 4.0, 22 of 24 seeds), every guard at least 0.94, shuffles at 0. It keeps the optomotor reflex
+(+4.4 Hz against +2.4) and steers away from a looming object (+5.1 Hz against +3.8). Its ratios are
+odour 1.35, escape 1.31, feeding 2.10 and energy 1.14. Most of the feeding ratio is a quieter resting
+proboscis (6.6 against 27 Hz); the absolute sugar response is 61 against 55 Hz. No new loophole. G1 is
+the v7 lead. It is not promoted: it does no better at Pong than a still paddle, and in the arena it
+turns more than the original, which no score measures.
+
 ## Outside the objective: memory, which genes matter, sparseness
 
 The [research log](56-evolve-log.md) has the tables.
@@ -272,6 +281,13 @@ The [research log](56-evolve-log.md) has the tables.
 - **Ablation.** Four of the winner's 25 genes carry it: sensory → central up, recurrent E→E down,
   central → DN up, and iLN → PN up. These are exactly the genes the independent replicate also
   changed the same way.
+- **Ablation of G1.** Two of its 25 genes are essential, and they are a pair: I→E central ×1.17 (C 0.00
+  without it) and E→I central ×0.81 (C 0.03, optomotor reverses). Like the round-4 winner it needs an
+  excitation/inhibition re-balance, reached by a different route; iLN→PN is the one key gene they share.
+  visual proj→central ×1.79 carries G1's escape gain, not its optomotor turn.
+- **Reward learning in the behaving fly ("FlyTok").** With sugar-driven dopamine plasticity on
+  (`src/mb/online.js`), flies spend more time near real food and none gets hooked on a random-reward
+  "feed", but all three brains eat slightly less (8 seeds, not significant alone; [doc 58](58-benchmarks.md)).
 - **Sparseness.**
   - The original model's Kenyon cells answer each odour at 20.7%, the fly at about 5–10%.
   - The winner answers at 12.4%; rep1 at 25.7%.
@@ -295,7 +311,7 @@ The [research log](56-evolve-log.md) has the tables.
   guards that each passed alone. Evolved circuits interact, and a whole fly would have to be evolved
   as one.
 - **Not tested:** learning and memory ([doc 42](42-engram.md)'s engram harness), faint odours, closed-
-  loop behaviour in the arena. "Smarter" in any broader sense is untested. None of these brains is
+  loop behaviour in the arena beyond FlyTok. "Smarter" in any broader sense is untested. None of these brains is
   promoted.
 
 ## Reproduce

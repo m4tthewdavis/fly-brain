@@ -118,6 +118,22 @@ same tests (`public/data/doom/vision_r3{A,E}_*.json`, `public/data/bench/pong_r3
 - **Verdict:** better than the original at the two course-control reflexes (optomotor, and for A
   fixation), worse at loom steering, no better at Pong.
 
+## Daily round 3 lead G1 (2026-12-10)
+
+G1 (`public/data/evolve/d3_G1_brainsmell.json`), the v7 lead, through the same vision tests (seeds 1–12)
+and Pong (seeds 1–10, paired with the original):
+
+| test | original | G1 |
+|---|---|---|
+| optomotor: turn with a rotating grating | +2.4 ± 0.4 Hz | **+4.4 Hz (12/12)** |
+| loom: steer away | +3.8 Hz | **+5.1 Hz (11/12 ≥ 1.9)** |
+| Pong hits (10 games) | 32.5 ± 3.9% | 25.0 ± 3.7% (still paddle 24.5%) |
+
+- **Vision:** unlike A and E, G1 keeps both reflexes stronger than the original, which v7 asked for.
+- **Swatter:** G1's giant fibre fires 10–16 ms earlier than the original's at l/v 10–40, all still after
+  impact at l/v 10.
+- **Pong:** no tracking (paired −1.5 ± 1.1 hits per game against the original), like every evolved brain.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
@@ -229,7 +245,7 @@ seed; G1's 2.1× feeding ratio comes from 24 held-out runs of the capability tes
 | energy at end | 30% | 50% |
 | takeoffs | 2 | 0 |
 
-The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of the pre-registered expectations; this clip only illustrates it. Over 8 seeds no brain gets hooked: all three spend about 1–2.5 s of 30 at the real food and under 1 s at the feed, and none of the differences between brains is significant (results in `docs/56-evolve-log.md`, 2026-12-10). The whole-body sim runs with fixed weights (no online reward learning), so it can show attraction but not habit.
+The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of the pre-registered expectations; this clip only illustrates it. Over 8 seeds no brain gets hooked: all three spend about 1–2.5 s of 30 at the real food and under 1 s at the feed, and none of the differences between brains is significant (results in `docs/56-evolve-log.md`, 2026-12-10). These runs use fixed weights, so they show attraction but not habit; the learning-on runs are below.
 
 ## FlyTok on camera with reward learning on (one filmed run)
 
@@ -249,3 +265,10 @@ The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of
 The original never tasted sugar, so it never learned anything: its weights stayed fixed for the whole clip. G1 found the real food at 8.75 s and almost all its reward came from real food, not from feed "likes"; by 10 s it had weakened ~8,000 synapses and the change saturated near 8,700. It only visited the feed after it had gone dead.
 
 This take is not a controlled comparison with the fixed-weight film. Fly 0 diverges from its fixed-weight path at 0.95 s and fly 1 at 4.1 s, both before any sugar, so the browser sim is not bit-reproducible between takes (worker timing). The paired headless 8-seed runs (`flytokL_*`) are the test of the learning expectations.
+
+**8 seeds with learning on** (`scripts/bench/flytok.mjs --learn`, `public/data/bench/flytokL_*`), each paired
+with its fixed-weight run on the same seed. Learning pulls flies toward the real food (original +2.4 s,
+A +1.2 s, G1 +0.6 s of 30) and not the feed, but all three brains feed and eat a little less (energy at
+the end −8 to −11 points). Nothing is significant on its own (|t| < 1.6), the sign of the eating drop is the
+same in all three, and no brain spends more than 0.84 s at the dead feed. Full table and expectations in
+`docs/56-evolve-log.md`, 2026-12-10.
