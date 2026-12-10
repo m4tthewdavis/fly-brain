@@ -902,6 +902,71 @@ fire in time, and the limit is the visual front end, not the central wiring. A u
 a faster visual front end (or a different loom model) before rewiring can help. Nothing from this round
 goes into the lead.
 
+### 2026-12-10 · Daily round 3 results: G1 is the v7 lead
+
+**Rescore under v7**, 24 held-out seeds 2000–2023, paired (`public/data/evolve/rescore_d3.{json,log}`,
+`rescore_v7_r3.*`):
+
+| brain | C | vs original (0.782) | lowest guard |
+|---|---|---|---|
+| **G1** (agent, fresh) | **1.245 ± 0.076** | t 4.04, 22/24 | 0.94 (fly, poison, optomotor) |
+| G3 (from A) | 1.137 | t 2.72 | loomSteer 0.81: fails |
+| G2 (agent, fresh replicate) | 1.053 | t 2.55 | gfReal 0.89: fails |
+| round 3's A | 0.295 | | loomSteer |
+| round 3's E | 0.212 | | loomSteer |
+
+G1 against A: t 7.3. G1 against G3: not significant. 12-seed shuffles of G1: all 0.
+G1's ratios: odour 1.35, escape 1.31, feeding 2.10, energy 1.14.
+Vision bench (seeds 1–12): optomotor +4.4 Hz (12/12; original +2.4), loom steer-away +5.1 Hz (11/12 ≥ 1.9;
+original +3.8). Swatter: giant fibre 10–16 ms earlier than the original at l/v 10–40, all still after
+impact at l/v 10.
+
+**Expectations:**
+1. A and E below 0.3 under v7: **met** (0.295, 0.212).
+2. G1 or G2 beats the original with every guard ≥ 0.93: **met** by G1 (t 4.04, C in the guessed 1.2–1.6).
+3. The winner steers away and keeps the optomotor reflex: **met.**
+4. G3 below G1 and G2: **partly wrong.** G3 is above G2 and below G1 (not significant); the warm start
+   did no worse than the replicate fresh search, but it carries A's loom-steering deficit (loomSteer 0.81).
+
+**Loophole check (G1, raw values, 24 seeds; original / G1):**
+- feeding: sugar-evoked MN9 rise 28 / 54 Hz, but resting MN9 27 / 6.6 Hz. In absolute terms the sugar
+  response is 55 / 61 Hz, so most of the ×2.1 feeding ratio is the quieter resting proboscis, which the
+  ratio counts as a larger rise. As for A (see v7's notes) the calibration's own `quietMN9` term puts the
+  real fly's resting MN9 under 10 Hz, so this is a move toward the fly, not an exploit, but the feeding
+  ratio overstates the change in the sugar response.
+- escape: giant fibre 1.8 / 3.0 spikes per loom (real cell 1–3: at the top of range); takeoff DNs to optic
+  flow 6.6 / 4.2 Hz (more specific to looming).
+- smell: Kenyon cells active 20% / 12.5% (fly 5–10%); odour margin 0.21 / 0.28.
+- Nothing silent, saturated or poisoned. **No new loophole.**
+
+**Gene ablation of G1** (`public/data/evolve/ablate_d3_G1.{json,log}`; each of the 25 genes reset to ×1
+in turn, 6 held-out seeds 2000–2005). On these 6 seeds G1 scores 1.07 ± 0.15 and the original 0.77, so
+the full-brain margin is small and single-gene effects below about 0.3 are within noise.
+
+| gene removed | G1's gain | C without it | what fails |
+|---|---|---|---|
+| I→E central | ×1.17 | **0.00** | resting DN 0.04, alarm 0, fly score 0.16: the brain runs hot |
+| E→I central | ×0.81 | **0.03** | optomotor reverses (−1.5 Hz), DN floor 0.68, gfReal 0.76 |
+| DN→cord | ×0.75 | 0.57 ± 0.24 | loomSteer 0.61 |
+| iLN→PN | ×1.10 | 0.65 ± 0.28 | optomotor 0.67 |
+| sensory→central, ORN→other PN, central→DN | | 0.78–0.82 (± 0.19–0.25) | within noise |
+| visual proj→central | ×1.79 | 0.87 ± 0.12 | escape ratio 1.31 → 0.71, loom steering 5.5 → 3.9 Hz |
+| the other 18 | | 0.87–1.18 | |
+
+- **Two genes are essential, and they are a pair:** I→E and E→I in the central brain, both small
+  changes (×1.17, ×0.81). Removing either alone unbalances excitation and inhibition; G1's other changes
+  are tuned against that balance. This is the same E/I re-balancing the round-4 lead needed (its essential
+  E→E ×0.75), reached by a different route.
+- **visual proj→central ×1.79**, the suspect for G1's restless turning in the arena, is not what drives
+  the optomotor turn (4.4 Hz with or without it). It carries G1's escape gain and part of its loom steering.
+  The arena restlessness is not measured by the objective, so this ablation cannot assign it to a gene.
+- **G1 and A share no essential gene** (A's lead-style genes: central→DN, sensory→central, iLN→PN).
+  iLN→PN is the one gene that matters in both.
+
+**Pong** (`public/data/bench/pong_d3G1_fly_{a,b}.{json,log}`, seeds 1–10, paired): G1 hits 50 of 200
+(25.0 ± 3.7%), original 65 (32.5%), a still paddle 49 (24.5%). Paired −1.5 ± 1.1 hits per game. Like A
+and E, G1 does not track the ball: Pong stays outside what any evolved brain has gained.
+
 ### 2026-12-10 · "FlyTok": a social-media-like patch against real food, launched
 
 Asked for by the user: what do the original and the upgraded flies get hooked on when given "social
