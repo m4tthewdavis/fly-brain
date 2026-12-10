@@ -214,3 +214,19 @@ G1 is the restless one here: it turns often and takes off three times, none of t
 threat aimed at it (12 s). The original fed this time, unlike in the run with A beside it: the other fly
 in the arena is part of each fly's world, so the same seed does not give the same run. One run, one
 seed; G1's 2.1× feeding ratio comes from 24 held-out runs of the capability tests, not from this clip.
+
+## FlyTok on camera: original vs G1 (one filmed run)
+
+`docs/bench/flytok_original_vs_G1.mp4`: 30 s, arena preset `flytok`, one run, not a statistic. The feed at (1.2, 0) smells of other flies and pays 300 ms sugar "likes" at random (p 0.15 every 100 ms); real food at (−1.2, 0) smells of vinegar. The feed goes dead at 20 s.
+
+| | original | G1 |
+|---|---|---|
+| time at feed (first 20 s) | 1.9 s | 0 s |
+| time at real food (first 20 s) | 0 s | 3.5 s |
+| first arrival | feed at 11.2 s | real food at 8.6 s |
+| time at dead feed (20–30 s) | 0.4 s | 0 s |
+| food eaten | 0.012 | 0.109 |
+| energy at end | 30% | 50% |
+| takeoffs | 2 | 0 |
+
+The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of the pre-registered expectations; this clip only illustrates it.
