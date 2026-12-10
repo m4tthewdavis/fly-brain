@@ -229,4 +229,4 @@ seed; G1's 2.1× feeding ratio comes from 24 held-out runs of the capability tes
 | energy at end | 30% | 50% |
 | takeoffs | 2 | 0 |
 
-The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of the pre-registered expectations; this clip only illustrates it. Over 8 seeds no brain gets hooked: all three spend about 1–2.5 s of 30 at the real food and under 1 s at the feed, and none of the differences between brains is significant (results in `docs/56-evolve-log.md`, 2026-12-10). This model has no reward learning, so it can show attraction but not habit.
+The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of the pre-registered expectations; this clip only illustrates it. Over 8 seeds no brain gets hooked: all three spend about 1–2.5 s of 30 at the real food and under 1 s at the feed, and none of the differences between brains is significant (results in `docs/56-evolve-log.md`, 2026-12-10). The whole-body sim runs with fixed weights (no online reward learning), so it can show attraction but not habit.

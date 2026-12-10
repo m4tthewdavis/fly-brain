@@ -948,9 +948,9 @@ No difference is significant at n = 8.
 3. No brain more than 2 s near the dead feed in the last 10 s: **met** (largest 2.0 s, G1, one run).
 
 **Reading:** none of the brains is "addicted". All three spend under 10% of the run at either patch, and
-a variable-ratio sugar reward does not hold them. The model has no reward learning that could make the
-feed's random payouts habit-forming (its mushroom body has no dopamine plasticity here), so this test
-can only show attraction to smells and sugar, not compulsion. G1 is drawn more to both patches, the
+a variable-ratio sugar reward does not hold them. The whole-body sim runs with fixed weights: the mushroom-body learning rule
+(`src/mb/teach.js`) is used only in the separate memory test, so nothing here lets the feed's random
+payouts become habit-forming. This test can show attraction to smells and sugar, not compulsion. G1 is drawn more to both patches, the
 feed's fly smell included, which fits its higher drive in the arena videos. The filmed run
 (`docs/bench/flytok_original_vs_G1.mp4`) happened to show the opposite split to the average and is one seed.
 
