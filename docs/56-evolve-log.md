@@ -809,6 +809,46 @@ only 10-25 ms earlier. So most of the delay sits in the loom-detector and LC →
 2. It still fires after impact at l/v 10 (the swatter). The optic lobe alone needs most of the 114 ms.
 3. Held-out C under v6 + reaction beats the original's with paired t > 2.5 on 12 seeds.
 
+### 2026-12-09 · Daily round 3: objective v7 (loom steering) and three long searches, launched
+
+**Objective v7** (`scripts/evolve/capability.mjs`, now the default; `CAPABILITY_V=6` restores v6) adds one
+guard, `loomSteer`: a dark disc looming from the front-left or front-right (vision_bench's loom, inside the
+scoring run), and the brain must steer away at least half as strongly as the original's reference mean
+(full credit at half, zero at none or toward it). Reference, original on seeds 1000–1011: **+4.94 Hz**,
+away on 12 of 12. On the same seeds round 3's A scores −1.79 Hz (away on 3/12) and E −1.02 Hz (4/12),
+so both would get loomSteer = 0.
+
+**Considered and not adopted:**
+- *A floor on resting MN9* (A idles it at 2.6 Hz against the original's 27). The physiology benchmark's
+  own `quietMN9` term already scores the original's resting MN9 as too high (0 of 1), so a quieter
+  proboscis is closer to the fly, not a loophole.
+- *The reaction term* (`REACTION=1`) stays a separate switch until the reaction-time search reports.
+
+**Guard tolerance, from v7 on:** a guard averaged over held-out seeds counts as passed at **≥ 0.93**
+(0.95 less 0.02 for seed-to-seed spread). It applies forward only: A's status under v6 stays provisional.
+
+**Searches** (v7, two seeds per candidate, 4 workers each):
+
+| | genome | start | generations × population | where |
+|---|---|---|---|---|
+| G1 | brainsmell (25) | original wiring | 40 × 32 | agent |
+| G2 | brainsmell | original wiring (replicate of G1) | 40 × 32 | agent |
+| G3 | brainsmell | round 3's A (`--init r3_A_brainsmell.json`) | 30 × 32 | this session, after the reaction search |
+
+Rescore: original, A, E and every winner under v7 on 24 held-out seeds (2000–2023), paired.
+An agent rescores original, A and E now.
+
+**Expectations, stated before any result:**
+1. Under v7, A and E score below 0.3 (loomSteer near 0).
+2. At least one of G1/G2 beats the original under v7 on 24 held-out seeds (paired t > 2.5) with every
+   guard ≥ 0.93. Best guess for the top C: 1.2–1.6.
+3. That winner steers away on the vision bench (loomAway ≥ +1.9 Hz, half the original's +3.8, away on ≥ 9
+   of 12 seeds) and keeps the optomotor reflex (≥ +1.2 Hz).
+4. G3 (from A) ends below G1 and G2. Round 3's warm starts lost to fresh ones.
+
+**Rule:** the new lead is the highest 24-seed C under v7 with every guard ≥ 0.93, shuffles low, and paired
+t > 2.5 against the original. If none qualifies, v7 has no lead and the log says so.
+
 ### 2026-12-09 · Reaction-time search: results (missed all targets that could fail)
 
 The search ran to the end (30 generations, 19:28 UTC). The final pick took the distribution mean (0.833 on six
@@ -861,6 +901,177 @@ drives the fast "short-mode" takeoffs to rapid looms (von Reyn et al. 2014). In 
 fire in time, and the limit is the visual front end, not the central wiring. A useful reaction-time test needs
 a faster visual front end (or a different loom model) before rewiring can help. Nothing from this round
 goes into the lead.
+
+### 2026-12-10 · Daily round 3 results: G1 is the v7 lead
+
+**Rescore under v7**, 24 held-out seeds 2000–2023, paired (`public/data/evolve/rescore_d3.{json,log}`,
+`rescore_v7_r3.*`):
+
+| brain | C | vs original (0.782) | lowest guard |
+|---|---|---|---|
+| **G1** (agent, fresh) | **1.245 ± 0.076** | t 4.04, 22/24 | 0.94 (fly, poison, optomotor) |
+| G3 (from A) | 1.137 | t 2.72 | loomSteer 0.81: fails |
+| G2 (agent, fresh replicate) | 1.053 | t 2.55 | gfReal 0.89: fails |
+| round 3's A | 0.295 | | loomSteer |
+| round 3's E | 0.212 | | loomSteer |
+
+G1 against A: t 7.3. G1 against G3: not significant. 12-seed shuffles of G1: all 0.
+G1's ratios: odour 1.35, escape 1.31, feeding 2.10, energy 1.14.
+Vision bench (seeds 1–12): optomotor +4.4 Hz (12/12; original +2.4), loom steer-away +5.1 Hz (11/12 ≥ 1.9;
+original +3.8). Swatter: giant fibre 10–16 ms earlier than the original at l/v 10–40, all still after
+impact at l/v 10.
+
+**Expectations:**
+1. A and E below 0.3 under v7: **met** (0.295, 0.212).
+2. G1 or G2 beats the original with every guard ≥ 0.93: **met** by G1 (t 4.04, C in the guessed 1.2–1.6).
+3. The winner steers away and keeps the optomotor reflex: **met.**
+4. G3 below G1 and G2: **partly wrong.** G3 is above G2 and below G1 (not significant); the warm start
+   did no worse than the replicate fresh search, but it carries A's loom-steering deficit (loomSteer 0.81).
+
+**Loophole check (G1, raw values, 24 seeds; original / G1):**
+- feeding: sugar-evoked MN9 rise 28 / 54 Hz, but resting MN9 27 / 6.6 Hz. In absolute terms the sugar
+  response is 55 / 61 Hz, so most of the ×2.1 feeding ratio is the quieter resting proboscis, which the
+  ratio counts as a larger rise. As for A (see v7's notes) the calibration's own `quietMN9` term puts the
+  real fly's resting MN9 under 10 Hz, so this is a move toward the fly, not an exploit, but the feeding
+  ratio overstates the change in the sugar response.
+- escape: giant fibre 1.8 / 3.0 spikes per loom (real cell 1–3: at the top of range); takeoff DNs to optic
+  flow 6.6 / 4.2 Hz (more specific to looming).
+- smell: Kenyon cells active 20% / 12.5% (fly 5–10%); odour margin 0.21 / 0.28.
+- Nothing silent, saturated or poisoned. **No new loophole.**
+
+**Gene ablation of G1** (`public/data/evolve/ablate_d3_G1.{json,log}`; each of the 25 genes reset to ×1
+in turn, 6 held-out seeds 2000–2005). On these 6 seeds G1 scores 1.07 ± 0.15 and the original 0.77, so
+the full-brain margin is small and single-gene effects below about 0.3 are within noise.
+
+| gene removed | G1's gain | C without it | what fails |
+|---|---|---|---|
+| I→E central | ×1.17 | **0.00** | resting DN 0.04, alarm 0, fly score 0.16: the brain runs hot |
+| E→I central | ×0.81 | **0.03** | optomotor reverses (−1.5 Hz), DN floor 0.68, gfReal 0.76 |
+| DN→cord | ×0.75 | 0.57 ± 0.24 | loomSteer 0.61 |
+| iLN→PN | ×1.10 | 0.65 ± 0.28 | optomotor 0.67 |
+| sensory→central, ORN→other PN, central→DN | | 0.78–0.82 (± 0.19–0.25) | within noise |
+| visual proj→central | ×1.79 | 0.87 ± 0.12 | escape ratio 1.31 → 0.71, loom steering 5.5 → 3.9 Hz |
+| the other 18 | | 0.87–1.18 | |
+
+- **Two genes are essential, and they are a pair:** I→E and E→I in the central brain, both small
+  changes (×1.17, ×0.81). Removing either alone unbalances excitation and inhibition; G1's other changes
+  are tuned against that balance. This is the same E/I re-balancing the round-4 lead needed (its essential
+  E→E ×0.75), reached by a different route.
+- **visual proj→central ×1.79**, the suspect for G1's restless turning in the arena, is not what drives
+  the optomotor turn (4.4 Hz with or without it). It carries G1's escape gain and part of its loom steering.
+  The arena restlessness is not measured by the objective, so this ablation cannot assign it to a gene.
+- **G1 shares one essential gene with the round-4 lead** (whose four were central→DN, E→E central,
+  sensory→central and iLN→PN): iLN→PN. Round 3's A has not been ablated.
+
+**Pong** (`public/data/bench/pong_d3G1_fly_{a,b}.{json,log}`, seeds 1–10, paired): G1 hits 50 of 200
+(25.0 ± 3.7%), original 65 (32.5%), a still paddle 49 (24.5%). Paired −1.5 ± 1.1 hits per game. Like A
+and E, G1 does not track the ball: Pong stays outside what any evolved brain has gained.
+
+### 2026-12-10 · "FlyTok": a social-media-like patch against real food, launched
+
+Asked for by the user: what do the original and the upgraded flies get hooked on when given "social
+media"? `scripts/bench/flytok.mjs`, whole animal (`loom_protocol.mjs`), 30 s per run, 8 seeds per brain
+(original, G1, A). The feed (x = +1.2 cm) smells of other flies (cVA plume) and pays out small sugar
+"likes" at random (each 100 ms a 15% chance of a 300 ms drop): a variable-ratio schedule. The real food
+(x = −1.2 cm) is steady sugar under a vinegar plume. From 20 s the feed goes dead (no likes, no smell).
+
+These flies have no reward learning that reaches behaviour (the one-pairing memory trace has never been
+shown to change a choice), so this measures attraction and persistence, not learned addiction.
+
+**Expectations, stated before the runs:**
+1. Every brain spends more time near the real food than near the feed (vinegar and steady sugar outweigh
+   cVA, which is not an attractant for a male).
+2. G1 and A reach the real food sooner and eat more of it than the original (their feeding ratio is 2.1–2.5).
+3. No brain spends more than 2 s near the dead feed in the last 10 s (nothing there to hold it).
+
+### 2026-12-10 · FlyTok, results: no brain gets hooked; nothing holds any of them for long
+
+`scripts/bench/flytok.mjs`, 30 s per run, seeds 95001–95008, the same seed paired across brains
+(`public/data/bench/flytok_{original,G1,A}_{a,b}.{json,log}`). Mean ± s.e.m. over 8 runs, seconds within
+0.5 cm of each patch:
+
+| | original | G1 | A |
+|---|---|---|---|
+| near the feed (0–30 s) | 0.38 ± 0.13 | 0.98 ± 0.31 | 0.41 ± 0.21 |
+| near the real food | 1.20 ± 0.43 | 2.44 ± 0.84 | 1.40 ± 0.69 |
+| proboscis out on the feed | 0.00 | 0.29 ± 0.16 | 0.03 ± 0.03 |
+| proboscis out on the real food | 0.61 ± 0.39 | 0.85 ± 0.46 | 0.33 ± 0.22 |
+| near the dead feed (20–30 s) | 0.21 ± 0.12 | 0.26 ± 0.25 | 0.08 ± 0.07 |
+| reached the real food | 8/8, median 14.0 s | 8/8, median 8.7 s | 6/8, median 19.1 s |
+| more time at food than at feed | 5/8 | 4/8 | 3/8 (2 ties) |
+| energy at 30 s | 0.46 | 0.52 | 0.49 |
+| walked | 51 cm | 51 cm | 38 cm |
+
+Paired against the original: G1 time near food +1.2 s (t 1.25, 5/8), sugar eaten t 0.31; A t 0.21 and −0.19.
+No difference is significant at n = 8.
+
+**Expectations:**
+1. More time near the real food than the feed: **met on the means for all three brains, not per run**
+   (3–5 of 8 runs favour the food).
+2. G1 and A reach the real food sooner and eat more than the original: **wrong.** G1 arrives sooner
+   (median 8.7 against 14.0 s) but eats no more; A arrives later and misses it in 2 of 8 runs.
+3. No brain more than 2 s near the dead feed in the last 10 s: **met** (largest 2.0 s, G1, one run).
+
+**Reading:** none of the brains is "addicted". All three spend under 10% of the run at either patch, and
+a variable-ratio sugar reward does not hold them. The whole-body sim runs with fixed weights: the mushroom-body learning rule
+(`src/mb/teach.js`) is used only in the separate memory test, so nothing here lets the feed's random
+payouts become habit-forming. This test can show attraction to smells and sugar, not compulsion. G1 is drawn more to both patches, the
+feed's fly smell included, which fits its higher drive in the arena videos. The filmed run
+(`docs/bench/flytok_original_vs_G1.mp4`) happened to show the opposite split to the average and is one seed.
+
+### 2026-12-10 · FlyTok with reward learning on, launched
+
+The user asked for the FlyTok test again with learning switched on. `src/mb/online.js` runs the teaching
+rule of `src/mb/teach.js` inside the behaving animal: while the fly tastes sugar every PAM dopamine cell
+is driven (120 Hz × sugar), and KC→MBON synapses in PAM-tiled compartments are depressed in proportion to
+the product of their KC and MBON eligibility traces (τ 1.5 s); 400 ms of full sugar takes the most-tagged
+synapse down by 0.7, the size of one `teach()` pairing. 32,626 synapses are plastic. Same 8 seeds, 30 s,
+same schedule as the fixed-weight run, so each run pairs with its fixed-weight twin
+(`node scripts/bench/flytok.mjs --learn`; self-test `FLYTOK_FORCE_US=1`). Until a fly first tastes sugar
+the two runs are identical.
+
+**Expectations, stated before the runs:**
+1. Learning changes little: time near each patch moves by under 1 s on average for every brain. Flies
+   taste sugar for only about 1 s in 30, and the earlier memory test found no brain turns an engram into a
+   reliable approach shift.
+2. Where it does act, it pulls flies toward whatever they tasted sugar at: more time at the real food,
+   not at the feed (the feed's payouts are brief and the flies rarely sit on it during one).
+3. Still no addiction: no brain spends more than 2 s near the dead feed in the last 10 s.
+
+### 2026-12-10 · FlyTok with reward learning on, results
+
+8 seeds per brain (95001–95008), each paired with its fixed-weight twin from the earlier FlyTok run
+(`public/data/bench/flytokL_*.json` vs `flytok_*.json`). Learned − fixed, mean ± s.e.m. over 8 pairs,
+seconds out of 30:
+
+| | original | G1 | A |
+|---|---|---|---|
+| sugar-taste time (US) | 5.0 s (0–13.9) | 3.7 s (0.5–10.6) | 1.8 s (0–5.6) |
+| mean KC→MBON depression | 0.17 | 0.12 | 0.04 |
+| near real food | **+2.39 ± 1.62** (t 1.48) | +0.64 ± 1.16 | +1.24 ± 1.24 |
+| near feed | −0.07 ± 0.07 | +0.72 ± 0.86 | +0.12 ± 0.12 |
+| feeding at real food | −0.46 ± 0.32 | −0.37 ± 0.32 | −0.23 ± 0.24 |
+| sugar eaten | −0.08 ± 0.06 | −0.10 ± 0.07 | −0.11 ± 0.09 |
+| energy at end | −0.08 ± 0.07 | −0.09 ± 0.08 | −0.11 ± 0.10 |
+| max near dead feed (last 10 s) | 0.84 s | 0.38 s | 0.54 s |
+
+Sanity: runs in which a fly never tasted sugar are bit-identical to their fixed-weight twin (A: 4 of 4;
+original: 1 of 2; the other had a trace of sugar, depression 0.003), so the learner only acts through
+sugar, as designed.
+
+**Against the expectations:**
+1. *Wrong in part.* Time near the real food moved by more than 1 s for the original (+2.4 s) and A
+   (+1.2 s); G1 and every feed number stayed under 1 s. No single difference is significant (all |t| < 1.6).
+2. *Half right.* Where learning acted it pulled flies toward the real food, not the feed, for every brain.
+   But they ate *less* there: feeding time, sugar eaten and end energy all fell for all three brains
+   (each t ≈ −1 to −1.4, same sign 3 of 3). The learned flies hang around the food more and feed less.
+3. *Met.* No addiction: no brain spent more than 0.84 s near the dead feed in the last 10 s.
+
+Untested reading of the eat-less effect: the rule depresses KC→MBON synapses in PAM compartments, which
+the model reads as "approach this", not "stay and feed"; and the 120 Hz PAM drive during tasting may itself
+disturb the feeding motor program. A control that drives PAM without plasticity (or plasticity without the
+drive) would separate the two. As with the fixed-weight run, nobody gets hooked on the feed, and learning
+does not change that.
 
 ## Reproducibility
 

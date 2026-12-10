@@ -58,6 +58,23 @@ export function optomotorTask(cfg, seed) {
     const b = run(1000, false); return run(2000, true) - b; };
   return (turn(1) - turn(-1)) / 2;
 }
+// Loom steering (v7): a dark disc expanding at az +40 or -40, el 10, from 5 to 75 deg over 400 ms and then
+// held, as in scripts/doom/vision_bench.mjs. A real fly steers away from it (Card & Dickinson 2008). Turn
+// is read from the steering DNs like optomotorTask; the index is (turn to a right-side loom - turn to a
+// left-side loom) / 2, positive away. Round 3's winners steered away less than the original, and E
+// turned toward it: the escape term reads the escape neurons, not the turn.
+export function loomSteerTask(cfg, seed) {
+  const grey = new Float32Array(AZ[0].length).fill(0.5);
+  const disc = (e, t, azc) => { const a = azc * Math.PI / 180, el = 10 * Math.PI / 180, c = [Math.cos(el) * Math.cos(a), Math.cos(el) * Math.sin(a), Math.sin(el)], r = (5 + 70 * Math.min(1, t / 0.4) ** 2) * Math.PI / 180;
+    return Float32Array.from(COLDIRS[e], d => Math.acos(Math.min(1, d[0] * c[0] + d[1] * c[1] + d[2] * c[2])) < r ? 0.05 : 0.5); };
+  const turn = azc => { const net = makeBrain({ ...cfg, seed }); net.setDrive(ORN_ALL, 6); const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1]; const prev = new Uint32Array(D.N);
+    const wm = ps => { let a = 0, w = 0; for (const [i, wt] of ps) { a += wt * (net.spikeCount[i] - prev[i]); w += wt; } return a / w; };
+    const run = (steps, stim) => { prev.set(net.spikeCount);
+      for (let s = 0; s < steps; s++) { if (s % 40 === 0) { const t = s * net.p.dt / 1000; for (let e = 0; e < 2; e++) { eyes[e].setInput(stim ? disc(e, t, azc) : grey); eyes[e].step(); } driveFromEyes(net, eyes, vRest); } net.step(); }
+      return (wm(TURN_L) - wm(TURN_R)) / (steps * net.p.dt / 1000); };
+    const b = run(1000, false); return run(2000, true) - b; };
+  return (turn(-40) - turn(40)) / 2;
+}
 // Reaction to a fast approach (REACTION=1; scripts/bench/swatter.mjs): a dark disc approaching at constant
 // speed from the front-left (az 40, el 10), at half-size/speed l/v 20 and 40 ms, grown from 5 deg to impact
 // as atan((l/v)/time-to-impact). Returns the mean time of the first giant-fibre spike before impact, ms
@@ -83,8 +100,9 @@ export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
   const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
   const opto = VERSION >= 6 || process.env.OPTOMOTOR ? { optomotor: optomotorTask(cfg, seed) } : {};
+  const steer = VERSION >= 7 ? { loomAway: loomSteerTask(cfg, seed) } : {};
   const so = {}; const swat = REACTION ? { swatLead: swatTask(cfg, seed, [20, 40], so), swatRestGF: so.restGF } : {};
-  return { ...od, ...opto, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
+  return { ...od, ...opto, ...steer, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
     baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
 }
 // Reference values of the unrewired connectome at the shipped parameters, measured by
@@ -93,9 +111,9 @@ const REF_FILE = new URL('./reference.json', import.meta.url);
 export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE)) : null;
 export const CAP = 3;
 // objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found;
-// 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found.
-// CAPABILITY_V=1-5 restores an earlier version.
-export const VERSION = +(process.env.CAPABILITY_V || 6);
+// 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found; 7 the loom
+// steering round 3's winners lost. CAPABILITY_V=1-6 restores an earlier version.
+export const VERSION = +(process.env.CAPABILITY_V || 7);
 // REACTION=1 adds a fifth ratio, reaction: (swatLead + 120) / (reference swatLead + 120), capped at CAP.
 // The offset makes "fires 120 ms after impact" zero and keeps the ratio defined for the original, whose
 // giant fibre fires after impact at these speeds. The existing guards still apply (gfReal: no more than
@@ -154,6 +172,10 @@ export function capability(r, ref = REF) {
     //   giant fibre would 'react' before any approach); zero at 2 spikes
     ...(REACTION ? { gfRest: clamp(1 - (r.swatRestGF || 0) / 2, 0, 1) } : {}),
     optomotor: VERSION >= 6 && REF?.optomotor > 0 && r.optomotor != null ? clamp(r.optomotor / (0.5 * REF.optomotor), 0, 1) : 1,
+    // v7 guard, added after round 3's winners (scripts/doom/vision_bench.mjs): steer away from a looming
+    // object at least half as strongly as the original's reference mean (full credit at half, zero at none
+    // or toward it). Round 3's A: +0.2 Hz, E: -1.2 Hz, original +3.8 Hz on the vision bench's seeds.
+    loomSteer: VERSION >= 7 && REF?.loomAway > 0 && r.loomAway != null ? clamp(r.loomAway / (0.5 * REF.loomAway), 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / Object.keys(ratio).length;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };
