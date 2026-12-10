@@ -902,6 +902,23 @@ fire in time, and the limit is the visual front end, not the central wiring. A u
 a faster visual front end (or a different loom model) before rewiring can help. Nothing from this round
 goes into the lead.
 
+### 2026-12-10 · "FlyTok": a social-media-like patch against real food, launched
+
+Asked for by the user: what do the original and the upgraded flies get hooked on when given "social
+media"? `scripts/bench/flytok.mjs`, whole animal (`loom_protocol.mjs`), 30 s per run, 8 seeds per brain
+(original, G1, A). The feed (x = +1.2 cm) smells of other flies (cVA plume) and pays out small sugar
+"likes" at random (each 100 ms a 15% chance of a 300 ms drop): a variable-ratio schedule. The real food
+(x = −1.2 cm) is steady sugar under a vinegar plume. From 20 s the feed goes dead (no likes, no smell).
+
+These flies have no reward learning that reaches behaviour (the one-pairing memory trace has never been
+shown to change a choice), so this measures attraction and persistence, not learned addiction.
+
+**Expectations, stated before the runs:**
+1. Every brain spends more time near the real food than near the feed (vinegar and steady sugar outweigh
+   cVA, which is not an attractant for a male).
+2. G1 and A reach the real food sooner and eat more of it than the original (their feeding ratio is 2.1–2.5).
+3. No brain spends more than 2 s near the dead feed in the last 10 s (nothing there to hold it).
+
 ## Reproducibility
 
 ```sh
