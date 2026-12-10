@@ -954,6 +954,25 @@ payouts become habit-forming. This test can show attraction to smells and sugar,
 feed's fly smell included, which fits its higher drive in the arena videos. The filmed run
 (`docs/bench/flytok_original_vs_G1.mp4`) happened to show the opposite split to the average and is one seed.
 
+### 2026-12-10 · FlyTok with reward learning on, launched
+
+The user asked for the FlyTok test again with learning switched on. `src/mb/online.js` runs the teaching
+rule of `src/mb/teach.js` inside the behaving animal: while the fly tastes sugar every PAM dopamine cell
+is driven (120 Hz × sugar), and KC→MBON synapses in PAM-tiled compartments are depressed in proportion to
+the product of their KC and MBON eligibility traces (τ 1.5 s); 400 ms of full sugar takes the most-tagged
+synapse down by 0.7, the size of one `teach()` pairing. 32,626 synapses are plastic. Same 8 seeds, 30 s,
+same schedule as the fixed-weight run, so each run pairs with its fixed-weight twin
+(`node scripts/bench/flytok.mjs --learn`; self-test `FLYTOK_FORCE_US=1`). Until a fly first tastes sugar
+the two runs are identical.
+
+**Expectations, stated before the runs:**
+1. Learning changes little: time near each patch moves by under 1 s on average for every brain. Flies
+   taste sugar for only about 1 s in 30, and the earlier memory test found no brain turns an engram into a
+   reliable approach shift.
+2. Where it does act, it pulls flies toward whatever they tasted sugar at: more time at the real food,
+   not at the feed (the feed's payouts are brief and the flies rarely sit on it during one).
+3. Still no addiction: no brain spends more than 2 s near the dead feed in the last 10 s.
+
 ## Reproducibility
 
 ```sh
