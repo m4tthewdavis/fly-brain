@@ -5,7 +5,7 @@ import { attachBrain, attachEyes, attachEyesGpu } from '../brainsetup.js';
 import { buildGroups, GroupMeter } from './groups.js';
 
 let fly = null, meter = null, running = false, speed = 1, others = [], env = null, lastReal = 0, simAhead = 0, timer = null;
-let proxyIds = [], lastPose = -Infinity, loopActive = false;
+let proxyIds = [], lastPose = -Infinity, loopActive = false, stopAt = null;
 const POSE_EVERY = 1000 / 30; // wall ms: twelve workers must not flood the render thread
 
 onmessage = async (e) => {
@@ -30,6 +30,8 @@ onmessage = async (e) => {
     if (running) { lastReal = performance.now(); loop(); }
   } else if (m.type === 'run') { if (running) return; running = true; lastReal = performance.now(); clearTimeout(timer); if (fly) loop(); }   // before init: loop starts once ready; clearTimeout kills a pending reschedule from a paused loop
   else if (m.type === 'pause') { running = false; clearTimeout(timer); }
+  // run until simulation time m.t (ms), then pause and report: lets a recorder take frames at exact times
+  else if (m.type === 'runUntil') { stopAt = m.t; if (fly && fly.t >= stopAt) { stopAt = null; postPose(); return; } if (!running) { running = true; lastReal = performance.now(); clearTimeout(timer); if (fly) loop(); } }
   else if (m.type === 'speed') speed = m.speed;
   else if (m.type === 'env') { Object.assign(env, m.env); fly.env = env; if (fly.foodEaten.length !== env.food.length) fly.foodEaten = env.food.map(() => 0); }
   else if (m.type === 'others') { others = m.others; fly.others = others; setProxies(); }
@@ -64,7 +66,8 @@ async function loop() {
   const t0 = performance.now(); let steps = 0;
   // Bound both CPU bursts and GPU work in flight. An unbounded compute queue stalls WebGL
   // and leaves the motor reading increasingly old brain state when many flies share the GPU.
-  while (running && simAhead >= 1 && steps < 8 && performance.now() - t0 < 8) { fly.step(); simAhead -= 1; steps++; }
+  while (running && (stopAt === null ? simAhead >= 1 : fly.t < stopAt) && steps < 8 && performance.now() - t0 < 8) { fly.step(); simAhead -= 1; steps++; }
+  if (stopAt !== null && fly.t >= stopAt) { stopAt = null; running = false; simAhead = 0; }
   fly.brain.flush?.();
   if (steps && fly.brain.device) await fly.brain.device.queue.onSubmittedWorkDone();
   if (simAhead > 50) simAhead = 50;   // can't keep up: run as fast as possible

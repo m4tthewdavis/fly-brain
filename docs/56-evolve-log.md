@@ -849,6 +849,59 @@ An agent rescores original, A and E now.
 **Rule:** the new lead is the highest 24-seed C under v7 with every guard ≥ 0.93, shuffles low, and paired
 t > 2.5 against the original. If none qualifies, v7 has no lead and the log says so.
 
+### 2026-12-09 · Reaction-time search: results (missed all targets that could fail)
+
+The search ran to the end (30 generations, 19:28 UTC). The final pick took the distribution mean (0.833 on six
+fresh seeds) over the last leader (0.783). Winner's gains: T4/T5 → LC4 ×1.61, T4/T5 → LPLC2 ×0.77, LC4 → GF ×0.98,
+LPLC2 → GF ×0.80, LC4 → takeoff DNs ×1.17, LPLC2 → takeoff DNs ×1.08, inh → GF ×0.58, inh → takeoff DNs ×1.48,
+inh → LPLC2 ×0.69, inh → LC4 ×1.01, other exc → GF ×0.20, LPLC2 → LPLC2 ×1.51. So the search made the
+giant fibre listen more to the loom detectors and less to everything else, cut inhibition on it, and
+boosted the fast motion → LC4 input.
+
+**Held-out, v6 + reaction, seeds 2000–2011** (`react_escape.json`, `heldOut`):
+
+| brain | C | escape | reaction | optomotor guard |
+|---|---|---|---|---|
+| original | 0.937 ± 0.035 | 1.00 | 1.00 | 0.94 |
+| reaction winner | 0.782 ± 0.136 | 1.24 | 1.16 | 0.72 |
+| shuffled 1 / 2 / 3 | 0.430 / 0.416 / 0.127 | 0.40 / 0.46 / 0.56 | 0.78 / 0.10 / 1.79 | 0.81 / 0.82 / 0.59 |
+
+Paired against the original: −0.155, t = −1.18, the winner better on 7 of 12 seeds. Two seeds score 0. Its
+ratios are all at or above the original's, but the optomotor guard (1.93 Hz against 3.21 Hz in this
+objective's test) pulls C down. The shuffles score far lower, so the gains are not arbitrary, but they
+did not make a better brain overall.
+
+**Swatter test** (`swatter_react.*`, same protocol as before, 24 approaches per speed). First giant-fibre
+spike, ms before impact, mean ± SEM (approaches where it came before impact):
+
+| l/v | original | reaction winner | change |
+|---|---|---|---|
+| 10 ms (swatter) | −84 ± 2 (0/24) | −75 ± 1 (0/24) | 9 ms earlier |
+| 20 ms | −69 ± 2 (0/24) | −59 ± 2 (0/24) | 10 ms earlier |
+| 40 ms | −34 ± 4 (0/24) | −24 ± 3 (1/24) | 10 ms earlier |
+| 80 ms | +31 ± 6 (20/24) | +40 ± 5 (24/24) | 9 ms earlier |
+
+Takeoff DNs, ms before impact: l/v 40 79 ± 12 (original 198 ± 19), l/v 80 384 ± 35 (original 600 ± 37);
+at l/v 20 the reaction winner's come 42 ms sooner than the original's (−28 ± 2 against +14 ± 8). No giant-fibre spikes in the grey period.
+
+**Vision bench** (`vision_react_{a,b}.*`, seeds 1–12): optomotor 2.6 Hz (11/12 positive; original 2.4,
+11/12), fixation −1.1 (original −1.8), loom-away 3.6 Hz (12/12; original 3.8, 11/12). Unlike A and E, this
+brain still steers away from a looming object. The escape genome alone does not cost loom steering, so A's and E's loss came from the central genes.
+
+**Against the expectations:**
+1. Giant fibre before impact at l/v 40 on ≥ 18 of 24: **wrong**, 1 of 24. The search bought a steady
+   ~10 ms at every speed, not the ~35 ms needed.
+2. Still after impact at l/v 10: **met** (0 of 24, 75 ms after).
+3. Held-out C beats the original with t > 2.5: **wrong** (0.782 against 0.937, t = −1.18).
+
+**What it says.** With only the 12 escape-pathway gains to change, the model's giant fibre cannot be
+made to fire before a fast approach hits. The ~10 ms gained is small next to the ~115 ms the optic lobe
+and loom detectors take to respond at all (see the probe in the launch entry). In real flies the giant fibre
+drives the fast "short-mode" takeoffs to rapid looms (von Reyn et al. 2014). In this model it cannot
+fire in time, and the limit is the visual front end, not the central wiring. A useful reaction-time test needs
+a faster visual front end (or a different loom model) before rewiring can help. Nothing from this round
+goes into the lead.
+
 ## Reproducibility
 
 ```sh
