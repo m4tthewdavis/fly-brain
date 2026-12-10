@@ -230,3 +230,22 @@ seed; G1's 2.1× feeding ratio comes from 24 held-out runs of the capability tes
 | takeoffs | 2 | 0 |
 
 The 8-seed headless FlyTok benchmark (`scripts/bench/flytok.mjs`) is the test of the pre-registered expectations; this clip only illustrates it. Over 8 seeds no brain gets hooked: all three spend about 1–2.5 s of 30 at the real food and under 1 s at the feed, and none of the differences between brains is significant (results in `docs/56-evolve-log.md`, 2026-12-10). The whole-body sim runs with fixed weights (no online reward learning), so it can show attraction but not habit.
+
+## FlyTok on camera with reward learning on (one filmed run)
+
+`docs/bench/flytok_learn_original_vs_G1.mp4`: same preset and brains as above, with `?learn=1` (online three-factor rule in `src/mb/online.js`: sugar taste drives all 316 PAM dopamine cells, which depress recently co-active KC→MBON synapses in the 17 PAM compartments, 32,626 plastic edges). One run, not a statistic.
+
+| | original | G1 |
+|---|---|---|
+| sugar tasted (reward time) | 0 s | 8.4 s |
+| synapses weakened | 0 | 8,758 (mean depression 0.18) |
+| first arrival | real food at 5.3 s (brief pass) | real food at 8.75 s |
+| time at feed | 0.25 s | 2.3 s (first visit at 21.0 s, after the feed went dead) |
+| time at real food | 0.4 s | 11.6 s |
+| food eaten | 0 | 0.193 |
+| energy at end | 6% | 51% |
+| takeoffs | 4 | 2 |
+
+The original never tasted sugar, so it never learned anything: its weights stayed fixed for the whole clip. G1 found the real food at 8.75 s and almost all its reward came from real food, not from feed "likes"; by 10 s it had weakened ~8,000 synapses and the change saturated near 8,700. It only visited the feed after it had gone dead.
+
+This take is not a controlled comparison with the fixed-weight film. Fly 0 diverges from its fixed-weight path at 0.95 s and fly 1 at 4.1 s, both before any sugar, so the browser sim is not bit-reproducible between takes (worker timing). The paired headless 8-seed runs (`flytokL_*`) are the test of the learning expectations.
