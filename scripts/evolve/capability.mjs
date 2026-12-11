@@ -18,6 +18,11 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { D, sim, evaluate, ORN_ALL, makeBrain, makeEyes, driveFromEyes, COLDIRS } from '../calib_eval.mjs';
 import { DN_ROLES } from '../../src/sim/motor.js';
+import { ODORANTS } from '../../src/sim/senses.js';
+import { buildMB } from '../../src/mb/edges.js';
+import { Engram } from '../../src/mb/plastic.js';
+import { teach } from '../../src/mb/teach.js';
+import { probe } from '../../src/mb/recall.js';
 const SN = Object.fromEntries(D.bodymap.sensors.map(s => [s.name, s.idx]));
 const orn = g => [...(SN[`ORN_${g} left`] || []), ...(SN[`ORN_${g} right`] || [])];
 // Six odours as overlapping three-glomerulus combinations; overlap makes the task harder than single
@@ -96,13 +101,40 @@ export function swatTask(cfg, seed, lvs = [20, 40], out = {}) {
     tot += first === null ? -120 : coll - first; }
   return tot / lvs.length;
 }
+// Memory (v8): one aversive odour-shock pairing in the gamma-4 compartment (doc 42's three-factor rule,
+// eta 0.7), read as scripts/evolve/memory.mjs reads it: trace = drop in the compartment's MBON rate to the
+// paired odour (vinegar) minus the drop to an unpaired odour (banana), Hz. Positive = an odour-specific
+// memory; negative = stored on the wrong odour. The original model stores none (about 0 Hz).
+let MEM = null;
+function memSetup() {
+  if (MEM) return MEM;
+  const mb = buildMB({ ...D, superclass: D.sc });
+  const S = D.bodymap.sensors;
+  const named = n => { const gls = new Set(Object.keys(ODORANTS[n])); return S.filter(s => s.kind === 'odor' && gls.has(s.glomerulus)).flatMap(s => s.idx); };
+  const T = types => types.flatMap(t => D.byType(t));
+  const pools = { fwd: T(['DNg100', 'DNg97', 'DNp09', 'DNa05', 'DNa07', 'DNp26', 'DNg25', 'DNa01', 'DNa02']), bwd: T(['DNb01', 'DNb02', 'DNb03', 'DNb04', 'DNb05', 'DNb06', 'DNb07', 'DNb08', 'DNb09']) };
+  const compMbon = [...new Set([...mb.compEdges.get(mb.cIx.get('y4'))].map(k => mb.edges.post[k]))];
+  return (MEM = { mb, pools, compMbon, csp: named('vinegar'), csm: named('banana') });
+}
+export function memoryTask(cfg, seed) {
+  const { mb, pools, compMbon, csp, csm } = memSetup(), STIM = { settleMs: 400, stimMs: 800, rate: 100 };
+  const c = { ...cfg, seed };
+  const taught = teach(makeBrain(c), mb, { csOrns: csp, comp: 'y4', eta: 0.7, seed });
+  const xg = new Engram(mb, taught.m).edgeGain(D.E);
+  const comp = (net, ix) => { const p = probe(net, mb, pools, ix, STIM); return compMbon.reduce((a, j) => a + p.mbonHz[j], 0) / compMbon.length; };
+  // makeBrain shares one graph in memory: build and probe the naive brain before building the trained one
+  let net = makeBrain(c); const n1 = comp(net, csp), n2 = comp(net, csm);
+  net = makeBrain({ ...c, extraGain: xg, extraGainId: `mem:${JSON.stringify(cfg.rewire || [])}:${seed}` }); const t1 = comp(net, csp), t2 = comp(net, csm);
+  return (n1 - t1) - (n2 - t2);
+}
 export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
   const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
   const opto = VERSION >= 6 || process.env.OPTOMOTOR ? { optomotor: optomotorTask(cfg, seed) } : {};
   const steer = VERSION >= 7 ? { loomAway: loomSteerTask(cfg, seed) } : {};
+  const mem = VERSION >= 8 ? { memTrace: memoryTask(cfg, seed) } : {};
   const so = {}; const swat = REACTION ? { swatLead: swatTask(cfg, seed, [20, 40], so), swatRestGF: so.restGF } : {};
-  return { ...od, ...opto, ...steer, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
+  return { ...od, ...opto, ...steer, ...mem, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
     baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
 }
 // Reference values of the unrewired connectome at the shipped parameters, measured by
@@ -112,8 +144,8 @@ export const REF = fs.existsSync(REF_FILE) ? JSON.parse(fs.readFileSync(REF_FILE
 export const CAP = 3;
 // objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found;
 // 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found; 7 the loom
-// steering round 3's winners lost. CAPABILITY_V=1-6 restores an earlier version.
-export const VERSION = +(process.env.CAPABILITY_V || 7);
+// steering round 3's winners lost; 8 memory, which round 3's lead G1 stores on the wrong odour. CAPABILITY_V=1-7 restores an earlier version.
+export const VERSION = +(process.env.CAPABILITY_V || 8);
 // REACTION=1 adds a fifth ratio, reaction: (swatLead + 120) / (reference swatLead + 120), capped at CAP.
 // The offset makes "fires 120 ms after impact" zero and keeps the ratio defined for the original, whose
 // giant fibre fires after impact at these speeds. The existing guards still apply (gfReal: no more than
@@ -130,6 +162,9 @@ export function capability(r, ref = REF) {
     escape: clamp(escRaw(r) / escRaw(ref), 0, CAP),
     feeding: clamp(feedRaw(r) / feedRaw(ref), 0, CAP),
     energy: clamp(ref.baseActive / Math.max(1, r.baseActive), 0, CAP),
+    // v8: one-pairing memory, 1 + trace / 3.5 Hz (the original, which stores none, scores about 1; the
+    // round-4 winner's +7 Hz would score 3, the cap)
+    ...(VERSION >= 8 && r.memTrace != null ? { memory: clamp(1 + r.memTrace / 3.5, 0, CAP) } : {}),
     ...(REACTION && ref.swatLead != null && r.swatLead != null ? { reaction: clamp((r.swatLead + 120) / (ref.swatLead + 120), 0, CAP) } : {}),
   };
   const guard = {
@@ -176,6 +211,9 @@ export function capability(r, ref = REF) {
     // object at least half as strongly as the original's reference mean (full credit at half, zero at none
     // or toward it). Round 3's A: +0.2 Hz, E: -1.2 Hz, original +3.8 Hz on the vision bench's seeds.
     loomSteer: VERSION >= 7 && REF?.loomAway > 0 && r.loomAway != null ? clamp(r.loomAway / (0.5 * REF.loomAway), 0, 1) : 1,
+    // v8 guard: the memory may not be stored on the wrong odour. Full credit down to a -1 Hz trace (the
+    // original's seed-to-seed noise), zero at -4 Hz. G1, the v7 lead, scores -3.9 Hz (2 seeds).
+    memSign: VERSION >= 8 && r.memTrace != null ? clamp(1 - Math.max(0, -1 - r.memTrace) / 3, 0, 1) : 1,
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / Object.keys(ratio).length;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };
