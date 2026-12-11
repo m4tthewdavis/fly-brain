@@ -1125,6 +1125,48 @@ memory test (`memory.mjs`, seeds 3000–3007) on the winner; loophole check; vis
    would not do (for example a γ4 output pushed far above the original's rate so the same relative
    depression is more Hz, or the CS− response suppressed).
 
+### 2026-12-11 · Daily round 4: H3 results (H1 and H2 still running)
+
+H3 (warm start from G1, 30 × 32, v8) finished at 23:13 UTC. Best gains: E→E central 0.82, I→E 1.08,
+I→I 0.78, E→I 0.76, sensory→central 1.42, visual proj→central 1.73, visual proj→DN 0.67, central→DN 0.78,
+**ascending→brain 2.05**, DN→cord 0.60, cord E→E 0.85, cord I→all 1.02, ORN→sister PN 1.24,
+**ORN→other PN 0.40**, eLN→PN 0.86, iLN→PN 0.85, PN→PN 1.30, PN→LN 1.04, eLN→iLN 0.63, iLN→LN 1.19,
+exc PN→KC 0.96, **inh PN→KC 1.90**, **APL→KC 0.62**, KC→APL 0.84, KC→KC 0.66.
+
+**24-seed held-out rescore under v8** (seeds 2000–2023, paired; `public/data/evolve/rescore_d4_H3.{json,log}`):
+
+| brain | C | vs original | odour | escape | feeding | energy | memory | lowest guards |
+|---|---|---|---|---|---|---|---|---|
+| original | 0.765 ± 0.070 | | 1 | 1 | 1 | 1 | 0.93 | optomotor 0.86, loomSteer 0.92 |
+| **H3** | **1.520 ± 0.109** | **t 6.22, 21/24** | 1.91 | 1.19 | 2.47 | 1.38 | 2.07 | loomSteer 0.89, gfReal 0.95 |
+| G1 | 0.245 ± 0.065 | t −5.15, 5/24 | 1.35 | 1.31 | 2.10 | 1.14 | 0.13 | memSign 0.24 |
+
+Shuffles of H3's gains (search's own held-out stage): all 0.
+
+**Memory test** (`memory.mjs`, seeds 3000–3007; `public/data/evolve/memory_d4_H3.{json,log}`): **trace +3.18 ± 0.53 Hz,
+8 of 8 positive** (1.25 to 5.83). Behavioural preference shift −0.022 ± 0.018. G1 was −3.75 Hz on the same seeds:
+the search turned a wrong-odour memory into a right-odour one.
+
+**First loophole check (raw means, 24 seeds; original / H3):**
+- memory: naive γ4 MBON to the paired odour 27 Hz (original 68), Kenyon cells 5.3 Hz (original 13) and 9.1% of
+  them per odour (original 20%, fly 5–10%). The trace is not bought by a hotter output; the Kenyon code is
+  sparser and in the fly's range.
+- feeding: resting MN9 4.6 / 27 Hz, sugar-evoked rise 69 / 28 Hz; absolute sugar response 73 / 55 Hz. As with
+  G1, a quiet resting proboscis inflates the ratio, but here the sugar response itself is 1.3× larger.
+- escape: giant fibre 3.15 spikes per loom (real cell 1–3: just over the range); takeoff DNs at rest 0.37 / 6.2 Hz.
+- smell: Kenyon-cell evoked signal 0.36 / 0.62, 58% of the original, near the `kcSignal` bound (50%).
+- reflexes: optomotor +4.8 / +2.8 Hz; loom steer-away +4.3 / +4.2 Hz mean, but the loomSteer guard averages 0.89
+  over seeds.
+
+**Against the expectations so far:**
+1. *Met except for one guard by a hair:* H3 beats the original (t 6.22) but its loomSteer guard is 0.89 against
+   the stated ≥ 0.9.
+2. *Met:* +3.18 Hz, 8/8 positive.
+3. *Met:* preference shift −0.022, under 0.05.
+4. *Pending* H1 and H2. H3 did repair G1's memory.
+5. *Not yet found:* the memory is not bought by a hotter γ4 output (it is colder). The CS− response and the
+   quiet Kenyon layer (58% of the original's evoked signal) still need a closer look.
+
 ## Reproducibility
 
 ```sh
