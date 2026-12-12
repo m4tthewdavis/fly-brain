@@ -1,0 +1,61 @@
+{
+ "brain": "public/data/evolve/d4_H3_brainsmell.json",
+ "mode": "fly",
+ "episodes": [
+  {
+   "seed": 1,
+   "hits": 8,
+   "balls": 20,
+   "moves": 284,
+   "steps": 680,
+   "calib": {
+    "mu": -17.93,
+    "sd": 12.2
+   }
+  },
+  {
+   "seed": 2,
+   "hits": 3,
+   "balls": 20,
+   "moves": 368,
+   "steps": 680,
+   "calib": {
+    "mu": -26.8,
+    "sd": 8.98
+   }
+  },
+  {
+   "seed": 3,
+   "hits": 1,
+   "balls": 20,
+   "moves": 281,
+   "steps": 680,
+   "calib": {
+    "mu": -24.37,
+    "sd": 11.62
+   }
+  },
+  {
+   "seed": 4,
+   "hits": 9,
+   "balls": 20,
+   "moves": 264,
+   "steps": 680,
+   "calib": {
+    "mu": -22.88,
+    "sd": 12.06
+   }
+  },
+  {
+   "seed": 5,
+   "hits": 5,
+   "balls": 20,
+   "moves": 121,
+   "steps": 680,
+   "calib": {
+    "mu": -20.92,
+    "sd": 20.02
+   }
+  }
+ ]
+}

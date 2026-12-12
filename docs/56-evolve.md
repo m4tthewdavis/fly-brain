@@ -269,10 +269,21 @@ proboscis (6.6 against 27 Hz); the absolute sugar response is 61 against 55 Hz. 
 the v7 lead. It is not promoted: it does no better at Pong than a still paddle, and in the arena it
 turns more than the original, which no score measures.
 
+**Daily round 4: objective v8 (memory) and its failure.** v8 added one-pairing memory as a fifth job
+because G1 seemed to store it on the wrong odour. Three searches ran. The best, H3 (warm start from G1),
+scores 1.52 against 0.77 on 24 held-out seeds, and its memory test reads +3.2 Hz on 8 of 8 seeds. But the
+test always paired vinegar. Paired with banana instead, H3 reads −1.85 Hz and G1 +3.8 Hz: the trace in Hz
+measures which odour the γ4 output answers, and the searches won the job by nearly silencing γ4's response
+to banana. Counterbalanced, no brain, the original included, stores an odour-specific memory. Without the
+memory term, H3 scores 1.46 against 0.78 (t 5.7), level with G1 (t 1.6), with the optomotor reflex kept,
+loom steering slightly under its guard (0.89) and no Pong tracking. No brain is promoted.
+
 ## Outside the objective: memory, which genes matter, sparseness
 
 The [research log](56-evolve-log.md) has the tables.
-- **Memory.** One odour–shock pairing (doc 42's rule):
+- **Memory.** One odour–shock pairing (doc 42's rule). *These traces were measured with vinegar always
+  paired; round 4 showed that readout measures γ4's odour tuning, not learning (see above), so treat them as
+  untested:*
   - the round-4 winner stores an odour-specific trace of **+7.0 ± 0.4 Hz**, on 8 of 8 seeds;
   - the original model stores none (−0.2 ± 0.3 Hz);
   - rep1, which scores 1.73 on the four jobs, stores it on the wrong odour (−2.7 Hz).

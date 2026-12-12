@@ -1,0 +1,160 @@
+{
+ "comp": "y4",
+ "eta": 0.7,
+ "seeds": 8,
+ "results": {
+  "H1": {
+   "trace": {
+    "mean": 5.442708333333333,
+    "sem": 0.8225092232741419
+   },
+   "behav": {
+    "mean": -0.0018875681271167677,
+    "sem": 0.015896528675009583
+   },
+   "novel": {
+    "mean": 0,
+    "sem": 0
+   },
+   "naiveComp": {
+    "mean": 33.802083333333336,
+    "sem": 0.8748494059750633
+   },
+   "kcHz": {
+    "mean": 5.18558532234252,
+    "sem": 0.030474415868064823
+   },
+   "sameSignBehav": 5,
+   "rows": [
+    {
+     "seed": 3000,
+     "changed": 204,
+     "trace": 4.791666666666665,
+     "behav": 0.014573896882820458,
+     "novel": 0,
+     "naiveComp": 35.625,
+     "kcHz": 5.2906619094488185,
+     "swap": false,
+     "comp": {
+      "cspNaive": 35.625,
+      "cspTrained": 30.416666666666668,
+      "csmNaive": 0.4166666666666667,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3001,
+     "changed": 203,
+     "trace": 6.25,
+     "behav": -0.003557312253206657,
+     "novel": 0,
+     "naiveComp": 35,
+     "kcHz": 5.170091043307087,
+     "swap": false,
+     "comp": {
+      "cspNaive": 35,
+      "cspTrained": 28.75,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3002,
+     "changed": 200,
+     "trace": 5.000000000000003,
+     "behav": -0.024863459975629776,
+     "novel": 0,
+     "naiveComp": 32.708333333333336,
+     "kcHz": 5.160248523622047,
+     "swap": false,
+     "comp": {
+      "cspNaive": 32.708333333333336,
+      "cspTrained": 27.5,
+      "csmNaive": 0.20833333333333334,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3003,
+     "changed": 200,
+     "trace": 6.874999999999999,
+     "behav": -0.026607379713613766,
+     "novel": 0,
+     "naiveComp": 33.125,
+     "kcHz": 5.152251476377953,
+     "swap": false,
+     "comp": {
+      "cspNaive": 33.125,
+      "cspTrained": 25.416666666666668,
+      "csmNaive": 0.8333333333333334,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3004,
+     "changed": 204,
+     "trace": 0.4166666666666643,
+     "behav": -0.027471165193266034,
+     "novel": 0,
+     "naiveComp": 28.958333333333332,
+     "kcHz": 5.027682086614173,
+     "swap": false,
+     "comp": {
+      "cspNaive": 28.958333333333332,
+      "cspTrained": 28.541666666666668,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3005,
+     "changed": 204,
+     "trace": 6.875000000000003,
+     "behav": -0.0652317677538164,
+     "novel": 0,
+     "naiveComp": 37.083333333333336,
+     "kcHz": 5.288816437007874,
+     "swap": false,
+     "comp": {
+      "cspNaive": 37.083333333333336,
+      "cspTrained": 30,
+      "csmNaive": 0.20833333333333334,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3006,
+     "changed": 205,
+     "trace": 8.125,
+     "behav": 0.04100124338493183,
+     "novel": 0,
+     "naiveComp": 35,
+     "kcHz": 5.23683562992126,
+     "swap": false,
+     "comp": {
+      "cspNaive": 35,
+      "cspTrained": 26.875,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3007,
+     "changed": 201,
+     "trace": 5.208333333333331,
+     "behav": 0.0770553996048462,
+     "novel": 0,
+     "naiveComp": 32.916666666666664,
+     "kcHz": 5.1580954724409445,
+     "swap": false,
+     "comp": {
+      "cspNaive": 32.916666666666664,
+      "cspTrained": 27.5,
+      "csmNaive": 0.20833333333333334,
+      "csmTrained": 0
+     }
+    }
+   ]
+  }
+ }
+}

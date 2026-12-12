@@ -63,7 +63,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
 | v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 | v7 | `loomSteer`: steering away from a looming disc ≥ half the original's reference mean, zero at none or toward it | loom steering lost (round 3's A +0.2 Hz, E −1.2 Hz, original +3.8 Hz) | fly-vision tests |
-| v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 stores a one-pairing memory on the wrong odour (−3.75 ± 0.24 Hz, 8/8 seeds) | memory test |
+| v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 appeared to store a one-pairing memory on the wrong odour (−3.75 Hz). **Withdrawn:** the trace was uncounterbalanced and measured odour tuning; round 4's searches gamed it (2026-12-12) | memory test |
 
 ## Entries
 
@@ -1166,6 +1166,65 @@ the search turned a wrong-odour memory into a right-odour one.
 4. *Pending* H1 and H2. H3 did repair G1's memory.
 5. *Not yet found:* the memory is not bought by a hotter γ4 output (it is colder). The CS− response and the
    quiet Kenyon layer (58% of the original's evoked signal) still need a closer look.
+
+### 2026-12-12 · Daily round 4 results: the memory job was gamed; v8 is broken
+
+**All three searches** (24 held-out seeds 2000–2023, paired, v8; `rescore_d4_H3.*`, `rescore_d4_H12.*`):
+
+| brain | C (v8) | vs original (0.765) | memory term | lowest guards | C without memory (v7) |
+|---|---|---|---|---|---|
+| **H3** (from G1) | **1.520 ± 0.109** | t 6.22, 21/24 | 2.07 | loomSteer 0.89, gfReal 0.95 | **1.464 ± 0.105** (t 5.66, 21/24) |
+| H1 (fresh) | 1.133 ± 0.139 | t 2.42, 16/24 | 2.65 | restMN9 0.82, optomotor 0.76 | 1.002 ± 0.124 (t 1.54) |
+| H2 (fresh replicate) | 0.724 ± 0.113 | t −0.35, 11/24 | 1.41 | optomotor 0.73, fly 0.85 | — |
+| G1 | 0.245 ± 0.065 | t −5.15 | 0.13 | memSign 0.24 | 1.245 (round 3) |
+
+H3 beats H1 (t 2.71, 17/24) and H2 (t 5.99, 21/24). Under v7 (`rescore_d4_v7.*`) H3 against G1: t 1.64, 20/24,
+not significant.
+
+**The memory is an artefact of an uncounterbalanced test.** v8, like `memory.mjs`, always pairs vinegar
+with the shock and uses banana as the control odour. `memory.mjs --swap` (new) pairs banana instead.
+8 seeds each (3000–3007; `memory_*.json`, `memory_swap_*.json`, `memory_counterbalanced_d4.txt`):
+
+| brain | trace, vinegar paired | trace, banana paired | mean of both (Hz) | mean of both, relative to each odour's naive response | naive γ4 MBON to vinegar / banana |
+|---|---|---|---|---|---|
+| original | −0.16 ± 0.27 | +0.29 ± 0.24 | +0.07 ± 0.11 | 0.00 | 68 / 66 Hz |
+| G1 | −3.75 ± 0.24 | **+3.80 ± 0.31** | +0.03 ± 0.17 | 0.00 | 58 / 45 Hz |
+| H3 | +3.18 ± 0.53 | −1.85 ± 0.66 | +0.66 ± 0.40 | −0.05 ± 0.05 | 27 / **5.6** Hz |
+| H1 | +5.44 ± 0.82 | −0.13 ± 0.50 | +2.66 ± 0.57 | +0.08 ± 0.06 | 34 / **0.2** Hz |
+
+- The Hz trace mostly measures which odour the γ4 output answers, not learning. Every brain depresses the
+  paired and the unpaired odour by about the same fraction of its response; a brain whose γ4 output answers
+  one odour more shows a large "memory" for that odour and a "wrong-odour memory" for the other.
+- **G1 does not learn the wrong odour**, as this log said on 2026-12-11: its γ4 output answers banana less
+  than vinegar, so a vinegar pairing reads negative and a banana pairing +3.8 Hz. The v8 premise was wrong.
+- The searches gamed exactly that: H3 and H1 nearly silence γ4's response to banana (5.6 and 0.2 Hz against
+  66), so a vinegar pairing can only read positive.
+- Untested but likely the same: round 4's lead's +7.0 Hz (2026-12-06) and rep1's −2.7 Hz, both measured with
+  vinegar paired only; v5's `kcSparse` guard was motivated by rep1's result. kcSparse still stands on its own
+  ground (the fly's code is sparse).
+
+**H3, other tests** (`vision_d4H3_{a,b}`, `pong_d4H3_fly_{a,b}`):
+- vision (12 seeds): optomotor +4.3 ± 0.6 Hz (original +2.4), loom steer-away +4.0 ± 0.6 (original +3.8),
+  bar fixation −4.0 ± 0.4 (original −1.8; a real fly turns toward the bar, all brains turn away, H3 more).
+- Pong: 53/200 hits (26.5%), still paddle 24.5%: no tracking.
+- loophole check (from the 2026-12-11 entry): feeding partly a quiet resting proboscis but the absolute sugar
+  response 1.3× larger; Kenyon cells 9.1% per odour (fly 5–10%) but evoked signal 58% of the original's; giant
+  fibre 3.15 spikes per loom.
+
+**Against the expectations:**
+1. *Partly met.* H3 beats the original (t 6.22; t 5.66 without the memory term) but its loomSteer guard is
+   0.89, under the stated 0.9.
+2. *Met as stated, but void.* +3.18 Hz, 8/8, on the pre-stated test; counterbalanced it is +0.66 Hz and 0 in
+   relative terms.
+3. *Met.* No behavioural shift (−0.022).
+4. *Met.* H3 above H1 and H2. Its "repair" of G1's memory was a re-tuning of γ4's odour responses.
+5. *Met.* The memory job was gamed, by the second route named: the unpaired odour's response suppressed.
+
+**Verdict.** No brain is promoted. H3 is the best brain so far on the four v7 jobs (1.46, n.s. above G1)
+and keeps the optomotor reflex, but v8's memory job measured odour tuning, not learning. A v9 would score
+memory counterbalanced (mean over both pairings) and relative to each odour's naive response; under that
+readout no brain, the original included, shows a one-pairing odour-specific memory, so the job may have no
+gradient to follow until the learning rule or readout changes.
 
 ## Reproducibility
 

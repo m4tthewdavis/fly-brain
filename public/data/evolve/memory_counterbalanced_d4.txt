@@ -1,0 +1,4 @@
+original  Hz: vinegar-paired -0.16±0.27 banana-paired +0.29±0.24 counterbalanced +0.07±0.11 (3/8 >0) | relative: vin -0.00±0.00 ban +0.01±0.00 cb +0.00±0.00 (3/8) | naive gamma4 to vinegar 67.8 banana 65.9 Hz
+G1        Hz: vinegar-paired -3.75±0.24 banana-paired +3.80±0.31 counterbalanced +0.03±0.17 (3/8 >0) | relative: vin -0.10±0.01 ban +0.10±0.01 cb -0.00±0.00 (3/8) | naive gamma4 to vinegar 57.6 banana 45.1 Hz
+H3        Hz: vinegar-paired +3.18±0.53 banana-paired -1.85±0.66 counterbalanced +0.66±0.40 (6/8 >0) | relative: vin -0.17±0.06 ban +0.06±0.07 cb -0.05±0.05 (3/8) | naive gamma4 to vinegar 27.0 banana 5.6 Hz
+H1        Hz: vinegar-paired +5.44±0.82 banana-paired -0.13±0.50 counterbalanced +2.66±0.57 (7/8 >0) | relative: vin -0.07±0.09 ban +0.22±0.09 cb +0.08±0.06 (5/8) | naive gamma4 to vinegar 33.8 banana 0.2 Hz
