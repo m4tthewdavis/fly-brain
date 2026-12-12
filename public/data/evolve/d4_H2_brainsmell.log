@@ -119,4 +119,17 @@ gen 38 best 0.605 gen-best 0.605 mean 0.099  E->E central=0.99 I->E central=1.11
 gen 39 best 1.106 gen-best 1.106 mean 0.167  E->E central=1.00 I->E central=1.11 I->I central=1.12 E->I central=0.93 sensory->central=1.07 visual proj->central=1.35 visual proj->DN=0.71 central->DN=0.96 ascending->brain=1.39 DN->cord=1.07 cord E->E=0.56 cord I->all=1.40 ORN->sister PN=1.00 ORN->other PN=1.14 eLN->PN=1.12 iLN->PN=0.97 PN->PN=1.19 PN->LN=1.02 eLN->iLN=1.18 iLN->LN=0.83 exc PN->KC=0.95 inh PN->KC=0.85 APL->KC=0.98 KC->APL=1.09 KC->KC=0.98
    ratios {"odour":0.92,"escape":1.2,"feeding":2.15,"energy":1.25,"memory":1.83} guard {"fly":0.88,"alarm":1,"poison":1,"kcSignal":0.89,"restMN9":1,"restDN":1,"gfReal":0.92,"dnFloor":1,"kcSparse":1,"optomotor":1,"loomSteer":1,"memSign":1}
   1/12     2/12     3/12     4/12   continuing public/data/evolve/d4_H2_brainsmell.json from generation 40
-  1/12     2/12     3/12     4/12   
+  1/12     2/12     3/12     4/12     5/12     6/12     7/12     8/12     9/12     10/12     11/12     12/12   
+final pick: leader 0.978 vs mean 0.900
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
+  1/60     2/60     3/60     4/60     5/60     6/60     7/60     8/60     9/60     10/60     11/60     12/60     13/60     14/60     15/60     16/60     17/60     18/60     19/60     20/60     21/60     22/60     23/60     24/60     25/60     26/60     27/60     28/60     29/60     30/60     31/60     32/60     33/60     34/60     35/60     36/60     37/60     38/60     39/60     40/60     41/60     42/60     43/60     44/60     45/60     46/60     47/60     48/60     49/60     50/60     51/60     52/60     53/60     54/60     55/60     56/60     57/60     58/60     59/60     60/60   
+original               C 0.798±0.087 odour 1.00 escape 1.00 feeding 1.00 energy 1.00 memory 0.96 fly 0.696
+
+brainsmell             C 0.826±0.150 odour 1.02 escape 1.20 feeding 2.40 energy 1.23 memory 1.47 fly 0.668
+
+brainsmell shuffled 1  C 0.000±0.000 odour 0.27 escape 0.25 feeding 0.72 energy 0.55 memory 1.85 fly 0.406
+
+brainsmell shuffled 2  C 0.018±0.008 odour 0.62 escape 0.90 feeding 0.85 energy 0.87 memory 0.97 fly 0.582
+
+brainsmell shuffled 3  C 0.000±0.000 odour 0.76 escape 0.69 feeding 1.06 energy 0.82 memory 0.84 fly 0.533
