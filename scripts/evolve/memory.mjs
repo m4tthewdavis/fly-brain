@@ -9,6 +9,7 @@
 //   3. memory trace = drop in the taught compartment's MBON rate to CS+, minus the same to CS-
 //      (odour-specific depression, Hz); behaviour = shift in DN approach/avoid preference to CS+,
 //      minus the shift to CS-
+// --swap: banana is CS+ and vinegar CS- (counterbalanced control; objective v8 always pairs vinegar)
 import fs from 'node:fs';
 import { D, makeBrain } from '../calib_eval.mjs';
 import { ODORANTS } from '../../src/sim/senses.js';
@@ -18,6 +19,7 @@ import { teach } from '../../src/mb/teach.js';
 import { probe, preference } from '../../src/mb/recall.js';
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
+const SWAP = args.includes('--swap') && !!args.splice(args.indexOf('--swap'), 1);
 const NS = +opt('--seeds', 6), COMP = opt('--comp', 'y4'), ETA = +opt('--eta', 0.7), OUT = opt('--out', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
@@ -27,7 +29,7 @@ const mb = buildMB({ ...D, superclass: D.sc });
 const S = D.bodymap.sensors;
 const ornFor = gls => S.filter(s => s.kind === 'odor' && gls.has(s.glomerulus)).flatMap(s => s.idx);
 const named = n => ornFor(new Set(Object.keys(ODORANTS[n])));
-const ODORS = { csp: named('vinegar'), csm: named('banana'), nov: named('geosmin') };
+const ODORS = SWAP ? { csp: named('banana'), csm: named('vinegar'), nov: named('geosmin') } : { csp: named('vinegar'), csm: named('banana'), nov: named('geosmin') };
 const T = types => types.flatMap(t => D.byType(t));
 const pools = {
   fwd: T(['DNg100', 'DNg97', 'DNp09', 'DNa05', 'DNa07', 'DNp26', 'DNg25', 'DNa01', 'DNa02']),
@@ -53,7 +55,8 @@ for (const b of brains) {
       trace: (N.csp.comp - Tr.csp.comp) - (N.csm.comp - Tr.csm.comp),          // CS+-specific MBON depression, Hz
       behav: (Tr.csp.pref - N.csp.pref) - (Tr.csm.pref - N.csm.pref),          // CS+-specific preference shift
       novel: Tr.nov.pref - N.nov.pref,
-      naiveComp: N.csp.comp, kcHz: N.csp.kc,
+      naiveComp: N.csp.comp, kcHz: N.csp.kc, swap: SWAP,
+      comp: { cspNaive: N.csp.comp, cspTrained: Tr.csp.comp, csmNaive: N.csm.comp, csmTrained: Tr.csm.comp },
     };
     rows.push(r);
     console.log(b.name.padEnd(12), 'seed', seed, 'trace', r.trace.toFixed(2), 'Hz  behav', r.behav.toFixed(3), ' novel', r.novel.toFixed(3), ' compMBON naive', r.naiveComp.toFixed(1), 'Hz  KC', r.kcHz.toFixed(2), 'Hz  edges', r.changed);

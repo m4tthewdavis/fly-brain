@@ -134,6 +134,21 @@ and Pong (seeds 1–10, paired with the original):
   impact at l/v 10.
 - **Pong:** no tracking (paired −1.5 ± 1.1 hits per game against the original), like every evolved brain.
 
+## Daily round 4 brain H3 (2026-12-12)
+
+H3 (`public/data/evolve/d4_H3_brainsmell.json`, round 4's best; not promoted, see doc 56), vision seeds 1–12,
+Pong seeds 1–10:
+
+| test | original | G1 | H3 |
+|---|---|---|---|
+| optomotor: turn with a rotating grating | +2.4 ± 0.4 Hz | +4.4 Hz | **+4.3 ± 0.6 Hz** |
+| fixation: turn toward a dark bar | −1.8 ± 0.5 | −1.7 ± 0.6 | −4.0 ± 0.4 |
+| loom: steer away | +3.8 Hz | +5.1 Hz | +4.0 ± 0.6 Hz |
+| Pong hits (10 games) | 32.5 ± 3.9% | 25.0% | 26.5% (still paddle 24.5%) |
+
+Like G1 it keeps the optomotor reflex stronger than the original; it turns away from a dark bar more than
+any brain so far (a real fly turns toward it); it does not track the Pong ball.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
