@@ -1226,6 +1226,30 @@ memory counterbalanced (mean over both pairings) and relative to each odour's na
 readout no brain, the original included, shows a one-pairing odour-specific memory, so the job may have no
 gradient to follow until the learning rule or readout changes.
 
+### 2026-12-13 · Daily round 5: is there a memory to evolve? Pre-registration
+
+Round 4 found that the one-pairing trace in Hz measures the γ4 output's odour tuning. The candidate v9 readout
+is the **counterbalanced relative trace**: run `memory.mjs` with vinegar paired and with banana paired
+(`--swap`); in each, trace_rel = (drop to paired odour / its naive rate) − (drop to unpaired odour / its naive
+rate); average the two. The original scores 0.00, G1 0.00, H3 −0.05 ± 0.05, H1 +0.08 ± 0.06 (8 seeds).
+
+**Measurements today, before any search:**
+- (a) the 2026-12-06 round-4 lead (`v4_brainsmell.json`, +7.0 Hz with vinegar paired) and rep1 (`v4_brainsmell_rep1.json`,
+  −2.7 Hz), 8 seeds each way;
+- (b) 16 random rewirings of the brainsmell genome drawn as a search's first generation (log2 gains N(0, 1),
+  clipped to [−4, 2]; `public/data/evolve/rand_mem/`), 4 seeds each way;
+- (c) gene ablation of H3 under v7 (each of its 25 genes reset to ×1, 6 held-out seeds; `abl_H3/`).
+
+**Expectations:**
+1. Counterbalanced, the round-4 lead and rep1 are both within ±0.05 of 0 in relative terms: their Hz traces were
+   γ4 odour tuning.
+2. No random rewiring reaches a counterbalanced relative trace of +0.10.
+3. H3's essential genes include the E/I pair G1 needed (I→E, E→I central), since H3 started from G1.
+
+**Decision rule, fixed now:** launch v9 searches only if at least one brain from (a) or (b) reaches a
+counterbalanced relative trace ≥ +0.10 with the sign positive on at least 3 of its 4 (or 6 of 8) seeds. Otherwise
+there is no gradient for a search to follow in this readout and round 5 reports that instead of searching.
+
 ## Reproducibility
 
 ```sh
