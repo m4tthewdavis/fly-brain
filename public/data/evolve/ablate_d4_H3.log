@@ -1,0 +1,54 @@
+  1/162     2/162     3/162     4/162     5/162     6/162     7/162     8/162     9/162     10/162     11/162     12/162     13/162     14/162     15/162     16/162     17/162     18/162     19/162     20/162     21/162     22/162     23/162     24/162     25/162     26/162     27/162     28/162     29/162     30/162     31/162     32/162     33/162     34/162     35/162     36/162     37/162     38/162     39/162     40/162     41/162     42/162     43/162     44/162     45/162     46/162     47/162     48/162     49/162     50/162     51/162     52/162     53/162     54/162     55/162     56/162     57/162     58/162     59/162     60/162     61/162     62/162     63/162     64/162     65/162     66/162     67/162     68/162     69/162     70/162     71/162     72/162     73/162     74/162     75/162     76/162     77/162     78/162     79/162     80/162     81/162     82/162     83/162     84/162     85/162     86/162     87/162     88/162     89/162     90/162     91/162     92/162     93/162     94/162     95/162     96/162     97/162     98/162     99/162     100/162     101/162     102/162     103/162     104/162     105/162     106/162     107/162     108/162     109/162     110/162     111/162     112/162     113/162     114/162     115/162     116/162     117/162     118/162     119/162     120/162     121/162     122/162     123/162     124/162     125/162     126/162     127/162     128/162     129/162     130/162     131/162     132/162     133/162     134/162     135/162     136/162     137/162     138/162     139/162     140/162     141/162     142/162     143/162     144/162     145/162     146/162     147/162     148/162     149/162     150/162     151/162     152/162     153/162     154/162     155/162     156/162     157/162     158/162     159/162     160/162     161/162     162/162   
+original               C 0.773±0.087 odour 1.00 escape 1.00 feeding 1.00 energy 1.00 fly 0.705
+
+H3                     C 1.425±0.216 odour 1.94 escape 1.08 feeding 2.34 energy 1.41 fly 0.740
+
+-E->E_central_x0.82    C 0.209±0.106 odour 1.48 escape 0.95 feeding 2.21 energy 0.99 fly 0.722
+
+-I->E_central_x1.08    C 0.716±0.268 odour 1.72 escape 1.01 feeding 2.39 energy 1.21 fly 0.749
+
+-I->I_central_x0.78    C 0.716±0.311 odour 1.95 escape 0.94 feeding 2.44 energy 1.20 fly 0.713
+
+-E->I_central_x0.76    C 0.002±0.002 odour 2.08 escape 1.18 feeding 1.91 energy 1.89 fly 0.729
+
+-sensory->central_x1.42 C 0.805±0.239 odour 2.06 escape 1.04 feeding 1.68 energy 1.40 fly 0.698
+
+-visual_proj->central_x1.73 C 0.541±0.280 odour 1.93 escape 0.68 feeding 2.30 energy 1.41 fly 0.725
+
+-visual_proj->DN_x0.67 C 0.754±0.209 odour 1.93 escape 1.17 feeding 2.31 energy 1.38 fly 0.742
+
+-central->DN_x0.78     C 1.339±0.277 odour 1.95 escape 0.98 feeding 2.34 energy 1.35 fly 0.730
+
+-ascending->brain_x2.05 C 1.410±0.134 odour 1.97 escape 1.11 feeding 1.86 energy 1.42 fly 0.724
+
+-DN->cord_x0.60        C 1.336±0.278 odour 1.97 escape 1.09 feeding 2.36 energy 1.25 fly 0.716
+
+-cord_E->E_x0.85       C 1.119±0.260 odour 1.95 escape 1.15 feeding 2.26 energy 1.35 fly 0.743
+
+-cord_I->all_x1.02     C 1.412±0.184 odour 1.98 escape 1.12 feeding 2.31 energy 1.43 fly 0.740
+
+-ORN->sister_PN_x1.24  C 1.352±0.206 odour 2.03 escape 1.09 feeding 2.30 energy 1.44 fly 0.737
+
+-ORN->other_PN_x0.40   C 1.501±0.117 odour 1.92 escape 1.06 feeding 2.34 energy 1.39 fly 0.740
+
+-eLN->PN_x0.86         C 1.077±0.240 odour 1.50 escape 0.95 feeding 2.31 energy 1.27 fly 0.742
+
+-iLN->PN_x0.85         C 1.479±0.075 odour 2.07 escape 1.04 feeding 2.29 energy 1.45 fly 0.725
+
+-PN->PN_x1.30          C 1.437±0.195 odour 1.99 escape 1.13 feeding 2.32 energy 1.37 fly 0.736
+
+-PN->LN_x1.04          C 1.099±0.255 odour 1.97 escape 1.11 feeding 2.33 energy 1.41 fly 0.745
+
+-eLN->iLN_x0.63        C 0.931±0.279 odour 2.01 escape 1.14 feeding 2.18 energy 1.45 fly 0.738
+
+-iLN->LN_x1.19         C 1.215±0.191 odour 1.92 escape 1.00 feeding 2.32 energy 1.40 fly 0.735
+
+-exc_PN->KC_x0.96      C 1.156±0.261 odour 1.97 escape 1.09 feeding 2.31 energy 1.39 fly 0.746
+
+-inh_PN->KC_x1.90      C 1.425±0.216 odour 1.94 escape 1.08 feeding 2.34 energy 1.41 fly 0.740
+
+-APL->KC_x0.62         C 0.334±0.087 odour 1.93 escape 1.16 feeding 2.34 energy 1.45 fly 0.685
+
+-KC->APL_x0.84         C 1.058±0.179 odour 1.97 escape 1.11 feeding 2.32 energy 1.42 fly 0.743
+
+-KC->KC_x0.66          C 1.086±0.276 odour 1.95 escape 1.07 feeding 2.36 energy 1.37 fly 0.741

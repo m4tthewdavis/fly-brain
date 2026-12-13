@@ -1,0 +1,19 @@
+lead    Hz vin +7.03 ban -2.68 | rel cb +0.081±0.051 pos 6/8 | naive vin 29.5 ban 0.4
+rep1    Hz vin -2.66 ban +6.43 | rel cb +0.006±0.004 pos 6/8 | naive vin 58.6 ban 34.8
+rand00  Hz vin +0.31 ban -0.31 | rel cb +0.000±0.001 pos 1/4 | naive vin 219.1 ban 218.8
+rand01  Hz vin +0.36 ban +0.16 | rel cb +0.145±0.085 pos 3/4 | naive vin 2.6 ban 1.7
+rand02  Hz vin -1.09 ban +1.15 | rel cb +0.001±0.003 pos 2/4 | naive vin 52.3 ban 51.0
+rand03  Hz vin +0.00 ban +0.00 | rel cb +0.000±0.000 pos 0/4 | naive vin 0.0 ban 0.0
+rand04  Hz vin +0.00 ban +0.00 | rel cb +0.000±0.000 pos 0/4 | naive vin 0.0 ban 0.0
+rand05  Hz vin +0.00 ban +0.00 | rel cb +0.000±0.000 pos 0/4 | naive vin 0.0 ban 0.0
+rand06  Hz vin +0.94 ban -1.51 | rel cb -0.002±0.008 pos 3/4 | naive vin 212.3 ban 211.4
+rand07  Hz vin +0.10 ban -0.05 | rel cb +0.000±0.001 pos 1/4 | naive vin 211.8 ban 211.5
+rand08  Hz vin -0.31 ban -0.16 | rel cb -0.001±0.000 pos 0/4 | naive vin 200.7 ban 200.6
+rand09  Hz vin +0.42 ban -0.73 | rel cb -0.001±0.000 pos 1/4 | naive vin 208.4 ban 207.8
+rand10  Hz vin +1.25 ban +0.52 | rel cb +0.005±0.005 pos 3/4 | naive vin 160.9 ban 160.3
+rand11  Hz vin +1.04 ban -0.42 | rel cb +0.002±0.002 pos 3/4 | naive vin 146.5 ban 142.0
+rand12  Hz vin +0.00 ban +0.00 | rel cb +0.000±0.000 pos 0/4 | naive vin 0.8 ban 0.5
+rand13  Hz vin +0.99 ban -0.16 | rel cb +0.003±0.002 pos 3/4 | naive vin 150.6 ban 150.2
+rand14  Hz vin +0.00 ban +0.00 | rel cb +0.000±0.000 pos 0/4 | naive vin 0.0 ban 0.0
+rand15  Hz vin +0.00 ban +0.00 | rel cb +0.000±0.000 pos 0/4 | naive vin 0.0 ban 0.0
+top [(0.14541249191984484, 'rand01', 3, 4), (0.08133011561157864, 'lead', 6, 8), (0.005559275059696472, 'rep1', 6, 8)]
