@@ -278,15 +278,24 @@ to banana. Counterbalanced, no brain, the original included, stores an odour-spe
 memory term, H3 scores 1.46 against 0.78 (t 5.7), level with G1 (t 1.6), with the optomotor reflex kept,
 loom steering slightly under its guard (0.89) and no Pong tracking. No brain is promoted.
 
+**Daily round 5: no memory to evolve.** Counterbalanced and relative, the round-4 winner (+0.08), rep1 (0.01)
+and 16 random rewirings (all near 0; one at +0.11 on a γ4 output firing 2 Hz, positive on 5 of 8 seeds) show no
+memory to select for, so no v9 search was run. H3's gene ablation finds two essential genes, both lowering
+central excitation (E→I ×0.76, E→E ×0.82), the same route as G1 and the round-4 winner, plus lower APL
+inhibition that keeps its sparse Kenyon layer from going silent.
+
 ## Outside the objective: memory, which genes matter, sparseness
 
 The [research log](56-evolve-log.md) has the tables.
 - **Memory.** One odour–shock pairing (doc 42's rule). *These traces were measured with vinegar always
   paired; round 4 showed that readout measures γ4's odour tuning, not learning (see above), so treat them as
-  untested:*
-  - the round-4 winner stores an odour-specific trace of **+7.0 ± 0.4 Hz**, on 8 of 8 seeds;
-  - the original model stores none (−0.2 ± 0.3 Hz);
-  - rep1, which scores 1.73 on the four jobs, stores it on the wrong odour (−2.7 Hz).
+  untested.* Round 5 (2026-12-13) re-measured them both ways round: the round-4 winner reads +7.0 Hz with
+  vinegar paired and −2.7 Hz with banana paired, rep1 the mirror. Averaged over both and relative to each
+  odour's response, no brain, evolved, random or original, stores an odour-specific one-pairing memory.
+  The vinegar-paired readings were:
+  - the round-4 winner +7.0 ± 0.4 Hz, on 8 of 8 seeds;
+  - the original model −0.2 ± 0.3 Hz;
+  - rep1, which scores 1.73 on the four jobs, −2.7 Hz.
 
   No brain shows a reliable behavioural shift at this readout.
 - **Ablation.** Four of the winner's 25 genes carry it: sensory → central up, recurrent E→E down,

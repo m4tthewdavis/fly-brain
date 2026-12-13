@@ -1,0 +1,80 @@
+rand00       seed 3000 trace 0.00 Hz  behav -0.001  novel -0.001  compMBON naive 218.8 Hz  KC 174.47 Hz  edges 3721
+rand00       seed 3001 trace 0.63 Hz  behav -0.004  novel 0.002  compMBON naive 219.4 Hz  KC 174.74 Hz  edges 3721
+rand00       seed 3002 trace 0.00 Hz  behav -0.000  novel -0.000  compMBON naive 218.8 Hz  KC 174.49 Hz  edges 3721
+rand00       seed 3003 trace 0.63 Hz  behav 0.003  novel 0.002  compMBON naive 219.4 Hz  KC 174.63 Hz  edges 3721
+== rand00: trace 0.31 ± 0.18 Hz, behaviour -0.001 ± 0.001 (avoid-ward on 3/4), novel 0.001
+rand01       seed 3000 trace 0.42 Hz  behav -0.000  novel -0.007  compMBON naive 2.7 Hz  KC 0.88 Hz  edges 367
+rand01       seed 3001 trace -0.42 Hz  behav 0.012  novel -0.013  compMBON naive 1.7 Hz  KC 0.83 Hz  edges 354
+rand01       seed 3002 trace 0.83 Hz  behav -0.002  novel 0.006  compMBON naive 3.1 Hz  KC 0.83 Hz  edges 353
+rand01       seed 3003 trace 0.63 Hz  behav -0.005  novel 0.016  compMBON naive 2.7 Hz  KC 0.88 Hz  edges 368
+== rand01: trace 0.36 ± 0.27 Hz, behaviour 0.001 ± 0.004 (avoid-ward on 3/4), novel 0.000
+rand02       seed 3000 trace -1.25 Hz  behav -0.001  novel -0.028  compMBON naive 51.9 Hz  KC 5.42 Hz  edges 588
+rand02       seed 3001 trace -1.04 Hz  behav 0.001  novel 0.024  compMBON naive 52.3 Hz  KC 5.42 Hz  edges 585
+rand02       seed 3002 trace -0.83 Hz  behav 0.003  novel -0.017  compMBON naive 52.7 Hz  KC 5.45 Hz  edges 578
+rand02       seed 3003 trace -1.25 Hz  behav -0.019  novel 0.027  compMBON naive 52.3 Hz  KC 5.37 Hz  edges 563
+== rand02: trace -1.09 ± 0.10 Hz, behaviour -0.004 ± 0.005 (avoid-ward on 2/4), novel 0.002
+rand03       seed 3000 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand03       seed 3001 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand03       seed 3002 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand03       seed 3003 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+== rand03: trace 0.00 ± 0.00 Hz, behaviour 0.000 ± 0.000 (avoid-ward on 0/4), novel 0.000
+rand04       seed 3000 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 1
+rand04       seed 3001 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 1
+rand04       seed 3002 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand04       seed 3003 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 1
+== rand04: trace 0.00 ± 0.00 Hz, behaviour 0.000 ± 0.000 (avoid-ward on 0/4), novel 0.000
+rand05       seed 3000 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand05       seed 3001 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand05       seed 3002 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand05       seed 3003 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+== rand05: trace 0.00 ± 0.00 Hz, behaviour 0.000 ± 0.000 (avoid-ward on 0/4), novel 0.000
+rand06       seed 3000 trace -5.00 Hz  behav -0.003  novel -0.000  compMBON naive 212.1 Hz  KC 149.15 Hz  edges 3618
+rand06       seed 3001 trace 2.08 Hz  behav 0.002  novel -0.001  compMBON naive 212.5 Hz  KC 149.16 Hz  edges 3618
+rand06       seed 3002 trace 1.25 Hz  behav -0.000  novel 0.003  compMBON naive 212.1 Hz  KC 149.07 Hz  edges 3620
+rand06       seed 3003 trace 5.42 Hz  behav 0.004  novel -0.005  compMBON naive 212.7 Hz  KC 149.20 Hz  edges 3620
+== rand06: trace 0.94 ± 2.17 Hz, behaviour 0.001 ± 0.002 (avoid-ward on 2/4), novel -0.001
+rand07       seed 3000 trace 0.00 Hz  behav 0.006  novel 0.002  compMBON naive 211.9 Hz  KC 150.16 Hz  edges 3570
+rand07       seed 3001 trace 1.04 Hz  behav 0.010  novel -0.007  compMBON naive 211.9 Hz  KC 150.18 Hz  edges 3571
+rand07       seed 3002 trace -0.21 Hz  behav 0.009  novel -0.002  compMBON naive 211.7 Hz  KC 149.94 Hz  edges 3571
+rand07       seed 3003 trace -0.42 Hz  behav 0.001  novel -0.002  compMBON naive 211.7 Hz  KC 150.21 Hz  edges 3570
+== rand07: trace 0.10 ± 0.32 Hz, behaviour 0.006 ± 0.002 (avoid-ward on 0/4), novel -0.002
+rand08       seed 3000 trace -0.21 Hz  behav -0.005  novel -0.002  compMBON naive 200.6 Hz  KC 131.53 Hz  edges 3631
+rand08       seed 3001 trace -0.42 Hz  behav 0.000  novel 0.001  compMBON naive 200.6 Hz  KC 131.54 Hz  edges 3631
+rand08       seed 3002 trace -0.83 Hz  behav 0.003  novel -0.001  compMBON naive 200.6 Hz  KC 131.50 Hz  edges 3628
+rand08       seed 3003 trace 0.21 Hz  behav -0.008  novel 0.000  compMBON naive 200.8 Hz  KC 131.57 Hz  edges 3631
+== rand08: trace -0.31 ± 0.22 Hz, behaviour -0.002 ± 0.002 (avoid-ward on 2/4), novel -0.000
+rand09       seed 3000 trace 0.42 Hz  behav -0.000  novel -0.000  compMBON naive 208.3 Hz  KC 86.30 Hz  edges 3427
+rand09       seed 3001 trace 0.21 Hz  behav 0.005  novel 0.002  compMBON naive 208.3 Hz  KC 86.48 Hz  edges 3428
+rand09       seed 3002 trace 0.21 Hz  behav -0.004  novel 0.001  compMBON naive 208.1 Hz  KC 86.53 Hz  edges 3431
+rand09       seed 3003 trace 0.83 Hz  behav -0.001  novel 0.003  compMBON naive 208.8 Hz  KC 86.50 Hz  edges 3430
+== rand09: trace 0.42 ± 0.15 Hz, behaviour 0.000 ± 0.002 (avoid-ward on 3/4), novel 0.001
+rand10       seed 3000 trace -0.42 Hz  behav 0.002  novel -0.003  compMBON naive 160.2 Hz  KC 87.74 Hz  edges 3332
+rand10       seed 3001 trace 0.83 Hz  behav -0.005  novel 0.000  compMBON naive 160.2 Hz  KC 87.55 Hz  edges 3325
+rand10       seed 3002 trace 3.54 Hz  behav 0.001  novel 0.004  compMBON naive 161.5 Hz  KC 87.69 Hz  edges 3332
+rand10       seed 3003 trace 1.04 Hz  behav -0.003  novel -0.002  compMBON naive 161.9 Hz  KC 87.60 Hz  edges 3330
+== rand10: trace 1.25 ± 0.83 Hz, behaviour -0.001 ± 0.002 (avoid-ward on 2/4), novel 0.000
+rand11       seed 3000 trace 2.29 Hz  behav 0.012  novel 0.000  compMBON naive 146.9 Hz  KC 124.67 Hz  edges 3054
+rand11       seed 3001 trace 0.63 Hz  behav 0.004  novel -0.002  compMBON naive 146.7 Hz  KC 124.60 Hz  edges 3053
+rand11       seed 3002 trace 0.21 Hz  behav 0.003  novel 0.011  compMBON naive 146.0 Hz  KC 124.64 Hz  edges 3053
+rand11       seed 3003 trace 1.04 Hz  behav -0.004  novel -0.003  compMBON naive 146.3 Hz  KC 124.62 Hz  edges 3053
+== rand11: trace 1.04 ± 0.45 Hz, behaviour 0.004 ± 0.003 (avoid-ward on 1/4), novel 0.002
+rand12       seed 3000 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.2 Hz  KC 0.09 Hz  edges 0
+rand12       seed 3001 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.4 Hz  KC 0.07 Hz  edges 0
+rand12       seed 3002 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 1.5 Hz  KC 0.07 Hz  edges 0
+rand12       seed 3003 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 1.3 Hz  KC 0.09 Hz  edges 0
+== rand12: trace 0.00 ± 0.00 Hz, behaviour 0.000 ± 0.000 (avoid-ward on 0/4), novel 0.000
+rand13       seed 3000 trace 0.21 Hz  behav -0.005  novel -0.001  compMBON naive 149.4 Hz  KC 117.16 Hz  edges 3538
+rand13       seed 3001 trace 0.83 Hz  behav 0.007  novel 0.000  compMBON naive 152.9 Hz  KC 117.65 Hz  edges 3541
+rand13       seed 3002 trace 2.71 Hz  behav 0.004  novel 0.002  compMBON naive 149.0 Hz  KC 117.06 Hz  edges 3536
+rand13       seed 3003 trace 0.21 Hz  behav 0.001  novel 0.001  compMBON naive 151.0 Hz  KC 117.53 Hz  edges 3544
+== rand13: trace 0.99 ± 0.59 Hz, behaviour 0.002 ± 0.002 (avoid-ward on 1/4), novel 0.000
+rand14       seed 3000 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand14       seed 3001 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand14       seed 3002 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+rand14       seed 3003 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 0.00 Hz  edges 0
+== rand14: trace 0.00 ± 0.00 Hz, behaviour 0.000 ± 0.000 (avoid-ward on 0/4), novel 0.000
+rand15       seed 3000 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 3.18 Hz  edges 100
+rand15       seed 3001 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 3.18 Hz  edges 99
+rand15       seed 3002 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 3.21 Hz  edges 160
+rand15       seed 3003 trace 0.00 Hz  behav 0.000  novel 0.000  compMBON naive 0.0 Hz  KC 3.28 Hz  edges 95
+== rand15: trace 0.00 ± 0.00 Hz, behaviour 0.000 ± 0.000 (avoid-ward on 0/4), novel 0.000

@@ -1,0 +1,9 @@
+rand01       seed 3000 trace 0.42 Hz  behav -0.000  novel -0.007  compMBON naive 2.7 Hz  KC 0.88 Hz  edges 367
+rand01       seed 3001 trace -0.42 Hz  behav 0.012  novel -0.013  compMBON naive 1.7 Hz  KC 0.83 Hz  edges 354
+rand01       seed 3002 trace 0.83 Hz  behav -0.002  novel 0.006  compMBON naive 3.1 Hz  KC 0.83 Hz  edges 353
+rand01       seed 3003 trace 0.63 Hz  behav -0.005  novel 0.016  compMBON naive 2.7 Hz  KC 0.88 Hz  edges 368
+rand01       seed 3004 trace 1.04 Hz  behav 0.009  novel -0.012  compMBON naive 2.5 Hz  KC 0.88 Hz  edges 391
+rand01       seed 3005 trace 1.25 Hz  behav 0.004  novel -0.001  compMBON naive 1.9 Hz  KC 0.94 Hz  edges 402
+rand01       seed 3006 trace 0.00 Hz  behav -0.012  novel -0.007  compMBON naive 2.5 Hz  KC 0.84 Hz  edges 388
+rand01       seed 3007 trace -0.42 Hz  behav -0.005  novel 0.015  compMBON naive 1.7 Hz  KC 0.91 Hz  edges 406
+== rand01: trace 0.42 ± 0.23 Hz, behaviour 0.000 ± 0.003 (avoid-ward on 5/8), novel -0.000

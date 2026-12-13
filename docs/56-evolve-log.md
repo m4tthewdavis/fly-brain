@@ -60,7 +60,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v3 | `restDN`: takeoff DNs at rest ≤ original + 3 Hz, all DNs ≤ +15% | escape bought by removing a brake (PVLP010 knockout) | round 2 |
 | v4 | `gfReal`: giant-fibre spikes per loom ≤ 3, zero at 9 | over-driven giant fibre, uncredited but unpenalised (9.75 per loom) | round 3 |
 | v4 | `dnFloor`: mean resting DN rate ≥ 60% of the original's, zero at 30% | energy bought by quieting the descending neurons (29% of the original) | round 3 |
-| v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding; stored a one-pairing memory on the wrong odour (26% of KCs per odour) | round-4 replication |
+| v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding (26% of KCs per odour); its "wrong-odour memory" was later shown to be γ4 odour tuning (2026-12-13) | round-4 replication |
 | v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 | v7 | `loomSteer`: steering away from a looming disc ≥ half the original's reference mean, zero at none or toward it | loom steering lost (round 3's A +0.2 Hz, E −1.2 Hz, original +3.8 Hz) | fly-vision tests |
 | v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 appeared to store a one-pairing memory on the wrong odour (−3.75 Hz). **Withdrawn:** the trace was uncounterbalanced and measured odour tuning; round 4's searches gamed it (2026-12-12) | memory test |
@@ -273,6 +273,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | round-4 olfactory | +2.40 ± 0.32 | 8/8 positive | −0.029 ± 0.025 | 77.8 | 30.4 |
 | rep1 | **−2.66 ± 0.31** | 8/8 negative: CS− depressed more | −0.079 ± 0.038 | 58.6 | 21.4 |
 
+- *(Withdrawn 2026-12-13: measured with vinegar always paired, this readout is γ4 odour tuning; see "Daily round 5 results".)*
 - **Memory storage:** the round-4 winner stores a strong, odour-specific one-pairing memory, which
   the original model does not. Rep1 stores the memory on the wrong odour.
 - **Behaviour:** no brain, the original included, turns the memory into a reliable approach/avoid
@@ -1225,6 +1226,86 @@ and keeps the optomotor reflex, but v8's memory job measured odour tuning, not l
 memory counterbalanced (mean over both pairings) and relative to each odour's naive response; under that
 readout no brain, the original included, shows a one-pairing odour-specific memory, so the job may have no
 gradient to follow until the learning rule or readout changes.
+
+### 2026-12-13 · Daily round 5: is there a memory to evolve? Pre-registration
+
+Round 4 found that the one-pairing trace in Hz measures the γ4 output's odour tuning. The candidate v9 readout
+is the **counterbalanced relative trace**: run `memory.mjs` with vinegar paired and with banana paired
+(`--swap`); in each, trace_rel = (drop to paired odour / its naive rate) − (drop to unpaired odour / its naive
+rate); average the two. The original scores 0.00, G1 0.00, H3 −0.05 ± 0.05, H1 +0.08 ± 0.06 (8 seeds).
+
+**Measurements today, before any search:**
+- (a) the 2026-12-06 round-4 lead (`v4_brainsmell.json`, +7.0 Hz with vinegar paired) and rep1 (`v4_brainsmell_rep1.json`,
+  −2.7 Hz), 8 seeds each way;
+- (b) 16 random rewirings of the brainsmell genome drawn as a search's first generation (log2 gains N(0, 1),
+  clipped to [−4, 2]; `public/data/evolve/rand_mem/`), 4 seeds each way;
+- (c) gene ablation of H3 under v7 (each of its 25 genes reset to ×1, 6 held-out seeds; `abl_H3/`).
+
+**Expectations:**
+1. Counterbalanced, the round-4 lead and rep1 are both within ±0.05 of 0 in relative terms: their Hz traces were
+   γ4 odour tuning.
+2. No random rewiring reaches a counterbalanced relative trace of +0.10.
+3. H3's essential genes include the E/I pair G1 needed (I→E, E→I central), since H3 started from G1.
+
+**Decision rule, fixed now:** launch v9 searches only if at least one brain from (a) or (b) reaches a
+counterbalanced relative trace ≥ +0.10 with the sign positive on at least 3 of its 4 (or 6 of 8) seeds. Otherwise
+there is no gradient for a search to follow in this readout and round 5 reports that instead of searching.
+
+### 2026-12-13 · Daily round 5 results: no memory to evolve; H3's essential genes
+
+**(a, b) Counterbalanced relative memory** (`memory_v4cb.*`, `memory_swap_v4cb.*`, `memory_rand.*`,
+`memory_swap_rand.*`, summary `memory_counterbalanced_r5.txt`):
+
+| brain | Hz, vinegar paired | Hz, banana paired | counterbalanced relative | positive seeds | naive γ4 to vinegar / banana |
+|---|---|---|---|---|---|
+| original (round 4) | −0.16 | +0.29 | 0.00 | | 68 / 66 Hz |
+| round-4 lead (2026-12-06) | **+7.03** | −2.68 | +0.081 ± 0.051 | 6/8 | 29.5 / **0.4** Hz |
+| rep1 | −2.66 | **+6.43** | +0.006 ± 0.004 | 6/8 | 59 / 35 Hz |
+| 16 random rewirings | −1.1 to +1.3 | | −0.002 to +0.005, except rand01 | | 7 of 16 silence γ4 (< 1 Hz), 7 drive it to 147–219 Hz |
+| rand01, 4 seeds | +0.36 | +0.16 | **+0.145 ± 0.085** | 3/4 | 2.6 / 1.7 Hz |
+| rand01, 8 seeds | | | +0.107 ± 0.075 | 5/8 | |
+
+- The round-4 lead's +7.0 Hz memory, reported on 2026-12-06 as a strong odour-specific memory the original lacks,
+  is the same artefact as H3's: its γ4 output answers vinegar (29.5 Hz) and not banana (0.4 Hz). Paired with
+  banana it reads −2.7 Hz. Rep1's "wrong-odour" memory is the mirror (+6.4 Hz with banana paired).
+- Random rewiring mostly breaks the compartment: γ4 silent or saturated in 14 of 16.
+
+**Decision.** The pre-stated rule (≥ +0.10 counterbalanced relative, positive on 3 of 4 or 6 of 8 seeds) was met at
+screening by rand01 alone. Its γ4 output fires 1–3 Hz, where one spike moves the relative score by 0.1–0.3. I added
+a confirmation step after seeing this (a deviation from the plan): on 8 seeds it is +0.107 ± 0.075, positive on 5
+of 8, which fails the rule's 8-seed criterion. **No v9 search was launched.** The rule should have set a minimum
+naive rate; a v9 readout would need one (for example 10 Hz on both odours).
+
+**(c) Gene ablation of H3 under v7** (6 held-out seeds; `ablate_d4_H3.{json,log}`; H3 1.43 ± 0.22, original 0.77;
+effects below ~0.4 are within noise):
+
+| gene reset to ×1 | H3's gain | C without it | what fails |
+|---|---|---|---|
+| E→I central | ×0.76 | **0.00** | optomotor 0.19, loomSteer 0.04, gfReal and dnFloor 0.53 |
+| E→E central | ×0.82 | **0.21 ± 0.11** | kcSparse 0.39, poison 0.62 |
+| APL→KC | ×0.62 | **0.33 ± 0.09** | kcSignal 0.39 (Kenyon cells silenced) |
+| visual proj→central | ×1.73 | 0.54 ± 0.28 | escape ratio 0.68, loomSteer 0.35 |
+| I→I central, I→E central | ×0.78, ×1.08 | 0.72 | within noise |
+| the other 19 | | 0.75–1.50 | |
+
+- H3 shares G1's essential E→I gene, and its E→E gene is the one the round-4 lead needed: both lineages turn
+  down excitation onto excitatory and inhibitory central neurons.
+- Lower APL feedback inhibition keeps H3's sparse Kenyon layer (9% per odour) from falling silent.
+- visual proj→central again carries escape and loom steering, as in G1.
+- H3's largest changes (ascending→brain ×2.05, inh PN→KC ×1.90, ORN→other PN ×0.40) are hitchhikers: removing
+  each changes nothing.
+
+**Against the expectations:**
+1. *Half right.* rep1 is at 0 (+0.006). The lead is +0.081 ± 0.051, outside ±0.05 but not different from 0 (t 1.6).
+   Both Hz traces were γ4 odour tuning.
+2. *Wrong as stated.* rand01 reached +0.145 on 4 seeds (+0.107 on 8), on a γ4 output firing 2 Hz.
+3. *Half right.* E→I central is essential (C 0.00); I→E is not (0.72, within noise). E→E central is the second.
+
+**What it says.** In this model a single odour–shock pairing does not produce an odour-specific depression in
+any brain tested: the original, five evolved brains and 16 random ones. The memory results reported for the
+round-4 lead (2026-12-06), rep1, G1 and H3 were all γ4 odour tuning. Evolving for memory needs a readout and
+probably a learning protocol (more pairings, or the DAN–MBON feedback) under which the original shows something
+to improve on.
 
 ## Reproducibility
 
