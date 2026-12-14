@@ -1,0 +1,192 @@
+{
+ "comp": "a2",
+ "eta": 0.7,
+ "seeds": 8,
+ "results": {
+  "original": {
+   "trace": {
+    "mean": -1.93359375,
+    "sem": 0.2590061315872209
+   },
+   "behav": {
+    "mean": 0.010638502103347165,
+    "sem": 0.014682178028214138
+   },
+   "novel": {
+    "mean": 0,
+    "sem": 0
+   },
+   "naiveComp": {
+    "mean": 3.4765625,
+    "sem": 0.20617135269990142
+   },
+   "kcHz": {
+    "mean": 11.395407849409448,
+    "sem": 0.04320522452548468
+   },
+   "sameSignBehav": 3,
+   "rows": [
+    {
+     "seed": 3000,
+     "changed": 552,
+     "trace": -2.34375,
+     "behav": 0.10299077812553709,
+     "novel": 0,
+     "naiveComp": 3.125,
+     "kcHz": 11.432086614173228,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9687486303404337,
+     "rel": 0.12121212121212122,
+     "comp": {
+      "cspNaive": 3.125,
+      "cspTrained": 1.5625,
+      "csmNaive": 10.3125,
+      "csmTrained": 6.40625
+     }
+    },
+    {
+     "seed": 3001,
+     "changed": 558,
+     "trace": -2.1875,
+     "behav": -0.023094285897204803,
+     "novel": 0,
+     "naiveComp": 3.4375,
+     "kcHz": 11.390563484251969,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9675849044567485,
+     "rel": 0.12609970674486798,
+     "comp": {
+      "cspNaive": 3.4375,
+      "cspTrained": 1.5625,
+      "csmNaive": 9.6875,
+      "csmTrained": 5.625
+     }
+    },
+    {
+     "seed": 3002,
+     "changed": 547,
+     "trace": -2.96875,
+     "behav": -0.005912550438878839,
+     "novel": 0,
+     "naiveComp": 3.4375,
+     "kcHz": 11.512364665354331,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.968439790029666,
+     "rel": 0.22235872235872228,
+     "comp": {
+      "cspNaive": 3.4375,
+      "cspTrained": 1.09375,
+      "csmNaive": 11.5625,
+      "csmTrained": 6.25
+     }
+    },
+    {
+     "seed": 3003,
+     "changed": 557,
+     "trace": -1.40625,
+     "behav": 0.00250231990663613,
+     "novel": 0,
+     "naiveComp": 4.53125,
+     "kcHz": 11.455462598425196,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9685299807337656,
+     "rel": 0.12891246684350133,
+     "comp": {
+      "cspNaive": 4.53125,
+      "cspTrained": 2.34375,
+      "csmNaive": 10.15625,
+      "csmTrained": 6.5625
+     }
+    },
+    {
+     "seed": 3004,
+     "changed": 555,
+     "trace": -1.875,
+     "behav": 0.02355445760911501,
+     "novel": 0,
+     "naiveComp": 2.65625,
+     "kcHz": 11.265994094488189,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9666653230688816,
+     "rel": 0.21597892888498682,
+     "comp": {
+      "cspNaive": 2.65625,
+      "cspTrained": 1.25,
+      "csmNaive": 10.46875,
+      "csmTrained": 7.1875
+     }
+    },
+    {
+     "seed": 3005,
+     "changed": 553,
+     "trace": -2.5,
+     "behav": -0.03270868603306515,
+     "novel": 0,
+     "naiveComp": 3.4375,
+     "kcHz": 11.313668799212598,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9666523330116088,
+     "rel": 0.15656565656565652,
+     "comp": {
+      "cspNaive": 3.4375,
+      "cspTrained": 1.5625,
+      "csmNaive": 11.25,
+      "csmTrained": 6.875
+     }
+    },
+    {
+     "seed": 3006,
+     "changed": 559,
+     "trace": -1.5625,
+     "behav": 0.01141858656863165,
+     "novel": 0,
+     "naiveComp": 3.125,
+     "kcHz": 11.219857283464567,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9670320242536303,
+     "rel": 0.25625,
+     "comp": {
+      "cspNaive": 3.125,
+      "cspTrained": 1.25,
+      "csmNaive": 10,
+      "csmTrained": 6.5625
+     }
+    },
+    {
+     "seed": 3007,
+     "changed": 550,
+     "trace": -0.625,
+     "behav": 0.006357396986006236,
+     "novel": 0,
+     "naiveComp": 4.0625,
+     "kcHz": 11.573265255905511,
+     "swap": true,
+     "pairs": 5,
+     "compName": "a2",
+     "kcCorr": 0.9713192774398917,
+     "rel": 0.11695447409733123,
+     "comp": {
+      "cspNaive": 4.0625,
+      "cspTrained": 2.34375,
+      "csmNaive": 7.65625,
+      "csmTrained": 5.3125
+     }
+    }
+   ]
+  }
+ }
+}

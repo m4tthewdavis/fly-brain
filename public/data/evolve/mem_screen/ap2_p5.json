@@ -1,0 +1,192 @@
+{
+ "comp": "a'2",
+ "eta": 0.7,
+ "seeds": 8,
+ "results": {
+  "original": {
+   "trace": {
+    "mean": 0.078125,
+    "sem": 0.4037958150697666
+   },
+   "behav": {
+    "mean": -0.02050238749173825,
+    "sem": 0.014000770521984167
+   },
+   "novel": {
+    "mean": 0.0016191956705936678,
+    "sem": 0.017260836628187236
+   },
+   "naiveComp": {
+    "mean": 60.859375,
+    "sem": 0.29528474453845877
+   },
+   "kcHz": {
+    "mean": 13.119540477362204,
+    "sem": 0.02230133360077683
+   },
+   "sameSignBehav": 5,
+   "rows": [
+    {
+     "seed": 3000,
+     "changed": 40,
+     "trace": -1.71875,
+     "behav": -0.06186800698251993,
+     "novel": -0.017517019493953845,
+     "naiveComp": 61.25,
+     "kcHz": 13.159756397637794,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.9682111195199217,
+     "rel": -0.028376003357641254,
+     "comp": {
+      "cspNaive": 61.25,
+      "cspTrained": 60.46875,
+      "csmNaive": 60.78125,
+      "csmTrained": 58.28125
+     }
+    },
+    {
+     "seed": 3001,
+     "changed": 43,
+     "trace": 0.46875,
+     "behav": 0.03408656149950062,
+     "novel": 0.06721442774446512,
+     "naiveComp": 60.3125,
+     "kcHz": 13.009657972440944,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.968007893255944,
+     "rel": 0.007703119832433028,
+     "comp": {
+      "cspNaive": 60.3125,
+      "cspTrained": 59.6875,
+      "csmNaive": 58.75,
+      "csmTrained": 58.59375
+     }
+    },
+    {
+     "seed": 3002,
+     "changed": 42,
+     "trace": 0.9375,
+     "behav": -0.029773246048579782,
+     "novel": 0.05710208775345771,
+     "naiveComp": 61.09375,
+     "kcHz": 13.203740157480315,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.9664809924005741,
+     "rel": 0.015155318268467579,
+     "comp": {
+      "cspNaive": 61.09375,
+      "cspTrained": 59.84375,
+      "csmNaive": 58.90625,
+      "csmTrained": 58.59375
+     }
+    },
+    {
+     "seed": 3003,
+     "changed": 36,
+     "trace": -1.40625,
+     "behav": -0.027401035416052155,
+     "novel": -0.08441493804266414,
+     "naiveComp": 60.3125,
+     "kcHz": 13.125615157480315,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.9674613354138647,
+     "rel": -0.023204033048592632,
+     "comp": {
+      "cspNaive": 60.3125,
+      "cspTrained": 61.875,
+      "csmNaive": 57.8125,
+      "csmTrained": 57.96875
+     }
+    },
+    {
+     "seed": 3004,
+     "changed": 38,
+     "trace": -0.3125,
+     "behav": -0.05244292038283338,
+     "novel": 0.003401770776264079,
+     "naiveComp": 59.375,
+     "kcHz": 13.058255413385826,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.9676649698115143,
+     "rel": -0.005311762255242328,
+     "comp": {
+      "cspNaive": 59.375,
+      "cspTrained": 58.59375,
+      "csmNaive": 59.21875,
+      "csmTrained": 58.125
+     }
+    },
+    {
+     "seed": 3005,
+     "changed": 37,
+     "trace": 0.625,
+     "behav": 0.005006013972302437,
+     "novel": 0.0015051822679911786,
+     "naiveComp": 61.5625,
+     "kcHz": 13.152066929133857,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.968118628617071,
+     "rel": 0.01086675467127557,
+     "comp": {
+      "cspNaive": 61.5625,
+      "cspTrained": 61.71875,
+      "csmNaive": 58.28125,
+      "csmTrained": 59.0625
+     }
+    },
+    {
+     "seed": 3006,
+     "changed": 41,
+     "trace": 0.46875,
+     "behav": -0.06291815713567489,
+     "novel": -0.03341431410837731,
+     "naiveComp": 60.9375,
+     "kcHz": 13.15668061023622,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.9673862521121196,
+     "rel": 0.007492507492507494,
+     "comp": {
+      "cspNaive": 60.9375,
+      "cspTrained": 59.53125,
+      "csmNaive": 60.15625,
+      "csmTrained": 59.21875
+     }
+    },
+    {
+     "seed": 3007,
+     "changed": 42,
+     "trace": 1.5625,
+     "behav": 0.03129169055995107,
+     "novel": 0.01907636846756655,
+     "naiveComp": 62.03125,
+     "kcHz": 13.090551181102363,
+     "swap": false,
+     "pairs": 5,
+     "compName": "a'2",
+     "kcCorr": 0.9671796955811898,
+     "rel": 0.024724201565215046,
+     "comp": {
+      "cspNaive": 62.03125,
+      "cspTrained": 60,
+      "csmNaive": 58.4375,
+      "csmTrained": 57.96875
+     }
+    }
+   ]
+  }
+ }
+}

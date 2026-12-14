@@ -1,0 +1,192 @@
+{
+ "comp": "y5",
+ "eta": 0.7,
+ "seeds": 8,
+ "results": {
+  "original": {
+   "trace": {
+    "mean": 1.203125,
+    "sem": 0.18440526386002573
+   },
+   "behav": {
+    "mean": 0.020130739435127172,
+    "sem": 0.015057196033497821
+   },
+   "novel": {
+    "mean": 0.004747286842073498,
+    "sem": 0.009518519581545242
+   },
+   "naiveComp": {
+    "mean": 31.53125,
+    "sem": 0.12444071307827102
+   },
+   "kcHz": {
+    "mean": 11.395407849409448,
+    "sem": 0.04320522452548468
+   },
+   "sameSignBehav": 3,
+   "rows": [
+    {
+     "seed": 3000,
+     "changed": 514,
+     "trace": 0.375,
+     "behav": 0.08350282051323948,
+     "novel": -0.04068534754289804,
+     "naiveComp": 31.75,
+     "kcHz": 11.432086614173228,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9687486303404337,
+     "rel": 0.07455798794381474,
+     "comp": {
+      "cspNaive": 31.75,
+      "cspTrained": 2.75,
+      "csmNaive": 34.125,
+      "csmTrained": 5.5
+     }
+    },
+    {
+     "seed": 3001,
+     "changed": 505,
+     "trace": 1.625,
+     "behav": -0.03431091390892349,
+     "novel": 0.0016144551861463907,
+     "naiveComp": 31.375,
+     "kcHz": 11.390563484251969,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9675849044567485,
+     "rel": 0.12770814552010934,
+     "comp": {
+      "cspNaive": 31.375,
+      "cspTrained": 1.375,
+      "csmNaive": 34.25,
+      "csmTrained": 5.875
+     }
+    },
+    {
+     "seed": 3002,
+     "changed": 517,
+     "trace": 1.75,
+     "behav": 0.04535408446983136,
+     "novel": 0.022206168694251682,
+     "naiveComp": 32.125,
+     "kcHz": 11.512364665354331,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.968439790029666,
+     "rel": 0.1174057789827081,
+     "comp": {
+      "cspNaive": 32.125,
+      "cspTrained": 2.375,
+      "csmNaive": 34.625,
+      "csmTrained": 6.625
+     }
+    },
+    {
+     "seed": 3003,
+     "changed": 509,
+     "trace": 1.375,
+     "behav": 0.005734388392653722,
+     "novel": 0.04643396824606466,
+     "naiveComp": 31.625,
+     "kcHz": 11.455462598425196,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9685299807337656,
+     "rel": 0.11462450592885376,
+     "comp": {
+      "cspNaive": 31.625,
+      "cspTrained": 2.125,
+      "csmNaive": 34.375,
+      "csmTrained": 6.25
+     }
+    },
+    {
+     "seed": 3004,
+     "changed": 514,
+     "trace": 1.25,
+     "behav": 0.039504215584378,
+     "novel": 0.0037202875245117006,
+     "naiveComp": 31.25,
+     "kcHz": 11.265994094488189,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9666653230688816,
+     "rel": 0.12772563176895302,
+     "comp": {
+      "cspNaive": 31.25,
+      "cspTrained": 1.875,
+      "csmNaive": 34.625,
+      "csmTrained": 6.5
+     }
+    },
+    {
+     "seed": 3005,
+     "changed": 510,
+     "trace": 0.75,
+     "behav": 0.05763465918103383,
+     "novel": 0.008486642692358604,
+     "naiveComp": 31.375,
+     "kcHz": 11.313668799212598,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9666523330116088,
+     "rel": 0.11028808951917968,
+     "comp": {
+      "cspNaive": 31.375,
+      "cspTrained": 1.75,
+      "csmNaive": 34.625,
+      "csmTrained": 5.75
+     }
+    },
+    {
+     "seed": 3006,
+     "changed": 506,
+     "trace": 1.75,
+     "behav": -0.0269776586963254,
+     "novel": -0.022560631696873168,
+     "naiveComp": 31,
+     "kcHz": 11.219857283464567,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9670320242536303,
+     "rel": 0.13508064516129037,
+     "comp": {
+      "cspNaive": 31,
+      "cspTrained": 1.625,
+      "csmNaive": 34,
+      "csmTrained": 6.375
+     }
+    },
+    {
+     "seed": 3007,
+     "changed": 504,
+     "trace": 0.75,
+     "behav": -0.009395680054870126,
+     "novel": 0.018762751633026153,
+     "naiveComp": 31.75,
+     "kcHz": 11.573265255905511,
+     "swap": true,
+     "pairs": 5,
+     "compName": "y5",
+     "kcCorr": 0.9713192774398917,
+     "rel": 0.0756488772236803,
+     "comp": {
+      "cspNaive": 31.75,
+      "cspTrained": 3.125,
+      "csmNaive": 33.75,
+      "csmTrained": 5.875
+     }
+    }
+   ]
+  }
+ }
+}

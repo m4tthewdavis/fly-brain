@@ -284,6 +284,12 @@ memory to select for, so no v9 search was run. H3's gene ablation finds two esse
 central excitation (E→I ×0.76, E→E ×0.82), the same route as G1 and the round-4 winner, plus lower APL
 inhibition that keeps its sparse Kenyon layer from going silent.
 
+**Daily round 6: why there is no memory.** Screening 8 compartments × 1 or 5 pairings on the original (8 seeds
+each way): the original's Kenyon responses to vinegar and banana correlate at 0.97, so a pairing depresses both
+odours' synapses almost equally. Five pairings leave a small, consistent surplus on the paired odour (+0.02 to
++0.06), below the pre-set bar of +0.10. Memory cannot be evolved until the model's Kenyon code or learning rule
+separates odours; no v9 objective was made.
+
 ## Outside the objective: memory, which genes matter, sparseness
 
 The [research log](56-evolve-log.md) has the tables.

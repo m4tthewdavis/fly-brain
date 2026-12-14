@@ -1335,6 +1335,48 @@ the original ≥ +0.10 counterbalanced relative trace, positive on ≥ 6 of 8 se
 both odours. Otherwise report that this model's mushroom body, as wired and taught, cannot store an odour-specific
 memory, and that a memory objective would first need a change to the learning rule or the Kenyon code.
 
+### 2026-12-14 · Daily round 6 results: the original cannot store an odour-specific memory
+
+Original brain, 8 seeds each way, η 0.7 (`public/data/evolve/mem_screen/*.{json,log}`, table `mem_screen/summary.txt`).
+Counterbalanced relative trace = mean over both odour assignments of (CS+ fractional drop − CS− fractional drop):
+
+| compartment | 1 pairing | 5 pairings | positive seeds (5) | naive MBON vinegar / banana | drop to CS+ / CS− (5 pairings, vinegar paired) |
+|---|---|---|---|---|---|
+| γ1 | +0.004 | +0.018 ± 0.005 | 7/8 | 72 / 66 Hz | 40% / 42% |
+| γ2 | +0.004 | +0.016 ± 0.005 | 7/8 | 67 / 57 Hz | 42% / 42% |
+| γ4 | +0.001 | +0.018 ± 0.002 | 8/8 | 68 / 66 Hz | 42% / 48% |
+| γ5 | 0.000 | +0.044 ± 0.005 | 8/8 | 34 / 32 Hz | 96% / 99% |
+| α'2 | −0.002 | −0.004 ± 0.006 | 4/8 | 61 / 59 Hz | 1% / 1% |
+| α2 | −0.095 | +0.034 ± 0.019 | 6/8 | 10.5 / **4.3** Hz (below the floor) | 81% / 91% |
+| α3 | +0.003 | +0.033 ± 0.003 | 8/8 | 84 / 79 Hz | 46% / 50% |
+| β'2a | 0.000 | **+0.059 ± 0.009** | 8/8 | 124 / 107 Hz | 90% / 97% |
+
+Naive Kenyon-cell responses to vinegar and banana: **correlation 0.97** on every seed.
+
+- The rule tags every KC that spikes in the window around the shock, and in the original almost the same KCs
+  spike for both odours, so a pairing depresses the unpaired odour's synapses about as much as the paired one's.
+- Five pairings add a small, consistent specificity (+0.02 to +0.06, 7–8 of 8 seeds in six compartments): a real
+  effect, a third to a fifth of the bar. The largest values come from compartments driven to near-silence
+  (γ5, β'2a: 90–99% depression of both odours).
+- α'2 barely changes: its DANs (2 cells) drive little plasticity.
+
+**Exploratory, not pre-registered:** H3, γ4, same protocol (`mem_screen/H3_y4_*`): kcCorr 0.84; 1 pairing −0.055 ±
+0.054; **5 pairings +0.105 ± 0.012, 8/8**, but its naive γ4 response to banana is 5.6 Hz (under the 10 Hz floor) and
+both odours are depressed 85–95%. A sparser Kenyon code separates the odours somewhat better, but this does not meet
+the rule.
+
+**Against the expectations:**
+1. *Met.* kcCorr 0.97 (> 0.5).
+2. *Met.* No protocol reaches +0.10 with both naive rates ≥ 10 Hz; the best is β'2a × 5 at +0.059.
+3. *Mostly wrong.* Five pairings deepen both depressions nearly in proportion, but not exactly: the small surplus on
+   the paired odour is consistent (8/8 seeds in γ4, γ5, α3, β'2a).
+
+**Decision (pre-stated rule): no v9 objective and no search.** In this model, with this learning rule, the mushroom
+body cannot store an odour-specific memory, because the original Kenyon code barely distinguishes the two odours.
+Making memory evolvable needs one of: a Kenyon code that separates odours (the fly's 5–10% sparseness, which H3
+partly reaches), a learning rule that tags only odour-evoked spikes (above baseline) rather than all spikes, or
+odours further apart than vinegar and banana. That is a model change, not a wiring search.
+
 ## Reproducibility
 
 ```sh
