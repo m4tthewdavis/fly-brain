@@ -63,6 +63,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding (26% of KCs per odour); its "wrong-odour memory" was later shown to be γ4 odour tuning (2026-12-13) | round-4 replication |
 | v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 | v7 | `loomSteer`: steering away from a looming disc ≥ half the original's reference mean, zero at none or toward it | loom steering lost (round 3's A +0.2 Hz, E −1.2 Hz, original +3.8 Hz) | fly-vision tests |
+| v9 (defined, not run) | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120; guard `memFloor` (γ4 ≥ 10 Hz to both odours) | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
 | v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 appeared to store a one-pairing memory on the wrong odour (−3.75 Hz). **Withdrawn:** the trace was uncounterbalanced and measured odour tuning; round 4's searches gamed it (2026-12-12) | memory test |
 
 ## Entries
@@ -1376,6 +1377,109 @@ body cannot store an odour-specific memory, because the original Kenyon code bar
 Making memory evolvable needs one of: a Kenyon code that separates odours (the fly's 5–10% sparseness, which H3
 partly reaches), a learning rule that tags only odour-evoked spikes (above baseline) rather than all spikes, or
 odours further apart than vinegar and banana. That is a model change, not a wiring search.
+
+### 2026-12-14 · Daily round 7: two tracks, launched
+
+Asked for after round 6: push the best brain further on the four jobs, and make memory learnable.
+
+**Two findings made while setting up, before any test below:**
+- Kenyon cells are silent at rest in every brain (0 spikes/s), so tagging only odour-evoked spikes (tried as a
+  `teach()` option, reverted) changes nothing: the overlap is all odour-evoked.
+- **The test odours overlap at the input.** `memory.mjs` drives every receptor of an odour's glomeruli equally;
+  banana's five glomeruli (DM1, DM3, VM2, DM2, VA2) include four of vinegar's seven. In the original 28% of KCs
+  answer each odour and 87% of those answering either answer both. vinegar–pheromone (DA1, VA1v, VA1d) share
+  none. New option `--odours a,b`.
+- Sparser KC codes made from the original (`public/data/evolve/sparse/`, `kc_overlap.txt`): APL→KC ×1.15 / 1.32 /
+  1.52 (S1–S3) and exc PN→KC ×0.87 / 0.76 (S4–S5) give 19 / 11 / 7 / 15 / 6.5% of KCs per odour, with
+  vinegar–banana overlap 0.85 / 0.73 / 0.71 / 0.77 / 0.77. APL ×2 already drops it to 3%.
+
+**Track A, search on the four jobs (objective v7, memory excluded).** Two agent searches warm-started from H3
+(`--init d4_H3_brainsmell.json`), 30 × 32 each (A1, A2). Expectations:
+- A1. Neither beats H3 by a significant margin on 24 held-out seeds (paired t < 2): H3 is itself a 30-generation
+  warm start and the gains have flattened (G1 1.25 → H3 1.46).
+- A2. Both keep every guard ≥ 0.85.
+
+**Track B, can the model learn with distinct odours?** Counterbalanced relative trace, γ4, 1 and 5 pairings,
+8 seeds each way, naive γ4 ≥ 10 Hz to both odours required; brains: original, S3 (7% KCs), S5 (6.5%); odour
+pairs vinegar–banana and vinegar–pheromone. Expectations:
+- B1. With vinegar–pheromone the original stores an odour-specific memory: ≥ +0.10, 6 of 8 seeds, at 5 pairings.
+- B2. With vinegar–banana, sparser codes (S3, S5) improve the trace over the original but stay under +0.10.
+- B3. With vinegar–pheromone, one pairing is under +0.10 for the original.
+
+**Decision rule:** if B1 holds, a v9 memory job is defined from that protocol (vinegar–pheromone,
+counterbalanced, relative, rate floor) and pre-registered in a later entry before any search uses it.
+
+### 2026-12-14 · Daily round 7, track B results: the original learns, with distinct odours
+
+γ4, 8 seeds each way (`public/data/evolve/r7_mem/`, table `r7_mem/summary.txt`; original × vinegar–banana from round 6).
+Counterbalanced relative trace; "drop" = fractional depression of the γ4 response after training:
+
+| brain | odours | pairings | counterbalanced relative | positive | naive γ4 (Hz) | drop, paired / unpaired |
+|---|---|---|---|---|---|---|
+| original | vinegar–banana | 5 | +0.018 ± 0.002 | 8/8 | 68 / 66 | 42 / 48% and 44 / 34% |
+| original | vinegar–pheromone | 1 | +0.011 ± 0.001 | 8/8 | 68 / 65 | 7 / 6% and 6 / 5% |
+| **original** | **vinegar–pheromone** | **5** | **+0.120 ± 0.003** | **8/8** | **68 / 65** | **42 / 35% and 45 / 28%** |
+| S3 (APL ×1.52) | vinegar–pheromone | 5 | +0.112 ± 0.023 | 8/8 | **0.1** / 5.1 | — |
+| S5 (exc PN→KC ×0.76) | vinegar–pheromone | 5 | +0.112 ± 0.025 | 8/8 | **0.1** / 5.4 | — |
+| S3, S5 | vinegar–banana | 1, 5 | −0.08 to +0.04 | 1–5/8 | 0.1 / 0.1–0.3 | — |
+
+Kenyon-cell response correlation: vinegar–banana 0.97, vinegar–pheromone 0.82 (original); 0.93–0.94 and 0.72–0.73 (S3, S5).
+
+- **With odours that share no glomeruli, the original model stores an odour-specific memory**: after 5 pairings the
+  paired odour's γ4 response falls 42–45%, the unpaired one's 28–35%, on all 8 seeds, both ways round. Every earlier
+  null used vinegar and banana, which share four of banana's five glomeruli.
+- Sparsening the Kenyon code by turning up APL or turning down PN input silences γ4 (0.1 Hz to vinegar): the
+  compartment's output depends on the dense code. The sparse variants' +0.11 fails the rate floor.
+
+**Against the expectations:**
+- B1. *Met:* +0.120, 8/8, both naive rates ≥ 10 Hz.
+- B2. *Wrong, and not testable as posed:* the sparse variants silence γ4 (0.1 Hz), so no trace can be read.
+- B3. *Met:* one pairing gives +0.011.
+
+By the decision rule a v9 memory job is defined below. No search uses it until the user agrees.
+
+### 2026-12-14 · Objective v9 (memory with distinct odours), defined, not launched
+
+- **memory** (fifth job) = counterbalanced relative trace / 0.120, capped at 3: γ4, 5 pairings, η 0.7, vinegar–pheromone,
+  mean over both odour assignments of (paired fractional drop − unpaired fractional drop). The original scores 1 by
+  construction, like the other jobs' ratios.
+- guard **memFloor**: naive γ4 response ≥ 10 Hz to both odours, zero at 5 Hz (the sparse variants' failure mode).
+- v8's `memory` term and `memSign` guard are dropped.
+- Cost: two 5-pairing trainings per evaluation add about 100 s to the 41 s evaluation (about 3.4×). A 40 × 32 search
+  would take about a day per agent; a cheaper version would use 3 pairings, which is untested.
+- Expectations, for whenever it is run: (1) a search beats the original under v9 on 24 held-out seeds with every guard
+  ≥ 0.9; (2) the winner's memory ratio is > 1.5 (counterbalanced relative > +0.18); (3) the job gets gamed again,
+  most likely by silencing γ4 to whichever odour is unpaired more often, which the counterbalance should prevent, or
+  by pushing γ4 to saturation.
+
+### 2026-12-14 · Daily round 7, track A results: H3 stays the best brain
+
+Both searches ran 30 generations × 32 from H3 under v7 (`r7_A1_brainsmell.*`, `r7_A2_brainsmell.*`). On their training seeds
+they reached 1.83 (A1) and 1.71 (A2), above H3's 1.46 held-out. Rescored on 24 held-out seeds (2000–2023, paired, v7;
+`rescore_r7_A.{json,log}`):
+
+| brain | C | odour | escape | feeding | energy | guards < 0.95 |
+|---|---|---|---|---|---|---|
+| original | 0.782 ± 0.072 | 1.00 | 1.00 | 1.00 | 1.00 | optomotor 0.86, loomSteer 0.92 |
+| **H3** | **1.464 ± 0.105** | 1.91 | 1.19 | 2.47 | 1.38 | loomSteer 0.89 |
+| A1 | 1.176 ± 0.163 | 2.37 | 0.96 | 2.58 | 1.29 | optomotor 0.68 |
+| A2 | 1.070 ± 0.131 | 2.05 | 0.67 | 2.49 | 1.23 | optomotor 0.77, alarm 0.93 |
+
+Paired differences: A1 − original +0.39 (t 2.25, 16/24); A2 − original +0.29 (t 1.93, 17/24); H3 − original +0.68
+(t 5.66, 21/24). **A1 − H3 −0.29 (t −1.31, 14/24); A2 − H3 −0.39 (t −2.01, 8/24).** The searches' own 12-seed checks agree
+(A1 1.20, A2 0.99).
+
+- **More search from H3 overfits.** Both gained on the training seeds and lost on new ones. They traded escape for odour
+  and gave up optomotor steering.
+- Both cut visual projection→DN (H3 0.67 → 0.45 / 0.44) and E→I central (0.76 → 0.68 / 0.53), consistent with the
+  optomotor loss. A1 also raised PN→LN, iLN→LN, exc PN→KC and inh PN→KC (×1.3–1.8).
+
+**Against the expectations:**
+- A1. *Met:* neither beats H3 (t −1.31 and −2.01; A2 is significantly worse).
+- A2. *Wrong:* optomotor falls to 0.68 (A1) and 0.77 (A2).
+
+H3 remains the lead under v7. Under v7 the four jobs look saturated for this search budget. Further gains would need
+more held-out seeds inside the search, or a new job (v9 memory, defined above, not run).
 
 ## Reproducibility
 
