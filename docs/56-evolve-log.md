@@ -1307,6 +1307,34 @@ round-4 lead (2026-12-06), rep1, G1 and H3 were all γ4 odour tuning. Evolving f
 probably a learning protocol (more pairings, or the DAN–MBON feedback) under which the original shows something
 to improve on.
 
+### 2026-12-14 · Daily round 6: can the original brain learn at all? Pre-registration
+
+Round 5 found no odour-specific one-pairing γ4 memory in any brain, the original included, so there is nothing for
+a memory objective to select. Before changing the objective again, this round looks for a training protocol under
+which the **original** brain stores one.
+
+**Screen** (original only; `memory.mjs`, new `--pairs N`: each later pairing is taught on the brain already
+carrying the engram; new per-seed `rel` and `kcCorr` fields):
+- compartments: γ1, γ2, γ4, γ5, α'2, α2, α3, β'2a (PPL1 aversive and PAM appetitive, with KC→MBON edges and DANs);
+- 1 and 5 pairings; η 0.7;
+- each way round (vinegar paired, banana paired), seeds 3000–3007;
+- readout: counterbalanced relative trace (mean over both pairings of the CS+ fractional drop minus the CS−
+  fractional drop), counted only where the compartment's naive MBON rate is ≥ 10 Hz to both odours.
+- `kcCorr`: correlation of the naive Kenyon-cell responses to vinegar and banana (the overlap the rule cannot
+  separate).
+
+**Expectations:**
+1. The original's Kenyon responses to vinegar and banana are highly correlated (kcCorr > 0.5): its code is dense
+   (20% of cells per odour against the fly's 5–10%).
+2. No compartment and pairing count gives the original a counterbalanced relative trace ≥ +0.10 on 6 of 8 seeds:
+   the rule depresses every tagged KC's synapses, and the two odours tag mostly the same KCs.
+3. Five pairings deepen the depression to both odours roughly in proportion, so the relative trace stays near 0.
+
+**Decision rule, fixed now:** define and pre-register a v9 memory job, and only then search, if some protocol gives
+the original ≥ +0.10 counterbalanced relative trace, positive on ≥ 6 of 8 seed pairs, with naive rates ≥ 10 Hz to
+both odours. Otherwise report that this model's mushroom body, as wired and taught, cannot store an odour-specific
+memory, and that a memory objective would first need a change to the learning rule or the Kenyon code.
+
 ## Reproducibility
 
 ```sh
