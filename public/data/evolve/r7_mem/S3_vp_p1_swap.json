@@ -1,0 +1,224 @@
+{
+ "comp": "y4",
+ "eta": 0.7,
+ "seeds": 8,
+ "results": {
+  "original": {
+   "trace": {
+    "mean": 0.4166666666666666,
+    "sem": 0.1804219591217581
+   },
+   "behav": {
+    "mean": 0.003964035115482812,
+    "sem": 0.011492930102553547
+   },
+   "novel": {
+    "mean": 0.002430278402105031,
+    "sem": 0.006451232832791214
+   },
+   "naiveComp": {
+    "mean": 5.234375,
+    "sem": 0.09989376177155919
+   },
+   "kcHz": {
+    "mean": 1.3141686146653542,
+    "sem": 0.006366141578030454
+   },
+   "sameSignBehav": 3,
+   "rows": [
+    {
+     "seed": 3000,
+     "changed": 182,
+     "trace": -0.20833333333333393,
+     "behav": -0.04062358350017514,
+     "novel": 0.028262727589995262,
+     "naiveComp": 5.208333333333333,
+     "kcHz": 1.3025959645669292,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7195153247698138,
+     "rel": -0.04000000000000012,
+     "comp": {
+      "cspNaive": 5.208333333333333,
+      "cspTrained": 5.416666666666667,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3001,
+     "changed": 183,
+     "trace": -0.20833333333333304,
+     "behav": 0.03115270087292704,
+     "novel": -0.022829024073453996,
+     "naiveComp": 5,
+     "kcHz": 1.3075172244094488,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7277060275294751,
+     "rel": -0.04166666666666661,
+     "comp": {
+      "cspNaive": 5,
+      "cspTrained": 5.208333333333333,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3002,
+     "changed": 180,
+     "trace": 1.0416666666666665,
+     "behav": 0.02162067509188237,
+     "novel": 0,
+     "naiveComp": 5,
+     "kcHz": 1.3099778543307086,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7248455685353925,
+     "rel": 0.20833333333333331,
+     "comp": {
+      "cspNaive": 5,
+      "cspTrained": 3.9583333333333335,
+      "csmNaive": 0.20833333333333334,
+      "csmTrained": 0.20833333333333334
+     }
+    },
+    {
+     "seed": 3003,
+     "changed": 187,
+     "trace": 0.20833333333333304,
+     "behav": 0.008105135764752913,
+     "novel": 0.024749661836155346,
+     "naiveComp": 5,
+     "kcHz": 1.3502706692913387,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7260907458778268,
+     "rel": 0.04166666666666661,
+     "comp": {
+      "cspNaive": 5,
+      "cspTrained": 4.791666666666667,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3004,
+     "changed": 183,
+     "trace": 1.041666666666667,
+     "behav": 0.03618417752933539,
+     "novel": 0,
+     "naiveComp": 5.625,
+     "kcHz": 1.3022883858267718,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7252342185249813,
+     "rel": 0.18518518518518523,
+     "comp": {
+      "cspNaive": 5.625,
+      "cspTrained": 4.583333333333333,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3005,
+     "changed": 178,
+     "trace": 0.41666666666666696,
+     "behav": -0.021321916843864197,
+     "novel": 0.008552483977505743,
+     "naiveComp": 5.416666666666667,
+     "kcHz": 1.3148991141732282,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7208826499987149,
+     "rel": 0.07692307692307697,
+     "comp": {
+      "cspNaive": 5.416666666666667,
+      "cspTrained": 5,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3006,
+     "changed": 182,
+     "trace": 0.833333333333333,
+     "behav": 0.034345962755339576,
+     "novel": -0.019293622113362108,
+     "naiveComp": 5.625,
+     "kcHz": 1.2952140748031495,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.7241723880501164,
+     "rel": 0.14814814814814808,
+     "comp": {
+      "cspNaive": 5.625,
+      "cspTrained": 4.791666666666667,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    },
+    {
+     "seed": 3007,
+     "changed": 186,
+     "trace": 0.20833333333333304,
+     "behav": -0.03775087074633546,
+     "novel": 0,
+     "naiveComp": 5,
+     "kcHz": 1.33058562992126,
+     "swap": true,
+     "pairs": 1,
+     "compName": "y4",
+     "odours": [
+      "vinegar",
+      "pheromone"
+     ],
+     "kcCorr": 0.722720805309954,
+     "rel": 0.04166666666666661,
+     "comp": {
+      "cspNaive": 5,
+      "cspTrained": 4.791666666666667,
+      "csmNaive": 0,
+      "csmTrained": 0
+     }
+    }
+   ]
+  }
+ }
+}

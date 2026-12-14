@@ -1,0 +1,12 @@
+original vin-ban x1        cb +0.001±0.002 3/8 | naive A  67.8 B  65.9 | kcCorr 0.97 | A-paired drop A/B  7.1/ 7.6% | B-paired drop B/A  6.5/ 5.9% 
+original vin-ban x5        cb +0.018±0.002 8/8 | naive A  67.8 B  65.9 | kcCorr 0.97 | A-paired drop A/B 42.1/47.9% | B-paired drop B/A 43.6/34.1% 
+original vin-pher x1       cb +0.011±0.001 8/8 | naive A  67.8 B  65.0 | kcCorr 0.82 | A-paired drop A/B  7.1/ 5.8% | B-paired drop B/A  6.0/ 5.0% 
+original vin-pher x5       cb +0.120±0.003 8/8 | naive A  67.8 B  65.0 | kcCorr 0.82 | A-paired drop A/B 42.1/34.6% | B-paired drop B/A 44.7/28.3% <-- PASSES
+S3 vin-ban x1              cb -0.026±0.026 1/8 | naive A   0.1 B   0.3 | kcCorr 0.94 | A-paired drop A/B  2.6/ 0.0% | B-paired drop B/A  0.0/ 7.8% 
+S3 vin-ban x5              cb -0.078±0.038 1/8 | naive A   0.1 B   0.3 | kcCorr 0.94 | A-paired drop A/B  2.6/10.4% | B-paired drop B/A  5.2/13.0% 
+S3 vin-pher x1             cb +0.019±0.032 5/8 | naive A   0.1 B   5.1 | kcCorr 0.73 | A-paired drop A/B  2.6/ 6.6% | B-paired drop B/A  7.8/ 0.0% 
+S3 vin-pher x5             cb +0.112±0.023 8/8 | naive A   0.1 B   5.1 | kcCorr 0.73 | A-paired drop A/B  2.6/14.6% | B-paired drop B/A 37.1/ 2.6% 
+S5 vin-ban x1              cb +0.039±0.034 3/8 | naive A   0.1 B   0.1 | kcCorr 0.93 | A-paired drop A/B  2.6/ 0.0% | B-paired drop B/A  7.8/ 2.6% 
+S5 vin-ban x5              cb +0.026±0.055 5/8 | naive A   0.1 B   0.1 | kcCorr 0.93 | A-paired drop A/B  5.2/ 2.6% | B-paired drop B/A 10.4/ 7.8% 
+S5 vin-pher x1             cb +0.014±0.017 5/8 | naive A   0.1 B   5.4 | kcCorr 0.72 | A-paired drop A/B  2.6/ 6.5% | B-paired drop B/A  6.7/ 0.0% 
+S5 vin-pher x5             cb +0.112±0.025 8/8 | naive A   0.1 B   5.4 | kcCorr 0.72 | A-paired drop A/B  5.2/14.0% | B-paired drop B/A 36.3/ 5.2% 
