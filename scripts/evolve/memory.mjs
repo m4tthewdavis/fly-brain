@@ -10,6 +10,7 @@
 //      (odour-specific depression, Hz); behaviour = shift in DN approach/avoid preference to CS+,
 //      minus the shift to CS-
 // --pairs N: N CS+/US pairings, each taught on the brain carrying the engram so far (default 1)
+// --odours a,b: CS+ and CS- odorants (default vinegar,banana, which share 4 of banana's 5 glomeruli)
 // --swap: banana is CS+ and vinegar CS- (counterbalanced control; objective v8 always pairs vinegar)
 import fs from 'node:fs';
 import { D, makeBrain } from '../calib_eval.mjs';
@@ -22,6 +23,7 @@ import { probe, preference } from '../../src/mb/recall.js';
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
 const SWAP = args.includes('--swap') && !!args.splice(args.indexOf('--swap'), 1);
 const PAIRS = +opt('--pairs', 1);
+const [OA, OB] = opt('--odours', 'vinegar,banana').split(',');
 const NS = +opt('--seeds', 6), COMP = opt('--comp', 'y4'), ETA = +opt('--eta', 0.7), OUT = opt('--out', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
@@ -31,7 +33,7 @@ const mb = buildMB({ ...D, superclass: D.sc });
 const S = D.bodymap.sensors;
 const ornFor = gls => S.filter(s => s.kind === 'odor' && gls.has(s.glomerulus)).flatMap(s => s.idx);
 const named = n => ornFor(new Set(Object.keys(ODORANTS[n])));
-const ODORS = SWAP ? { csp: named('banana'), csm: named('vinegar'), nov: named('geosmin') } : { csp: named('vinegar'), csm: named('banana'), nov: named('geosmin') };
+const ODORS = SWAP ? { csp: named(OB), csm: named(OA), nov: named('geosmin') } : { csp: named(OA), csm: named(OB), nov: named('geosmin') };
 const T = types => types.flatMap(t => D.byType(t));
 const pools = {
   fwd: T(['DNg100', 'DNg97', 'DNp09', 'DNa05', 'DNa07', 'DNp26', 'DNg25', 'DNa01', 'DNa02']),
@@ -51,18 +53,18 @@ for (const b of brains) {
     let taught = teach(makeBrain(cfg), mb, { csOrns: ODORS.csp, comp: COMP, eta: ETA, seed });
     for (let q = 1; q < PAIRS; q++) {   // later pairings run on the brain that already carries the engram
       const g = new Engram(mb, taught.m).edgeGain(D.E);
-      taught = teach(makeBrain({ ...cfg, seed: seed + 100 * q, extraGain: g, extraGainId: `${b.name}:${seed}:p${q}:${COMP}:${SWAP}` }), mb, { csOrns: ODORS.csp, comp: COMP, eta: ETA, seed: seed + 100 * q, m0: taught.m });
+      taught = teach(makeBrain({ ...cfg, seed: seed + 100 * q, extraGain: g, extraGainId: `${b.name}:${seed}:p${q}:${COMP}:${SWAP}:${OA}:${OB}` }), mb, { csOrns: ODORS.csp, comp: COMP, eta: ETA, seed: seed + 100 * q, m0: taught.m });
     }
     const xg = new Engram(mb, taught.m).edgeGain(D.E);
     const probeAll = net => Object.fromEntries(Object.entries(ODORS).map(([k, ix]) => { const p = probe(net, mb, pools, ix, STIM); return [k, { pref: preference(p), comp: mean(compMbon.map(j => p.mbonHz[j])), kc: mean([...p.kcHz]), kcv: p.kcHz }]; }));
     const N = probeAll(makeBrain(cfg));
-    const Tr = probeAll(makeBrain({ ...cfg, extraGain: xg, extraGainId: `${b.name}:${seed}:${PAIRS}:${COMP}:${SWAP}` }));
+    const Tr = probeAll(makeBrain({ ...cfg, extraGain: xg, extraGainId: `${b.name}:${seed}:${PAIRS}:${COMP}:${SWAP}:${OA}:${OB}` }));
     const r = {
       seed, changed: taught.changed,
       trace: (N.csp.comp - Tr.csp.comp) - (N.csm.comp - Tr.csm.comp),          // CS+-specific MBON depression, Hz
       behav: (Tr.csp.pref - N.csp.pref) - (Tr.csm.pref - N.csm.pref),          // CS+-specific preference shift
       novel: Tr.nov.pref - N.nov.pref,
-      naiveComp: N.csp.comp, kcHz: N.csp.kc, swap: SWAP, pairs: PAIRS, compName: COMP, kcCorr: corr(N.csp.kcv, N.csm.kcv),
+      naiveComp: N.csp.comp, kcHz: N.csp.kc, swap: SWAP, pairs: PAIRS, compName: COMP, odours: [OA, OB], kcCorr: corr(N.csp.kcv, N.csm.kcv),
       rel: (N.csp.comp - Tr.csp.comp) / Math.max(1, N.csp.comp) - (N.csm.comp - Tr.csm.comp) / Math.max(1, N.csm.comp),   // relative, CS+ minus CS-
       comp: { cspNaive: N.csp.comp, cspTrained: Tr.csp.comp, csmNaive: N.csm.comp, csmTrained: Tr.csm.comp },
     };

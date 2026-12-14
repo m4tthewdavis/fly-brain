@@ -1377,6 +1377,37 @@ Making memory evolvable needs one of: a Kenyon code that separates odours (the f
 partly reaches), a learning rule that tags only odour-evoked spikes (above baseline) rather than all spikes, or
 odours further apart than vinegar and banana. That is a model change, not a wiring search.
 
+### 2026-12-14 · Daily round 7: two tracks, launched
+
+Asked for after round 6: push the best brain further on the four jobs, and make memory learnable.
+
+**Two findings made while setting up, before any test below:**
+- Kenyon cells are silent at rest in every brain (0 spikes/s), so tagging only odour-evoked spikes (tried as a
+  `teach()` option, reverted) changes nothing: the overlap is all odour-evoked.
+- **The test odours overlap at the input.** `memory.mjs` drives every receptor of an odour's glomeruli equally;
+  banana's five glomeruli (DM1, DM3, VM2, DM2, VA2) include four of vinegar's seven. In the original 28% of KCs
+  answer each odour and 87% of those answering either answer both. vinegar–pheromone (DA1, VA1v, VA1d) share
+  none. New option `--odours a,b`.
+- Sparser KC codes made from the original (`public/data/evolve/sparse/`, `kc_overlap.txt`): APL→KC ×1.15 / 1.32 /
+  1.52 (S1–S3) and exc PN→KC ×0.87 / 0.76 (S4–S5) give 19 / 11 / 7 / 15 / 6.5% of KCs per odour, with
+  vinegar–banana overlap 0.85 / 0.73 / 0.71 / 0.77 / 0.77. APL ×2 already drops it to 3%.
+
+**Track A, search on the four jobs (objective v7, memory excluded).** Two agent searches warm-started from H3
+(`--init d4_H3_brainsmell.json`), 30 × 32 each (A1, A2). Expectations:
+- A1. Neither beats H3 by a significant margin on 24 held-out seeds (paired t < 2): H3 is itself a 30-generation
+  warm start and the gains have flattened (G1 1.25 → H3 1.46).
+- A2. Both keep every guard ≥ 0.85.
+
+**Track B, can the model learn with distinct odours?** Counterbalanced relative trace, γ4, 1 and 5 pairings,
+8 seeds each way, naive γ4 ≥ 10 Hz to both odours required; brains: original, S3 (7% KCs), S5 (6.5%); odour
+pairs vinegar–banana and vinegar–pheromone. Expectations:
+- B1. With vinegar–pheromone the original stores an odour-specific memory: ≥ +0.10, 6 of 8 seeds, at 5 pairings.
+- B2. With vinegar–banana, sparser codes (S3, S5) improve the trace over the original but stay under +0.10.
+- B3. With vinegar–pheromone, one pairing is under +0.10 for the original.
+
+**Decision rule:** if B1 holds, a v9 memory job is defined from that protocol (vinegar–pheromone,
+counterbalanced, relative, rate floor) and pre-registered in a later entry before any search uses it.
+
 ## Reproducibility
 
 ```sh

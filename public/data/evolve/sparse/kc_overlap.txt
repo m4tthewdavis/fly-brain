@@ -1,0 +1,6 @@
+original KC spikes/cell/s rest 0.00 vinegar 13.14 banana 11.24 | active rest 0.000 vin 0.285 ban 0.272 | overlap (both/either) 0.87
+S1 KC spikes/cell/s rest 0.00 vinegar 8.29 banana 6.57 | active rest 0.000 vin 0.193 ban 0.179 | overlap (both/either) 0.85
+S2 KC spikes/cell/s rest 0.00 vinegar 4.05 banana 3.17 | active rest 0.000 vin 0.115 ban 0.098 | overlap (both/either) 0.73
+S3 KC spikes/cell/s rest 0.00 vinegar 2.43 banana 2.10 | active rest 0.000 vin 0.070 ban 0.068 | overlap (both/either) 0.71
+S4 KC spikes/cell/s rest 0.00 vinegar 5.40 banana 3.81 | active rest 0.000 vin 0.150 ban 0.126 | overlap (both/either) 0.77
+S5 KC spikes/cell/s rest 0.00 vinegar 2.02 banana 1.65 | active rest 0.000 vin 0.065 ban 0.058 | overlap (both/either) 0.77

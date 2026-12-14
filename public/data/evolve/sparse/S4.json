@@ -1,0 +1,1 @@
+{"label":"S4 exc PN->KC x0.87","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.2,0,0,0,0],"best":{"rules":[{"pre":{"cls":"ALPN","sign":"+"},"post":{"cls":"Kenyon_Cell"},"scale":0.8706}]}}
