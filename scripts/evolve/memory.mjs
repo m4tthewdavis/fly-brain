@@ -9,6 +9,7 @@
 //   3. memory trace = drop in the taught compartment's MBON rate to CS+, minus the same to CS-
 //      (odour-specific depression, Hz); behaviour = shift in DN approach/avoid preference to CS+,
 //      minus the shift to CS-
+// --pairs N: N CS+/US pairings, each taught on the brain carrying the engram so far (default 1)
 // --swap: banana is CS+ and vinegar CS- (counterbalanced control; objective v8 always pairs vinegar)
 import fs from 'node:fs';
 import { D, makeBrain } from '../calib_eval.mjs';
@@ -20,6 +21,7 @@ import { probe, preference } from '../../src/mb/recall.js';
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
 const SWAP = args.includes('--swap') && !!args.splice(args.indexOf('--swap'), 1);
+const PAIRS = +opt('--pairs', 1);
 const NS = +opt('--seeds', 6), COMP = opt('--comp', 'y4'), ETA = +opt('--eta', 0.7), OUT = opt('--out', null);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
@@ -37,6 +39,7 @@ const pools = {
 };
 const STIM = { settleMs: 400, stimMs: 800, rate: 100 };
 const compMbon = [...new Set([...mb.compEdges.get(mb.cIx.get(COMP))].map(k => mb.edges.post[k]))];   // MBON positions in the taught compartment
+const corr = (a, b) => { const n = a.length; let ma = 0, mb2 = 0; for (let i = 0; i < n; i++) { ma += a[i]; mb2 += b[i]; } ma /= n; mb2 /= n; let x = 0, y = 0, z = 0; for (let i = 0; i < n; i++) { const u = a[i] - ma, v = b[i] - mb2; x += u * v; y += u * u; z += v * v; } return y > 0 && z > 0 ? x / Math.sqrt(y * z) : 0; };
 const mean = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 const sem = a => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1) / a.length); };
 
@@ -45,17 +48,22 @@ for (const b of brains) {
   const rows = [];
   for (let s = 0; s < NS; s++) {
     const seed = 3000 + s, cfg = { ...BASE, seed, rewire: b.rules };
-    const taught = teach(makeBrain(cfg), mb, { csOrns: ODORS.csp, comp: COMP, eta: ETA, seed });
+    let taught = teach(makeBrain(cfg), mb, { csOrns: ODORS.csp, comp: COMP, eta: ETA, seed });
+    for (let q = 1; q < PAIRS; q++) {   // later pairings run on the brain that already carries the engram
+      const g = new Engram(mb, taught.m).edgeGain(D.E);
+      taught = teach(makeBrain({ ...cfg, seed: seed + 100 * q, extraGain: g, extraGainId: `${b.name}:${seed}:p${q}:${COMP}:${SWAP}` }), mb, { csOrns: ODORS.csp, comp: COMP, eta: ETA, seed: seed + 100 * q, m0: taught.m });
+    }
     const xg = new Engram(mb, taught.m).edgeGain(D.E);
-    const probeAll = net => Object.fromEntries(Object.entries(ODORS).map(([k, ix]) => { const p = probe(net, mb, pools, ix, STIM); return [k, { pref: preference(p), comp: mean(compMbon.map(j => p.mbonHz[j])), kc: mean([...p.kcHz]) }]; }));
+    const probeAll = net => Object.fromEntries(Object.entries(ODORS).map(([k, ix]) => { const p = probe(net, mb, pools, ix, STIM); return [k, { pref: preference(p), comp: mean(compMbon.map(j => p.mbonHz[j])), kc: mean([...p.kcHz]), kcv: p.kcHz }]; }));
     const N = probeAll(makeBrain(cfg));
-    const Tr = probeAll(makeBrain({ ...cfg, extraGain: xg, extraGainId: `${b.name}:${seed}` }));
+    const Tr = probeAll(makeBrain({ ...cfg, extraGain: xg, extraGainId: `${b.name}:${seed}:${PAIRS}:${COMP}:${SWAP}` }));
     const r = {
       seed, changed: taught.changed,
       trace: (N.csp.comp - Tr.csp.comp) - (N.csm.comp - Tr.csm.comp),          // CS+-specific MBON depression, Hz
       behav: (Tr.csp.pref - N.csp.pref) - (Tr.csm.pref - N.csm.pref),          // CS+-specific preference shift
       novel: Tr.nov.pref - N.nov.pref,
-      naiveComp: N.csp.comp, kcHz: N.csp.kc, swap: SWAP,
+      naiveComp: N.csp.comp, kcHz: N.csp.kc, swap: SWAP, pairs: PAIRS, compName: COMP, kcCorr: corr(N.csp.kcv, N.csm.kcv),
+      rel: (N.csp.comp - Tr.csp.comp) / Math.max(1, N.csp.comp) - (N.csm.comp - Tr.csm.comp) / Math.max(1, N.csm.comp),   // relative, CS+ minus CS-
       comp: { cspNaive: N.csp.comp, cspTrained: Tr.csp.comp, csmNaive: N.csm.comp, csmTrained: Tr.csm.comp },
     };
     rows.push(r);

@@ -1,0 +1,9 @@
+original     seed 3000 trace -7.19 Hz  behav -0.056  novel 0.003  compMBON naive 124.4 Hz  KC 13.16 Hz  edges 1522
+original     seed 3001 trace -4.69 Hz  behav -0.010  novel 0.050  compMBON naive 122.5 Hz  KC 13.01 Hz  edges 1507
+original     seed 3002 trace -2.50 Hz  behav -0.075  novel 0.031  compMBON naive 124.1 Hz  KC 13.20 Hz  edges 1505
+original     seed 3003 trace -5.31 Hz  behav -0.036  novel -0.004  compMBON naive 123.8 Hz  KC 13.13 Hz  edges 1515
+original     seed 3004 trace -1.88 Hz  behav -0.039  novel -0.013  compMBON naive 123.1 Hz  KC 13.06 Hz  edges 1514
+original     seed 3005 trace -7.50 Hz  behav 0.008  novel -0.003  compMBON naive 123.1 Hz  KC 13.15 Hz  edges 1516
+original     seed 3006 trace -3.75 Hz  behav -0.008  novel -0.003  compMBON naive 124.4 Hz  KC 13.16 Hz  edges 1517
+original     seed 3007 trace -2.50 Hz  behav 0.030  novel 0.043  compMBON naive 122.8 Hz  KC 13.09 Hz  edges 1506
+== original: trace -4.41 ± 0.76 Hz, behaviour -0.023 ± 0.012 (avoid-ward on 6/8), novel 0.013
