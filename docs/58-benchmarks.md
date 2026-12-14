@@ -149,6 +149,20 @@ Pong seeds 1–10:
 Like G1 it keeps the optomotor reflex stronger than the original; it turns away from a dark bar more than
 any brain so far (a real fly turns toward it); it does not track the Pong ball.
 
+## Daily round 7 searches A1, A2 (2026-12-14)
+
+Two searches from H3 under v7, 30 × 32 each (`public/data/evolve/r7_A{1,2}_brainsmell.*`), rescored on 24
+held-out seeds (`rescore_r7_A.*`):
+
+| brain | C (v7) | odour | escape | feeding | energy | optomotor guard |
+|---|---|---|---|---|---|---|
+| original | 0.78 ± 0.07 | 1.00 | 1.00 | 1.00 | 1.00 | 0.86 |
+| H3 | 1.46 ± 0.11 | 1.91 | 1.19 | 2.47 | 1.38 | 1.00 |
+| A1 | 1.18 ± 0.16 | 2.37 | 0.96 | 2.58 | 1.29 | 0.68 |
+| A2 | 1.07 ± 0.13 | 2.05 | 0.67 | 2.49 | 1.23 | 0.77 |
+
+Neither beats H3 (paired t −1.31 and −2.01). Vision and Pong were not rerun for A1 or A2.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?

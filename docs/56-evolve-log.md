@@ -1452,6 +1452,35 @@ By the decision rule a v9 memory job is defined below. No search uses it until t
   most likely by silencing γ4 to whichever odour is unpaired more often, which the counterbalance should prevent, or
   by pushing γ4 to saturation.
 
+### 2026-12-14 · Daily round 7, track A results: H3 stays the best brain
+
+Both searches ran 30 generations × 32 from H3 under v7 (`r7_A1_brainsmell.*`, `r7_A2_brainsmell.*`). On their training seeds
+they reached 1.83 (A1) and 1.71 (A2), above H3's 1.46 held-out. Rescored on 24 held-out seeds (2000–2023, paired, v7;
+`rescore_r7_A.{json,log}`):
+
+| brain | C | odour | escape | feeding | energy | guards < 0.95 |
+|---|---|---|---|---|---|---|
+| original | 0.782 ± 0.072 | 1.00 | 1.00 | 1.00 | 1.00 | optomotor 0.86, loomSteer 0.92 |
+| **H3** | **1.464 ± 0.105** | 1.91 | 1.19 | 2.47 | 1.38 | loomSteer 0.89 |
+| A1 | 1.176 ± 0.163 | 2.37 | 0.96 | 2.58 | 1.29 | optomotor 0.68 |
+| A2 | 1.070 ± 0.131 | 2.05 | 0.67 | 2.49 | 1.23 | optomotor 0.77, alarm 0.93 |
+
+Paired differences: A1 − original +0.39 (t 2.25, 16/24); A2 − original +0.29 (t 1.93, 17/24); H3 − original +0.68
+(t 5.66, 21/24). **A1 − H3 −0.29 (t −1.31, 14/24); A2 − H3 −0.39 (t −2.01, 8/24).** The searches' own 12-seed checks agree
+(A1 1.20, A2 0.99).
+
+- **More search from H3 overfits.** Both gained on the training seeds and lost on new ones. They traded escape for odour
+  and gave up optomotor steering.
+- Both cut visual projection→DN (H3 0.67 → 0.45 / 0.44) and E→I central (0.76 → 0.68 / 0.53), consistent with the
+  optomotor loss. A1 also raised PN→LN, iLN→LN, exc PN→KC and inh PN→KC (×1.3–1.8).
+
+**Against the expectations:**
+- A1. *Met:* neither beats H3 (t −1.31 and −2.01; A2 is significantly worse).
+- A2. *Wrong:* optomotor falls to 0.68 (A1) and 0.77 (A2).
+
+H3 remains the lead under v7. Under v7 the four jobs look saturated for this search budget. Further gains would need
+more held-out seeds inside the search, or a new job (v9 memory, defined above, not run).
+
 ## Reproducibility
 
 ```sh

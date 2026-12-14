@@ -290,6 +290,13 @@ odours' synapses almost equally. Five pairings leave a small, consistent surplus
 +0.06), below the pre-set bar of +0.10. Memory cannot be evolved until the model's Kenyon code or learning rule
 separates odours; no v9 objective was made.
 
+**Daily round 7: H3 holds; memory becomes learnable.** Two more searches from H3 on the four jobs (v7) gained on
+their training seeds and lost on 24 held-out ones (1.18 and 1.07 against H3's 1.46; A1 − H3 t −1.31, A2 − H3
+t −2.01), trading escape and optomotor steering for odour. H3 stays the lead. The memory nulls came from the test
+odours: banana shares four of its five glomeruli with vinegar. With vinegar and pheromone, which share none, the
+original stores an odour-specific memory after 5 pairings (counterbalanced relative +0.120, 8/8 seeds). A v9
+objective that scores this is defined in the log; no search has used it.
+
 ## Outside the objective: memory, which genes matter, sparseness
 
 The [research log](56-evolve-log.md) has the tables.
