@@ -63,7 +63,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding (26% of KCs per odour); its "wrong-odour memory" was later shown to be γ4 odour tuning (2026-12-13) | round-4 replication |
 | v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 | v7 | `loomSteer`: steering away from a looming disc ≥ half the original's reference mean, zero at none or toward it | loom steering lost (round 3's A +0.2 Hz, E −1.2 Hz, original +3.8 Hz) | fly-vision tests |
-| v9 (defined, not run) | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120; guard `memFloor` (γ4 ≥ 10 Hz to both odours) | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
+| v9 | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120 (cap 3); guards `memFloor` (γ4 ≥ 20 Hz to both odours, zero at 10) and `memBoth` (each assignment ≥ +0.03, zero at 0); v8's term and guard dropped | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
 | v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 appeared to store a one-pairing memory on the wrong odour (−3.75 Hz). **Withdrawn:** the trace was uncounterbalanced and measured odour tuning; round 4's searches gamed it (2026-12-12) | memory test |
 
 ## Entries
@@ -1480,6 +1480,45 @@ Paired differences: A1 − original +0.39 (t 2.25, 16/24); A2 − original +0.29
 
 H3 remains the lead under v7. Under v7 the four jobs look saturated for this search budget. Further gains would need
 more held-out seeds inside the search, or a new job (v9 memory, defined above, not run).
+
+### 2026-12-15 · Daily round 8: memory searches under v9. Pre-registration
+
+The user agreed to the v9 searches. v9 is now implemented in `scripts/evolve/capability.mjs` (`memory9Task`; `CAPABILITY_V=9`).
+
+**Pre-launch check (seeds 1000–1003; `public/data/evolve/r8_v9check.txt`).**
+- Original: counterbalanced relative trace +0.106 to +0.127, so the memory ratio is 0.89–1.06. Naive γ4 is 65 Hz to both
+  odours. Each evaluation takes about 135 s, against 41 s under v7.
+- **H3 games the definition as written in round 7.** It reads +0.21 to +0.31 (ratio 1.7–2.6). All of that comes from the
+  assignment where pheromone is paired (+0.45 to +0.68), while vinegar-paired is negative (−0.03 to −0.10). Its γ4 answers
+  pheromone at only 4–7 Hz, so the relative drop is a ratio of small numbers. The 10 Hz floor zeroed it on 1 of 4 seeds and
+  left 0.13–0.33 on the rest.
+
+**Change to the v9 definition, made after this check and before any search** (the round-7 definition said the
+counterbalance should stop this; it does not):
+- **memFloor**: full credit at 20 Hz and zero at 10 Hz, raised from 10 and 5 Hz.
+- New guard **memBoth**: the weaker of the two assignments must read ≥ +0.03 for full credit, zero at 0 or below. The
+  original's weaker assignment reads +0.06 to +0.09.
+
+Under the final v9, H3 scores about 0 (both guards 0) and the original about 1.
+
+**Searches.** I1 and I2 are two agent replicates warm-started from H3 (`--init d4_H3_brainsmell.json`, the user's choice),
+`CAPABILITY_V=9`, 30 generations × 32, `--crn`. `--crn` gives every candidate in a generation the same seeds, added
+because round 7's searches overfit their training seeds. Expected run time is about 20 h each. Outputs:
+`r8_I{1,2}_brainsmell.{json,log}` on branches `claude/daily-round-2026-12-15-I1` and `-I2`.
+
+**Tests once both finish:**
+- 24 held-out seeds under v9, paired against the original and H3 (`rescore_r8_v9`).
+- The same under v7, for the four jobs alone (`rescore_r8_v7`).
+- `memory.mjs`, γ4, 5 pairings, 8 seeds each way, on vinegar–pheromone and on banana–pheromone. Banana was never paired
+  during the search.
+
+**Expectations:**
+1. At least one of I1/I2 beats the original under v9 on 24 held-out seeds (paired t > 2.5), with every guard ≥ 0.9.
+2. That winner's memory ratio is > 1.5, a counterbalanced relative trace above +0.18.
+3. The memory is not bought with the four jobs: its v7 score is ≥ 1.2. H3 scores 1.46 and the original 0.78.
+4. The memory transfers. On banana–pheromone, which was never trained, the winner's counterbalanced relative trace beats
+   the original's on ≥ 6 of 8 seeds.
+5. The job gets gamed again in some way the guards do not see. If 1–4 hold, I will look for how before claiming anything.
 
 ## Reproducibility
 
