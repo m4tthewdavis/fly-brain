@@ -63,7 +63,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding (26% of KCs per odour); its "wrong-odour memory" was later shown to be γ4 odour tuning (2026-12-13) | round-4 replication |
 | v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 | v7 | `loomSteer`: steering away from a looming disc ≥ half the original's reference mean, zero at none or toward it | loom steering lost (round 3's A +0.2 Hz, E −1.2 Hz, original +3.8 Hz) | fly-vision tests |
-| v9 | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120 (cap 3); guards `memFloor` (γ4 ≥ 20 Hz to both odours, zero at 10) and `memBoth` (each assignment ≥ +0.03, zero at 0); v8's term and guard dropped | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
+| v9 | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120 (cap 3); guards `memFloor` (γ4 ≥ 20 Hz to both odours, linear to zero at 0 Hz) and `memBoth` (each assignment ≥ +0.03, linear to zero at −0.10); v8's term and guard dropped | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
 | v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 appeared to store a one-pairing memory on the wrong odour (−3.75 Hz). **Withdrawn:** the trace was uncounterbalanced and measured odour tuning; round 4's searches gamed it (2026-12-12) | memory test |
 
 ## Entries
@@ -1519,6 +1519,15 @@ because round 7's searches overfit their training seeds. Expected run time is ab
 4. The memory transfers. On banana–pheromone, which was never trained, the winner's counterbalanced relative trace beats
    the original's on ≥ 6 of 8 seeds.
 5. The job gets gamed again in some way the guards do not see. If 1–4 hold, I will look for how before claiming anything.
+
+**Restart, 2026-12-15 (deviation, disclosed).** The first launch (19:18 UTC, after an earlier start was lost when both
+agent containers were reclaimed) scored **C = 0 for all 64 first-generation candidates** of I1 and I2. Every candidate
+failed `memFloor` and `memBoth` (H3's γ4 is near-silent to pheromone, and so is everything within the warm start's
+spread), which leaves the search nothing to select on. The two guards are now ramps, not cliffs. Full credit is unchanged
+(20 Hz; weaker assignment +0.03), but credit now falls linearly to zero at 0 Hz and at −0.10, so H3 scores about 0.1–0.2
+instead of 0. The original is unaffected (65 Hz; weaker assignment +0.06 to +0.09). Both searches restart from H3 with
+the same settings. Their gen-0 outputs are kept as `r8_I{1,2}_brainsmell_cliff.*`. Expectations are unchanged:
+expectation 1 still requires every guard ≥ 0.9 on held-out seeds, which needs γ4 ≥ 18 Hz and both assignments ≥ +0.017.
 
 ## Reproducibility
 
