@@ -250,7 +250,10 @@ export function capability(r, ref = REF) {
     // be odour-specific both ways round, full credit when the weaker assignment reads +0.03 (the
     // original's: +0.06 to +0.09), zero at 0 or below. Both tightened from the definition after the
     // pre-launch check on H3, before any search ran (docs/56-evolve-log.md, 2026-12-15).
-    ...(VERSION >= 9 && r.memNaiveMin != null ? { memFloor: clamp((r.memNaiveMin - 10) / 10, 0, 1), memBoth: clamp(Math.min(r.memRelA, r.memRelB) / 0.03, 0, 1) } : {}),
+    // Ramps, not cliffs (2026-12-15, after the first launch): with zero at 10 Hz and at 0, every one of the
+    // 64 first-generation candidates from H3 scored C = 0 and the search had nothing to select on. Full
+    // credit is unchanged; credit now falls linearly to zero at 0 Hz and at a weaker assignment of -0.10.
+    ...(VERSION >= 9 && r.memNaiveMin != null ? { memFloor: clamp(r.memNaiveMin / 20, 0, 1), memBoth: clamp((Math.min(r.memRelA, r.memRelB) + 0.1) / 0.13, 0, 1) } : {}),
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / Object.keys(ratio).length;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };
