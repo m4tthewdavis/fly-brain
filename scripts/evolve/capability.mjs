@@ -213,7 +213,9 @@ export function capability(r, ref = REF) {
     // round-4 winner's +7 Hz would score 3, the cap)
     ...(VERSION === 8 && r.memTrace != null ? { memory: clamp(1 + r.memTrace / 3.5, 0, CAP) } : {}),
     // v9: counterbalanced relative trace over the original's (+0.120); a trace on the wrong odour scores 0
-    ...(VERSION >= 9 && r.memRel != null ? { memory: clamp(r.memRel / (ref.memRel > 0.02 ? ref.memRel : MEM9_REF), 0, CAP) } : {}),
+    // v10 divides by the reference's measured memRel (0.117, seeds 1000-1011, stored in round 9); v9 keeps the fixed
+    // 0.120 it was run with, so v9 scores do not change now that the reference holds memRel
+    ...(VERSION >= 9 && r.memRel != null ? { memory: clamp(r.memRel / (VERSION >= 10 && ref.memRel > 0.02 ? ref.memRel : MEM9_REF), 0, CAP) } : {}),
     ...(REACTION && ref.swatLead != null && r.swatLead != null ? { reaction: clamp((r.swatLead + 120) / (ref.swatLead + 120), 0, CAP) } : {}),
   };
   const guard = {

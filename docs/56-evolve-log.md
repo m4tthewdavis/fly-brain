@@ -1770,6 +1770,9 @@ It is left for the owner to decide.
 
 The reference gains six keys (`sugarWin`, `mix41`, `flyRest`, `memRetain`, `baseFwd` and `sugarFwd`) from the same
 seeds 1000–1011. Stored values are kept, so earlier versions score exactly as before.
+Addendum, 16:30 UTC, after the reference and before any rescore result: the reference run also stored `memRel` (0.117)
+and four other memory keys. v10 divides memory by this measured 0.117. v9 is pinned in code to the fixed 0.120 it ran
+with, so its scores do not change.
 
 **Tests.**
 - Rescore: original, H3, I1 and S5 under v10 on seeds 2000–2023, paired (`rescore_r9_v10`).
