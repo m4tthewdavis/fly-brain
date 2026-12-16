@@ -11,6 +11,9 @@
 // (the ball's path does not depend on the paddle). Half from the second half of each ball's flight (by < 0.5): mean of
 // (|ball - 0.5| - |ball - paddle|) / 0.5 per decision; half from arrival, the same difference at by = 0. A still
 // paddle scores exactly 0, so doing nothing no longer earns the ~0.5 that 'close' gives it.
+// --fit gainm (Pong v2.1, 2026-12-16): gain minus a stillness penalty, 0.5 * max(0, 0.2 - moving) / 0.2, where moving
+// is the fraction of steps the paddle moves. A silent paddle scores -0.5, so it no longer wins by default when every
+// moving candidate is worse than standing still (Q1 gen 1 leader scored exactly 0.000; team PD went fully silent).
 // Training games use seeds 1000+ (fresh every generation, the same for every candidate in it). Pong seeds 1-10, the
 // benchmark games, are never played during the search.
 import fs from 'node:fs';
@@ -47,7 +50,8 @@ export async function pongEpisode(rules, seed, nball) {
     if (by > 0 && by < 0.5) { st.late += (Math.abs(bx - 0.5) - Math.abs(bx - p)) / 0.5; st.lateN++; }
     if (by <= 0) { st.balls++; const off = Math.abs(bx - p); st.hits += off <= HALF + R; st.close += Math.max(0, 1 - off / 0.5); st.arrive += (Math.abs(bx - 0.5) - off) / 0.5; serve(); }
   }
-  st.close /= st.balls; st.gain = 0.5 * st.late / Math.max(1, st.lateN) + 0.5 * st.arrive / st.balls; return st;
+  st.close /= st.balls; st.gain = 0.5 * st.late / Math.max(1, st.lateN) + 0.5 * st.arrive / st.balls;
+  st.gainm = st.gain - 0.5 * Math.max(0, 0.2 - st.moves / Math.max(1, st.steps)) / 0.2; return st;
 }
 
 if (W) {
