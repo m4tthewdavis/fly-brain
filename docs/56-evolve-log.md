@@ -1910,3 +1910,26 @@ original (11,3,9,5,5,5,9,5,6,7) and a still paddle (4,8,8,3,4,7,2,4,4,5).
 3. Beats the still paddle on ≥ 7 of 10 games, with the paddle moving ≥ 20% of steps.
 4. Its ipsilateral visual genes exceed its contralateral ones (mean of genes 25, 27 > mean of 26, 28), as in the pilot.
 5. The best X team has more held-out hits than both QM and the best Q team: the split, not the fitness, is what helps.
+
+## 2026-12-16 · Pong v2 stopped early (deviation)
+
+At 20:58 UTC the owner chose to stop Q1–Q5 so the split-gene teams X2–X5 could use their cloud slots. The v2
+expectations are therefore **not scored**: no Q team reached a final pick or a held-out test. Last pushed training
+generations (best F = `gain` of the leader, hits on that generation's training balls, population mean F):
+
+| Team | Generations | Best F per generation | Hits | Mean F |
+|---|---|---|---|---|
+| Q1 | 0–3 | −0.026, 0.000, 0.016, 0.005 | 16%, 28%, 26%, 20% | −0.203, −0.196, −0.141, −0.039 |
+| Q2 | none pushed | | | |
+| Q3 | 0–1 | −0.094, −0.098 | 24%, 36% | −0.199, −0.191 |
+| Q4 | 0–1 | 0.000, 0.001 | 24%, 24% | −0.183, −0.156 |
+| Q5 | 0–1 | −0.059, −0.058 | 34%, 34% | −0.158, −0.216 |
+
+What it shows: with the 25 whole-pathway genes, no candidate in any team beat a still paddle by more than 0.016, and
+Q1's population mean climbed toward 0 (the still-paddle score) while its hits fell to 20%. That is the same drift to
+a silent paddle that PD showed under v1. It is the reason for `--fit gainm` and the split genes (previous entry).
+Expectation 5 of the Pong split entry is now judged against QM and these training numbers only.
+
+QM, the local no-split control, was stopped by a 30-minute background time limit at 20:30 UTC before finishing
+generation 0 (an operator error: it was launched without a longer limit). Under the project rule it was not
+restarted automatically; whether to rerun it is the owner's call.
