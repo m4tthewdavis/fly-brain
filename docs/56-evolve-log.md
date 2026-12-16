@@ -1745,7 +1745,7 @@ Swarm:
 
 ## 2026-12-16 · Daily round 9: objective v10 closes the red team's findings. Pre-registration
 
-Written at 17:05 UTC. No v10 reference, rescore or search had run. The only v10 number seen so far is a one-seed code
+Written at 16:20 UTC. No v10 reference, rescore or search had run. The only v10 number seen so far is a one-seed code
 check of S5 (seed 1000), used to place the guard ramps described below.
 
 **Objective v10** (`CAPABILITY_V=10`, `scripts/evolve/capability.mjs`). Each change answers a finding in
