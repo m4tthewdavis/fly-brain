@@ -68,10 +68,26 @@ export const GENOMES = {
     ['cord I->all', { pre: { ...I, sc: 'vnc_intrinsic' }, post: { sc: 'vnc_intrinsic|vnc_motor' } }],
   ],
 };
+// Pong split (2026-12-16): the same 25 genes plus 8 that act separately on same-side (ipsilateral) and
+// crossing (contralateral) edges of the visual -> steering path. Whole-pathway genes cannot make "ball on the
+// left -> turn left"; a difference between ipsi- and contralateral gain can. Each split is mirror-symmetric.
+const STEER = { type: 'DNa01|DNa02|DNp09' }, VPN = { sc: 'visual_projection' }, CB = { sc: 'cb_intrinsic' };
+GENOMES.split = [
+  ['VPN->DN ipsi', { pre: VPN, post: { sc: 'descending_neuron' }, sameSide: true }],
+  ['VPN->DN contra', { pre: VPN, post: { sc: 'descending_neuron' }, sameSide: false }],
+  ['VPN->central ipsi', { pre: VPN, post: CB, sameSide: true }],
+  ['VPN->central contra', { pre: VPN, post: CB, sameSide: false }],
+  ['exc central->steer DN ipsi', { pre: { ...E, ...CB }, post: STEER, sameSide: true }],
+  ['exc central->steer DN contra', { pre: { ...E, ...CB }, post: STEER, sameSide: false }],
+  ['inh->steer DN ipsi', { pre: I, post: STEER, sameSide: true }],
+  ['inh->steer DN contra', { pre: I, post: STEER, sameSide: false }],
+];
 // every region at once: the whole super-fly genome
 GENOMES.all = [...GENOMES.olfactory, ...GENOMES.escape, ...GENOMES.feeding, ...GENOMES.global];
 // round 4: the whole-brain balances and the smell circuit evolved together (round 3's best pair)
 GENOMES.brainsmell = [...GENOMES.global, ...GENOMES.olfactory];
+// brainsmell (genes 0-24) + split (genes 25-32), for the Pong split swarm
+GENOMES.pongsplit = [...GENOMES.brainsmell, ...GENOMES.split];
 /** genome values (log2 gains) -> rewire rules; genes at 0 are omitted, so an all-zero genome is the original brain */
 export function toRules(genes, values) {
   const out = [];

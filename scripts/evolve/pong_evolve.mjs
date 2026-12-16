@@ -62,7 +62,9 @@ if (W) {
   const INIT = opt('--init', null), OUT = opt('--out', null), GENS = +opt('--gens', 12), POP = +opt('--pop', 16), EVALS = +opt('--evals', 2);
   const FIT = opt('--fit', 'close'), NB = +opt('--balls', 12), SD0 = +opt('--sd', 0.4), NW = +opt('--workers', 4), ONLY = opt('--only', null), CHUNK = +opt('--chunk', 1e9);
   if (!INIT || !OUT) { console.error('need --init and --out'); process.exit(1); }
-  const genes = GENOMES.brainsmell, K = genes.length, start = JSON.parse(fs.readFileSync(INIT)).best.values.slice();
+  const GENOME = opt('--genome', 'brainsmell'), genes = GENOMES[GENOME], K = genes.length;
+  // an init with fewer genes (a brainsmell brain under pongsplit) starts the extra genes at 0, i.e. unchanged; --init original starts every gene at 0
+  const start = INIT === 'original' ? Array(K).fill(0) : JSON.parse(fs.readFileSync(INIT)).best.values.slice(0, K); while (start.length < K) start.push(0);
   const FROZEN = ONLY ? new Set([...Array(K).keys()].filter(i => !ONLY.split(',').map(Number).includes(i))) : new Set();
   const gauss = () => { const u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const clampV = v => Math.max(LO, Math.min(HI, v)), mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -74,7 +76,7 @@ if (W) {
   const run = jobs => new Promise((res, rej) => { const out = new Array(jobs.length); let next = 0, done = 0;
     const give = w => { if (next >= jobs.length) return; const id = next++; w.once('message', m => { if (m.error) return rej(new Error(m.error)); out[id] = m.out; process.stderr.write(`\r  ${++done}/${jobs.length}   `); if (done === jobs.length) res(out); else give(w); }); w.send({ id, job: jobs[id] }); };
     ws.forEach(give); });
-  const save = extra => fs.writeFileSync(OUT, JSON.stringify({ kind: 'pong', init: INIT, genome: 'brainsmell', settings: { GENS, POP, EVALS, NB, SD0, ONLY, FIT }, best, history, ...extra }, null, 1));
+  const save = extra => fs.writeFileSync(OUT, JSON.stringify({ kind: 'pong', init: INIT, genome: GENOME, settings: { GENS, POP, EVALS, NB, SD0, ONLY, FIT }, best, history, ...extra }, null, 1));
   for (let g = G0; g < Math.min(GENS, G0 + CHUNK); g++) {
     const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => FROZEN.has(i) ? m : clampV(m + sd[i] * gauss())));
     if (g === 0) V[1] = start.slice();   // the starting brain competes in generation 0

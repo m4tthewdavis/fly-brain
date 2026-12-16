@@ -20,6 +20,9 @@
 // `sameGlom: true` restricts a rule to edges whose two ends share an antennal-lobe glomerulus (parsed
 // from the type name, e.g. DM1_lPN); `sameGlom: false` to edges whose ends are in different glomeruli
 // or have none, so { sameGlom: false, scale: 0 } cuts the cross-glomerular part of a pathway.
+// `sameSide: true` restricts a rule to edges whose two ends are on the same side of the brain (data.side 1 = left,
+// 2 = right); `sameSide: false` to edges that cross the midline. Neurons on the midline or of unknown side (0, 3)
+// are in neither. Mirror-symmetric by construction: an ipsilateral rule scales left->left and right->right alike.
 
 const anchored = s => new RegExp(`^(?:${s})$`);
 const isRe = s => /[\\^$*+?()[\]{}|]/.test(s);
@@ -68,8 +71,11 @@ export function rewireGains(data, sign, rules, minSyn = 1) {
     const preOk = new Uint8Array(N), postOk = new Uint8Array(N), toOk = to ? new Uint8Array(N) : null;
     for (let i = 0; i < N; i++) { preOk[i] = pre(i) ? 1 : 0; postOk[i] = post(i) ? 1 : 0; if (to) toOk[i] = to(i) ? 1 : 0; }
     const glom = r.sameGlom != null ? Array.from({ length: N }, (_, i) => glomeruli(data.meta.types[i])) : null;
+    const sd = data.side, lr = x => x === 1 || x === 2;
+    if (r.sameSide != null && !sd) throw new Error('rewire: sameSide needs data.side');
     const pick = (j, k) => { const q = indices[k]; if (weights[k] < minSyn || !postOk[q]) return false;
-      if (glom && shareGlom(glom[j], glom[q]) !== !!r.sameGlom) return false; return true; };
+      if (glom && shareGlom(glom[j], glom[q]) !== !!r.sameGlom) return false;
+      if (r.sameSide != null && (!lr(sd[j]) || !lr(sd[q]) || (sd[j] === sd[q]) !== !!r.sameSide)) return false; return true; };
     let sel = [];
     for (let j = 0; j < N; j++) if (preOk[j]) for (let k = indptr[j]; k < indptr[j + 1]; k++) if (pick(j, k)) sel.push(k);
     if (r.shuffleSeed != null) {                        // matched-count random control
