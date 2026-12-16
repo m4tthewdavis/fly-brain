@@ -1742,3 +1742,36 @@ Swarm:
 - Next: objective v10 fixing the red-team findings (feeding window, sugarStop, takeoff DN, bitter mixture, CS− retention ≥ 0.5),
   pre-registered before any search uses it. Narrow, single-network searches mostly overfit; the one that worked searched two
   connected networks (smell + memory) together.
+
+## 2026-12-16 · Pong branch: a Pong specialist from S5, five-team swarm. Pre-registration
+
+The owner asked for this: rewire a copy of S5 to be good at Pong, on its own branch (`claude/pong-S5`), so S5 itself
+stays unchanged. This entry was written at 15:15 UTC, before any Pong search ran.
+
+**Search** (`scripts/evolve/pong_evolve.mjs`).
+- Same 25-gene genome and CEM as the capability searches, started from S5.
+- The fitness is Pong itself, with the benchmark's rules and readout unchanged. For each ball it is the paddle's closeness
+  on arrival, max(0, 1 − |ball − paddle| / 0.5).
+- Training games use seeds 1000+. They are fresh each generation and the same for every candidate in it.
+- The final pick is the leader against the distribution mean, on 4 fresh training games.
+- Each call runs at most 4 generations (`--chunk 4`) and exits; the next call continues.
+
+| team | where | genes searched | settings |
+|---|---|---|---|
+| PA | local | all 25 | pop 16, 2 games × 10 balls, sd 0.4, 10 generations |
+| PB | cloud | 0–11 (central, sensory, vision, DN, cord) | as PA, sd 0.5 |
+| PC | cloud | 5, 6, 7, 9 (vision→central, vision→DN, central→DN, DN→cord) | as PA, sd 0.6 |
+| PD | cloud | all 25 | pop 8, 4 games × 10 balls, sd 0.4 (less noise per candidate) |
+| PE | cloud | all 25 | as PA, sd 0.8 (wider search) |
+
+**Tests.**
+- Held-out Pong: the benchmark, `scripts/bench/pong.mjs`, seeds 1–10 × 20 balls. The search never plays these games.
+  Each brain is paired by seed against S5 (23.5%) and against the original (32.5%).
+- Cost to fly skills: the best Pong brain scored under v9 on seeds 2000–2011, against S5.
+- Transfer: the vision tests (`scripts/doom/vision_bench.mjs`) on the best Pong brain.
+
+**Expectations.**
+1. At least one team beats S5 on held-out Pong by ≥ 3 hits per game (15 points), paired t > 2.
+2. The best Pong brain also beats the original (32.5%) on held-out Pong.
+3. It loses fly skill: its v9 C falls below S5's on the same seeds.
+4. If Pong improves, the brain turns toward a dark bar in the fixation test (positive index), unlike S5.
