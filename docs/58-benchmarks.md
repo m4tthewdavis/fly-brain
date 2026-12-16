@@ -187,6 +187,30 @@ with the readout rules of doc 57 unchanged. Expectations: (1) S5 does not beat t
 reliably at any Doom level or at Pong (no game was selected on). (2) S5 fires less often than the original wherever
 the trigger counts, as every evolved brain so far has (the alarm and gfReal guards favour a calm escape circuit).
 
+**Results** (`public/data/doom/*_S5_fly.*`, `public/data/bench/pong_S5_*`; the original's games are the stored ones from
+doc 57 and the Pong section, and replays of four of them matched exactly). W–L counts games S5 won and lost against the
+original on the same seed; p is a two-sided sign test.
+
+| game | original | S5 | random | S5 vs original W–L | fire (walk) original / S5 |
+|---|---|---|---|---|---|
+| Doom, defend the center (kills) | 2.10 ± 0.62 | 0.70 ± 0.26 | 1.30 | 0–5 (p 0.06) | 25% / 9% |
+| Doom, health gathering (s survived) | 13.5 ± 0.9 | 13.1 ± 0.7 | 13.1 | 4–4 | walk 24% / 25% |
+| Doom, basic (monster killed) | 5 / 10 | 3 / 10 | 4 / 10 | 0–2 | 12% / 22% |
+| Doom, defend the line (kills) | 7.2 ± 1.2 | 7.7 ± 1.6 | 12.4 | 4–6 | 22% / 20% |
+| Doom, predict position (hits) | 0 / 10 | 1 / 10 | 0 | 1–0 | 17% / 24% |
+| Doom, my way home (exit found) | 1 / 5 | 1 / 5 (the same seed) | 1 / 10 | 0–0 | walk 31% / 28% |
+| Pong (hits of 20) | 32.5 ± 3.9% | 23.5 ± 3.2% | 21.5% | 1–8 (p 0.04) | |
+
+- Expectation 1, *met*: S5 beats neither the original nor the random player reliably anywhere. It is worse at Pong
+  (at the still-paddle chance level, 24.5%) and probably at defend the center. Its defend-the-line mean rests on one
+  21-kill game.
+- Expectation 2, *partly wrong*: S5 fires far less in defend the center (9% vs 25%) and slightly less in defend the line,
+  but *more* in basic and predict position, where a single monster sits ahead.
+- Becoming a better fly on the five fly jobs, memory included, still does not carry over to games.
+
+Clips (original left, S5 right, same game): `docs/doom/defend_the_center_S5_seed2.gif`,
+`docs/doom/health_gathering_S5_seed6.gif`, `docs/bench/pong_S5_seed1.gif`.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
