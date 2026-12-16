@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Side-by-side clips of the original and the evolved fly playing the same Doom game (docs/57-doom.md).
 
-  python3 scripts/doom/clips.py <recordings dir> <scenario> <seed> <out.gif>
+  python3 scripts/doom/clips.py <recordings dir> <scenario> <seed> <out.gif> [right brain name] [right label]
 
 Recordings are written by scripts/doom/play.mjs --record: every second decision (4 game tics, 1/8.75 s),
 so the clip plays at game speed. The shorter game holds its last frame, marked with how it ended.
@@ -11,12 +11,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 rec, scen, seed, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+RB = sys.argv[5] if len(sys.argv) > 5 else 'winner'
+RL = sys.argv[6] if len(sys.argv) > 6 else 'Evolved "super fly"'
 S = 2   # scale
 def load(brain):
     f = np.load(f'{rec}/{scen}_{brain}_fly_s{seed}.npz')['frames']
     st = next(e for e in json.load(open(f'public/data/doom/{scen}_{brain}_fly.json'))['episodes'] if e['seed'] == seed)
     return f, st
-(fo, so), (fw, sw) = load('original'), load('winner')
+(fo, so), (fw, sw) = load('original'), load(RB)
 n = max(len(fo), len(fw)); h, w = fo.shape[1] * S, fo.shape[2] * S
 try: font = ImageFont.truetype('DejaVuSans-Bold.ttf', 15); small = ImageFont.truetype('DejaVuSans.ttf', 12)
 except OSError: font = small = ImageFont.load_default()
@@ -26,7 +28,7 @@ def summary(st):
 frames = []
 for k in range(n):
     canvas = Image.new('RGB', (2 * w + 12, h + 52), (18, 18, 22)); d = ImageDraw.Draw(canvas)
-    for j, (f, st, name) in enumerate([(fo, so, 'Original fly'), (fw, sw, 'Evolved "super fly"')]):
+    for j, (f, st, name) in enumerate([(fo, so, 'Original fly'), (fw, sw, RL)]):
         x0 = j * (w + 12)
         im = Image.fromarray(f[min(k, len(f) - 1)]).resize((w, h), Image.NEAREST)
         if k >= len(f):   # this fly's game is over

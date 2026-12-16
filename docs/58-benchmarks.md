@@ -180,6 +180,13 @@ Fresh seeds 3000–3023 (v9): original 0.81, I1 1.16, **S5 1.51** (S5 − I1 t 3
 Caveats: the feeding ratio is inflated by a metric bug (all brains), and the evolved brains depress the unpaired odour
 too (CS− retention 0.39 for S5 vs 0.67 for the original). Vision and Pong were not rerun. Details: `docs/56-evolve-log.md`.
 
+### S5 in Doom and Pong (pre-registered 2026-12-16, 14:20 UTC, before any game)
+
+S5 plays the same games as the original: all six Doom levels (seeds 1–10; My way home 1–5) and Pong (seeds 1–10),
+with the readout rules of doc 57 unchanged. Expectations: (1) S5 does not beat the original or the random player
+reliably at any Doom level or at Pong (no game was selected on). (2) S5 fires less often than the original wherever
+the trigger counts, as every evolved brain so far has (the alarm and gfReal guards favour a calm escape circuit).
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
