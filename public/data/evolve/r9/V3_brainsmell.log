@@ -46,3 +46,13 @@ final pick saved; run again with --continue for the held-out stage
 continuing public/data/evolve/r9/V3_brainsmell.json: held-out stage only
 
 held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
+  1/60     2/60     3/60     4/60     5/60     6/60     7/60     8/60     9/60     10/60     11/60     12/60     13/60     14/60     15/60     16/60     17/60     18/60     19/60     20/60     21/60     22/60     23/60     24/60     25/60     26/60     27/60     28/60     29/60     30/60     31/60     32/60     33/60     34/60     35/60     36/60     37/60     38/60     39/60     40/60     41/60     42/60     43/60     44/60     45/60     46/60     47/60     48/60     49/60     50/60     51/60     52/60     53/60     54/60     55/60     56/60     57/60     58/60     59/60     60/60   
+original               C 0.621±0.081 odour 1.00 escape 1.00 feeding 0.24 energy 1.00 memory 1.00 fly 0.696
+
+brainsmell             C 0.105±0.024 odour 1.56 escape 1.22 feeding 2.92 energy 1.24 memory 1.57 fly 0.720
+
+brainsmell shuffled 1  C 0.000±0.000 odour 0.68 escape 0.42 feeding 1.00 energy 1.08 memory 0.92 fly 0.582
+
+brainsmell shuffled 2  C 0.000±0.000 odour 1.76 escape 1.31 feeding 0.13 energy 1.78 memory 0.64 fly 0.524
+
+brainsmell shuffled 3  C 0.000±0.000 odour 0.08 escape 0.16 feeding 0.08 energy 0.66 memory 0.05 fly 0.435
