@@ -1561,3 +1561,36 @@ its held-out table. The agents' branches keep their raw logs.
 - [ ] a figure of the loophole sequence: what each version's winner exploited, and its score before
       and after the guard
 - [ ] compute and cost table across all rounds
+
+## 2026-12-16 · Round 8 swarm: thirteen agents on separate networks. Pre-registration
+
+Added at the user's request after I1/I2 were launched and before either finished. **Exploratory.** I1/I2 and their pre-registered tests above stay primary and are reported unchanged whatever the swarm finds.
+
+**Starting points.** The leaders of I1 and I2 at generation 6 (training C 1.22 and 1.33 on 2 seeds; every v9 guard at ≥ 0.95), snapshotted to `public/data/evolve/r8_swarm/init_I{1,2}_gen6.json` before any swarm run. Taking a search's interim leader is a deviation from searching from H3 and is disclosed here.
+
+**New search options** (`evolve.mjs`): `--only i,j,…` searches only those genes and holds the rest at the starting brain's values; `--sd x` sets the starting spread for `--init`. All searches use CAPABILITY_V=9, `--crn`, 2 seeds per candidate, 20 generations.
+
+| Team | Agent | Genes searched | Start | Pop |
+|---|---|---|---|---|
+| Memory | S1 | mushroom body 20–24 | I2 | 16 |
+| Memory | S2 | mushroom body 20–24 | I1 | 16 |
+| Smell | S3 | antennal lobe 12–19 | I2 | 16 |
+| Smell | S4 | antennal lobe 12–19 | I1 | 16 |
+| Smell+Memory | S5 | 12–24 | I2 | 24 |
+| Core | S6 | central 0–4 | I2 | 16 |
+| Vision+DN | S7 | 5, 6, 7, 9 | I2 | 16 |
+| Body loop | S8 | 8–11 | I2 | 16 |
+| Fine-tune | S9 | all 25, sd 0.3 | I2 | 24 |
+| Fine-tune | S10 | all 25, sd 0.3 | I1 | 24 |
+| Red team | S11 | no search: hunt for ways the I1/I2 leaders game v9 | | |
+| Attribution | S12 | no search: reset each network of the I2 leader to the original and measure the loss | | |
+| Resources | S13 | no search: keeps every agent alive, restarts dead ones, posts a status table | | |
+
+**Tests, fixed now.** Each search ends with its own held-out stage (12 seeds plus shuffles). Then every winner, I1, I2 and the two starting brains are rescored together under v9 on held-out seeds 2000+ (24 seeds, paired against the original), and the best is retested on **fresh seeds 3000+** before any claim, because picking the best of ten searches inflates its score.
+
+**Expectations.**
+1. At least half of the ten searches beat their starting brain on held-out seeds.
+2. A Memory or Smell+Memory team reaches memory ratio > 1.5 with all guards ≥ 0.9. The I-searches so far sit at ≈ 1.05.
+3. Attribution: resetting the mushroom body costs the most memory, and resetting the antennal lobe costs the most odour.
+4. The best swarm brain's advantage over the better of I1/I2 shrinks by at least half on seeds 3000+.
+5. The red team finds at least one way to inflate a v9 score without better behaviour.

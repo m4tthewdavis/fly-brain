@@ -16,6 +16,9 @@ const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k);
 const EVALS = +opt('--evals', 2), CRN = flag('--crn');
 const GENS = +opt('--gens', 15), POP = +opt('--pop', 24), NW = +opt('--workers', 4), RESCORE = opt('--rescore', null), HELD = +opt('--held', 12);
 const REFERENCE = flag('--reference'), RESUME = opt('--resume', null), INIT = opt('--init', null);
+// --only i,j,k: search only these genes (indices into the genome); every other gene stays fixed at its
+// starting value. --sd x: starting spread for --init (default 0.6). Both added for the round-8 swarm.
+const ONLY = opt('--only', null), SD0 = +opt('--sd', 0.6);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
 const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/capability.mjs', ['--worker']));
@@ -69,16 +72,17 @@ const gauss = () => { const u = 1 - Math.random(), v = Math.random(); return Mat
 const clampV = v => Math.max(LO, Math.min(HI, v));
 let mu = new Array(K).fill(0), sd = new Array(K).fill(1.0), best = null; const history = [];
 // --init file: start the search from a previous run's winner instead of the fly's own wiring
-if (INIT) { const j = JSON.parse(fs.readFileSync(INIT)); mu = j.best.values.slice(); sd = sd.map(() => 0.6); }
+if (INIT) { const j = JSON.parse(fs.readFileSync(INIT)); mu = j.best.values.slice(); sd = sd.map(() => SD0); }
 // --resume file: stop a search early -- take its saved leader and go straight to the held-out stage
 if (RESUME) { const j = JSON.parse(fs.readFileSync(RESUME)); best = { values: j.best.values, C: j.best.C }; mu = j.best.values.slice(); history.push(...(j.history || [])); }
 // --continue: if OUT already holds a search's state (a restarted machine), carry on from its last generation
+const FROZEN = ONLY ? new Set([...Array(K).keys()].filter(i => !ONLY.split(',').map(Number).includes(i))) : new Set();
 let G0 = 0;
 if (flag('--continue') && fs.existsSync(OUT)) { const j = JSON.parse(fs.readFileSync(OUT));
   if (j.state && !j.heldOut) { mu = j.state.mu; sd = j.state.sd; G0 = j.state.gen + 1; best = { values: j.best.values, C: j.best.C }; history.push(...(j.history || [])); console.log(`continuing ${OUT} from generation ${G0}`); } }
 const p = pool();
 for (let g = G0; g < (RESUME ? 0 : GENS); g++) {
-  const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => clampV(m + sd[i] * gauss())));
+  const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => FROZEN.has(i) ? m : clampV(m + sd[i] * gauss())));
   // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
   const g0 = (Math.random() * 1e9) | 0, seeds = V.map(() => CRN ? g0 : (Math.random() * 1e9) | 0), KS = [...Array(EVALS).keys()];
   const rs = await p.run(V.flatMap((v, n) => KS.map(k => ({ ...BASE, seed: seeds[n] + k, rewire: toRules(genes, v) }))));
