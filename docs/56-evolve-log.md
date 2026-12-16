@@ -1690,7 +1690,7 @@ Held-out C on seeds 2000–2011 (start I2 gen 6 = 1.344 on these seeds unless no
 | S6 | central brain | 0.983 | −0.36 |
 | S2 | mushroom body, from I1 | 0.822 | 3 seeds scored 0 |
 | S4 | antennal lobe, from I1 | 0.549 | |
-| S10 | all, from I1 | pending | still running at 12:55 UTC |
+| S10 | all, from I1 | 0.775 | −0.224 vs I1 gen 6 (1.000 on these seeds), t −1.15, 5/12; memory 0.91; alarm guard 0.75 |
 | S13 | all, 4 seeds per candidate | paused at gen 3 | awaiting a decision to resume |
 
 S5's gains against its start: APL→KC 0.57, KC→KC 0.59, inh PN→KC 2.11, KC→APL 1.32, ORN→other PN 0.60,
@@ -1720,7 +1720,7 @@ Round 8 (I1, I2):
 5. *Partly.* No exploit of the score, but hidden costs (above).
 
 Swarm:
-1. *Failed.* One of nine finished searches (S5) beats its start; S10 and S13 pending.
+1. *Failed.* One of ten finished searches (S5) beats its start; S13 was paused at generation 3.
 2. *Met by S5* (memory 1.57–1.61, all guards ≥ 0.9).
 3. *Half met.* Resetting the mushroom body costs the most memory; resetting the antennal lobe *raised* odour (to 2.04).
 4. *Wrong, in S5's favour.* The advantage over the better of I1/I2 grew from +0.156 (2000+) to +0.351 (3000+).
@@ -1728,6 +1728,7 @@ Swarm:
 
 ### Deviations
 
+- S10 finished all 20 generations but hit the 2-hour limit during its held-out stage and completed it with `--resume`.
 - S8 ran locally and was stopped at generation 7 by the 2-hour command limit; its held-out stage ran on the gen-7 state.
 - S9 and S13 stopped at the 2-hour limit and were not restarted (their sessions asked for the owner's approval first).
 - Not all agents restarted identically after the limit; the `--continue` overwrite bug (found by S2) was fixed mid-round.
