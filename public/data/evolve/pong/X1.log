@@ -7,3 +7,9 @@ continuing public/data/evolve/pong/X1.json from generation 2
   1/24     2/24     3/24     4/24     5/24     6/24     7/24     8/24     9/24     10/24     11/24     12/24     13/24     14/24     15/24     16/24     17/24     18/24     19/24     20/24     21/24     22/24     23/24     24/24   
 gen 2 best -0.065 (hits 42%) mean -0.193
   1/24     2/24     3/24     4/24   [container restarted during generation 3; resumed from the generation 2 checkpoint]
+continuing public/data/evolve/pong/X1.json from generation 3
+  1/24     2/24     3/24     4/24     5/24     6/24     7/24     8/24     9/24     10/24     11/24     12/24     13/24     14/24     15/24     16/24     17/24     18/24     19/24     20/24     21/24     22/24     23/24     24/24   
+gen 3 best -0.078 (hits 38%) mean -0.242
+  1/24     2/24     3/24     4/24     5/24     6/24     7/24     8/24     9/24     10/24     11/24     12/24     13/24     14/24     15/24     16/24     17/24     18/24     19/24     20/24     21/24     22/24     23/24     24/24   
+gen 4 best -0.089 (hits 28%) mean -0.230
+chunk done at generation 4; run again with --continue
