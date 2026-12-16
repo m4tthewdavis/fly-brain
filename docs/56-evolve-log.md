@@ -1613,3 +1613,131 @@ The original scored 0.806 on the same seeds. Every search's training C (≈ 1.4�
 S13 tests one explanation: selecting on 2 seeds per candidate rewards luck. It searches all 25 genes from the I2 starting brain with `--evals 4 --sd 0.3 --pop 16 --gens 12 --crn`, under CAPABILITY_V=9, in a freed cloud slot.
 
 Expectation: S13's held-out C beats the I2 starting brain (1.344) by more than 0.1 with paired t > 2 on seeds 2000–2011. If it does not, noisy selection is not the main reason the swarm failed.
+
+## 2026-12-16 · Daily round 8 results: S5 is the new lead under v9
+
+All numbers below are held-out: none of these seeds was used to pick a brain. Files: `public/data/evolve/rescore_r8_v9.*`,
+`rescore_r8_v7.*`, `r8_swarm/confirm_3000_v9*.{json,log}`, `r8_mem/`, `r8_swarm/s5mem/`, `r8_swarm/attribution.md`,
+`r8_swarm/redteam.md`.
+
+### Pre-registered rescore, v9, seeds 2000–2023 (paired)
+
+| brain | C (v9) | odour | escape | feeding | energy | memory |
+|---|---|---|---|---|---|---|
+| original | 0.782 ± 0.072 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| H3 (round 4 lead) | 0.098 ± 0.022 | 1.91 | 1.19 | 2.47 | 1.38 | 1.99 |
+| I1 | 1.317 ± 0.086 | 1.71 | 1.16 | 2.31 | 1.21 | 1.52 |
+| I2 | 1.156 ± 0.067 | 1.35 | 1.13 | 2.42 | 1.35 | 0.90 |
+| **S5** | **1.472 ± 0.059** | 1.52 | 1.09 | 2.56 | 1.25 | 1.57 |
+| I1 gen 6 (start of S2, S4, S10) | 0.923 ± 0.118 | 1.67 | 1.11 | 2.22 | 1.13 | 1.15 |
+| I2 gen 6 (start of the other swarm searches) | 1.257 ± 0.050 | 1.28 | 1.06 | 2.37 | 1.18 | 0.93 |
+
+- S5 − original +0.69 (t 7.04, 23/24); I1 − original t 4.55 (21/24); I2 − original t 3.52 (18/24).
+- S5 − I1 +0.156 (t 1.61, 13/24): not significant on these seeds. S5 − I2 t 3.53.
+- H3 scores near zero under v9: its memory ratio is high on average (1.99) but it fails the "both directions" guard
+  (memBoth 0.25), so 10 of 24 seeds score 0. H3 learns one odour pair one way and not the other.
+- I1, I2 and S5 keep every guard ≥ 0.9 (I1's lowest: optomotor 0.93). Raw memory trace (memRel): original 0.122,
+  I1 0.185, I2 0.110, S5 0.191.
+
+### Fresh confirmation, v9, seeds 3000–3023
+
+| brain | C | memory |
+|---|---|---|
+| original | 0.809 | |
+| I1 | 1.155 | |
+| I2 gen 6 | 1.243 | |
+| S8 | 1.250 | |
+| **S5** | **1.505** | 1.61 |
+
+S5 − I2 gen 6 +0.263 (t 7.49, 22/24); S5 − original 24/24; **S5 − I1 +0.351 (t 3.93, 18/24)**. On the larger,
+untouched seed set S5 beats I1 clearly, so S5 is the round-8 lead.
+
+### v7 (the four jobs without memory), seeds 2000–2023
+
+| brain | C (v7) |
+|---|---|
+| original | 0.782 |
+| H3 | 1.464 |
+| I1 | 1.331 |
+| I2 | 1.276 |
+| S5 | 1.479 |
+
+S5 − H3 +0.015 (t 0.13): **a tie**. S5 adds memory without losing the four jobs, but it does not improve them.
+I1 − H3 −0.13 (t −0.97).
+
+### Memory checks
+
+- **Transfer to a new pair (banana–pheromone, 8 seeds each way).** I1 beats the original 8/8 normal (rel 0.204 vs 0.131)
+  and 8/8 swapped (0.149 vs 0.102). S5 beats it 8/8 both ways (0.194 / 0.190). H3: −0.023 / 0.292 (one way only again).
+- **CS− retention** (how much of the response to the *unpaired* odour survives training; 1 = untouched):
+  original 0.65–0.69, S5 0.39–0.40, I1 0.30–0.37. **The evolved brains learn more but also depress the wrong odour more.**
+  Their discrimination ratio (S5 about 1.3) is close to the original's (1.4). Most of the gain in "memory" is a bigger
+  overall drop, not sharper specificity. v9 does not penalise this.
+- Behavioural readout of memory (turning away in the arena) is about 0 for every brain: the trace does not yet reach behaviour.
+
+### The swarm (13 agents, pre-registered above)
+
+Held-out C on seeds 2000–2011 (start I2 gen 6 = 1.344 on these seeds unless noted):
+
+| agent | genes | held-out C | vs start |
+|---|---|---|---|
+| **S5** | smell + memory (12–24) | **1.553** | **+0.209, t 6.48, 12/12** |
+| S8 | all, from I2 (stopped at gen 7) | 1.376 | +0.032, t 1.25 |
+| S9 | (stopped at gen 4) | 1.344 | 0 (returned the start) |
+| S3 | antennal lobe | 1.279 | −0.065 |
+| S7 | vision + descending | 1.275 | −0.069 |
+| S1 | mushroom body | 1.255 | −0.09 |
+| S6 | central brain | 0.983 | −0.36 |
+| S2 | mushroom body, from I1 | 0.822 | 3 seeds scored 0 |
+| S4 | antennal lobe, from I1 | 0.549 | |
+| S10 | all, from I1 | pending | still running at 12:55 UTC |
+| S13 | all, 4 seeds per candidate | paused at gen 3 | awaiting a decision to resume |
+
+S5's gains against its start: APL→KC 0.57, KC→KC 0.59, inh PN→KC 2.11, KC→APL 1.32, ORN→other PN 0.60,
+eLN→iLN 0.56, iLN→LN 0.65. In words: less APL inhibition of Kenyon cells and less KC–KC coupling, more inhibitory
+projection-neuron drive, less lateral cross-talk in the antennal lobe.
+
+**Attribution (S12, I2 gen 6).** Resetting central, vision, antennal lobe or mushroom body to the original drives C to 0;
+resetting body (0.73), descending (1.18) or sensory (1.28) costs less. No single network carries the gain alone: the
+networks are co-adapted.
+
+**Red team (S11).** No exploit of the score itself was found, but several hidden costs and one bug:
+- *Bug:* `calib_eval.mjs` line 127 counts feeding spikes over 700 ms and divides by 400 ms. The original reads about 24 Hz
+  "evoked" with no sugar at all. The evolved brains' feeding gain is real (+52–60 Hz) but the ratio is inflated.
+- The leaders speed up on sugar instead of stopping (sugarStop).
+- The takeoff DN response to looming is halved.
+- A 4:1 sugar–bitter mixture is accepted.
+- CS− retention, above.
+- Odour gains hold on held-out glomeruli.
+
+### Against the expectations
+
+Round 8 (I1, I2):
+1. *Met.* I1 and I2 both beat the original with t > 2.5 and all guards ≥ 0.9.
+2. *Met for I1* (memory 1.52, memRel 0.185); *missed for I2* (0.90).
+3. *Met.* v7 ≥ 1.2 for I1 (1.33) and I2 (1.28).
+4. *Met.* I1 transfers 8/8 both ways.
+5. *Partly.* No exploit of the score, but hidden costs (above).
+
+Swarm:
+1. *Failed.* One of nine finished searches (S5) beats its start; S10 and S13 pending.
+2. *Met by S5* (memory 1.57–1.61, all guards ≥ 0.9).
+3. *Half met.* Resetting the mushroom body costs the most memory; resetting the antennal lobe *raised* odour (to 2.04).
+4. *Wrong, in S5's favour.* The advantage over the better of I1/I2 grew from +0.156 (2000+) to +0.351 (3000+).
+5. *Met.* See the red team.
+
+### Deviations
+
+- S8 ran locally and was stopped at generation 7 by the 2-hour command limit; its held-out stage ran on the gen-7 state.
+- S9 and S13 stopped at the 2-hour limit and were not restarted (their sessions asked for the owner's approval first).
+- Not all agents restarted identically after the limit; the `--continue` overwrite bug (found by S2) was fixed mid-round.
+
+### What this means
+
+- **New lead: S5** under v9 (memory included). It ties H3 on the four older jobs and adds a memory trace that transfers to
+  a new odour pair in both directions.
+- Caveat for publication: the extra memory is mostly a stronger, less specific depression; the trace does not reach behaviour;
+  the feeding ratio is inflated by a metric bug for every brain including the original's baseline.
+- Next: objective v10 fixing the red-team findings (feeding window, sugarStop, takeoff DN, bitter mixture, CS− retention ≥ 0.5),
+  pre-registered before any search uses it. Narrow, single-network searches mostly overfit; the one that worked searched two
+  connected networks (smell + memory) together.

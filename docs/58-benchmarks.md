@@ -163,6 +163,23 @@ held-out seeds (`rescore_r7_A.*`):
 
 Neither beats H3 (paired t −1.31 and −2.01). Vision and Pong were not rerun for A1 or A2.
 
+## Daily round 8: memory under v9, and a 13-agent swarm (2026-12-16)
+
+v9 adds a fifth job, memory (counterbalanced γ4 MBON trace, two distinct odours). Held-out seeds 2000–2023
+(`public/data/evolve/rescore_r8_v9.*`, `rescore_r8_v7.*`):
+
+| brain | C (v9) | C (v7) | odour | escape | feeding | energy | memory |
+|---|---|---|---|---|---|---|---|
+| original | 0.78 ± 0.07 | 0.78 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| H3 | 0.10 ± 0.02 | 1.46 | 1.91 | 1.19 | 2.47 | 1.38 | 1.99 (one direction only) |
+| I1 | 1.32 ± 0.09 | 1.33 | 1.71 | 1.16 | 2.31 | 1.21 | 1.52 |
+| I2 | 1.16 ± 0.07 | 1.28 | 1.35 | 1.13 | 2.42 | 1.35 | 0.90 |
+| **S5** | **1.47 ± 0.06** | 1.48 | 1.52 | 1.09 | 2.56 | 1.25 | 1.57 |
+
+Fresh seeds 3000–3023 (v9): original 0.81, I1 1.16, **S5 1.51** (S5 − I1 t 3.93). S5 ties H3 under v7 (t 0.13).
+Caveats: the feeding ratio is inflated by a metric bug (all brains), and the evolved brains depress the unpaired odour
+too (CS− retention 0.39 for S5 vs 0.67 for the original). Vision and Pong were not rerun. Details: `docs/56-evolve-log.md`.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
