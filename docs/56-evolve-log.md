@@ -1594,3 +1594,22 @@ Added at the user's request after I1/I2 were launched and before either finished
 3. Attribution: resetting the mushroom body costs the most memory, and resetting the antennal lobe costs the most odour.
 4. The best swarm brain's advantage over the better of I1/I2 shrinks by at least half on seeds 3000+.
 5. The red team finds at least one way to inflate a v9 score without better behaviour.
+
+### Round 8 swarm, addendum (2026-12-16, 05:40 UTC): S13, a less noisy search. Pre-registration
+
+By 05:40 UTC six swarm searches had finished their held-out stage. **None beat its starting brain** on held-out seeds 2000–2011:
+
+| Agent | Genes searched | Start | Held-out C | Start's C on the same seeds |
+|---|---|---|---|---|
+| S3 | antennal lobe | I2 | 1.279 | 1.344 |
+| S7 | vision and descending | I2 | 1.275 | 1.344 |
+| S1 | mushroom body | I2 | 1.255 | 1.344 |
+| S6 | central brain | I2 | 0.983 | 1.344 |
+| S2 | mushroom body | I1 | 0.822 | not measured |
+| S4 | antennal lobe | I1 | 0.549 | not measured |
+
+The original scored 0.806 on the same seeds. Every search's training C (≈ 1.4–1.5) overstated its held-out C by 0.1–0.9.
+
+S13 tests one explanation: selecting on 2 seeds per candidate rewards luck. It searches all 25 genes from the I2 starting brain with `--evals 4 --sd 0.3 --pop 16 --gens 12 --crn`, under CAPABILITY_V=9, in a freed cloud slot.
+
+Expectation: S13's held-out C beats the I2 starting brain (1.344) by more than 0.1 with paired t > 2 on seeds 2000–2011. If it does not, noisy selection is not the main reason the swarm failed.

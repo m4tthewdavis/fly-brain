@@ -190,3 +190,20 @@ Claude-Session: https://claude.ai/code/session_012mhEsDfcP5EBxquCPeKhj7
 5. When the .json has "heldOut", make a final commit and push. Then reply with a 5-line summary: the final best C, the held-out C, the memory ratio, the lowest guard, and anything odd.
 Sanity check after generation 0: in the log, genes outside (all genes searched: skip the frozen-gene check) must keep exactly their starting values across generations. If they don't, report it and stop.
 ```
+
+## S13
+
+```
+You are agent S13 (team Robust) of the round-8 "swarm" on the fruit-fly connectome rewiring project. You are on branch claude/daily-round-2026-12-15-S13.
+YOUR JOB: run exactly this search. It takes about 7 hours.
+  CAPABILITY_V=9 node scripts/evolve/evolve.mjs brainsmell --init public/data/evolve/r8_swarm/init_I2_gen6.json --sd 0.3 --evals 4 --gens 12 --pop 16 --crn --workers 4 --out public/data/evolve/r8_swarm/S13_brainsmell.json --continue >> public/data/evolve/r8_swarm/S13_brainsmell.log 2>&1
+
+HARD RULES:
+1. Your container is reclaimed if your turn ends while no harness-tracked command is running. Run the search with the Bash tool's run_in_background=true and the maximum timeout. Also run a second harness-tracked background loop that commits the .json and .log every 10 minutes, pushes to claude/daily-round-2026-12-15-S13 (retry pushes up to 4 times), and exits once the .json contains "heldOut". Background commands are capped at 2 hours. Before EVERY restart, check the .json: if it has "heldOut", you are done; if it has "state", restart the identical command; if it has neither, run it with --continue replaced by --resume <the .json path>. Restart the push loop too. End your turn only while both are running.
+2. Do not edit any code, or any file outside public/data/evolve/r8_swarm/. Do not change the command's flags.
+3. Commit messages end with these two lines:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012mhEsDfcP5EBxquCPeKhj7
+4. Do not open pull requests, and do not push to any other branch.
+5. When the .json has "heldOut", make a final commit and push. Then reply with a 5-line summary: the final best C, the held-out C, the memory ratio, the lowest guard, and anything odd.
+```
