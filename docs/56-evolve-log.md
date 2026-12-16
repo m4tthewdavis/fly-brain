@@ -1857,3 +1857,56 @@ still is a strong local optimum: PD's pick is fully silent and scores exactly th
 PB and PE move on under 5% of steps. The two teams whose paddles move (PA, PC) do no better than standing still.
 Pong v2 (`--fit gain`) was pre-registered to fix this. GIF: `docs/bench/pong3_orig_S5_PE_seed1.gif` (seed 1, first 8
 balls; original, S5, PE).
+
+## 2026-12-16 · Pong split: ipsilateral/contralateral steering genes, five-team swarm. Pre-registration
+
+Written 20:20 UTC, before any X team has run. The owner asked for it ("Add the split genes and swarm it").
+
+**Why.** The 25 brainsmell genes each scale a whole pathway, mirror-symmetrically. Tracking a ball needs "ball on the
+left → turn left", a difference between same-side and crossing connections that no whole-pathway gene can make. A
+`sameSide` selector (src/rewire.js) now restricts a rule to ipsilateral edges (both ends on the same side, data.side
+1 or 2) or contralateral ones; midline and unknown-side neurons are in neither. Eight new genes (genes 25–32 of
+`GENOMES.pongsplit`), each mirror-symmetric, at the model's synapse threshold of 6:
+
+| Gene | Pathway | Edges | Synapses |
+|---|---|---|---|
+| 25 / 26 | visual projection → DN, ipsi / contra | 9,933 / 1,252 | 220,622 / 32,473 |
+| 27 / 28 | visual projection → central, ipsi / contra | 150,093 / 11,040 | 2,847,035 / 178,588 |
+| 29 / 30 | excitatory central → steering DNs (DNa01, DNa02, DNp09), ipsi / contra | 680 / 293 | 24,400 / 14,134 |
+| 31 / 32 | inhibitory → steering DNs, ipsi / contra | 550 / 270 | 18,927 / 11,630 |
+
+No edge is created or cut beyond what the gains allow (range −4 to +2 in log2, as for all genes).
+
+**Pilot** (training seeds 1001–1002, 6 balls each, so 12 balls per brain; not the benchmark). Mean `gain` over a still
+paddle, hits:
+original +0.143, 7/12; S5 −0.402, 1/12; S5 with ipsi up/contra down (genes 25–32 = 1.5,−2,1,−1,1,−1,−1,1) +0.098,
+5/12; S5 with the opposite tilt −0.190, 3/12; original ipsi-tilted +0.111, 6/12; original contra-tilted +0.036,
+5/12. The ipsi tilt undoes most of S5's wrong-way steering on these balls. Twelve balls is far too few to call it.
+
+**Fitness.** `--fit gainm`: the v2 `gain` (advantage over a still paddle on the same balls) minus a stillness
+penalty 0.5 × max(0, 0.2 − moving)/0.2, so a silent paddle scores −0.5 rather than winning by default. This was added
+because Q1 (gen 1) and Q4 (gen 1) leaders scored 0.000 and 0.001, the score of a still paddle, and PD went silent.
+
+**Teams.** All use `--genome pongsplit --fit gainm --pop 12 --evals 2 --balls 25 --gens 8 --chunk 2`:
+
+| Team | Start | Genes searched | sd |
+|---|---|---|---|
+| X1 | S5 | 25–32 only | 0.6 |
+| X2 | original | 25–32 only | 0.6 |
+| X3 | S5 | all 33 | 0.4 |
+| X4 | original | all 33 | 0.4 |
+| X5 | S5 | 4–7, 9, 25–32 | 0.5 |
+
+QM (local, started 20:00 UTC) is the no-split control: S5, brainsmell genes only, `--fit gainm`, the same settings as
+Q1.
+
+**Held-out test.** Pong seeds 1–10, 20 balls each, as before; paired per seed against S5 (9,7,3,4,5,3,3,3,5,5), the
+original (11,3,9,5,5,5,9,5,6,7) and a still paddle (4,8,8,3,4,7,2,4,4,5).
+
+**Expectations** (for the X team with the most held-out hits):
+
+1. Beats S5 by ≥ 3 hits/game, paired t > 2.
+2. Beats the original, paired t > 2.
+3. Beats the still paddle on ≥ 7 of 10 games, with the paddle moving ≥ 20% of steps.
+4. Its ipsilateral visual genes exceed its contralateral ones (mean of genes 25, 27 > mean of 26, 28), as in the pilot.
+5. The best X team has more held-out hits than both QM and the best Q team: the split, not the fitness, is what helps.
