@@ -1793,3 +1793,26 @@ with, so its scores do not change.
 4. That brain keeps memory ≥ 1.2 and feeding ≥ 2 (within-window sugar ≥ 40 Hz). The red team found the sugar gain real,
    so fixing the metric should not cost it.
 5. V2 (taste and walking) restores sugarStop best, and V3 (vision and escape) restores takeoff best.
+
+### Round 9, rescore under v10 (seeds 2000–2023, paired; `rescore_r9_v10.*`, team R)
+
+| brain | C (v10) | odour | escape | feeding | energy | memory | guards < 0.95 | seeds at C = 0 |
+|---|---|---|---|---|---|---|---|---|
+| original | 0.623 ± 0.063 | 1.00 | 1.00 | 0.31 | 1.00 | 1.00 | optomotor 0.86, loomSteer 0.92, sugarStop 0.93 | 2/24 |
+| H3 | 0.000 | 1.91 | 1.19 | 2.96 | 1.38 | 1.99 | fly 0.56, sugarStop 0.35, takeoff 0.74, mix41 0.76, **csRetain 0**, memFloor 0.29, memBoth 0.25 | 24/24 |
+| I1 | 0.005 ± 0.002 | 1.71 | 1.16 | 2.64 | 1.21 | 1.52 | fly 0.21, sugarStop 0.18, takeoff 0.74, mix41 0.33, csRetain 0.40 | 16/24 |
+| S5 | 0.055 ± 0.014 | 1.52 | 1.09 | 2.83 | 1.25 | 1.57 | fly 0.60, sugarStop 0.23, takeoff 0.65, mix41 0.81, csRetain 0.52 | 6/24 |
+
+Raw values (original / H3 / I1 / S5):
+- sugar within the window: 5.7 / 63.4 / 55.9 / 59.7 Hz;
+- CS− kept after training: 0.66 / 0.07 / 0.32 / 0.36;
+- walking on sugar ÷ before: 0.68 / 1.32 / 1.48 / 1.42.
+
+Under the fixed metric, every evolved brain still answers sugar 10× more strongly than the original, so the feeding gain
+is real. But every one of them now fails the behaviours the red team found: each speeds up on sugar, drops a quarter to
+a third of its takeoff response, and depresses the unpaired odour. The physiology guard (`fly`, now without the terms C
+already rewards) also catches them: S5 0.60, I1 0.21, H3 0.56.
+
+**Expectation 1:** *half met.* The original scores 0.62, below the predicted 0.75–0.95. Its feeding ratio of 0.31 is as
+predicted, but noisy guards cost it 2 seeds (optomotor 0.86 and loomSteer 0.92 on average). H3, I1 and S5 all fall
+below 0.5, as predicted, and each fails sugarStop, takeoff and the fly guard.
