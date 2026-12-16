@@ -211,6 +211,32 @@ original on the same seed; p is a two-sided sign test.
 Clips (original left, S5 right, same game): `docs/doom/defend_the_center_S5_seed2.gif`,
 `docs/doom/health_gathering_S5_seed6.gif`, `docs/bench/pong_S5_seed1.gif`.
 
+## Daily round 9: objective v10, and the original leads again (2026-12-16)
+
+v10 fixes the feeding metric (sugar read within its 400 ms window) and adds five guards from the red team: a physiology
+guard (`fly`), slowing on sugar (`sugarStop`), loom takeoff (`takeoff`), sugar laced with bitter (`mix41`) and keeping the
+unpaired odour after training (`csRetain`). Held-out seeds 2000–2023 (`public/data/evolve/rescore_r9_v10.*`):
+
+| brain | C (v10) | feeding | memory | sugarStop | csRetain | takeoff |
+|---|---|---|---|---|---|---|
+| **original** | **0.62 ± 0.06** | 0.31 | 1.00 | 0.93 | 1.00 | 1.00 |
+| H3 | 0.00 | 2.96 | 1.99 | 0.35 | 0 | 0.74 |
+| I1 | 0.01 | 2.64 | 1.52 | 0.18 | 0.40 | 0.74 |
+| S5 | 0.06 ± 0.01 | 2.83 | 1.57 | 0.23 | 0.52 | 0.65 |
+
+Four v10 searches from S5 (`public/data/evolve/r9/V*`), held-out seeds 2000–2011; the original scores 0.62 on these:
+
+| team | C (v10) | vs original | vs S5 |
+|---|---|---|---|
+| V1 smell + memory | 0.34 ± 0.08 | t −2.39 | t 4.14 |
+| V2 taste + walking | 0.14 ± 0.04 | t −5.86 | t 1.21 |
+| V3 vision + escape | 0.11 ± 0.02 | t −6.93 | t 0.56 |
+| V4 all genes | 0.36 ± 0.08 | t −2.15 | t 3.90 |
+
+No evolved brain beats the original under v10. The evolved feeding and memory gains are real, but every brain still
+speeds up on sugar instead of slowing (sugarStop 0.40–0.50), except V2, which lost takeoff and CS− retention instead.
+Details: `docs/56-evolve-log.md`.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?
