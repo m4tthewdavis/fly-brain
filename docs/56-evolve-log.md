@@ -63,7 +63,7 @@ version n, so every earlier result can be recomputed under any later objective.
 | v5 | `kcSparse`: KC coding fraction ≤ 1.1 × original, zero at 1.6 × | dense Kenyon coding (26% of KCs per odour); its "wrong-odour memory" was later shown to be γ4 odour tuning (2026-12-13) | round-4 replication |
 | v6 | `optomotor`: turning with a rotating grating ≥ half the original's reference mean, zero at none or reversed | the course-holding reflex reversed (−2.3 Hz against +2.4 Hz); not an exploit, an unmeasured side effect | fly-vision tests |
 | v7 | `loomSteer`: steering away from a looming disc ≥ half the original's reference mean, zero at none or toward it | loom steering lost (round 3's A +0.2 Hz, E −1.2 Hz, original +3.8 Hz) | fly-vision tests |
-| v9 (defined, not run) | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120; guard `memFloor` (γ4 ≥ 10 Hz to both odours) | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
+| v9 | fifth job `memory` = counterbalanced relative trace, vinegar–pheromone, 5 pairings, / 0.120 (cap 3); guards `memFloor` (γ4 ≥ 20 Hz to both odours, linear to zero at 0 Hz) and `memBoth` (each assignment ≥ +0.03, linear to zero at −0.10); v8's term and guard dropped | v8's uncounterbalanced, Hz-based trace measured γ4 odour tuning and used overlapping odours | rounds 4–7 |
 | v8 | fifth job `memory` = 1 + trace / 3.5 Hz (cap 3); guard `memSign`: trace ≥ −1 Hz, zero at −4 Hz | the v7 lead G1 appeared to store a one-pairing memory on the wrong odour (−3.75 Hz). **Withdrawn:** the trace was uncounterbalanced and measured odour tuning; round 4's searches gamed it (2026-12-12) | memory test |
 
 ## Entries
@@ -1481,6 +1481,54 @@ Paired differences: A1 − original +0.39 (t 2.25, 16/24); A2 − original +0.29
 H3 remains the lead under v7. Under v7 the four jobs look saturated for this search budget. Further gains would need
 more held-out seeds inside the search, or a new job (v9 memory, defined above, not run).
 
+### 2026-12-15 · Daily round 8: memory searches under v9. Pre-registration
+
+The user agreed to the v9 searches. v9 is now implemented in `scripts/evolve/capability.mjs` (`memory9Task`; `CAPABILITY_V=9`).
+
+**Pre-launch check (seeds 1000–1003; `public/data/evolve/r8_v9check.txt`).**
+- Original: counterbalanced relative trace +0.106 to +0.127, so the memory ratio is 0.89–1.06. Naive γ4 is 65 Hz to both
+  odours. Each evaluation takes about 135 s, against 41 s under v7.
+- **H3 games the definition as written in round 7.** It reads +0.21 to +0.31 (ratio 1.7–2.6). All of that comes from the
+  assignment where pheromone is paired (+0.45 to +0.68), while vinegar-paired is negative (−0.03 to −0.10). Its γ4 answers
+  pheromone at only 4–7 Hz, so the relative drop is a ratio of small numbers. The 10 Hz floor zeroed it on 1 of 4 seeds and
+  left 0.13–0.33 on the rest.
+
+**Change to the v9 definition, made after this check and before any search** (the round-7 definition said the
+counterbalance should stop this; it does not):
+- **memFloor**: full credit at 20 Hz and zero at 10 Hz, raised from 10 and 5 Hz.
+- New guard **memBoth**: the weaker of the two assignments must read ≥ +0.03 for full credit, zero at 0 or below. The
+  original's weaker assignment reads +0.06 to +0.09.
+
+Under the final v9, H3 scores about 0 (both guards 0) and the original about 1.
+
+**Searches.** I1 and I2 are two agent replicates warm-started from H3 (`--init d4_H3_brainsmell.json`, the user's choice),
+`CAPABILITY_V=9`, 30 generations × 32, `--crn`. `--crn` gives every candidate in a generation the same seeds, added
+because round 7's searches overfit their training seeds. Expected run time is about 20 h each. Outputs:
+`r8_I{1,2}_brainsmell.{json,log}` on branches `claude/daily-round-2026-12-15-I1` and `-I2`.
+
+**Tests once both finish:**
+- 24 held-out seeds under v9, paired against the original and H3 (`rescore_r8_v9`).
+- The same under v7, for the four jobs alone (`rescore_r8_v7`).
+- `memory.mjs`, γ4, 5 pairings, 8 seeds each way, on vinegar–pheromone and on banana–pheromone. Banana was never paired
+  during the search.
+
+**Expectations:**
+1. At least one of I1/I2 beats the original under v9 on 24 held-out seeds (paired t > 2.5), with every guard ≥ 0.9.
+2. That winner's memory ratio is > 1.5, a counterbalanced relative trace above +0.18.
+3. The memory is not bought with the four jobs: its v7 score is ≥ 1.2. H3 scores 1.46 and the original 0.78.
+4. The memory transfers. On banana–pheromone, which was never trained, the winner's counterbalanced relative trace beats
+   the original's on ≥ 6 of 8 seeds.
+5. The job gets gamed again in some way the guards do not see. If 1–4 hold, I will look for how before claiming anything.
+
+**Restart, 2026-12-15 (deviation, disclosed).** The first launch (19:18 UTC, after an earlier start was lost when both
+agent containers were reclaimed) scored **C = 0 for all 64 first-generation candidates** of I1 and I2. Every candidate
+failed `memFloor` and `memBoth` (H3's γ4 is near-silent to pheromone, and so is everything within the warm start's
+spread), which leaves the search nothing to select on. The two guards are now ramps, not cliffs. Full credit is unchanged
+(20 Hz; weaker assignment +0.03), but credit now falls linearly to zero at 0 Hz and at −0.10, so H3 scores about 0.1–0.2
+instead of 0. The original is unaffected (65 Hz; weaker assignment +0.06 to +0.09). Both searches restart from H3 with
+the same settings. Their gen-0 outputs are kept as `r8_I{1,2}_brainsmell_cliff.*`. Expectations are unchanged:
+expectation 1 still requires every guard ≥ 0.9 on held-out seeds, which needs γ4 ≥ 18 Hz and both assignments ≥ +0.017.
+
 ## Reproducibility
 
 ```sh
@@ -1513,3 +1561,184 @@ its held-out table. The agents' branches keep their raw logs.
 - [ ] a figure of the loophole sequence: what each version's winner exploited, and its score before
       and after the guard
 - [ ] compute and cost table across all rounds
+
+## 2026-12-16 · Round 8 swarm: thirteen agents on separate networks. Pre-registration
+
+Added at the user's request after I1/I2 were launched and before either finished. **Exploratory.** I1/I2 and their pre-registered tests above stay primary and are reported unchanged whatever the swarm finds.
+
+**Starting points.** The leaders of I1 and I2 at generation 6 (training C 1.22 and 1.33 on 2 seeds; every v9 guard at ≥ 0.95), snapshotted to `public/data/evolve/r8_swarm/init_I{1,2}_gen6.json` before any swarm run. Taking a search's interim leader is a deviation from searching from H3 and is disclosed here.
+
+**New search options** (`evolve.mjs`): `--only i,j,…` searches only those genes and holds the rest at the starting brain's values; `--sd x` sets the starting spread for `--init`. All searches use CAPABILITY_V=9, `--crn`, 2 seeds per candidate, 20 generations.
+
+| Team | Agent | Genes searched | Start | Pop |
+|---|---|---|---|---|
+| Memory | S1 | mushroom body 20–24 | I2 | 16 |
+| Memory | S2 | mushroom body 20–24 | I1 | 16 |
+| Smell | S3 | antennal lobe 12–19 | I2 | 16 |
+| Smell | S4 | antennal lobe 12–19 | I1 | 16 |
+| Smell+Memory | S5 | 12–24 | I2 | 24 |
+| Core | S6 | central 0–4 | I2 | 16 |
+| Vision+DN | S7 | 5, 6, 7, 9 | I2 | 16 |
+| Body loop | S8 | 8–11 | I2 | 16 |
+| Fine-tune | S9 | all 25, sd 0.3 | I2 | 24 |
+| Fine-tune | S10 | all 25, sd 0.3 | I1 | 24 |
+| Red team | S11 | no search: hunt for ways the I1/I2 leaders game v9 | | |
+| Attribution | S12 | no search: reset each network of the I2 leader to the original and measure the loss | | |
+| Resources | S13 | no search: keeps every agent alive, restarts dead ones, posts a status table | | |
+
+**Tests, fixed now.** Each search ends with its own held-out stage (12 seeds plus shuffles). Then every winner, I1, I2 and the two starting brains are rescored together under v9 on held-out seeds 2000+ (24 seeds, paired against the original), and the best is retested on **fresh seeds 3000+** before any claim, because picking the best of ten searches inflates its score.
+
+**Expectations.**
+1. At least half of the ten searches beat their starting brain on held-out seeds.
+2. A Memory or Smell+Memory team reaches memory ratio > 1.5 with all guards ≥ 0.9. The I-searches so far sit at ≈ 1.05.
+3. Attribution: resetting the mushroom body costs the most memory, and resetting the antennal lobe costs the most odour.
+4. The best swarm brain's advantage over the better of I1/I2 shrinks by at least half on seeds 3000+.
+5. The red team finds at least one way to inflate a v9 score without better behaviour.
+
+### Round 8 swarm, addendum (2026-12-16, 05:40 UTC): S13, a less noisy search. Pre-registration
+
+By 05:40 UTC six swarm searches had finished their held-out stage. **None beat its starting brain** on held-out seeds 2000–2011:
+
+| Agent | Genes searched | Start | Held-out C | Start's C on the same seeds |
+|---|---|---|---|---|
+| S3 | antennal lobe | I2 | 1.279 | 1.344 |
+| S7 | vision and descending | I2 | 1.275 | 1.344 |
+| S1 | mushroom body | I2 | 1.255 | 1.344 |
+| S6 | central brain | I2 | 0.983 | 1.344 |
+| S2 | mushroom body | I1 | 0.822 | not measured |
+| S4 | antennal lobe | I1 | 0.549 | not measured |
+
+The original scored 0.806 on the same seeds. Every search's training C (≈ 1.4–1.5) overstated its held-out C by 0.1–0.9.
+
+S13 tests one explanation: selecting on 2 seeds per candidate rewards luck. It searches all 25 genes from the I2 starting brain with `--evals 4 --sd 0.3 --pop 16 --gens 12 --crn`, under CAPABILITY_V=9, in a freed cloud slot.
+
+Expectation: S13's held-out C beats the I2 starting brain (1.344) by more than 0.1 with paired t > 2 on seeds 2000–2011. If it does not, noisy selection is not the main reason the swarm failed.
+
+## 2026-12-16 · Daily round 8 results: S5 is the new lead under v9
+
+All numbers below are held-out: none of these seeds was used to pick a brain. Files: `public/data/evolve/rescore_r8_v9.*`,
+`rescore_r8_v7.*`, `r8_swarm/confirm_3000_v9*.{json,log}`, `r8_mem/`, `r8_swarm/s5mem/`, `r8_swarm/attribution.md`,
+`r8_swarm/redteam.md`.
+
+### Pre-registered rescore, v9, seeds 2000–2023 (paired)
+
+| brain | C (v9) | odour | escape | feeding | energy | memory |
+|---|---|---|---|---|---|---|
+| original | 0.782 ± 0.072 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| H3 (round 4 lead) | 0.098 ± 0.022 | 1.91 | 1.19 | 2.47 | 1.38 | 1.99 |
+| I1 | 1.317 ± 0.086 | 1.71 | 1.16 | 2.31 | 1.21 | 1.52 |
+| I2 | 1.156 ± 0.067 | 1.35 | 1.13 | 2.42 | 1.35 | 0.90 |
+| **S5** | **1.472 ± 0.059** | 1.52 | 1.09 | 2.56 | 1.25 | 1.57 |
+| I1 gen 6 (start of S2, S4, S10) | 0.923 ± 0.118 | 1.67 | 1.11 | 2.22 | 1.13 | 1.15 |
+| I2 gen 6 (start of the other swarm searches) | 1.257 ± 0.050 | 1.28 | 1.06 | 2.37 | 1.18 | 0.93 |
+
+- S5 − original +0.69 (t 7.04, 23/24); I1 − original t 4.55 (21/24); I2 − original t 3.52 (18/24).
+- S5 − I1 +0.156 (t 1.61, 13/24): not significant on these seeds. S5 − I2 t 3.53.
+- H3 scores near zero under v9: its memory ratio is high on average (1.99) but it fails the "both directions" guard
+  (memBoth 0.25), so 10 of 24 seeds score 0. H3 learns one odour pair one way and not the other.
+- I1, I2 and S5 keep every guard ≥ 0.9 (I1's lowest: optomotor 0.93). Raw memory trace (memRel): original 0.122,
+  I1 0.185, I2 0.110, S5 0.191.
+
+### Fresh confirmation, v9, seeds 3000–3023
+
+| brain | C | memory |
+|---|---|---|
+| original | 0.809 | |
+| I1 | 1.155 | |
+| I2 gen 6 | 1.243 | |
+| S8 | 1.250 | |
+| **S5** | **1.505** | 1.61 |
+
+S5 − I2 gen 6 +0.263 (t 7.49, 22/24); S5 − original 24/24; **S5 − I1 +0.351 (t 3.93, 18/24)**. On the larger,
+untouched seed set S5 beats I1 clearly, so S5 is the round-8 lead.
+
+### v7 (the four jobs without memory), seeds 2000–2023
+
+| brain | C (v7) |
+|---|---|
+| original | 0.782 |
+| H3 | 1.464 |
+| I1 | 1.331 |
+| I2 | 1.276 |
+| S5 | 1.479 |
+
+S5 − H3 +0.015 (t 0.13): **a tie**. S5 adds memory without losing the four jobs, but it does not improve them.
+I1 − H3 −0.13 (t −0.97).
+
+### Memory checks
+
+- **Transfer to a new pair (banana–pheromone, 8 seeds each way).** I1 beats the original 8/8 normal (rel 0.204 vs 0.131)
+  and 8/8 swapped (0.149 vs 0.102). S5 beats it 8/8 both ways (0.194 / 0.190). H3: −0.023 / 0.292 (one way only again).
+- **CS− retention** (how much of the response to the *unpaired* odour survives training; 1 = untouched):
+  original 0.65–0.69, S5 0.39–0.40, I1 0.30–0.37. **The evolved brains learn more but also depress the wrong odour more.**
+  Their discrimination ratio (S5 about 1.3) is close to the original's (1.4). Most of the gain in "memory" is a bigger
+  overall drop, not sharper specificity. v9 does not penalise this.
+- Behavioural readout of memory (turning away in the arena) is about 0 for every brain: the trace does not yet reach behaviour.
+
+### The swarm (13 agents, pre-registered above)
+
+Held-out C on seeds 2000–2011 (start I2 gen 6 = 1.344 on these seeds unless noted):
+
+| agent | genes | held-out C | vs start |
+|---|---|---|---|
+| **S5** | smell + memory (12–24) | **1.553** | **+0.209, t 6.48, 12/12** |
+| S8 | all, from I2 (stopped at gen 7) | 1.376 | +0.032, t 1.25 |
+| S9 | (stopped at gen 4) | 1.344 | 0 (returned the start) |
+| S3 | antennal lobe | 1.279 | −0.065 |
+| S7 | vision + descending | 1.275 | −0.069 |
+| S1 | mushroom body | 1.255 | −0.09 |
+| S6 | central brain | 0.983 | −0.36 |
+| S2 | mushroom body, from I1 | 0.822 | 3 seeds scored 0 |
+| S4 | antennal lobe, from I1 | 0.549 | |
+| S10 | all, from I1 | 0.775 | −0.224 vs I1 gen 6 (1.000 on these seeds), t −1.15, 5/12; memory 0.91; alarm guard 0.75 |
+| S13 | all, 4 seeds per candidate | paused at gen 3 | awaiting a decision to resume |
+
+S5's gains against its start: APL→KC 0.57, KC→KC 0.59, inh PN→KC 2.11, KC→APL 1.32, ORN→other PN 0.60,
+eLN→iLN 0.56, iLN→LN 0.65. In words: less APL inhibition of Kenyon cells and less KC–KC coupling, more inhibitory
+projection-neuron drive, less lateral cross-talk in the antennal lobe.
+
+**Attribution (S12, I2 gen 6).** Resetting central, vision, antennal lobe or mushroom body to the original drives C to 0;
+resetting body (0.73), descending (1.18) or sensory (1.28) costs less. No single network carries the gain alone: the
+networks are co-adapted.
+
+**Red team (S11).** No exploit of the score itself was found, but several hidden costs and one bug:
+- *Bug:* `calib_eval.mjs` line 127 counts feeding spikes over 700 ms and divides by 400 ms. The original reads about 24 Hz
+  "evoked" with no sugar at all. The evolved brains' feeding gain is real (+52–60 Hz) but the ratio is inflated.
+- The leaders speed up on sugar instead of stopping (sugarStop).
+- The takeoff DN response to looming is halved.
+- A 4:1 sugar–bitter mixture is accepted.
+- CS− retention, above.
+- Odour gains hold on held-out glomeruli.
+
+### Against the expectations
+
+Round 8 (I1, I2):
+1. *Met.* I1 and I2 both beat the original with t > 2.5 and all guards ≥ 0.9.
+2. *Met for I1* (memory 1.52, memRel 0.185); *missed for I2* (0.90).
+3. *Met.* v7 ≥ 1.2 for I1 (1.33) and I2 (1.28).
+4. *Met.* I1 transfers 8/8 both ways.
+5. *Partly.* No exploit of the score, but hidden costs (above).
+
+Swarm:
+1. *Failed.* One of ten finished searches (S5) beats its start; S13 was paused at generation 3.
+2. *Met by S5* (memory 1.57–1.61, all guards ≥ 0.9).
+3. *Half met.* Resetting the mushroom body costs the most memory; resetting the antennal lobe *raised* odour (to 2.04).
+4. *Wrong, in S5's favour.* The advantage over the better of I1/I2 grew from +0.156 (2000+) to +0.351 (3000+).
+5. *Met.* See the red team.
+
+### Deviations
+
+- S10 finished all 20 generations but hit the 2-hour limit during its held-out stage and completed it with `--resume`.
+- S8 ran locally and was stopped at generation 7 by the 2-hour command limit; its held-out stage ran on the gen-7 state.
+- S9 and S13 stopped at the 2-hour limit and were not restarted (their sessions asked for the owner's approval first).
+- Not all agents restarted identically after the limit; the `--continue` overwrite bug (found by S2) was fixed mid-round.
+
+### What this means
+
+- **New lead: S5** under v9 (memory included). It ties H3 on the four older jobs and adds a memory trace that transfers to
+  a new odour pair in both directions.
+- Caveat for publication: the extra memory is mostly a stronger, less specific depression; the trace does not reach behaviour;
+  the feeding ratio is inflated by a metric bug for every brain including the original's baseline.
+- Next: objective v10 fixing the red-team findings (feeding window, sugarStop, takeoff DN, bitter mixture, CS− retention ≥ 0.5),
+  pre-registered before any search uses it. Narrow, single-network searches mostly overfit; the one that worked searched two
+  connected networks (smell + memory) together.

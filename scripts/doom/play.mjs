@@ -9,7 +9,7 @@
 //   move forward        walking DN drive (forward - 2 x MDN) above motor.js's 4 Hz walking threshold
 // Nothing is trained or tuned for the game. Both brains get identical game seeds and noise seeds.
 //
-//   node scripts/doom/play.mjs --brain original|winner --scenario defend_the_center|health_gathering
+//   node scripts/doom/play.mjs --brain original|winner|file.json [--name label] --scenario defend_the_center|health_gathering
 //        --seeds 1-12 [--mode fly|blind|random] [--record dir] [--out file.json]
 //   blind: the eyes see only the first frame, all game long (does vision matter?)
 //   random: no brain; each button pressed at random with probability 0.5
@@ -25,7 +25,9 @@ const [s0, s1] = opt('--seeds', '1-4').split('-').map(Number), SEEDS = [...Array
 const RECORD = opt('--record', null), OUT = opt('--out', null), Z = +opt('--z', 1);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
-const RULES = BRAIN === 'winner' ? JSON.parse(fs.readFileSync('public/data/evolve/v4_brainsmell.json')).best.rules : [];
+// --brain also takes an evolve JSON path; --name labels its files (default: the --brain value)
+const NAME = opt('--name', BRAIN);
+const RULES = BRAIN === 'original' ? [] : JSON.parse(fs.readFileSync(BRAIN === 'winner' ? 'public/data/evolve/v4_brainsmell.json' : BRAIN)).best.rules;
 
 const pop = (roles, side) => Object.entries(roles).flatMap(([t, w]) => D.byType(t, side).map(i => [i, w]));
 const TL = pop(DN_ROLES.turn, 1), TR = pop(DN_ROLES.turn, 2), FWD = pop(DN_ROLES.forward), BACK = pop(DN_ROLES.backward), GF = D.byType('DNp01'), LOOM = [...pop(DN_ROLES.escape), ...pop(DN_ROLES.takeoff)];
@@ -42,7 +44,7 @@ const rnd = (a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>>
 
 async function episode(seed) {
   const env = bridge();
-  let st = await env.send({ cmd: 'init', scenario: SCEN, seed, dirs: DIRS, ...(RECORD ? { record: `${RECORD}/${SCEN}_${BRAIN}_${MODE}_s${seed}.npz` } : {}) });
+  let st = await env.send({ cmd: 'init', scenario: SCEN, seed, dirs: DIRS, ...(RECORD ? { record: `${RECORD}/${SCEN}_${NAME}_${MODE}_s${seed}.npz` } : {}) });
   // button layouts: [left, right, attack] for the fighting scenarios (basic strafes instead of turning);
   // [left, right, forward] for health_gathering; my_way_home adds two strafe buttons, never pressed
   const fight = !['health_gathering', 'my_way_home'].includes(SCEN), pad = SCEN === 'my_way_home' ? [0, 0] : [];
@@ -79,5 +81,5 @@ async function episode(seed) {
 
 const res = [];
 for (const s of SEEDS) { const t = Date.now(); const r = await episode(s); res.push(r);
-  console.log(`${SCEN} ${BRAIN} ${MODE} seed ${s}: reward ${r.reward} kills ${r.kills} survived ${r.tics} tics dead ${r.dead} | L ${r.left} R ${r.right} ${!['health_gathering', 'my_way_home'].includes(SCEN) ? 'fire ' + r.attack : 'fwd ' + r.forward } of ${r.steps} | ${((Date.now() - t) / 1000).toFixed(0)} s`); }
-if (OUT) fs.writeFileSync(OUT, JSON.stringify({ brain: BRAIN, scenario: SCEN, mode: MODE, z: Z, episodes: res }, null, 1));
+  console.log(`${SCEN} ${NAME} ${MODE} seed ${s}: reward ${r.reward} kills ${r.kills} survived ${r.tics} tics dead ${r.dead} | L ${r.left} R ${r.right} ${!['health_gathering', 'my_way_home'].includes(SCEN) ? 'fire ' + r.attack : 'fwd ' + r.forward } of ${r.steps} | ${((Date.now() - t) / 1000).toFixed(0)} s`); }
+if (OUT) fs.writeFileSync(OUT, JSON.stringify({ brain: BRAIN, name: NAME, scenario: SCEN, mode: MODE, z: Z, episodes: res }, null, 1));

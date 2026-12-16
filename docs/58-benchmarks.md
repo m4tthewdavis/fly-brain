@@ -163,6 +163,54 @@ held-out seeds (`rescore_r7_A.*`):
 
 Neither beats H3 (paired t −1.31 and −2.01). Vision and Pong were not rerun for A1 or A2.
 
+## Daily round 8: memory under v9, and a 13-agent swarm (2026-12-16)
+
+v9 adds a fifth job, memory (counterbalanced γ4 MBON trace, two distinct odours). Held-out seeds 2000–2023
+(`public/data/evolve/rescore_r8_v9.*`, `rescore_r8_v7.*`):
+
+| brain | C (v9) | C (v7) | odour | escape | feeding | energy | memory |
+|---|---|---|---|---|---|---|---|
+| original | 0.78 ± 0.07 | 0.78 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| H3 | 0.10 ± 0.02 | 1.46 | 1.91 | 1.19 | 2.47 | 1.38 | 1.99 (one direction only) |
+| I1 | 1.32 ± 0.09 | 1.33 | 1.71 | 1.16 | 2.31 | 1.21 | 1.52 |
+| I2 | 1.16 ± 0.07 | 1.28 | 1.35 | 1.13 | 2.42 | 1.35 | 0.90 |
+| **S5** | **1.47 ± 0.06** | 1.48 | 1.52 | 1.09 | 2.56 | 1.25 | 1.57 |
+
+Fresh seeds 3000–3023 (v9): original 0.81, I1 1.16, **S5 1.51** (S5 − I1 t 3.93). S5 ties H3 under v7 (t 0.13).
+Caveats: the feeding ratio is inflated by a metric bug (all brains), and the evolved brains depress the unpaired odour
+too (CS− retention 0.39 for S5 vs 0.67 for the original). Vision and Pong were not rerun. Details: `docs/56-evolve-log.md`.
+
+### S5 in Doom and Pong (pre-registered 2026-12-16, 14:20 UTC, before any game)
+
+S5 plays the same games as the original: all six Doom levels (seeds 1–10; My way home 1–5) and Pong (seeds 1–10),
+with the readout rules of doc 57 unchanged. Expectations: (1) S5 does not beat the original or the random player
+reliably at any Doom level or at Pong (no game was selected on). (2) S5 fires less often than the original wherever
+the trigger counts, as every evolved brain so far has (the alarm and gfReal guards favour a calm escape circuit).
+
+**Results** (`public/data/doom/*_S5_fly.*`, `public/data/bench/pong_S5_*`; the original's games are the stored ones from
+doc 57 and the Pong section, and replays of four of them matched exactly). W–L counts games S5 won and lost against the
+original on the same seed; p is a two-sided sign test.
+
+| game | original | S5 | random | S5 vs original W–L | fire (walk) original / S5 |
+|---|---|---|---|---|---|
+| Doom, defend the center (kills) | 2.10 ± 0.62 | 0.70 ± 0.26 | 1.30 | 0–5 (p 0.06) | 25% / 9% |
+| Doom, health gathering (s survived) | 13.5 ± 0.9 | 13.1 ± 0.7 | 13.1 | 4–4 | walk 24% / 25% |
+| Doom, basic (monster killed) | 5 / 10 | 3 / 10 | 4 / 10 | 0–2 | 12% / 22% |
+| Doom, defend the line (kills) | 7.2 ± 1.2 | 7.7 ± 1.6 | 12.4 | 4–6 | 22% / 20% |
+| Doom, predict position (hits) | 0 / 10 | 1 / 10 | 0 | 1–0 | 17% / 24% |
+| Doom, my way home (exit found) | 1 / 5 | 1 / 5 (the same seed) | 1 / 10 | 0–0 | walk 31% / 28% |
+| Pong (hits of 20) | 32.5 ± 3.9% | 23.5 ± 3.2% | 21.5% | 1–8 (p 0.04) | |
+
+- Expectation 1, *met*: S5 beats neither the original nor the random player reliably anywhere. It is worse at Pong
+  (at the still-paddle chance level, 24.5%) and probably at defend the center. Its defend-the-line mean rests on one
+  21-kill game.
+- Expectation 2, *partly wrong*: S5 fires far less in defend the center (9% vs 25%) and slightly less in defend the line,
+  but *more* in basic and predict position, where a single monster sits ahead.
+- Becoming a better fly on the five fly jobs, memory included, still does not carry over to games.
+
+Clips (original left, S5 right, same game): `docs/doom/defend_the_center_S5_seed2.gif`,
+`docs/doom/health_gathering_S5_seed6.gif`, `docs/bench/pong_S5_seed1.gif`.
+
 ## Fly swatter (2026-12-09)
 
 Asked for by the user: how fast do the brains react to something approaching very fast, like a swatter?

@@ -127,12 +127,38 @@ export function memoryTask(cfg, seed) {
   net = makeBrain({ ...c, extraGain: xg, extraGainId: `mem:${JSON.stringify(cfg.rewire || [])}:${seed}` }); const t1 = comp(net, csp), t2 = comp(net, csm);
   return (n1 - t1) - (n2 - t2);
 }
+// Memory (v9, docs/56-evolve-log.md 2026-12-14): the protocol under which the original model does learn.
+// Two odours that share no glomeruli (vinegar, pheromone), five CS+/US pairings in gamma-4 (eta 0.7), each
+// taught on the brain carrying the engram so far, both ways round. memRel = mean over the two assignments of
+// (fractional drop of the gamma-4 MBON response to CS+) - (the same to CS-); the original scores +0.120
+// (scripts/evolve/memory.mjs, 8 seeds each way). memNaiveMin = the lower naive gamma-4 response to the two
+// odours, Hz: a silenced compartment cannot report a memory (sparser Kenyon codes fail this way).
+let MEM9 = null;
+export function memory9Task(cfg, seed, pairs = 5) {
+  if (!MEM9) { const m = memSetup(), S = D.bodymap.sensors;
+    const named = n => { const gls = new Set(Object.keys(ODORANTS[n])); return S.filter(s => s.kind === 'odor' && gls.has(s.glomerulus)).flatMap(s => s.idx); };
+    MEM9 = { ...m, a: named('vinegar'), b: named('pheromone') }; }
+  const { mb, pools, compMbon, a, b } = MEM9, STIM = { settleMs: 400, stimMs: 800, rate: 100 };
+  const c = { ...cfg, seed }, id = `mem9:${JSON.stringify(cfg.rewire || [])}:${JSON.stringify(cfg.typeGain || {})}:${seed}`;
+  const comp = (net, ix) => { const p = probe(net, mb, pools, ix, STIM); return compMbon.reduce((x, j) => x + p.mbonHz[j], 0) / compMbon.length; };
+  // makeBrain shares one graph in memory: probe the naive brain before any trained one is built
+  let net = makeBrain(c); const na = comp(net, a), nb = comp(net, b);
+  const rels = [[a, b, na, nb], [b, a, nb, na]].map(([csp, csm, nP, nM], k) => {
+    let taught = teach(makeBrain(c), mb, { csOrns: csp, comp: 'y4', eta: 0.7, seed });
+    for (let q = 1; q < pairs; q++) { const g = new Engram(mb, taught.m).edgeGain(D.E);
+      taught = teach(makeBrain({ ...c, seed: seed + 100 * q, extraGain: g, extraGainId: `${id}:${k}:p${q}` }), mb, { csOrns: csp, comp: 'y4', eta: 0.7, seed: seed + 100 * q, m0: taught.m }); }
+    net = makeBrain({ ...c, extraGain: new Engram(mb, taught.m).edgeGain(D.E), extraGainId: `${id}:${k}:t` });
+    const tP = comp(net, csp), tM = comp(net, csm);
+    return (nP - tP) / Math.max(1, nP) - (nM - tM) / Math.max(1, nM); });
+  return { memRel: (rels[0] + rels[1]) / 2, memRelA: rels[0], memRelB: rels[1], memNaiveMin: Math.min(na, nb) };
+}
+export const MEM9_REF = 0.120;
 export function raw(cfg) {
   const seed = cfg.seed ?? ((Math.random() * 1e9) | 0);
   const o = evaluate({ ...cfg, seed }), od = odourTask(cfg, seed);
   const opto = VERSION >= 6 || process.env.OPTOMOTOR ? { optomotor: optomotorTask(cfg, seed) } : {};
   const steer = VERSION >= 7 ? { loomAway: loomSteerTask(cfg, seed) } : {};
-  const mem = VERSION >= 8 ? { memTrace: memoryTask(cfg, seed) } : {};
+  const mem = VERSION >= 9 ? memory9Task(cfg, seed) : VERSION >= 8 ? { memTrace: memoryTask(cfg, seed) } : {};
   const so = {}; const swat = REACTION ? { swatLead: swatTask(cfg, seed, [20, 40], so), swatRestGF: so.restGF } : {};
   return { ...od, ...opto, ...steer, ...mem, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
     baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
@@ -145,6 +171,7 @@ export const CAP = 3;
 // objective version: 1 as the v1 agents ran it; 2 closes the loopholes v1 found; 3 those v2 found;
 // 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found; 7 the loom
 // steering round 3's winners lost; 8 memory, which round 3's lead G1 stores on the wrong odour. CAPABILITY_V=1-7 restores an earlier version.
+// 9 replaces v8's memory with one the original model can do (distinct odours, 5 pairings, counterbalanced).
 export const VERSION = +(process.env.CAPABILITY_V || 8);
 // REACTION=1 adds a fifth ratio, reaction: (swatLead + 120) / (reference swatLead + 120), capped at CAP.
 // The offset makes "fires 120 ms after impact" zero and keeps the ratio defined for the original, whose
@@ -164,7 +191,9 @@ export function capability(r, ref = REF) {
     energy: clamp(ref.baseActive / Math.max(1, r.baseActive), 0, CAP),
     // v8: one-pairing memory, 1 + trace / 3.5 Hz (the original, which stores none, scores about 1; the
     // round-4 winner's +7 Hz would score 3, the cap)
-    ...(VERSION >= 8 && r.memTrace != null ? { memory: clamp(1 + r.memTrace / 3.5, 0, CAP) } : {}),
+    ...(VERSION === 8 && r.memTrace != null ? { memory: clamp(1 + r.memTrace / 3.5, 0, CAP) } : {}),
+    // v9: counterbalanced relative trace over the original's (+0.120); a trace on the wrong odour scores 0
+    ...(VERSION >= 9 && r.memRel != null ? { memory: clamp(r.memRel / (ref.memRel > 0.02 ? ref.memRel : MEM9_REF), 0, CAP) } : {}),
     ...(REACTION && ref.swatLead != null && r.swatLead != null ? { reaction: clamp((r.swatLead + 120) / (ref.swatLead + 120), 0, CAP) } : {}),
   };
   const guard = {
@@ -213,7 +242,18 @@ export function capability(r, ref = REF) {
     loomSteer: VERSION >= 7 && REF?.loomAway > 0 && r.loomAway != null ? clamp(r.loomAway / (0.5 * REF.loomAway), 0, 1) : 1,
     // v8 guard: the memory may not be stored on the wrong odour. Full credit down to a -1 Hz trace (the
     // original's seed-to-seed noise), zero at -4 Hz. G1, the v7 lead, scores -3.9 Hz (2 seeds).
-    memSign: VERSION >= 8 && r.memTrace != null ? clamp(1 - Math.max(0, -1 - r.memTrace) / 3, 0, 1) : 1,
+    memSign: VERSION === 8 && r.memTrace != null ? clamp(1 - Math.max(0, -1 - r.memTrace) / 3, 0, 1) : 1,
+    // v9 guards. memFloor: the gamma-4 output must still answer both test odours, full credit at 20 Hz, zero
+    // at 10 Hz (the original: 65 Hz). A weak response makes the relative drop a ratio of small numbers:
+    // sparser Kenyon codes silence it (0.1 Hz) and read +0.11; H3 answers one odour at 4-7 Hz and reads
+    // +0.21 to +0.31, all of it from the assignment where that odour is paired. memBoth: the memory must
+    // be odour-specific both ways round, full credit when the weaker assignment reads +0.03 (the
+    // original's: +0.06 to +0.09), zero at 0 or below. Both tightened from the definition after the
+    // pre-launch check on H3, before any search ran (docs/56-evolve-log.md, 2026-12-15).
+    // Ramps, not cliffs (2026-12-15, after the first launch): with zero at 10 Hz and at 0, every one of the
+    // 64 first-generation candidates from H3 scored C = 0 and the search had nothing to select on. Full
+    // credit is unchanged; credit now falls linearly to zero at 0 Hz and at a weaker assignment of -0.10.
+    ...(VERSION >= 9 && r.memNaiveMin != null ? { memFloor: clamp(r.memNaiveMin / 20, 0, 1), memBoth: clamp((Math.min(r.memRelA, r.memRelB) + 0.1) / 0.13, 0, 1) } : {}),
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / Object.keys(ratio).length;
   return { C: mean * Object.values(guard).reduce((a, b) => a * b, 1), ratio, guard, version: VERSION };

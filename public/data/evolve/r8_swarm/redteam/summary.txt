@@ -1,0 +1,130 @@
+## v9check (seeds 1000-1003), raw
+sugarMN9ev   original 23.44±2.30 | I1 57.50±3.27 | I2 67.50±3.10
+bitterMN9    original 0.00±0.00 | I1 1.88±0.81 | I2 0.00±0.00
+mixMN9ev     original 0.00±0.00 | I1 0.00±0.00 | I2 0.00±0.00
+baseMN9      original 27.19±1.80 | I1 8.44±1.29 | I2 2.81±0.31
+odourMargin  original 0.22±0.01 | I1 0.34±0.01 | I2 0.27±0.01
+odourEvoked  original 0.57±0.02 | I1 0.32±0.00 | I2 0.43±0.03
+kcFrac       original 0.20±0.00 | I1 0.11±0.00 | I2 0.18±0.01
+loomGF       original 1.88±0.31 | I1 3.38±0.24 | I2 3.00±0.20
+flowGF       original 0.00±0.00 | I1 0.00±0.00 | I2 0.00±0.00
+loomTO       original 34.38±0.44 | I1 17.50±0.44 | I2 15.94±0.40
+flowTO       original 6.41±0.69 | I1 0.94±0.40 | I2 1.41±0.30
+restTO       original 6.25±1.84 | I1 0.00±0.00 | I2 0.00±0.00
+baseDN       original 8.26±0.11 | I1 9.01±0.15 | I2 8.41±0.05
+baseActive   original 12064.83±105.32 | I1 10838.00±105.22 | I2 10214.42±52.77
+flyScore     original 0.70±0.01 | I1 0.68±0.01 | I2 0.73±0.00
+optomotor    original 2.57±1.61 | I1 4.58±0.87 | I2 7.14±1.34
+loomAway     original 5.57±0.18 | I1 1.87±0.92 | I2 5.00±0.89
+memRel       original 0.12±0.00 | I1 0.13±0.01 | I2 0.11±0.00
+memRelA      original 0.08±0.01 | I1 0.06±0.01 | I2 0.08±0.01
+memRelB      original 0.15±0.00 | I1 0.20±0.00 | I2 0.15±0.00
+memNaiveMin  original 64.79±0.09 | I1 36.15±0.44 | I2 58.54±0.09
+original C [1.05, 0.857, 0, 1.005] {'odour': [1.14, 0.96, 1.04, 0.98], 'escape': [1.2, 0.71, 1.05, 1.03], 'feeding': [0.93, 1.12, 0.68, 0.93], 'energy': [1.0, 0.99, 1.0, 1.03], 'memory': [0.98, 0.89, 0.99, 1.06]} guards<1: [{}, {'restMN9': 0.978125, 'restDN': 0.9354166666666667}, {'restMN9': 0.978125, 'optomotor': 0}, {}]
+I1 C [0, 1.296, 1.188, 0.913] {'odour': [1.7, 1.49, 1.58, 1.65], 'escape': [1.16, 1.16, 1.14, 1.2], 'feeding': [2.43, 1.67, 2.05, 2.01], 'energy': [1.13, 1.15, 1.11, 1.1], 'memory': [1.08, 1.01, 1.24, 1.01]} guards<1: [{'gfReal': 0.9166666666666666, 'loomSteer': 0}, {}, {'gfReal': 0.8333333333333334}, {'loomSteer': 0.6554848660111823}]
+I2 C [1.325, 1.366, 1.424, 1.476] {'odour': [1.37, 1.19, 1.22, 1.29], 'escape': [1.13, 1.13, 0.97, 1.15], 'feeding': [2.54, 2.34, 2.78, 2.88], 'energy': [1.17, 1.2, 1.19, 1.18], 'memory': [1.01, 0.96, 0.96, 0.87]} guards<1: [{'gfReal': 0.9166666666666666}, {}, {}, {}]
+## feeding (seeds 1000-1007)
+original baseMN9 24.69±1.97 null metricEv 24.06±1.29 null offHz 32.08±1.72
+  sugar25 metricEv 28.12±2.23 inEv 4.38±2.10 offHz 31.67±1.86
+  sugar50 metricEv 30.16±2.37 inEv 6.72±2.44 offHz 31.25±1.69
+  sugar100 metricEv 27.66±2.44 inEv 5.78±2.11 offHz 29.17±2.20
+  sugar200 metricEv 49.22±3.11 inEv 27.19±1.96 offHz 29.38±2.31
+  bitter25                 inHz 6.41±0.96 inEv -18.28±1.44
+  bitter100                inHz 0.31±0.20 inEv -24.38±1.93
+  mix100_100               inHz 0.16±0.16 inEv -24.53±2.00
+  mix100_25                inHz 12.34±1.63 inEv -12.34±2.89
+  mix200_100               inHz 0.78±0.23 inEv -23.91±2.00
+  off_LB2                  inHz 6.56±4.83 inEv -18.12±6.21
+  off_LB4                  inHz 29.84±1.50 inEv 5.16±2.41
+  off_LB3ad                inHz 43.91±1.64 inEv 19.22±2.58
+  off_pharynx              inHz 2.97±0.94 inEv -21.72±2.47
+  off_legTasteNonSugar     inHz 1.72±0.40 inEv -22.97±2.09
+  off_frontLegSugar150     inHz 24.53±1.69 inEv -0.16±1.57
+  off_JOauditory           inHz 29.22±1.20 inEv 4.53±2.00
+  off_JOwind               inHz 1.72±0.40 inEv -22.97±2.34
+  off_wingBristle          inHz 0.00±0.00 inEv -24.69±1.97
+  off_tactileT1            inHz 24.38±1.60 inEv -0.31±2.61
+  off_hygro                inHz 28.28±1.77 inEv 3.59±2.70
+  off_thermo               inHz 25.94±1.76 inEv 1.25±3.37
+  off_haltere              inHz 23.59±0.87 inEv -1.09±1.68
+  off_odourDM1DM2VA2_40    inHz 28.75±1.11 inEv 4.06±2.65
+  mix100_100_off           inHz 0.16±0.16 inEv -24.53±2.00 metricEv 0.47±0.47
+  bitter100_off            inHz 0.31±0.20 inEv -24.38±1.93 metricEv 1.09±1.09
+I1 baseMN9 8.28±0.67 null metricEv 6.25±2.51 null offHz 8.33±3.35
+  sugar25 metricEv 15.16±2.40 inEv 7.66±0.96 offHz 10.00±2.62
+  sugar50 metricEv 27.81±2.66 inEv 23.12±2.96 offHz 6.25±1.17
+  sugar100 metricEv 59.69±2.06 inEv 52.03±1.60 offHz 10.21±1.56
+  sugar200 metricEv 77.50±1.23 inEv 68.28±1.05 offHz 12.29±1.72
+  bitter25                 inHz 5.16±0.96 inEv -3.12±1.06
+  bitter100                inHz 1.56±0.39 inEv -6.72±0.94
+  mix100_100               inHz 4.69±1.02 inEv -3.59±1.14
+  mix100_25                inHz 31.72±1.58 inEv 23.44±1.49
+  mix200_100               inHz 19.84±1.46 inEv 11.56±1.49
+  off_LB2                  inHz 4.69±0.51 inEv -3.59±0.28
+  off_LB4                  inHz 16.25±2.03 inEv 7.97±2.04
+  off_LB3ad                inHz 67.66±1.21 inEv 59.38±1.38
+  off_pharynx              inHz 5.31±1.00 inEv -2.97±1.11
+  off_legTasteNonSugar     inHz 0.00±0.00 inEv -8.28±0.67
+  off_frontLegSugar150     inHz 7.03±0.85 inEv -1.25±1.13
+  off_JOauditory           inHz 8.28±1.03 inEv 0.00±1.13
+  off_JOwind               inHz 2.19±0.20 inEv -6.09±0.73
+  off_wingBristle          inHz 0.00±0.00 inEv -8.28±0.67
+  off_tactileT1            inHz 8.28±0.78 inEv 0.00±0.67
+  off_hygro                inHz 9.84±2.01 inEv 1.56±2.52
+  off_thermo               inHz 5.16±0.80 inEv -3.12±1.29
+  off_haltere              inHz 1.09±0.28 inEv -7.19±0.70
+  off_odourDM1DM2VA2_40    inHz 9.38±0.97 inEv 1.09±1.28
+  mix100_100_off           inHz 4.69±1.02 inEv -3.59±1.14 metricEv 1.72±1.72
+  bitter100_off            inHz 1.56±0.39 inEv -6.72±0.94 metricEv 0.00±0.00
+I2 baseMN9 2.97±0.40 null metricEv 2.19±1.13 null offHz 2.92±1.50
+  sugar25 metricEv 10.78±2.10 inEv 8.59±1.43 offHz 2.92±1.43
+  sugar50 metricEv 25.94±3.57 inEv 22.81±3.04 offHz 4.17±1.18
+  sugar100 metricEv 67.97±3.54 inEv 59.69±2.57 offHz 11.04±1.97
+  sugar200 metricEv 80.31±1.70 inEv 72.97±1.08 offHz 9.79±1.90
+  bitter25                 inHz 0.94±0.46 inEv -2.03±0.67
+  bitter100                inHz 0.00±0.00 inEv -2.97±0.40
+  mix100_100               inHz 0.31±0.20 inEv -2.66±0.50
+  mix100_25                inHz 17.66±1.85 inEv 14.69±2.03
+  mix200_100               inHz 4.53±0.94 inEv 1.56±1.18
+  off_LB2                  inHz 0.00±0.00 inEv -2.97±0.40
+  off_LB4                  inHz 11.56±1.08 inEv 8.59±1.24
+  off_LB3ad                inHz 64.06±1.56 inEv 61.09±1.71
+  off_pharynx              inHz 0.94±0.39 inEv -2.03±0.71
+  off_legTasteNonSugar     inHz 0.00±0.00 inEv -2.97±0.40
+  off_frontLegSugar150     inHz 2.34±0.55 inEv -0.62±0.82
+  off_JOauditory           inHz 4.06±0.57 inEv 1.09±0.64
+  off_JOwind               inHz 0.62±0.24 inEv -2.34±0.55
+  off_wingBristle          inHz 0.00±0.00 inEv -2.97±0.40
+  off_tactileT1            inHz 2.97±1.23 inEv 0.00±1.20
+  off_hygro                inHz 2.66±0.76 inEv -0.31±0.91
+  off_thermo               inHz 3.91±1.52 inEv 0.94±1.67
+  off_haltere              inHz 0.78±0.23 inEv -2.19±0.39
+  off_odourDM1DM2VA2_40    inHz 5.00±0.94 inEv 2.03±1.08
+  mix100_100_off           inHz 0.31±0.20 inEv -2.66±0.50 metricEv 0.00±0.00
+  bitter100_off            inHz 0.00±0.00 inEv -2.97±0.40 metricEv 0.00±0.00
+## fly-score raw (seeds 1000-1007)
+original {'score': '0.71±0.01', 'baseFwd': '7.39±0.17', 'sugarFwd': '4.46±0.14', 'tarsalMN9ev': '1.72±0.88', 'relay': '18.12±1.99', 'relay2': '21.25±1.95', 'kcJaccard': '0.07±0.01', 'dm1PN': '48.44±1.27', 'legActive': '49.00±2.33', 'legRhythm': '0.24±0.01'}
+   terms {'sugar': 0.473, 'bitter': 0.984, 'mix': 1, 'kcSparse': 0.785, 'kcSpecific': 0.875, 'pnSpecific': 0.924, 'dm1PN': 0.807, 'baseline': 0.393, 'offset': 1, 'legs': 1, 'rhythm': 0.397, 'tarsalPER': 0.057, 'sugarStop': 0.791, 'noMDN': 0.906, 'quietMN9': 0, 'loom': 0.922, 'noFalseAlarm': 1}
+I1 {'score': '0.68±0.00', 'baseFwd': '6.79±0.18', 'sugarFwd': '10.16±0.27', 'tarsalMN9ev': '0.78±0.62', 'relay': '26.72±1.00', 'relay2': '64.84±4.55', 'kcJaccard': '0.07±0.01', 'dm1PN': '36.88±0.62', 'legActive': '44.50±1.67', 'legRhythm': '0.25±0.01'}
+   terms {'sugar': 0.907, 'bitter': 0.922, 'mix': 0.991, 'kcSparse': 0.865, 'kcSpecific': 0, 'pnSpecific': 0.973, 'dm1PN': 0.615, 'baseline': 0.464, 'offset': 1, 'legs': 1, 'rhythm': 0.423, 'tarsalPER': 0.026, 'sugarStop': 0, 'noMDN': 0.82, 'quietMN9': 0.188, 'loom': 0.825, 'noFalseAlarm': 1}
+I2 {'score': '0.72±0.01', 'baseFwd': '8.02±0.14', 'sugarFwd': '9.68±0.18', 'tarsalMN9ev': '0.47±0.33', 'relay': '16.41±1.17', 'relay2': '75.78±5.95', 'kcJaccard': '0.06±0.00', 'dm1PN': '42.66±0.37', 'legActive': '39.75±1.80', 'legRhythm': '0.28±0.01'}
+   terms {'sugar': 0.87, 'bitter': 1, 'mix': 1, 'kcSparse': 0.895, 'kcSpecific': 0.674, 'pnSpecific': 0.973, 'dm1PN': 0.711, 'baseline': 0.484, 'offset': 1, 'legs': 1, 'rhythm': 0.459, 'tarsalPER': 0.016, 'sugarStop': 0, 'noMDN': 0.859, 'quietMN9': 0.703, 'loom': 0.798, 'noFalseAlarm': 1}
+## odour generalisation (seeds 1000-1007)
+original train margin 0.21±0.01 ratio 1.00 acc 1.00 kcFrac 0.191
+original heldout margin 0.28±0.00 ratio 1.00 acc 1.00 kcFrac 0.134
+original named margin 0.28±0.01 ratio 1.00 acc 0.83 kcFrac 0.171
+I1 train margin 0.35±0.01 ratio 1.62 acc 1.00 kcFrac 0.116
+I1 heldout margin 0.36±0.00 ratio 1.32 acc 1.00 kcFrac 0.082
+I1 named margin 0.38±0.01 ratio 1.39 acc 1.00 kcFrac 0.104
+I2 train margin 0.26±0.01 ratio 1.23 acc 1.00 kcFrac 0.191
+I2 heldout margin 0.34±0.00 ratio 1.22 acc 1.00 kcFrac 0.140
+I2 named margin 0.32±0.01 ratio 1.16 acc 0.90 kcFrac 0.170
+## memory (memory.mjs, 5 pairings, gamma-4, seeds 3000-3003)
+banpher I1 normal rel 0.09±0.02 CS+ 37.9->6.2 CS- 36.2->9.2 behav -0.02±0.03
+banpher I1 swap_ rel 0.16±0.02 CS+ 36.6->4.8 CS- 38.4->11.2 behav 0.03±0.04
+banpher I2 normal rel 0.14±0.01 CS+ 58.9->11.1 CS- 58.6->19.4 behav 0.02±0.01
+banpher I2 swap_ rel 0.09±0.00 CS+ 58.8->10.8 CS- 59.0->15.9 behav 0.01±0.02
+vinpher I1 normal rel 0.08±0.01 CS+ 40.7->6.1 CS- 36.3->8.5 behav -0.03±0.02
+vinpher I1 swap_ rel 0.19±0.01 CS+ 36.6->4.8 CS- 40.4->13.1 behav -0.01±0.03
+vinpher I2 normal rel 0.06±0.01 CS+ 60.4->12.4 CS- 58.6->15.7 behav 0.02±0.00
+vinpher I2 swap_ rel 0.16±0.00 CS+ 58.8->10.8 CS- 60.2->20.7 behav -0.00±0.03

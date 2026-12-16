@@ -1,0 +1,39 @@
+{
+ "brain": "public/data/evolve/r8_swarm/S5_brainsmell.json",
+ "mode": "fly",
+ "episodes": [
+  {
+   "seed": 1,
+   "hits": 9,
+   "balls": 20,
+   "moves": 311,
+   "steps": 680,
+   "calib": {
+    "mu": -13.35,
+    "sd": 10.63
+   }
+  },
+  {
+   "seed": 2,
+   "hits": 7,
+   "balls": 20,
+   "moves": 171,
+   "steps": 680,
+   "calib": {
+    "mu": -14.29,
+    "sd": 14.99
+   }
+  },
+  {
+   "seed": 3,
+   "hits": 3,
+   "balls": 20,
+   "moves": 239,
+   "steps": 680,
+   "calib": {
+    "mu": -17.27,
+    "sd": 12.26
+   }
+  }
+ ]
+}
