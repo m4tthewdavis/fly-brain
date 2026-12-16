@@ -10,3 +10,8 @@ gen 2 best -0.039 (hits 36%) mean -0.197
 gen 3 best -0.070 (hits 24%) mean -0.260
 chunk done at generation 3; run again with --continue
 continuing public/data/evolve/pong/X5.json from generation 4
+  1/24     2/24     3/24     4/24     5/24     6/24     7/24     8/24     9/24     10/24     11/24     12/24     13/24     14/24     15/24     16/24     17/24     18/24     19/24     20/24     21/24     22/24     23/24     24/24   
+gen 4 best -0.106 (hits 24%) mean -0.198
+  1/24     2/24     3/24     4/24     5/24     6/24     7/24     8/24     9/24     10/24     11/24     12/24     13/24     14/24     15/24     16/24     17/24     18/24     19/24     20/24     21/24     22/24     23/24     24/24   
+gen 5 best -0.065 (hits 38%) mean -0.185
+chunk done at generation 5; run again with --continue
