@@ -1,0 +1,39 @@
+{
+ "brain": "public/data/evolve/pong/PE.json",
+ "mode": "fly",
+ "episodes": [
+  {
+   "seed": 1,
+   "hits": 4,
+   "balls": 20,
+   "moves": 13,
+   "steps": 680,
+   "calib": {
+    "mu": 0,
+    "sd": 1
+   }
+  },
+  {
+   "seed": 2,
+   "hits": 5,
+   "balls": 20,
+   "moves": 28,
+   "steps": 680,
+   "calib": {
+    "mu": 0,
+    "sd": 1
+   }
+  },
+  {
+   "seed": 3,
+   "hits": 6,
+   "balls": 20,
+   "moves": 18,
+   "steps": 680,
+   "calib": {
+    "mu": 0,
+    "sd": 1
+   }
+  }
+ ]
+}
