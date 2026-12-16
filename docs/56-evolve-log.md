@@ -1795,3 +1795,36 @@ Paired, this is −0.3 hits per game against S5 (t −0.30) and −2.1 against t
 - A still paddle collects about 0.5 closeness for free, which rewards doing nothing.
 
 Both are design faults of this search, noted before any team's final held-out result.
+
+## 2026-12-16 · Pong v2: reward beating a still paddle, five-team swarm. Pre-registration
+
+The owner approved this at 18:20 UTC, after the interim check above. This entry was written before any v2 search ran.
+
+**What changes from Pong v1.**
+- **Fitness `--fit gain`.** The paddle's advantage over a paddle that never moves, on the same balls. The ball's path
+  does not depend on the paddle, so this comparison is exact.
+- Half of the fitness comes from the late flight: the mean of (|ball − 0.5| − |ball − paddle|) / 0.5 over decisions with
+  the ball in the near half.
+- The other half comes from arrival: the same difference when the ball reaches the paddle.
+- **A still paddle scores exactly 0.** v1 gave it about 0.5, and the leader learned to stay still.
+- **Noise.** Each candidate plays 2 games × 25 balls (v1: 2 × 10). Because the score is a difference on shared balls, an
+  easy draw no longer lifts every candidate.
+
+**Teams.** All start from S5, with `--pop 12 --evals 2 --balls 25 --gens 8 --chunk 2 --fit gain`.
+
+| team | genes | sd |
+|---|---|---|
+| Q1 | all 25 | 0.4 |
+| Q2 | 0–11 | 0.5 |
+| Q3 | 5, 6, 7, 9 | 0.6 |
+| Q4 | all 25 | 0.8 |
+| Q5 | 5, 6, 7, 9 | 0.3 |
+
+Tests are as in v1: held-out Pong seeds 1–10 × 20 balls, paired against S5 and the original.
+
+**Expectations.**
+1. At least one Q team beats S5 on held-out Pong by ≥ 3 hits per game, paired t > 2.
+2. The best Q brain also beats the original (32.5%).
+3. The best Q brain moves its paddle on ≥ 20% of decisions on held-out games, and its held-out gain over a still paddle is
+   positive on ≥ 7 of 10 games.
+4. Its v10 capability score is lower than S5's (0.055 on seeds 2000–2023): Pong is bought with fly skills.
