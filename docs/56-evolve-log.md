@@ -1828,3 +1828,32 @@ Tests are as in v1: held-out Pong seeds 1–10 × 20 balls, paired against S5 an
 3. The best Q brain moves its paddle on ≥ 20% of decisions on held-out games, and its held-out gain over a still paddle is
    positive on ≥ 7 of 10 games.
 4. Its v10 capability score is lower than S5's (0.055 on seeds 2000–2023): Pong is bought with fly skills.
+
+## 2026-12-16 · Pong branch v1: results. No team beat S5 or the original
+
+Written 19:40 UTC, after all five v1 teams finished. Held-out games are Pong seeds 1–10, 20 balls each, as pre-registered.
+Paired differences are per seed; t is the paired t over 10 games.
+
+| Team | Genes | Hits per seed | Total | vs S5 (/game, t) | vs original (/game, t) | Paddle moving |
+|---|---|---|---|---|---|---|
+| Original | — | 11,3,9,5,5,5,9,5,6,7 | 65 (32.5%) | | | |
+| S5 | — | 9,7,3,4,5,3,3,3,5,5 | 47 (23.5%) | | | |
+| Still paddle | — | 4,8,8,3,4,7,2,4,4,5 | 49 (24.5%) | | | 0% |
+| PA (local) | all | 4,2,6,9,5,4,2,5,6,5 | 48 (24.0%) | +0.1, t 0.10 | −1.7, t −1.61 | 10–60% |
+| PB | 0–11 | 4,3,3,4,4,6,2,5,4,4 | 39 (19.5%) | −0.8, t −1.06 | −2.6 | 0–2% |
+| PC | vision→motor | 4,1,9,5,5,6,7,4,6,5 | 52 (26.0%) | +0.5, t 0.43 | −1.3, t −1.82 | 24–56% |
+| PD | all, 4 games | 4,8,8,3,4,7,2,4,4,5 | 49 (24.5%) | +0.2 | −1.6 | 0% (silent readout) |
+| PE | all, wide | 4,5,6,6,6,10,6,3,4,4 | 54 (27.0%) | +0.7, t 0.67 | −1.1, t −1.03 | 1–4% |
+
+Expectations scored:
+
+1. Beats S5 by ≥ 3 hits/game with t > 2: **not met.** Best is PE, +0.7/game, t 0.67.
+2. Beats the original: **not met.** Every team is 1.1–2.6 hits/game behind it.
+3. v9 C below S5: **not tested**, since no team passed expectation 1.
+4. Turns toward a dark bar in fixation: **not tested**, for the same reason.
+
+What went wrong is the fitness, as the interim check suspected. `close` gives a still paddle about 0.5, so standing
+still is a strong local optimum: PD's pick is fully silent and scores exactly the still-paddle hits seed for seed, and
+PB and PE move on under 5% of steps. The two teams whose paddles move (PA, PC) do no better than standing still.
+Pong v2 (`--fit gain`) was pre-registered to fix this. GIF: `docs/bench/pong3_orig_S5_PE_seed1.gif` (seed 1, first 8
+balls; original, S5, PE).
