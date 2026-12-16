@@ -1,0 +1,5 @@
+I2           seed 3000 trace 9.58 Hz  behav 0.024  novel -0.020  compMBON naive 59.0 Hz  KC 12.07 Hz  edges 462
+I2           seed 3001 trace 8.33 Hz  behav -0.004  novel -0.043  compMBON naive 58.8 Hz  KC 12.01 Hz  edges 458
+I2           seed 3002 trace 8.75 Hz  behav 0.047  novel 0.053  compMBON naive 59.0 Hz  KC 12.09 Hz  edges 458
+I2           seed 3003 trace 7.71 Hz  behav 0.031  novel 0.054  compMBON naive 59.0 Hz  KC 12.14 Hz  edges 466
+== I2: trace 8.59 ± 0.39 Hz, behaviour 0.024 ± 0.011 (avoid-ward on 1/4), novel 0.011
