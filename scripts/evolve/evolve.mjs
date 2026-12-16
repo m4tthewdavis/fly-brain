@@ -21,6 +21,10 @@ const REFERENCE = flag('--reference'), RESUME = opt('--resume', null), INIT = op
 const ONLY = opt('--only', null), SD0 = +opt('--sd', 0.6);
 // --seed0 n: first held-out seed for --rescore (default 2000); 3000+ is the fresh confirmation set
 const SEED0 = +opt('--seed0', 2000);
+// --chunk k (round 9): run at most k generations in this call, save, and exit, so every call ends by itself well
+// under the 2 h command limit. The call that finishes the last generation also makes the final pick and exits;
+// the held-out stage then runs in its own call. Each next call uses --continue.
+const CHUNK = +opt('--chunk', 0);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
 const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/capability.mjs', ['--worker']));
@@ -29,12 +33,15 @@ const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/ca
     ws.forEach(give); });
   return { run, close: () => ws.forEach(w => w.kill()) }; };
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length, sem = a => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / Math.max(1, a.length - 1) / a.length); };
-const NUMS = ['odourMargin', 'odourAcc', 'odourEvoked', 'flyScore', 'loomGF', 'flowGF', 'loomTO', 'flowTO', 'sugarMN9ev', 'bitterMN9', 'mixMN9ev', 'baseActive', 'afterSugar', 'pnHz', 'kcHz', 'baseMN9', 'baseDN', 'restTO', 'kcFrac', 'optomotor', 'loomAway', 'swatLead', 'swatRestGF', 'memRel', 'memRelA', 'memRelB', 'memNaiveMin', 'memTrace'];
+const NUMS = ['odourMargin', 'odourAcc', 'odourEvoked', 'flyScore', 'loomGF', 'flowGF', 'loomTO', 'flowTO', 'sugarMN9ev', 'bitterMN9', 'mixMN9ev', 'baseActive', 'afterSugar', 'pnHz', 'kcHz', 'baseMN9', 'baseDN', 'restTO', 'kcFrac', 'optomotor', 'loomAway', 'swatLead', 'swatRestGF', 'memRel', 'memRelA', 'memRelB', 'memNaiveMin', 'memTrace', 'memRetain', 'sugarWin', 'mix41', 'flyRest', 'baseFwd', 'sugarFwd'];
 
 if (REFERENCE) {
   const p = pool(); const rs = await p.run([...Array(12)].map((_, s) => ({ ...BASE, seed: 1000 + s }))); p.close();
   const ref = Object.fromEntries(NUMS.map(k => [k, mean(rs.map(r => r[k]))])); ref.seeds = [1000, 1011];
-  fs.writeFileSync('scripts/evolve/reference.json', JSON.stringify(ref, null, 1)); console.log('\n', ref); process.exit(0);
+  // keep every value already stored (earlier objective versions are scored against them); only add new keys
+  const old = fs.existsSync('scripts/evolve/reference.json') ? JSON.parse(fs.readFileSync('scripts/evolve/reference.json')) : {};
+  const added = Object.keys(ref).filter(k => old[k] == null && ref[k] != null); console.log('\nadded to reference:', added.join(', '));
+  fs.writeFileSync('scripts/evolve/reference.json', JSON.stringify({ ...ref, ...Object.fromEntries(Object.entries(old).filter(([, v]) => v != null)) }, null, 1)); console.log('\n', ref); process.exit(0);
 }
 const { capability } = await import('./capability.mjs');
 async function rescore(entries) {   // entries: [{ label, rules }]
@@ -86,7 +93,8 @@ if (flag('--continue') && fs.existsSync(OUT)) { const j = JSON.parse(fs.readFile
   // (before 2026-12-16 this case silently started a new search that overwrote the finished one)
   else if (!j.state && j.best && !j.heldOut) { best = { values: j.best.values, C: j.best.C }; history.push(...(j.history || [])); DONE = true; console.log(`continuing ${OUT}: held-out stage only`); } }
 const p = pool();
-for (let g = G0; g < (RESUME || DONE ? 0 : GENS); g++) {
+const GEND = CHUNK ? Math.min(GENS, G0 + CHUNK) : GENS;
+for (let g = G0; g < (RESUME || DONE ? 0 : GEND); g++) {
   const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => FROZEN.has(i) ? m : clampV(m + sd[i] * gauss())));
   // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
   const g0 = (Math.random() * 1e9) | 0, seeds = V.map(() => CRN ? g0 : (Math.random() * 1e9) | 0), KS = [...Array(EVALS).keys()];
@@ -103,13 +111,15 @@ for (let g = G0; g < (RESUME || DONE ? 0 : GENS); g++) {
   console.log('   ratios', JSON.stringify(scored[0].cap.ratio, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v), 'guard', JSON.stringify(scored[0].cap.guard, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v));
   fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history, state: { gen: g, mu, sd } }, null, 1));
 }
+if (CHUNK && !RESUME && !DONE && GEND < GENS) { p.close(); console.log(`\nchunk done at generation ${GEND - 1}; run again with --continue`); process.exit(0); }
 // final pick between the last leader and the distribution mean, on six fresh seeds each
 if (!RESUME && !DONE) { const cands = [best.values, mu.map(clampV)], sd0 = (Math.random() * 1e9) | 0;
   const rs = await p.run(cands.flatMap(v => [...Array(6)].map((_, k) => ({ ...BASE, seed: sd0 + k, rewire: toRules(genes, v) }))));
   const sc = cands.map((v, n) => mean(rs.slice(6 * n, 6 * n + 6).map(r => capability(r).C)));
   console.log(`\nfinal pick: leader ${sc[0].toFixed(3)} vs mean ${sc[1].toFixed(3)}`);
   if (sc[1] > sc[0]) best = { values: cands[1], C: sc[1] }; else best = { ...best, C: sc[0] };
-  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history, finalPicked: true }, null, 1)); }
+  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history, finalPicked: true }, null, 1));
+  if (CHUNK) { p.close(); console.log('final pick saved; run again with --continue for the held-out stage'); process.exit(0); } }
 p.close();
 console.log('\nheld-out rescoring (seeds 2000+), with the winner\'s gains shuffled across pathways as controls');
 const rr = await rescore(controlsFor(genes, best.values, NAME));

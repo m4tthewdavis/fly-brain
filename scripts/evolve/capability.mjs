@@ -16,7 +16,7 @@
 //   (v2: poison, kcSignal; v3: restMN9, restDN; v4: gfReal, dnFloor; v5: kcSparse; v6: optomotor -- see below)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { D, sim, evaluate, ORN_ALL, makeBrain, makeEyes, driveFromEyes, COLDIRS } from '../calib_eval.mjs';
+import { D, sim, evaluate, ORN_ALL, makeBrain, makeEyes, driveFromEyes, COLDIRS, SUGAR, BITTER, MN9, rate } from '../calib_eval.mjs';
 import { DN_ROLES } from '../../src/sim/motor.js';
 import { ODORANTS } from '../../src/sim/senses.js';
 import { buildMB } from '../../src/mb/edges.js';
@@ -149,8 +149,10 @@ export function memory9Task(cfg, seed, pairs = 5) {
       taught = teach(makeBrain({ ...c, seed: seed + 100 * q, extraGain: g, extraGainId: `${id}:${k}:p${q}` }), mb, { csOrns: csp, comp: 'y4', eta: 0.7, seed: seed + 100 * q, m0: taught.m }); }
     net = makeBrain({ ...c, extraGain: new Engram(mb, taught.m).edgeGain(D.E), extraGainId: `${id}:${k}:t` });
     const tP = comp(net, csp), tM = comp(net, csm);
-    return (nP - tP) / Math.max(1, nP) - (nM - tM) / Math.max(1, nM); });
-  return { memRel: (rels[0] + rels[1]) / 2, memRelA: rels[0], memRelB: rels[1], memNaiveMin: Math.min(na, nb) };
+    return { rel: (nP - tP) / Math.max(1, nP) - (nM - tM) / Math.max(1, nM), keep: tM / Math.max(1, nM) }; });
+  // memRetain (v10): the trained gamma-4 response to the unpaired odour as a share of its naive response, the
+  // weaker of the two assignments. The original keeps 0.65-0.71; round 8's leaders 0.30-0.45 (red team, finding 6).
+  return { memRel: (rels[0].rel + rels[1].rel) / 2, memRelA: rels[0].rel, memRelB: rels[1].rel, memNaiveMin: Math.min(na, nb), memRetain: Math.min(rels[0].keep, rels[1].keep) };
 }
 export const MEM9_REF = 0.120;
 export function raw(cfg) {
@@ -159,8 +161,21 @@ export function raw(cfg) {
   const opto = VERSION >= 6 || process.env.OPTOMOTOR ? { optomotor: optomotorTask(cfg, seed) } : {};
   const steer = VERSION >= 7 ? { loomAway: loomSteerTask(cfg, seed) } : {};
   const mem = VERSION >= 9 ? memory9Task(cfg, seed) : VERSION >= 8 ? { memTrace: memoryTask(cfg, seed) } : {};
+  // v10 taste and walking measures (public/data/evolve/r8_swarm/redteam.md, findings 1, 2 and 5). The same seed as
+  // evaluate(), so baseMN9 is this brain's own resting rate. sugarWin: MN9 evoked by labellar sugar within the
+  // 400 ms window only (calib_eval's sugarMN9 counts 700 ms and divides by 400 ms). mix41: evoked by sugar 100 Hz
+  // with bitter at 25 Hz.
+  let v10 = {};
+  if (VERSION >= 10) { const C = { ...cfg, seed }, base = [[ORN_ALL, 6]];
+    let q = sim(C, [...base, [SUGAR, 100]], 400); const sugarWin = rate(q.net, MN9, 400) - o.baseMN9;
+    q = sim(C, [...base, [SUGAR, 100], [BITTER, 25]], 400); const mix41 = rate(q.net, MN9, 400) - o.baseMN9;
+    const W = { sugar: 2, bitter: 1, mix: 1, kcSparse: 1, kcSpecific: 0.5, pnSpecific: 0.5, dm1PN: 1, baseline: 1.5, offset: 1, legs: 1.5, rhythm: 1, tarsalPER: 1.5, sugarStop: 1, noMDN: 0.5, quietMN9: 0.5, loom: 2, noFalseAlarm: 1 };
+    // flyRest: calib_eval's physiology score without the terms C already rewards (red team, finding 2)
+    const keep = Object.keys(W).filter(k => !['sugar', 'bitter', 'mix', 'quietMN9', 'loom', 'baseline'].includes(k));
+    const flyRest = keep.reduce((a, k) => a + W[k] * o.terms[k], 0) / keep.reduce((a, k) => a + W[k], 0);
+    v10 = { sugarWin, mix41, flyRest, baseFwd: o.baseFwd, sugarFwd: o.sugarFwd }; }
   const so = {}; const swat = REACTION ? { swatLead: swatTask(cfg, seed, [20, 40], so), swatRestGF: so.restGF } : {};
-  return { ...od, ...opto, ...steer, ...mem, ...swat, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
+  return { ...od, ...opto, ...steer, ...mem, ...swat, ...v10, flyScore: o.score, loomGF: o.loomGF, flowGF: o.flowGF, loomTO: o.loomTO, flowTO: o.flowTO, sugarMN9ev: o.sugarMN9ev, bitterMN9: o.bitterMN9, mixMN9ev: o.mixMN9ev,
     baseActive: o.baseActive, afterSugar: o.afterSugar, pnHz: o.pnHz, kcHz: o.kcHz, baseMN9: o.baseMN9, baseDN: o.baseDN, restTO: o.restTO, flyTerms: o.terms };
 }
 // Reference values of the unrewired connectome at the shipped parameters, measured by
@@ -172,6 +187,8 @@ export const CAP = 3;
 // 4 those v3 found; 5 the one the memory test found; 6 the one the fly-vision tests found; 7 the loom
 // steering round 3's winners lost; 8 memory, which round 3's lead G1 stores on the wrong odour. CAPABILITY_V=1-7 restores an earlier version.
 // 9 replaces v8's memory with one the original model can do (distinct odours, 5 pairings, counterbalanced).
+// 10 closes what round 8's red team found (public/data/evolve/r8_swarm/redteam.md): feeding window, sugarStop,
+// takeoff DNs, weak-bitter mixture, CS- retention, and a fly guard that no longer counts terms C already scores.
 export const VERSION = +(process.env.CAPABILITY_V || 8);
 // REACTION=1 adds a fifth ratio, reaction: (swatLead + 120) / (reference swatLead + 120), capped at CAP.
 // The offset makes "fires 120 ms after impact" zero and keeps the ratio defined for the original, whose
@@ -183,11 +200,14 @@ export function capability(r, ref = REF) {
   const pos = x => Math.max(1e-6, x);
   // v2: giant-fibre spikes count up to 3 per loom (the real cell's 1-3); more is over-triggering, not escape
   const escRaw = x => pos((VERSION >= 2 ? Math.min(3, x.loomGF) : x.loomGF) - x.flowGF + (x.loomTO - x.flowTO) / 20);
+  // v10 feeding: the within-window sugar response, scored against max(reference, 20 Hz): the original's own
+  // within-window response is about 6 Hz, so a ratio to it would be a ratio to noise (red team, finding 1)
+  const feedRaw10 = x => pos(x.sugarWin) * clamp(1 - x.bitterMN9 / 20, 0, 1) * clamp(1 - x.mixMN9ev / Math.max(1, x.sugarWin), 0, 1);
   const feedRaw = x => pos(x.sugarMN9ev) * clamp(1 - x.bitterMN9 / 20, 0, 1) * clamp(1 - x.mixMN9ev / Math.max(1, x.sugarMN9ev), 0, 1);
   const ratio = {
     odour: clamp(pos(r.odourMargin) / pos(ref.odourMargin), 0, CAP),
     escape: clamp(escRaw(r) / escRaw(ref), 0, CAP),
-    feeding: clamp(feedRaw(r) / feedRaw(ref), 0, CAP),
+    feeding: VERSION >= 10 && r.sugarWin != null ? clamp(feedRaw10(r) / Math.max(20, feedRaw10(ref)), 0, CAP) : clamp(feedRaw(r) / feedRaw(ref), 0, CAP),
     energy: clamp(ref.baseActive / Math.max(1, r.baseActive), 0, CAP),
     // v8: one-pairing memory, 1 + trace / 3.5 Hz (the original, which stores none, scores about 1; the
     // round-4 winner's +7 Hz would score 3, the cap)
@@ -197,7 +217,8 @@ export function capability(r, ref = REF) {
     ...(REACTION && ref.swatLead != null && r.swatLead != null ? { reaction: clamp((r.swatLead + 120) / (ref.swatLead + 120), 0, CAP) } : {}),
   };
   const guard = {
-    fly: clamp(1 - Math.max(0, ref.flyScore - 0.03 - r.flyScore) * 10, 0, 1),
+    // v10: the physiology guard leaves out the terms C already rewards, so gains there cannot pay for losses elsewhere
+    fly: VERSION >= 10 && r.flyRest != null && ref.flyRest != null ? clamp(1 - Math.max(0, ref.flyRest - 0.03 - r.flyRest) * 10, 0, 1) : clamp(1 - Math.max(0, ref.flyScore - 0.03 - r.flyScore) * 10, 0, 1),
     alarm: clamp(1 - r.flowGF / 2, 0, 1) * clamp(1 - Math.max(0, r.afterSugar - r.baseActive) / Math.max(3000, ref.afterSugar - ref.baseActive + 3000), 0, 1),
     // v2 guards, added after v1's evolved brains exploited their absence (docs/56-evolve.md):
     // poison -- the proboscis must stay shut to sugar laced with bitter (v1's super fly drank it at 143 Hz)
@@ -253,6 +274,19 @@ export function capability(r, ref = REF) {
     // Ramps, not cliffs (2026-12-15, after the first launch): with zero at 10 Hz and at 0, every one of the
     // 64 first-generation candidates from H3 scored C = 0 and the search had nothing to select on. Full
     // credit is unchanged; credit now falls linearly to zero at 0 Hz and at a weaker assignment of -0.10.
+    // v10 guards (red team, findings 2, 3, 5 and 6), each a ramp:
+    // sugarStop -- walking must slow on leg sugar: full credit at 20% slower (the original: 40%), zero at 60% faster
+    // takeoff   -- the loom-specific takeoff-DN response may not fall below 0.75 x the original's (zero at none)
+    // mix41     -- sugar laced with weak bitter (4:1) may evoke at most 25% of the brain's own sugar response
+    //              (zero at 50%; the original is suppressed, round 8's leaders reached 25-45%)
+    // csRetain  -- after training, the unpaired odour must keep half its naive gamma-4 response (zero at 0.2)
+    // The zero points are wide on purpose: S5, the start of round 9, speeds up 40% on sugar and keeps 0.36 (seed
+    // 1000), and a guard at zero for every starting candidate leaves a search nothing to select on (round 8).
+    ...(VERSION >= 10 && r.sugarWin != null ? {
+      sugarStop: clamp(((r.baseFwd - r.sugarFwd) / Math.max(1, r.baseFwd) + 0.6) / 0.8, 0, 1),
+      takeoff: clamp((r.loomTO - r.flowTO) / (0.75 * Math.max(1, ref.loomTO - ref.flowTO)), 0, 1),
+      mix41: clamp(1 - Math.max(0, r.mix41 / Math.max(10, r.sugarWin) - 0.25) / 0.25, 0, 1),
+      csRetain: r.memRetain != null ? clamp((r.memRetain - 0.2) / 0.3, 0, 1) : 1 } : {}),
     ...(VERSION >= 9 && r.memNaiveMin != null ? { memFloor: clamp(r.memNaiveMin / 20, 0, 1), memBoth: clamp((Math.min(r.memRelA, r.memRelB) + 0.1) / 0.13, 0, 1) } : {}),
   };
   const mean = Object.values(ratio).reduce((a, b) => a + b, 0) / Object.keys(ratio).length;

@@ -1742,3 +1742,51 @@ Swarm:
 - Next: objective v10 fixing the red-team findings (feeding window, sugarStop, takeoff DN, bitter mixture, CS− retention ≥ 0.5),
   pre-registered before any search uses it. Narrow, single-network searches mostly overfit; the one that worked searched two
   connected networks (smell + memory) together.
+
+## 2026-12-16 · Daily round 9: objective v10 closes the red team's findings. Pre-registration
+
+Written at 17:05 UTC. No v10 reference, rescore or search had run. The only v10 number seen so far is a one-seed code
+check of S5 (seed 1000), used to place the guard ramps described below.
+
+**Objective v10** (`CAPABILITY_V=10`, `scripts/evolve/capability.mjs`). Each change answers a finding in
+`public/data/evolve/r8_swarm/redteam.md`.
+
+| change | finding | rule |
+|---|---|---|
+| feeding window | 1 | Sugar's MN9 response is read within the 400 ms window (`sugarWin`), not as 700 ms of spikes divided by 400 ms. The ratio is taken against max(reference, 20 Hz): the original's own response is about 6 Hz, so a ratio to it would be a ratio to noise. **The original's feeding ratio falls to about 0.3, and its C to about 0.85.** |
+| fly guard | 2 | calib_eval's physiology score without the terms C already rewards (sugar, bitter, mix, quietMN9, loom, baseline), so gains there can no longer pay for losses elsewhere. |
+| sugarStop guard | 2 | Walking (forward DNs) must slow on leg sugar. Full credit at 20% slower (the original slows 40%); zero at 60% faster. |
+| takeoff guard | 3 | The loom-specific takeoff-DN response (loomTO − flowTO) may not fall below 0.75 × the original's. Credit falls to zero at none. |
+| mix41 guard | 5 | Sugar 100 Hz laced with bitter 25 Hz may evoke at most 25% of the brain's own sugar response. Credit falls to zero at 50%. |
+| csRetain guard | 6 | After training, the unpaired odour must keep half its naive γ4 response (the original keeps 0.65–0.71). Credit falls to zero at 0.2. |
+
+Ramp placement: on seed 1000, S5 speeds up 40% on sugar and keeps 0.36 of its CS− response. Round 8 showed that a guard
+at zero for every starting candidate leaves the search nothing to select on, so the zero points sit beyond S5's values.
+Full credit sits where the red team recommended.
+
+Not changed: cliff guards are still scored per seed (finding 4), and odour is still scored on the fixed six combinations
+(finding 7). Fixation (turning toward a dark bar) is not part of v10: every brain so far, the original included, turns away.
+It is left for the owner to decide.
+
+The reference gains four keys (`sugarWin`, `mix41`, `flyRest`, `memRetain`, plus `baseFwd` and `sugarFwd`) from the same
+seeds 1000–1011. Stored values are kept, so earlier versions score exactly as before.
+
+**Tests.**
+- Rescore: original, H3, I1 and S5 under v10 on seeds 2000–2023, paired (`rescore_r9_v10`).
+- Searches: four searches from S5 under v10, `--evals 4 --crn --pop 16 --sd 0.3 --gens 10 --chunk 2`, each in its own cloud
+  session. Each covers connected networks:
+  - **V1**, smell + memory: genes 12–24.
+  - **V2**, taste and walking path: genes 4, 7, 9, 10 and 11 (sensory→central, central→DN, DN→cord, cord).
+  - **V3**, vision and escape: genes 5, 6, 7 and 9.
+  - **V4**, all 25 genes.
+- Each search's held-out stage runs on seeds 2000–2011, then on the fresh seeds 3000–3023 for the best one.
+
+**Expectations.**
+1. Under v10 the original scores 0.75–0.95 (feeding about 0.3). S5, I1 and H3 all score below 0.5, because each loses at
+   least one new guard: sugarStop, takeoff or csRetain.
+2. At least one search beats S5 under v10 by more than 0.3 on held-out seeds, paired t > 2. It regains sugarStop ≥ 0.8
+   and csRetain ≥ 0.8.
+3. The best v10 brain beats the original under v10 (paired t > 2) on seeds 3000–3023.
+4. That brain keeps memory ≥ 1.2 and feeding ≥ 2 (within-window sugar ≥ 40 Hz). The red team found the sugar gain real,
+   so fixing the metric should not cost it.
+5. V2 (taste and walking) restores sugarStop best, and V3 (vision and escape) restores takeoff best.
