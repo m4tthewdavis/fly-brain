@@ -19,13 +19,24 @@
  "restTO": 6.354166666666667,
  "kcFrac": 0.1967239446631671,
  "optomotor": 2.3333333333333317,
+ "loomAway": 4.94,
+ "swatLead": -62.869264250493075,
+ "swatRestGF": 0,
+ "memRel": 0.11721925408013352,
+ "memRelA": 0.08131796969128334,
+ "memRelB": 0.15312053846898374,
+ "memNaiveMin": 64.84375,
+ "memTrace": null,
+ "memRetain": 0.6548884383114494,
+ "sugarWin": 4.166666666666667,
+ "mix41": -12.604166666666666,
+ "flyRest": 0.7327204510606182,
+ "baseFwd": 7.521186440677965,
+ "sugarFwd": 4.344985875706215,
  "seeds": [
   1000,
   1011
  ],
- "swatLead": -62.869264250493075,
- "swatRestGF": 0,
  "_swatNote": "swatLead/swatRestGF: original on seeds 1000-1011, capability.mjs swatTask (REACTION=1), measured 2026-12-09",
- "loomAway": 4.94,
  "_loomAwayNote": "loomAway: original on seeds 1000-1011, capability.mjs loomSteerTask (v7), measured 2026-12-09"
 }
