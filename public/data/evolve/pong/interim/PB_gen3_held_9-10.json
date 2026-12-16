@@ -1,0 +1,28 @@
+{
+ "brain": "/tmp/claude-0/s/174043801452/scratchpad/PB_interim.json",
+ "mode": "fly",
+ "episodes": [
+  {
+   "seed": 9,
+   "hits": 6,
+   "balls": 20,
+   "moves": 251,
+   "steps": 680,
+   "calib": {
+    "mu": 0,
+    "sd": 1
+   }
+  },
+  {
+   "seed": 10,
+   "hits": 5,
+   "balls": 20,
+   "moves": 9,
+   "steps": 680,
+   "calib": {
+    "mu": 0,
+    "sd": 1
+   }
+  }
+ ]
+}

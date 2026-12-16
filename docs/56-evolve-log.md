@@ -1775,3 +1775,23 @@ stays unchanged. This entry was written at 15:15 UTC, before any Pong search ran
 2. The best Pong brain also beats the original (32.5%) on held-out Pong.
 3. It loses fly skill: its v9 C falls below S5's on the same seeds.
 4. If Pong improves, the brain turns toward a dark bar in the fixation test (positive index), unlike S5.
+
+### Pong branch, interim check (18:15 UTC, not pre-registered; asked for by the owner to get a clip sooner)
+
+Team PB's generation-3 leader was the run's best by training fitness: 0.745, 65% hits on that generation's two training
+games. It was run on the held-out benchmark (Pong seeds 1–10, 20 balls) while the searches continued. Files are in
+`public/data/evolve/pong/interim/`. Nothing from this check was fed back to any team.
+
+| seed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | mean |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hits, PB gen 3 | 2 | 3 | 7 | 3 | 6 | 5 | 2 | 5 | 6 | 5 | 22.0% |
+| paddle moving | 1% | 2% | 82% | 0% | 1% | 40% | 0% | 2% | 37% | 1% | |
+
+Paired, this is −0.3 hits per game against S5 (t −0.30) and −2.1 against the original (t −2.00).
+
+- The leader mostly does not move. Its 65% came from an easy pair of training games: generation 3's population mean was
+  also 0.70, against 0.40–0.60 in other generations.
+- With 2 games × 10 balls, the shared game draw moves every candidate's fitness more than the brains differ.
+- A still paddle collects about 0.5 closeness for free, which rewards doing nothing.
+
+Both are design faults of this search, noted before any team's final held-out result.
