@@ -43,3 +43,6 @@ gen 9 best 0.369 gen-best 0.369 mean 0.256  E->E central=0.88 I->E central=1.33 
   1/12     2/12     3/12     4/12     5/12     6/12     7/12     8/12     9/12     10/12     11/12     12/12   
 final pick: leader 0.154 vs mean 0.139
 final pick saved; run again with --continue for the held-out stage
+continuing public/data/evolve/r9/V2_brainsmell.json: held-out stage only
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
