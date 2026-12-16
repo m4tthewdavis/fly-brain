@@ -1768,7 +1768,7 @@ Not changed: cliff guards are still scored per seed (finding 4), and odour is st
 (finding 7). Fixation (turning toward a dark bar) is not part of v10: every brain so far, the original included, turns away.
 It is left for the owner to decide.
 
-The reference gains four keys (`sugarWin`, `mix41`, `flyRest`, `memRetain`, plus `baseFwd` and `sugarFwd`) from the same
+The reference gains six keys (`sugarWin`, `mix41`, `flyRest`, `memRetain`, `baseFwd` and `sugarFwd`) from the same
 seeds 1000–1011. Stored values are kept, so earlier versions score exactly as before.
 
 **Tests.**
