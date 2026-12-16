@@ -33,3 +33,4 @@ gen 7 best 0.369 gen-best 0.369 mean 0.035  E->E central=0.92 I->E central=1.20 
    ratios {"odour":1.84,"escape":0.94,"feeding":1.75,"energy":1.18,"memory":1.92} guard {"fly":0.84,"alarm":0.75,"poison":1,"kcSignal":1,"restMN9":1,"restDN":1,"gfReal":1,"dnFloor":1,"kcSparse":0.86,"optomotor":0.45,"loomSteer":1,"memSign":1,"sugarStop":0.56,"takeoff":1,"mix41":0.29,"csRetain":1,"memFloor":1,"memBoth":1}
 
 chunk done at generation 7; run again with --continue
+continuing public/data/evolve/r9/V4_brainsmell.json from generation 8
