@@ -1816,3 +1816,40 @@ already rewards) also catches them: S5 0.60, I1 0.21, H3 0.56.
 **Expectation 1:** *half met.* The original scores 0.62, below the predicted 0.75–0.95. Its feeding ratio of 0.31 is as
 predicted, but noisy guards cost it 2 seeds (optomotor 0.86 and loomSteer 0.92 on average). H3, I1 and S5 all fall
 below 0.5, as predicted, and each fails sugarStop, takeoff and the fly guard.
+
+### Round 9 results: no search beats the original under v10
+
+Held-out seeds 2000–2011, paired, v10. Each team picked its final brain from the last generation's leaders with
+`--evals 4 --crn`, then ran the held-out stage once. Three shuffled-wiring controls per team scored C = 0.000 on every
+seed. S5's per-seed C on the same seeds comes from `rescore_r9_v10.json` (mean 0.084).
+
+| team | training best | held-out C | vs original (0.621 ± 0.081) | vs S5 | sugarStop | csRetain | takeoff | memory | feeding | sugar in window |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V1 smell + memory | 0.578 | 0.344 ± 0.075 | −0.277, t −2.39 | +0.259, t 4.14 | 0.46 | 1.00 | 0.78 | 3.00 | 2.93 | 61.6 Hz |
+| V2 taste + walking | 0.417 | 0.144 ± 0.041 | t −5.86 | +0.060, t 1.21 | **0.95** | 0.47 | 0.56 | 1.50 | 3.00 | 70.3 Hz |
+| V3 vision + escape | 0.233 | 0.105 ± 0.024 | −0.515, t −6.93 | +0.021, t 0.56 | 0.50 | 0.53 | 0.76 | 1.57 | 2.92 | 60.6 Hz |
+| V4 all genes | 0.791 | 0.362 ± 0.081 | −0.258, t −2.15 | +0.278, t 3.90 | 0.40 | 1.00 | **0.99** | 1.86 | 1.74 | 35.0 Hz |
+
+Other guards below 0.9 on the winners: V1 fly 0.75, gfReal 0.72; V3 fly 0.65, mix41 0.60; V4 fly 0.80, mix41 0.82.
+The original's weakest guard is loomSteer 0.86.
+
+**Against the expectations.**
+1. *Half met* (scored above with the rescore).
+2. *Not met.* V1 and V4 beat S5 clearly (t 4.14 and 3.90), but by 0.26 and 0.28, short of the 0.3 bar. Neither regains
+   sugarStop (0.46, 0.40), though both regain csRetain (1.00).
+3. *Not met.* No brain beat the original on seeds 2000–2011; the best, V4, is worse (t −2.15).
+4. *Not met.* V4 keeps memory 1.86 but feeding falls to 1.74 (35 Hz in the window). V1 keeps both (memory 3.00,
+   feeding 2.93) but is not the best brain.
+5. *Half met.* V2 restores sugarStop best (0.95, the original's level). V3 does not restore takeoff best (0.76); V4 does
+   (0.99).
+
+**Deviations.**
+- The confirmation on fresh seeds 3000–3023 did not run: it was for a brain that beat the original, and none did.
+- V4's training best (0.791) fell to 0.362 on held-out seeds: the search overfit its four training seeds.
+
+**What this means.** v10 did its job: every evolved brain now pays for the behaviours the red team found, and the
+original leads. The evolved gains are real (feeding about 3×, memory up to 3×, odour about 2×), but no team kept them
+while also slowing on sugar. sugarStop is the shared wall. Only V2, which searched the walking path, cleared it, and it
+paid with takeoff and CS− retention. No new lead is adopted; S5 stays the round 8 brain, and the original is the best
+brain under v10. Round 10 should start from V1 or V4, search the walking-path genes (4, 7, 9, 10, 11) with V2's values
+as a second start, and train on more seeds to cut the overfitting.
