@@ -19,6 +19,8 @@ const REFERENCE = flag('--reference'), RESUME = opt('--resume', null), INIT = op
 // --only i,j,k: search only these genes (indices into the genome); every other gene stays fixed at its
 // starting value. --sd x: starting spread for --init (default 0.6). Both added for the round-8 swarm.
 const ONLY = opt('--only', null), SD0 = +opt('--sd', 0.6);
+// --seed0 n: first held-out seed for --rescore (default 2000); 3000+ is the fresh confirmation set
+const SEED0 = +opt('--seed0', 2000);
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
 const pool = () => { const ws = [...Array(NW)].map(() => fork('scripts/evolve/capability.mjs', ['--worker']));
@@ -36,7 +38,7 @@ if (REFERENCE) {
 }
 const { capability } = await import('./capability.mjs');
 async function rescore(entries) {   // entries: [{ label, rules }]
-  const seeds = [...Array(HELD)].map((_, s) => 2000 + s), p = pool();
+  const seeds = [...Array(HELD)].map((_, s) => SEED0 + s), p = pool();
   const rs = await p.run(entries.flatMap(e => seeds.map(seed => ({ ...BASE, seed, rewire: e.rules, ...(e.typeGain ? { typeGain: e.typeGain } : {}) })))); p.close();
   const per = entries.map((e, k) => rs.slice(k * seeds.length, (k + 1) * seeds.length));
   // ratios are taken against the original measured on the *same* held-out seeds, paired seed by seed
