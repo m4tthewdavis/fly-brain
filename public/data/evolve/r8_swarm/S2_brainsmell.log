@@ -63,4 +63,6 @@ gen 19 best 1.455 gen-best 1.455 mean 0.771  E->E central=0.77 I->E central=1.06
 final pick: leader 1.099 vs mean 0.629
 
 held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
-  1/60     2/60     3/60     4/60     5/60     6/60     7/60     8/60     9/60     10/60     11/60     12/60   
+  1/60     2/60     3/60     4/60     5/60     6/60     7/60     8/60     9/60     10/60     11/60     12/60     1/32     2/32     3/32     4/32   --- resuming held-out stage only (--resume), Wed Dec 16 04:08:10 UTC 2026
+
+held-out rescoring (seeds 2000+), with the winner's gains shuffled across pathways as controls
