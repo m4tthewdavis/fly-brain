@@ -2212,3 +2212,41 @@ breaks loose.
 W1 also notes, correctly, how to read mu across teams: it is the elite mean after the generation's update, and
 with `sd` floored at 0.15 and only 12 candidates it moves slowly by construction, so the leader's gains are the
 faster and noisier number. Both are being reported by every team from here.
+
+### W3 generation 0: the free re-measurement lands, and round 9's 0.791 was seed luck
+
+The prediction logged above, before the number existed, has its answer. W3's generation 0 under `--evals 8`, with
+V4's values carried as candidate 0 and no search yet performed: **best F 0.310** (generation mean 0.026). Every
+figure below was re-derived from the round 9 files by the manager session rather than taken from the report.
+
+| reference | value | gen 0 is below it by | in standard errors |
+|---|---|---|---|
+| V4 max `genBest`, 4 evals — the same statistic, half the seeds | 0.791 | **0.481** | — |
+| V4 `best.C`, 6 fresh seeds (SE 0.114) | 0.575 | 0.265 | **2.32 SE** |
+| V4 held-out C, 12 seeds (SE 0.081) | 0.362 | 0.052 | 0.65 SE |
+
+**Generation 0 lands nearest the held-out value**, within 0.65 SE of it, and far from both training numbers.
+Doubling the seeds on an unchanged genome drops the same statistic from 0.791 to 0.310 — straight onto where round
+9's held-out stage had already put that brain. **The 0.791 was seed luck**, and the prediction is confirmed in its
+strong form.
+
+The bias direction matters and runs the right way: generation 0's best is itself a maximum over 12 candidates, so
+the order statistic is still inside the 0.310. The 0.481 drop therefore **understates** the pure seed-luck
+component rather than overstating it.
+
+**W3's further point goes beyond the correction above.** 0.310 is below `best.C` by 2.32 SE, so V4 was worth less
+than even the six-fresh-seed measurement said. Part of V4's round 9 gap was real, not only an artefact of the
+quoted statistic — which is consistent with the amended table, where V4 is the one team whose gap comes anywhere
+near its own noise (t 1.52). So the two readings do not simply disagree: **the artefact explains most of the gap
+for three teams, and for V4 there is a real residue on top of it.**
+
+**Guards, with the caveat they need.** Below 0.9: mix41 0.37, sugarStop 0.81, kcSparse 0.84; everything else at or
+above 0.92. Ratios odour 1.70, escape 1.26, feeding 1.69, energy 1.19, memory 1.94. sugarStop 0.81 against V4's
+held-out 0.402 is striking — close to expectation 2's 0.8 bar before any search — **but these come from
+`cap[0]`, the first of the candidate's 8 evaluation seeds, not the 8-seed mean.** Only the F of 0.310 is a
+multi-seed figure. Given that today has twice turned on exactly this distinction, the single-seed guards are
+recorded as indicative and nothing is concluded from them. W3 flagged the limitation itself.
+
+**One question outstanding**, which decides how strong the claim can be: W3 has not yet said whether candidate 0
+won generation 0. If V4's own values took the lead, 0.310 *is* V4's eight-seed re-measurement. If a mutant won,
+0.310 is an upper bound on it and V4's own score is lower still — strengthening the conclusion. Asked.
