@@ -2250,3 +2250,52 @@ recorded as indicative and nothing is concluded from them. W3 flagged the limita
 **One question outstanding**, which decides how strong the claim can be: W3 has not yet said whether candidate 0
 won generation 0. If V4's own values took the lead, 0.310 *is* V4's eight-seed re-measurement. If a mutant won,
 0.310 is an upper bound on it and V4's own score is lower still — strengthening the conclusion. Asked.
+
+**Amendment, from W3, and it withdraws the "same genome" claim in the entry above.** W3 asked that the previous
+wording be held, and was right to. Two parts.
+
+**First, the question is answered: candidate 0 won W3's generation 0.** Diffing `best.values` against V4's saved
+values gives 0 of 25 genes different. So **0.310 is V4's saved genome's own eight-seed score exactly**, not an
+upper bound on it. W3 adds the point that makes it clean: the maximum over 12 candidates selected *which*
+candidate was reported, not the value reported, so no order-statistic bias attaches to V4's own number. It is an
+unbiased eight-seed estimate, SE about 0.10.
+
+**Second, and this is the withdrawal. The entry above said doubling the seeds dropped the same statistic "on an
+unchanged genome" from 0.791 to 0.310. That cannot be supported.** `evolve.mjs` line 105 reassigns
+`best = scored[0]` **unconditionally, every generation** — it keeps the *last* generation's leader, not the
+best-ever. Verified in V4's history: generation 8's `genBest` is 0.7913 and generation 9's is 0.3008, and
+`history[-1].best` equals 0.3008. **The genome round 9 saved, held out, and handed to W3 as `--init` is generation
+9's leader. The 0.791 belongs to generation 8's leader, which may be a different brain.**
+
+The honest same-genome chain for the brain actually being measured:
+
+| measurement | value |
+|---|---|
+| 4 evals, generation 9's own seeds | 0.301 |
+| 8 evals, W3's generation 0, genome confirmed bit-identical | 0.310 |
+| 6 fresh seeds, the final pick | **0.575** |
+| 12 held-out seeds | 0.362 ± 0.081 |
+
+**On that chain V4 has no train-to-held-out gap at all.** 0.301 and 0.310 agree to within 0.01, and the held-out
+0.362 is above both. The outlier is 0.575 — the six-seed final pick — not the held-out score.
+
+Whether the 0.791 brain is this brain is **not recoverable**: V4's JSON has one commit with no intermediate chunk
+state, and the per-generation log prints `mu`, not the leader's values. Two cases cannot be separated — (a) the
+incumbent won generation 9, so one brain scored 0.791 and 0.301 on two 4-seed draws; or (b) a mutant won
+generation 9, in which case **the 0.791 brain was discarded at the end of generation 8 and never held out**, and
+round 9's "training 0.791, held-out 0.362, drop 0.429" compares two different genomes.
+
+Case (b) is a worse indictment of the quoted statistic than seed luck, and it is not covered by the `best.C`
+correction: `max genBest` may not be a biased estimate of the saved brain's score, it may be **a score belonging to
+a brain that was thrown away**. Only what holds in both cases is claimed from here: the 0.481 drop cannot be
+attributed to seed luck on one genome, because 0.791 may not be this genome's number; what is exact is that V4's
+saved brain scores 0.301 on 4 evals, 0.310 on 8, and 0.362 held out, so **for this brain there is nothing to
+explain**.
+
+The 2.32 SE below `best.C` stands unchanged — 0.575 and 0.310 are the same genome.
+
+**A note for round 11, since this is a property of the search driver and not of round 9.** `evolve.mjs` does not
+retain the best genome it ever found; it retains the last generation's leader. Every "training best" this project
+has quoted from a `history` array is therefore a number that may belong to a genome no longer in the file. Saving
+the best-ever genome alongside the final leader would cost nothing and would make the training figures mean what
+they appear to mean. It is not a change to make mid-round.
