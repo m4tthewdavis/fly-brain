@@ -1898,3 +1898,59 @@ baseline. Each search runs its held-out stage on seeds 2000–2011, and the best
 5. No team beats the original (0.621). Stated as the null to be honest about the odds: nine rounds have not produced a
    brain that beats the original under the objective it was scored on, and one round of better sampling is unlikely to
    close a gap of 0.26.
+
+### Round 10, team W2: can V2 regain the smell and memory gains while keeping sugarStop?
+
+Branch `claude/daily-round-2026-12-17-W2`. Every number in this section is **objective v10**, set by prefixing
+`CAPABILITY_V=10` to each command line; `scripts/evolve/capability.mjs` defaults to 8 when the variable is unset, so the
+prefix is what makes these scores comparable to round 9. The result file carries `capabilityVersion: 10`, stamped by
+`scripts/evolve/stamp_version.mjs` after every chunk. `capability.mjs` was not modified.
+
+```
+CAPABILITY_V=10 node scripts/evolve/evolve.mjs brainsmell \
+  --init public/data/evolve/r9/V2_brainsmell.json --out public/data/evolve/r10/W2_brainsmell.json \
+  --only 12,...,24 --evals 8 --crn --pop 12 --sd 0.25 --gens 8 --chunk 1 --workers 4 --continue
+```
+
+Genes 12–24 are the smell and memory block (ORN→sister PN through KC→KC). Genes 0–11, the walking path that gave V2 its
+sugarStop, are frozen at V2's values; after generation 0 they were verified bit-identical to `V2.best.values`. This run
+therefore **inherits** sugarStop rather than confirming it, and the only thing it tests independently is whether csRetain
+and takeoff live in genes 12–24.
+
+| gen | best F | sugarStop | csRetain | takeoff | mix41 | fly | odour | escape | feeding | energy | memory |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.219 | 1.00 | 0.44 | 0.53 | 1.00 | 1.00 | 1.46 | 1.09 | 3.00 | 1.10 | 1.54 |
+
+**Generation 0 moved no gene.** All 25 values are bit-identical to V2's, so the generation leader is candidate 0 — the
+incumbent — and not one of the 11 mutants of genes 12–24 beat it on the 8 common seeds. The figure 0.219 is therefore
+not a search result: it is V2's own training score under v10 on 8 CRN seeds. Guard values in this table come from a
+single seed of the leader (`scored[0].cap`), so they are indicative, not estimates; sugarStop reads 1.00 here against
+V2's held-out 0.95 for that reason.
+
+#### A measurement note that came out of this run: round 9's overfitting gap
+
+V2 trains at 0.219 on 8 seeds, had `best.C` 0.154 on 6 fresh seeds, and held out at 0.144 on 12 — three mutually
+consistent numbers, none near the 0.417 that round 9 tabulated as its training best. Round 9 quoted the **maximum
+`genBest` over generations**, which is a max over generations of a per-generation max over 12 candidates: two layers of
+selection on noise. Re-read from the round 9 files against `best.C`, the finally picked genome re-measured on fresh
+seeds, the gap all but disappears:
+
+| team | max genBest | best.C | held-out (12) | gap from max | gap from best.C | SE(gap) | t |
+|---|---|---|---|---|---|---|---|
+| V1 | 0.578 | 0.304 | 0.344 | +0.234 | −0.040 | 0.130 | −0.31 |
+| V2 | 0.417 | 0.154 | 0.144 | +0.273 | +0.011 | 0.070 | +0.15 |
+| V3 | 0.233 | 0.103 | 0.105 | +0.128 | −0.002 | 0.041 | −0.05 |
+| V4 | 0.791 | 0.575 | 0.362 | +0.429 | +0.213 | 0.140 | +1.52 |
+| mean | | | | +0.266 | +0.045 | | |
+
+`best.C` and held-out C are measured on disjoint seed sets, so the uncertainty on their difference is
+SE(gap) = √(SE_bestC² + SE_held²), with SE_bestC from the per-seed spread of the held-out run over √6. On that test
+**no team shows a gap distinguishable from zero**, V4 included at 1.52 σ. This is the "no detectable gap" reading; it is
+not a claim that any brain scores *higher* held out than in training, which the same noise forbids.
+
+Both readings should be reported, because expectation 3 is ambiguous between them: "the gap between the final training
+best and the held-out C" is +0.266 on the max-genBest reading (fails the 0.25 bar) and +0.045 on the `best.C` reading
+(passes it trivially). Neither training number is unbiased — max genBest carries two layers of selection, and `best.C`
+is itself the winner of a two-way pick between the last leader and the distribution mean decided on six seeds. The
+project has no unbiased training-side estimate of a searched genome's worth; getting one would need a dedicated
+re-measurement on fresh seeds at the end of every search.
