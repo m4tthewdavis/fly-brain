@@ -1,0 +1,242 @@
+{
+ "main": {
+  "a": "vinegar",
+  "b": "pheromone",
+  "n": 12,
+  "kcA": 448,
+  "kcB": 120,
+  "kcAall": 947,
+  "traceA": 10.8,
+  "traceB": 10.94,
+  "engramInOwnSet": 24.7,
+  "engramInAllASet": 80.2,
+  "retain": {
+   "intact": {
+    "A": 100,
+    "Asem": 0,
+    "B": 100,
+    "Bsem": 0
+   },
+   "sham": {
+    "A": 100,
+    "Asem": 0,
+    "B": 100,
+    "Bsem": 0
+   },
+   "eraseA_reset": {
+    "A": 70.3,
+    "Asem": 0.8,
+    "B": 77.4,
+    "Bsem": 0.8
+   },
+   "eraseA_silence": {
+    "A": 144.6,
+    "Asem": 1.4,
+    "B": 111.3,
+    "Bsem": 1.4
+   },
+   "eraseB_reset": {
+    "A": 96.2,
+    "Asem": 0.8,
+    "B": 85.1,
+    "Bsem": 1
+   },
+   "random_reset": {
+    "A": 79.7,
+    "Asem": 0.7,
+    "B": 76.7,
+    "Bsem": 1.2
+   },
+   "eraseAall_reset": {
+    "A": 0.9,
+    "Asem": 0.8,
+    "B": 1.9,
+    "Bsem": 0.7
+   }
+  },
+  "tests": {
+   "e1": {
+    "lossA": 29.7,
+    "t": 36.14
+   },
+   "e2": {
+    "retainB": 77.4,
+    "diff": 7.2,
+    "t": 6.37
+   },
+   "e3": {
+    "diff": 9.5,
+    "randomLoss": 20.3,
+    "t": 10.38
+   },
+   "e4": {
+    "diff": -33.9,
+    "t": -21.61
+   },
+   "ceiling": {
+    "lossA": 99.1,
+    "lossB": 98.1
+   }
+  }
+ },
+ "hard": {
+  "a": "vinegar",
+  "b": "banana",
+  "n": 12,
+  "kcA": 111,
+  "kcB": 28,
+  "kcAall": 947,
+  "traceA": 11.32,
+  "traceB": 13,
+  "engramInOwnSet": 8.5,
+  "engramInAllASet": 80.2,
+  "retain": {
+   "intact": {
+    "A": 100,
+    "Asem": 0,
+    "B": 100,
+    "Bsem": 0
+   },
+   "sham": {
+    "A": 100,
+    "Asem": 0,
+    "B": 100,
+    "Bsem": 0
+   },
+   "eraseA_reset": {
+    "A": 90.5,
+    "Asem": 1.1,
+    "B": 95,
+    "Bsem": 1.2
+   },
+   "eraseA_silence": {
+    "A": 116.9,
+    "Asem": 1.1,
+    "B": 104.1,
+    "Bsem": 1.2
+   },
+   "eraseB_reset": {
+    "A": 99,
+    "Asem": 0.6,
+    "B": 97.9,
+    "Bsem": 0.7
+   },
+   "random_reset": {
+    "A": 95.2,
+    "Asem": 0.8,
+    "B": 93.5,
+    "Bsem": 1
+   },
+   "eraseAall_reset": {
+    "A": 0.9,
+    "Asem": 0.5,
+    "B": -0.4,
+    "Bsem": 0.4
+   }
+  },
+  "tests": {
+   "e1": {
+    "lossA": 9.5,
+    "t": 8.57
+   },
+   "e2": {
+    "retainB": 95,
+    "diff": 4.4,
+    "t": 4.15
+   },
+   "e3": {
+    "diff": 4.6,
+    "randomLoss": 4.8,
+    "t": 3.52
+   },
+   "e4": {
+    "diff": -9.1,
+    "t": -6.81
+   },
+   "ceiling": {
+    "lossA": 99.1,
+    "lossB": 100.4
+   }
+  }
+ },
+ "swap": {
+  "a": "pheromone",
+  "b": "vinegar",
+  "n": 12,
+  "kcA": 120,
+  "kcB": 448,
+  "kcAall": 743,
+  "traceA": 11.09,
+  "traceB": 10.73,
+  "engramInOwnSet": 13.2,
+  "engramInAllASet": 74.6,
+  "retain": {
+   "intact": {
+    "A": 100,
+    "Asem": 0,
+    "B": 100,
+    "Bsem": 0
+   },
+   "sham": {
+    "A": 100,
+    "Asem": 0,
+    "B": 100,
+    "Bsem": 0
+   },
+   "eraseA_reset": {
+    "A": 82.7,
+    "Asem": 0.9,
+    "B": 95.8,
+    "Bsem": 0.7
+   },
+   "eraseA_silence": {
+    "A": 140.6,
+    "Asem": 1.2,
+    "B": 102.1,
+    "Bsem": 0.5
+   },
+   "eraseB_reset": {
+    "A": 75.6,
+    "Asem": 0.7,
+    "B": 71.7,
+    "Bsem": 0.6
+   },
+   "random_reset": {
+    "A": 93.2,
+    "Asem": 1.3,
+    "B": 95,
+    "Bsem": 1.2
+   },
+   "eraseAall_reset": {
+    "A": 1.6,
+    "Asem": 0.7,
+    "B": 2,
+    "Bsem": 1.1
+   }
+  },
+  "tests": {
+   "e1": {
+    "lossA": 17.3,
+    "t": 19.75
+   },
+   "e2": {
+    "retainB": 95.8,
+    "diff": 13.2,
+    "t": 13.8
+   },
+   "e3": {
+    "diff": 10.5,
+    "randomLoss": 6.8,
+    "t": 10
+   },
+   "e4": {
+    "diff": -6.3,
+    "t": -8.11
+   },
+   "ceiling": {
+    "lossA": 98.4,
+    "lossB": 98
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "thr": 1,
+ "seeds": 3,
+ "rows": [
+  {
+   "rate": 10,
+   "kcVinegar": 866,
+   "pctMB": 21.3,
+   "kcPheromone": 697,
+   "kcGeosmin": 0,
+   "overlapVinegarPheromone": 79,
+   "overlapVinegarGeosmin": 0,
+   "meanKCHz": 7.71
+  },
+  {
+   "rate": 25,
+   "kcVinegar": 985,
+   "pctMB": 24.2,
+   "kcPheromone": 753,
+   "kcGeosmin": 0,
+   "overlapVinegarPheromone": 74,
+   "overlapVinegarGeosmin": 0,
+   "meanKCHz": 9.76
+  },
+  {
+   "rate": 50,
+   "kcVinegar": 1079,
+   "pctMB": 26.5,
+   "kcPheromone": 862,
+   "kcGeosmin": 479,
+   "overlapVinegarPheromone": 73,
+   "overlapVinegarGeosmin": 44,
+   "meanKCHz": 11.5
+  },
+  {
+   "rate": 100,
+   "kcVinegar": 1155,
+   "pctMB": 28.4,
+   "kcPheromone": 996,
+   "kcGeosmin": 729,
+   "overlapVinegarPheromone": 75,
+   "overlapVinegarGeosmin": 62,
+   "meanKCHz": 13.12
+  },
+  {
+   "rate": 150,
+   "kcVinegar": 1171,
+   "pctMB": 28.8,
+   "kcPheromone": 1017,
+   "kcGeosmin": 740,
+   "overlapVinegarPheromone": 75,
+   "overlapVinegarGeosmin": 61,
+   "meanKCHz": 13.63
+  }
+ ]
+}

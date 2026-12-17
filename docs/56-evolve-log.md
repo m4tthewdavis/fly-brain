@@ -1957,3 +1957,124 @@ Numbered, falsifiable, and scored afterwards whatever they say.
 ### Deviations
 
 Any departure from the above is recorded here with its reason before the results are written.
+
+### Memory-erase results: the memory is not stored where the odour's identity is stored
+
+12 seeds (3000-3011), three odour pairings, every condition on every seed, paired across seeds. Data in
+`public/data/evolve/memerase/` (`erase_main.json`, `erase_hard.json`, `erase_swap.json`, `scored.json`,
+`density_sweep.json`); scorer in the scratchpad, numbers below read straight from `scored.json`.
+
+Retention is `(naive − condition) / (naive − intact)` for each odour: 100% means the learned depression is fully
+present, 0% means the memory is gone. `sham` runs the erasure code path with an empty set, and comes out at
+exactly 100.0 ± 0.0 on every seed in all three pairings — the machinery itself changes nothing, and the probe
+does not drift.
+
+**Primary pairing, vinegar (A) against pheromone (B), which share no glomerulus.** A-set 448 Kenyon cells, B-set
+120, both learned a trace of about 11 Hz.
+
+| condition | edges erased | A retains | B retains |
+|---|---|---|---|
+| intact | 0 | 100.0 ± 0.0% | 100.0 ± 0.0% |
+| sham (empty set) | 0 | 100.0 ± 0.0% | 100.0 ± 0.0% |
+| **erase A, reset** | 258 | **70.3 ± 0.8%** | **77.4 ± 0.8%** |
+| erase A, silence | 4,590 | 144.6 ± 1.4% | 111.3 ± 1.4% |
+| erase B, reset (mirror) | 138 | 96.2 ± 0.8% | 85.1 ± 1.0% |
+| random set, same size | 132 | 79.7 ± 0.7% | 76.7 ± 1.2% |
+| erase every A-responsive cell | 844 | 0.9 ± 0.8% | 1.9 ± 0.7% |
+
+Erasing A's own set removes 29.7% of A's memory and takes 22.6% of B's with it. A random set of the same size
+removes 20.3% of A's — the targeted set beats chance by only 9.5 points. That is a real difference (t 10.38) and a
+useless one.
+
+**Why, in one number.** The diagnostic answers it. Of the 1,034 KC→MBON edges the teaching rule actually changed
+for odour A, **24.7% have a presynaptic cell in A's own set, and 80.2% are in the set of cells that respond to A
+at all** — which is to say, three quarters of A's memory lives in cells that also answer to B. The 29.7% of the
+memory that targeted erasure removes is almost exactly the 24.7% of it that sits in the targeted cells. The
+erasure is not failing. It is doing precisely what it was built to do, to the wrong quarter of the engram.
+
+**The ceiling test rules out a methods failure.** Erasing every cell that responds to A removes 99.1% of A's
+memory — the technique can delete a memory completely. It also removes 98.1% of B's. Total erasure is available;
+selective erasure is not. Both memories are in the same synapses.
+
+**Silencing is a confound, not a gentler erasure.** Setting `m = 0` on A's edges touches 4,590 edges rather than
+258 and pushes retention *above* 100% for both odours (A 144.6%, B 111.3%). That is not memory being preserved —
+muting a large block of KC→MBON drive lowers the compartment's MBON rate for every odour, which the readout cannot
+distinguish from learned depression. The metric inverts, so expectation 4 fails as worded even though its
+underlying claim (silencing costs more than resetting) is right.
+
+**The other two pairings agree, and the hard pair fails for an instructive reason.**
+
+| pairing | A-set | engram in A's own set | A loses | B loses | random removes |
+|---|---|---|---|---|---|
+| vinegar vs pheromone (no shared glomeruli) | 448 KCs | 24.7% | 29.7% | 22.6% | 20.3% |
+| vinegar vs banana (4 of 5 shared) | 111 KCs | 8.5% | 9.5% | 5.0% | 4.8% |
+| pheromone vs vinegar (the mirror) | 120 KCs | 13.2% | 17.3% | 4.2% | 6.8% |
+
+Across all three, the fraction of A's memory that erasure removes tracks the fraction of the engram inside the
+targeted set — 29.7 against 24.7, 9.5 against 8.5, 17.3 against 13.2. The relationship is the finding.
+
+**The result is not an artifact of a strong stimulus,** which is the obvious objection. Sweeping the ORN drive
+from 150 Hz down to 10 Hz (`density_sweep.json`) does not sparsify the code, and the overlap gets *worse*, not
+better:
+
+| ORN drive | vinegar set | % of mushroom body | overlap with pheromone (no shared glomeruli) |
+|---|---|---|---|
+| 10 Hz | 866 KCs | 21.3% | 79% |
+| 25 Hz | 985 | 24.2% | 74% |
+| 50 Hz | 1,079 | 26.5% | 73% |
+| 100 Hz | 1,155 | 28.4% | 75% |
+| 150 Hz | 1,171 | 28.8% | 75% |
+
+At the weakest drive that still evokes a response the code still occupies a fifth of the mushroom body and still
+overlaps three quarters with an odour sharing none of its receptors. The dense, overlapping representation is a
+property of this connectome's wiring as modelled, not of how hard it was driven.
+
+### Expectations scored
+
+| # | expectation | result |
+|---|---|---|
+| 1 | Reset removes ≥ 70% of A's trace, t > 2 | **Not met.** 29.7%, t 36.1 — significant and far short. |
+| 2 | B retains ≥ 80%, and A loses significantly more than B | **Not met** on the primary pairing (B retains 77.4%; the A−B gap is 7.2 points, t 6.37). Met on the hard and mirror pairings, but only because their A-sets are too small to do much damage to anything. |
+| 3 | Targeted set removes > 2× what a random set removes, t > 2 | **Not met** on the primary pairing (29.7% against 20.3%; 1.46×, t 10.38). Met on the mirror (17.3% against 6.8%). |
+| 4 | B retention under *silence* is ≥ 10 points below *reset* | **Not met**, and inverted: 33.9 points above, t −21.6. The underlying claim holds — silencing costs more — but the readout cannot tell deafferentation from learned depression, so it registers with the wrong sign. |
+| 5 | The hard pair shows ≥ 15 points worse selectivity | **Not met.** Its selectivity is *better* (B retains 95.0% against 77.4%), because its A-set is 111 cells carrying 8.5% of the engram, so there is little to spill. Weak erasure looks selective. |
+
+Zero of five met on the primary pairing. The pre-registration asked whether one memory can be deleted on its own
+in this model, and the answer is no.
+
+### What this means
+
+The honest negative is narrow and the positive result underneath it is not. Selective erasure failed, but not
+because the surgery was imprecise — `sham` is exact, the ceiling condition deletes a memory completely, and the
+amount removed tracks the targeted fraction of the engram to within a few points in all three pairings. It failed
+because **in this model a memory is not stored where the odour's identity is stored.** Three quarters of the
+engram for one odour sits in Kenyon cells that also carry the other, and the overlap is intrinsic: odours sharing
+no receptors overlap by 73-79% at every stimulus strength tested, and more at the weakest.
+
+That has a consequence beyond this branch. The model's odour code occupies 17-28% of the mushroom body where a
+real fly's occupies about 5%. The project has never had a reason to care, because capability C never asked a
+question that the difference would change. This is the first question that does, and it separates the model from
+the animal sharply: in a real fly, erasing a specific odour memory is a routine experiment. Here it is impossible
+in principle, because there is no specific place to erase.
+
+Two things follow for the neuron-add branch, which asks whether extra Kenyon cells improve memory. First, its
+expectation 5 — that more cells will not help because the limit is overlap rather than capacity — now has direct
+evidence behind it rather than a hunch. Second, the sparseness gap is a candidate explanation for a result the
+project has carried since round 8 without one: the `kcSparse` guard passes, yet the fly's memory has never been
+improvable by rewiring. A code this dense may simply have no room to store anything selectively.
+
+### Deviations from the pre-registration
+
+Two, both additions, both made before any result was read:
+
+1. **A ceiling condition was added** — erasing every cell responding to A, not just A's contrast set. The
+   pre-registration had no condition that could distinguish "the technique cannot delete memories" from "the
+   technique cannot delete them selectively", and without it the negative would have been uninterpretable.
+2. **An engram-location diagnostic was added** — counting how many of the edges the teaching rule actually changed
+   fall inside the targeted set. This is what turned a bare negative into a mechanism.
+
+The `sham` condition was implemented as the erasure code path with an empty set rather than as a second probe of
+the intact brain. The simulator is deterministic given a seed, so a re-probe would have been identical by
+construction; running the machinery with nothing to erase tests something real instead.
+
+No expectation was altered, and none of the five was added or dropped after the fact.
