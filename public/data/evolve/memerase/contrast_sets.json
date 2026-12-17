@@ -1,0 +1,125 @@
+{
+ "seeds": 3,
+ "rows": [
+  {
+   "pair": "vinegar vs pheromone",
+   "floor": 10,
+   "margin": 10,
+   "kcA": 671,
+   "pctMB": 16.51,
+   "edgesA": 6984,
+   "edgesB": 1751,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs pheromone",
+   "floor": 20,
+   "margin": 20,
+   "kcA": 450,
+   "pctMB": 11.08,
+   "edgesA": 4623,
+   "edgesB": 1292,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs pheromone",
+   "floor": 40,
+   "margin": 20,
+   "kcA": 319,
+   "pctMB": 7.86,
+   "edgesA": 3289,
+   "edgesB": 805,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs pheromone",
+   "floor": 40,
+   "margin": 40,
+   "kcA": 146,
+   "pctMB": 3.58,
+   "edgesA": 1441,
+   "edgesB": 445,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs geosmin",
+   "floor": 10,
+   "margin": 10,
+   "kcA": 960,
+   "pctMB": 23.63,
+   "edgesA": 10218,
+   "edgesB": 170,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs geosmin",
+   "floor": 20,
+   "margin": 20,
+   "kcA": 684,
+   "pctMB": 16.82,
+   "edgesA": 7180,
+   "edgesB": 63,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs geosmin",
+   "floor": 40,
+   "margin": 20,
+   "kcA": 494,
+   "pctMB": 12.16,
+   "edgesA": 5222,
+   "edgesB": 21,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs geosmin",
+   "floor": 40,
+   "margin": 40,
+   "kcA": 248,
+   "pctMB": 6.11,
+   "edgesA": 2540,
+   "edgesB": 2,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs banana",
+   "floor": 10,
+   "margin": 10,
+   "kcA": 342,
+   "pctMB": 8.41,
+   "edgesA": 3645,
+   "edgesB": 737,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs banana",
+   "floor": 20,
+   "margin": 20,
+   "kcA": 112,
+   "pctMB": 2.75,
+   "edgesA": 1189,
+   "edgesB": 279,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs banana",
+   "floor": 40,
+   "margin": 20,
+   "kcA": 57,
+   "pctMB": 1.39,
+   "edgesA": 627,
+   "edgesB": 108,
+   "edgesShared": 0
+  },
+  {
+   "pair": "vinegar vs banana",
+   "floor": 40,
+   "margin": 40,
+   "kcA": 7,
+   "pctMB": 0.18,
+   "edgesA": 70,
+   "edgesB": 0,
+   "edgesShared": 0
+  }
+ ]
+}

@@ -1853,3 +1853,107 @@ while also slowing on sugar. sugarStop is the shared wall. Only V2, which search
 paid with takeoff and CS− retention. No new lead is adopted; S5 stays the round 8 brain, and the original is the best
 brain under v10. Round 10 should start from V1 or V4, search the walking-path genes (4, 7, 9, 10, 11) with V2's values
 as a second start, and train on more seeds to cut the overfitting.
+
+## 2026-12-17 · Branch claude/memory-erase: can one odour memory be deleted on its own? Pre-registration
+
+Written before any erasure was run. This branch is an extension: it adds scripts and data, changes no scored
+objective, and nothing here touches S5 or the daily rounds. `scripts/evolve/capability.mjs` is not modified.
+
+### The question
+
+Every change this project has made so far is a gain on a connection that already exists. This asks something
+different: if a learned association lives in a particular set of synapses, can that association be removed by
+resetting only those synapses, leaving the fly's other memories intact?
+
+The substrate is already in the model. An odour drives a set of Kenyon cells; one CS+/US pairing depresses the
+KC→MBON synapses of the cells that were active when dopamine arrived (`src/mb/teach.js`, the three-factor rule);
+the engram is a multiplier `m` with one entry per KC→MBON edge (`src/mb/plastic.js`), `m = 1` being naive. So
+"erase the memory of odour A" has an exact meaning here: set `m = 1` on every KC→MBON edge whose presynaptic
+Kenyon cell belongs to A's response set. Nothing else changes, and no edge is deleted.
+
+### What we measured first, which changed the design
+
+Before designing the erasure we measured the odour response sets on the naive original brain, 3 seeds
+(`scripts/evolve/kcsets.mjs`, `public/data/evolve/memerase/kcsets.json`). The model has 4,064 Kenyon cells and
+44,042 KC→MBON edges. Taking "responds to the odour" as a simple rate threshold gives this:
+
+| threshold | vinegar | banana | pheromone | geosmin | vinegar∩geosmin |
+|---|---|---|---|---|---|
+| 1 Hz | 1,155 KCs (28.4% of MB) | 1,090 (26.8%) | 996 (24.5%) | 729 (17.9%) | 62% of vinegar |
+| 10 Hz | 1,025 (25.2%) | 947 (23.3%) | 823 (20.3%) | 580 (14.3%) | 56% |
+| 40 Hz | 706 (17.4%) | 604 (14.9%) | 494 (12.2%) | 279 (6.9%) | 39% |
+| 80 Hz | 110 (2.7%) | 84 (2.1%) | 48 (1.2%) | 17 (0.4%) | 15% |
+
+Two things follow, and both are findings in their own right.
+
+**The model's odour code is dense, not sparse.** A real fly's odour representation is about 5% of the mushroom
+body. Here, at any threshold low enough to call a cell "responding", it is 17-28%. Only above 80 Hz does the code
+reach biological sparseness, and by then the sets are too small to carry a memory.
+
+**The overlap is not shared input.** Vinegar and geosmin share zero glomeruli — vinegar is DM1, DM4, VA2, DP1m,
+DM2, VM2, DL1; geosmin is DA2 alone — and their response sets still overlap by 62%. Geosmin and CO2, one
+glomerulus each and disjoint, overlap by 90-93% at every threshold. So the overlap is not the two odours sharing
+receptors. It is a pool of Kenyon cells that fire for any sufficiently strong antennal-lobe input. A
+threshold-defined "odour set" in this model is mostly a generic-excitability set with an odour-specific minority
+inside it, and erasing one would erase most of the other regardless of which odours were chosen.
+
+The design therefore defines the set by **contrast**, which is in any case the right operationalisation: A's set is
+the cells that respond to A *and not to B*.
+
+&nbsp;&nbsp;&nbsp;&nbsp;`A-set = { KC : hz_A ≥ floor and hz_A − hz_B ≥ margin }`
+
+Measured on the same 3 seeds (`scripts/evolve/kcsets2.mjs`, `public/data/evolve/memerase/contrast_sets.json`):
+
+| pair | floor / margin | A-set | % of MB | A-edges | B-edges | shared |
+|---|---|---|---|---|---|---|
+| vinegar vs pheromone | 20 / 20 | 450 KCs | 11.1% | 4,623 | 1,292 | 0 |
+| vinegar vs pheromone | 40 / 40 | 146 KCs | 3.6% | 1,441 | 445 | 0 |
+| vinegar vs geosmin | 20 / 20 | 684 KCs | 16.8% | 7,180 | 63 | 0 |
+| vinegar vs banana | 20 / 20 | 112 KCs | 2.8% | 1,189 | 279 | 0 |
+
+The sets are disjoint by construction, so an erasure of A's edges cannot touch B's. **Primary condition:
+vinegar (A) against pheromone (B), floor 20 Hz, margin 20 Hz** — the two odorants share no glomerulus, and both
+sets are large enough to hold a memory (450 and ~125 cells; 4,623 and 1,292 edges, 10.5% and 2.9% of the
+44,042 KC→MBON edges). Vinegar against banana, which share 4 of banana's 5 glomeruli, is kept as the hard case.
+
+### Design
+
+1. Train the fly on both odours, each paired with the γ4 compartment's dopamine neurons, `eta` 0.7, using the
+   existing `teach` rule. Counterbalanced: A-first and B-first are both run on every seed.
+2. Record each odour's contrast set and the post-training trace for both odours.
+3. **Erase A**, two variants, both reported:
+   - *reset* — set `m = 1` on every KC→MBON edge whose presynaptic cell is in A's set;
+   - *silence* — set `m = 0` on the same edges, which mutes the synapse without deleting it.
+4. Probe A and B. The result sought: A's learned response is gone, B's survives.
+5. Controls, all four:
+   - **random** — a random KC set of the same size as A's, erased instead;
+   - **sham** — nothing erased, to measure drift from the probe procedure itself;
+   - **mirror** — erase B's set and test A;
+   - **naive-floor** — the untrained brain, to fix the zero point of the trace.
+6. Every condition on 12 seeds (3000-3011), means with standard errors, paired t across seeds.
+
+The readout is `memory.mjs`'s trace: the CS+-specific drop in the taught compartment's MBON rate, in Hz, minus
+the same drop for the other odour — plus the relative form `rel`, which normalises by the naive rate.
+
+### Expectations
+
+Numbered, falsifiable, and scored afterwards whatever they say.
+
+1. **Erasure works at all.** Reset of A's set removes at least 70% of A's learned trace relative to the sham
+   condition, paired t > 2 across the 12 seeds.
+2. **It is selective.** B's trace after A is erased retains at least 80% of its sham value, and the loss of B's
+   trace is significantly smaller than the loss of A's (paired t > 2 on the difference).
+3. **The set matters.** A random KC set of the same size removes less than half as much of A's trace as A's own
+   set does, paired t > 2. If a random set does just as well, the erasure is not reading the engram, it is
+   damaging the mushroom body.
+4. **Silencing is not the same as resetting.** `m = 0` on A's edges costs B more than `m = 1` does — silencing
+   removes a working synapse, resetting only removes what was learned — so B's retention under *silence* is at
+   least 10 points below its retention under *reset*.
+5. **The hard pair fails, or costs more.** With vinegar against banana (4 of 5 glomeruli shared), selectivity is
+   worse than for vinegar against pheromone: B's retention drops by at least 15 points. Stated as the honest
+   null — if the mushroom body can separate even heavily overlapping odours, this expectation is wrong and that
+   is the more interesting result.
+
+### Deviations
+
+Any departure from the above is recorded here with its reason before the results are written.
