@@ -1946,3 +1946,8 @@ Numbered, falsifiable, scored afterwards whatever they say.
 ### Deviations
 
 Any departure from the above is recorded here with its reason before the results are written.
+
+**Objective version, recorded here because it bit round 10 the same day.** `scripts/evolve/capability.mjs`
+defaults `VERSION` to 8 when `CAPABILITY_V` is unset. Expectations 1 and 4 above are both stated in terms of
+held-out capability C, so every scoring call on this branch is prefixed `CAPABILITY_V=10`, and the version is
+written into every result file this branch produces. A v8 score would silently answer a different question.
