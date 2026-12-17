@@ -1853,3 +1853,48 @@ while also slowing on sugar. sugarStop is the shared wall. Only V2, which search
 paid with takeoff and CS− retention. No new lead is adopted; S5 stays the round 8 brain, and the original is the best
 brain under v10. Round 10 should start from V1 or V4, search the walking-path genes (4, 7, 9, 10, 11) with V2's values
 as a second start, and train on more seeds to cut the overfitting.
+
+## 2026-12-17 · Daily round 10: fix sugarStop, and test whether round 9's gains were overfitting. Pre-registration
+
+Written at 16:20 UTC. No round 10 search had run. Objective v10 is **unchanged** from round 9: no guard is added, removed
+or re-ramped, so every number here is directly comparable to the round 9 table above. Fixation is still not a scored job.
+
+**What round 9 established.** Under v10 the original scores 0.621 ± 0.081 on held-out seeds 2000–2011 and no evolved
+brain beats it. The four searches landed at V4 0.362, V1 0.344, V2 0.144, V3 0.105. Two facts drive this round:
+
+1. **sugarStop is the shared wall.** Walking must slow on leg sugar; the original slows 32%. V1 scores 0.46, V4 0.40,
+   V3 0.50. The single exception is V2, at 0.95, the original's own level — and V2 is the team that searched the
+   walking path (genes 4, 7, 9, 10, 11). So the guard is fixable, and those are the genes that fix it.
+2. **Round 9 overfit.** V4 reached 0.791 in training and 0.362 on held-out seeds, a drop of 0.43. With `--evals 4`, four
+   seeds per candidate, the search was selecting on seed luck.
+
+**Method changes** (the objective is untouched; only the search changes):
+- `--evals 8` instead of 4, with `--crn`. Twice the seeds per candidate, so half the selection noise.
+- `--pop 12` instead of 16 and `--chunk 1` instead of 2, to keep each call near two hours at the higher eval count.
+- `--sd 0.25`, slightly tighter than round 9's 0.3, since all four starts are already-searched brains.
+
+**The four searches**, each in its own cloud session, pushing to `claude/daily-round-2026-12-17-W<n>`:
+
+| team | starts from | genes searched | the question |
+|---|---|---|---|
+| **W1** | V1 (C 0.344, best ratios: memory 3.00, feeding 2.93) | 4, 7, 9, 10, 11 (walking path) | Can V1 regain sugarStop without giving up its ratios? |
+| **W2** | V2 (C 0.144, **sugarStop 0.95**) | 12–24 (smell + memory) | Can V2 regain the smell and memory gains while keeping the one guard it passes? |
+| **W3** | V4 (C 0.362, the round 9 best) | all 25 | With 8 evals instead of 4, does V4's advantage survive, or was 0.791 seed luck? |
+| **W4** | spliced: V1's genes with V2's walking genes 4, 7, 9, 10, 11 (`public/data/evolve/r10/W4_start.json`) | all 25 | Do the two fixes compose? V1 has the ratios, V2 has sugarStop; splicing tests whether they conflict. |
+
+W4's start is a constructed brain, not a searched one, so its unsearched score is reported before its search as a
+baseline. Each search runs its held-out stage on seeds 2000–2011, and the best brain then goes to the fresh seeds
+3000–3023 against the original and S5. Three shuffled-wiring controls per team, as in round 9.
+
+**Expectations.**
+1. The W4 splice, before any search, scores above both V1 (0.344) and V2 (0.144) on held-out seeds, and keeps
+   sugarStop ≥ 0.8. If the two fixes conflict, it will instead fall between them or below both.
+2. At least one team reaches sugarStop ≥ 0.8 **and** C ≥ 0.45 on held-out seeds, beating V4's 0.362 by more than 0.08,
+   paired t > 2.
+3. The training-to-held-out drop is smaller than round 9's. Averaged over the four teams, the gap between the final
+   training best and the held-out C is under 0.25 (round 9: V4 0.43, V1 0.23, V3 0.13, V2 0.27, mean 0.27).
+4. W1 reaches sugarStop ≥ 0.8, because it searches exactly the genes that gave V2 0.95. If it does not, the guard is
+   not reachable from V1's starting point and the round-9 reading of it was wrong.
+5. No team beats the original (0.621). Stated as the null to be honest about the odds: nine rounds have not produced a
+   brain that beats the original under the objective it was scored on, and one round of better sampling is unlikely to
+   close a gap of 0.26.
