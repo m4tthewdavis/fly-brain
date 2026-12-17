@@ -2000,3 +2000,27 @@ outside, touching no search code; it refuses to run if `CAPABILITY_V` is unset, 
 is already stamped with a different version, which would mean two objectives had touched one run. All four teams
 run it at every chunk boundary before committing. The `evolve.mjs` change can be made on the round 11 branch,
 where it can be tested before anything depends on it.
+
+**A free re-measurement of round 9's training best, noted before the number arrives.** W3 pointed out something
+the pre-registration missed. Its search starts from V4's values, and CEM carries the start as candidate 0, so
+**generation 0's best under `--evals 8` is a direct re-measurement of round 9's training best — 0.791, obtained on
+4 evals — on twice as many seeds, with no search having happened yet.** That makes it a clean test of the
+overfitting hypothesis for free:
+
+- if generation 0 comes in well below 0.791, the 0.791 was largely seed luck, and round 9's 0.27 train-to-held-out
+  gap is mostly a *selection*-noise artefact — the search picked whichever candidate got the kind seeds;
+- if it comes in near 0.791, the gap cannot be explained that way and has to come from somewhere else, which
+  would mean doubling the evals is treating the wrong cause.
+
+This is recorded here before the number exists, so it counts as a prediction rather than a reading. It does not
+replace expectation 3, which is still scored as written on the mean gap across the four teams; it is a sharper
+test of the same question, and if the two disagree, that disagreement is the finding. Round 9's per-team gaps for
+reference: V4 0.43, V2 0.27, V1 0.23, V3 0.13.
+
+**A note on method, since two teams corrected the same instruction.** The manager told the teams to "rebase or
+cherry-pick" `stamp_version.mjs` onto their branches. W3 and W4 independently declined and took the file alone
+(`git checkout <sha> -- scripts/evolve/stamp_version.mjs`), because the commit also carries a `docs/56` entry that
+belongs to the round branch and would duplicate or conflict when the branches meet. They were right and the
+instruction was wrong; it is corrected here and was corrected to the other two teams. Both also re-verified the
+script's four behaviours themselves rather than trusting the manager's self-test, which is the correct instinct for
+a tool that writes to result files.
