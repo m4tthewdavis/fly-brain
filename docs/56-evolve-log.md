@@ -1933,3 +1933,47 @@ Expectation 5 of the Pong split entry is now judged against QM and these trainin
 QM, the local no-split control, was stopped by a 30-minute background time limit at 20:30 UTC before finishing
 generation 0 (an operator error: it was launched without a longer limit). Under the project rule it was not
 restarted automatically; whether to rerun it is the owner's call.
+
+### Pong split results: the split genes do not teach the fly to steer
+
+All five teams finished eight generations and the pre-registered held-out benchmark (seeds 1–10, 20 balls each, fly mode).
+Per-seed hits are paired against the same seeds for S5 (9,7,3,4,5,3,3,3,5,5 = 47), the original (11,3,9,5,5,5,9,5,6,7 = 65)
+and a still paddle (4,8,8,3,4,7,2,4,4,5 = 49).
+
+| team | start | genes searched | final F | hits | vs S5 | vs original | vs still (W/T/L) | moving | ipsi mean (25,27) | contra mean (26,28) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| X1 | S5 | split only | −0.154 | 48 | +0.1, t 0.08 | −1.7, t −1.37 | 4/1/5 | 17–46% | −0.351 | +0.080 |
+| X2 | original | split only | −0.213 | 40 | −0.7, t −0.80 | **−2.5, t −2.11** | 3/3/4 | 17–54% | +0.051 | −0.222 |
+| X3 | S5 | all 33 | −0.170 | 47 | 0.0, t 0.00 | −1.8, t −1.62 | 4/2/4 | 21–50% | −0.126 | −0.048 |
+| X4 | original | all 33 | −0.196 | 49 | +0.2, t 0.23 | −1.6, t −1.27 | 12–71% | 31% mean | +0.029 | −0.056 |
+| X5 | S5 | vision/DN + split | −0.232 | **54** | +0.7, t 0.77 | −1.1, t −1.38 | 5/3/2 | 23–43% | −0.204 | +0.080 |
+
+**Against the expectations.**
+1. *Not met.* The best team, X5, beats S5 by 0.7 hits a game (t 0.77), far short of 3 hits and t > 2.
+2. *Not met.* Every team is worse than the original. X2 is significantly worse (t −2.11); the rest are not significant.
+3. *Not met.* No team beats the still paddle on 7 of 10 seeds. The best is X5 with 5 wins, 3 ties and 2 losses. Every
+   team does clear the 20% movement floor on nearly every seed, so unlike the v1 swarm none of these brains won by
+   standing still.
+4. *Not met.* Only X2 and X4 end with ipsi above contra, and X4's margin is 0.09. X1, X3 and X5 end the other way
+   round, X1 by 0.43. The pilot's ipsi-over-contra signal (12 balls per arm) did not survive a real search.
+5. *Not met.* QM, the no-split control, was stopped by operator error and never produced a brain, so the comparison the
+   expectation names cannot be made. The weaker reading, that the best X beats the best Q, holds only because the Q
+   teams were stopped early: X5's 54 against the best v1 team's 54 is a tie, and against the v1 swarm as a whole
+   (39–54 hits) the split genes change nothing.
+
+**What this means.** Mirror-symmetric gain genes were the obvious suspect for why no brain tracks the ball, and
+splitting them by side was the obvious fix. It does not work. Five searches from two different starting brains, two
+gene sets and 25 balls an evaluation all land in the same band as the v1 swarm: 40–54 hits against the original's 65.
+The brains move their paddles now, which v1's winners did not, so the split genes do change behaviour; they just do not
+make it ball-directed.
+
+The likely reason is that no single gene, split or not, can create a "ball on the left → turn left" signal. Scaling a
+whole pathway by one number cannot invent a mapping that the wiring does not already carry. Two things follow for any
+further Pong work:
+- **Evaluation noise dominates.** With 2 evaluations of 25 balls, a brain's score swings by more than any gain the
+  search finds; X3's generation-1 elite scored −0.086 and −0.131 on separate draws of the same brain. Future searches
+  need more games per candidate, fewer candidates, or a surrogate model fitted to all evaluations so far.
+- **The missing piece is a cell, not a gain.** A designed interneuron carrying ipsilateral visual position to the
+  steering DNs is the direct test, and it needs code that can append neurons rather than only scale existing ones.
+
+Media: `docs/bench/pong3_orig_S5_X5_seed1.gif` (seed 1, original vs S5 vs X5).
