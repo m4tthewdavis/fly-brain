@@ -1937,3 +1937,55 @@ only way to tell a v8 score from a v10 score is to recognise the number. For a r
 publication that is not good enough — a reader cannot check it, and nor could we. From round 10 on, every result
 file carries the objective version explicitly, and every team states in its log how the version was set. Earlier
 rounds cannot be fixed retroactively, and that limitation belongs in any write-up that cites them.
+
+### Round 10, expectation 1 scored: the two fixes compose, and the splice is the closest any brain has come
+
+W4's step 1, run and pushed before its search began, exactly as the pre-registration required. Held-out seeds
+2000-2011, objective v10, the same `--resume` code path round 9 used, three shuffled-wiring controls all at
+C 0.000. Data: `public/data/evolve/r10/W4_start_heldout.{json,log}` on
+`claude/daily-round-2026-12-17-W4`. Every number below was re-read from that file by the manager session rather
+than taken from the team's report.
+
+**Sanity check first.** The original scores C 0.6205 ± 0.0810 on these seeds, with feeding ratio 0.24 — identical
+to round 9, to four decimal places. Objective and seed set are confirmed the same, so the comparison with round 9
+is sound.
+
+**The unsearched splice — V1's olfactory and memory genes with V2's five walking-path genes (4, 7, 9, 10, 11)
+dropped in, no search of any kind — scores C 0.4238 ± 0.1492.**
+
+| brain | held-out C | vs splice, paired | sugarStop |
+|---|---|---|---|
+| original | 0.6205 ± 0.0810 | −0.197, t −1.08 | 0.919 |
+| **W4 splice (unsearched)** | **0.4238 ± 0.1492** | — | **0.999** |
+| V1 (round 9, smell+memory, searched) | 0.344 | +0.080, t 0.53 | 0.46 |
+| V2 (round 9, walking path, searched) | 0.144 | +0.280, t 1.72 | 0.95 |
+
+**Expectation 1: met on the point estimate, not on significance.** It asked that the splice beat both V1 (0.344)
+and V2 (0.144) before any search and hold sugarStop ≥ 0.8. It does all three: 0.4238 is above both parents, and
+sugarStop is 0.999 — better than V2's own 0.95, the brain the genes came from. But neither margin is significant
+paired across the 12 seeds (+0.080, t 0.53 against V1; +0.280, t 1.72 against V2), so the honest reading is that
+the splice is *at least as good as its better parent and plausibly better*, not that it is proven better.
+
+**What the splice actually shows, which is more than the expectation asked.** V2's five walking-path genes
+transplant onto V1 cleanly and carry their effect with them: sugarStop goes from V1's 0.46 to 0.999 while V1's
+ratios survive almost untouched (memory 3.00 against V1's 3.00, feeding 2.89 against 2.93). The raw behaviour
+confirms it rather than just the guard — the splice slows 35% on leg sugar (`sugarFwd` 4.84 against `baseFwd`
+7.41) where the original slows 31% (5.24 / 7.58). **sugarStop is a property of those five genes, independent of
+the olfactory and memory block.** Round 9's diagnosis — that sugarStop was the shared wall — was right, and the
+wall has a key.
+
+**It is also the closest any brain has come to the original under v10.** Against the original it is −0.197 at
+t −1.08: not significantly worse. Round 9's best were V4 at −0.258 (t −2.15) and V1 at −0.277 (t −2.39), both
+significantly worse. This is the first brain in the project that the original does not beat at the 2-sigma level,
+and it got there with no search at all.
+
+**The cost, stated plainly, because it is new.** The splice opens a hole neither parent had: `gfReal` 0.507,
+`alarm` 0.708, `fly` 0.691, `takeoff` 0.782, `mix41` 0.846, `loomSteer` 0.818 (the team's report omitted that last
+one; the original is 0.858 there, so it is barely changed and not a new hole). The giant-fibre and escape path is
+where the damage is, and neither V1 nor V2 failed those badly. The wide error bar has a specific cause: 2 of the
+12 seeds score exactly 0 (2002 and 2010) while 2 score above 1.3, and the zeros come from those new weak guards,
+not from sugarStop.
+
+So the splice is not a finished brain. It is evidence that the two round-9 leads were failing for *independent*
+reasons, which is what expectation 1 was built to test, and it hands the W4 search a start that already clears the
+wall round 9 could not. Expectations 2-5 remain open until the four searches finish.
