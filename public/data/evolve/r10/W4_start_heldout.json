@@ -197,7 +197,7 @@
      },
      "memory": {
       "mean": 2.9999817039705072,
-      "sem": 1.8296029492881338e-05
+      "sem": 0.000018296029492881338
      }
     },
     "guard": {
@@ -1213,8 +1213,8 @@
       "sem": 0.016531273758818684
      },
      "escape": {
-      "mean": 3.2689094957470226e-07,
-      "sem": 1.914545634263727e-08
+      "mean": 3.2689094957470226e-7,
+      "sem": 1.914545634263727e-8
      },
      "feeding": {
       "mean": 0.140625,
@@ -1546,5 +1546,6 @@
     ]
    }
   }
- }
+ },
+ "capabilityVersionNote": "Objective version 10, set by the CAPABILITY_V environment variable on the scoring command line. scripts/evolve/capability.mjs defaults to 8 when it is unset. Stamped by scripts/evolve/stamp_version.mjs; evolve.mjs rewrites this file in full each generation, so re-run the stamp after every chunk."
 }
