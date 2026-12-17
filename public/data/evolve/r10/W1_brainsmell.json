@@ -1,0 +1,399 @@
+{
+ "genome": "brainsmell",
+ "genes": [
+  "E->E central",
+  "I->E central",
+  "I->I central",
+  "E->I central",
+  "sensory->central",
+  "visual proj->central",
+  "visual proj->DN",
+  "central->DN",
+  "ascending->brain",
+  "DN->cord",
+  "cord E->E",
+  "cord I->all",
+  "ORN->sister PN",
+  "ORN->other PN",
+  "eLN->PN",
+  "iLN->PN",
+  "PN->PN",
+  "PN->LN",
+  "eLN->iLN",
+  "iLN->LN",
+  "exc PN->KC",
+  "inh PN->KC",
+  "APL->KC",
+  "KC->APL",
+  "KC->KC"
+ ],
+ "best": {
+  "C": 0.38921467390743264,
+  "values": [
+   -0.18870411200326573,
+   0.4105587761897898,
+   -0.3625624331698181,
+   -0.6904991018454297,
+   0.443468420621681,
+   1.232142859480964,
+   -0.7984239742290181,
+   0.1273550326054297,
+   0.8563793273051913,
+   -0.20506491320010145,
+   -1.044425796158227,
+   0.05987136699388439,
+   0.8153984189226595,
+   -0.591408551467705,
+   -0.20935808480938367,
+   0.515314748314192,
+   0.5043200604903846,
+   0.5503830246969692,
+   -0.5967793672012429,
+   -0.4389210238113753,
+   0.843849984020197,
+   1.0609351292081175,
+   -0.728029066704513,
+   0.08005997825848998,
+   -0.7452967954174446
+  ],
+  "gains": [
+   0.8774,
+   1.3292,
+   0.7778,
+   0.6196,
+   1.3599,
+   2.3492,
+   0.575,
+   1.0923,
+   1.8105,
+   0.8675,
+   0.4848,
+   1.0424,
+   1.7598,
+   0.6637,
+   0.8649,
+   1.4293,
+   1.4185,
+   1.4645,
+   0.6612,
+   0.7377,
+   1.7948,
+   2.0863,
+   0.6037,
+   1.0571,
+   0.5965
+  ],
+  "rules": [
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 0.8774
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "+"
+    },
+    "scale": 1.3292
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 0.7778
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 0.6196
+   },
+   {
+    "pre": {
+     "sc": "cb_sensory|ol_sensory"
+    },
+    "post": {
+     "notCls": "Kenyon_Cell"
+    },
+    "scale": 1.3599
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 2.3492
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 0.575
+   },
+   {
+    "pre": {
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.0923
+   },
+   {
+    "pre": {
+     "sc": "ascending_neuron"
+    },
+    "post": {
+     "sc": "cb_intrinsic|descending_neuron"
+    },
+    "scale": 1.8105
+   },
+   {
+    "pre": {
+     "sc": "descending_neuron"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 0.8675
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic"
+    },
+    "scale": 0.4848
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 1.0424
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": true,
+    "scale": 1.7598
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": false,
+    "scale": 0.6637
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 0.8649
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.4293
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.4185
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 1.4645
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "scale": 0.6612
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 0.7377
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.7948
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 2.0863
+   },
+   {
+    "pre": {
+     "type": "APL"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.6037
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "type": "APL"
+    },
+    "scale": 1.0571
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.5965
+   }
+  ]
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": 0.38921467390743264,
+   "genBest": 0.38921467390743264,
+   "genMean": 0.18976845728658512
+  }
+ ],
+ "state": {
+  "gen": 0,
+  "mu": [
+   -0.18870411200326573,
+   0.4105587761897898,
+   -0.3625624331698181,
+   -0.6904991018454297,
+   0.2402379898230413,
+   1.232142859480964,
+   -0.7984239742290181,
+   -0.03874715915941671,
+   0.8563793273051913,
+   -0.4877950926945433,
+   -0.8110859183197392,
+   -0.028648214445422395,
+   0.8153984189226595,
+   -0.591408551467705,
+   -0.20935808480938367,
+   0.515314748314192,
+   0.5043200604903846,
+   0.5503830246969692,
+   -0.5967793672012429,
+   -0.4389210238113753,
+   0.843849984020197,
+   1.0609351292081175,
+   -0.728029066704513,
+   0.08005997825848998,
+   -0.7452967954174446
+  ],
+  "sd": [
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.19969440853924297,
+   0.2020417697711621,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15,
+   0.15
+  ]
+ },
+ "capabilityVersion": 10,
+ "capabilityVersionNote": "Objective version 10, set by the CAPABILITY_V environment variable on the scoring command line. scripts/evolve/capability.mjs defaults to 8 when it is unset. Stamped by scripts/evolve/stamp_version.mjs; evolve.mjs rewrites this file in full each generation, so re-run the stamp after every chunk."
+}
