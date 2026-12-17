@@ -2176,3 +2176,39 @@ W1 also checked the round 9 correction against the file and added a detail worth
 sequence is 0.139, 0.106, 0.333, 0.282, 0.089, 0.202, 0.187, 0.183, 0.374, **0.578** — the 0.578 is the final
 generation and stands clear of a series that never otherwise passes 0.374. That is the selection-statistic
 diagnosis visible directly in the trajectory, independent of the re-measurement argument.
+
+**Correction to the entry above, from W1: the gene 9 reading was backwards.** The claim was that W1's search is
+"heading away from it, most sharply on gene 9". That is wrong, and the error was comparing the current value to
+the target without accounting for where the search started. V1 begins gene 9 at 0.710 and the target is 1.424, so
+the entire distance is *upward*. W1's leader at 0.867 is **closer** to the target than its start, in both readings:
+linear |1.424 − 0.710| = 0.714 against |1.424 − 0.867| = 0.557; in log2, 1.004 against 0.716. Gene 9 is the one
+gene where nothing has gone wrong.
+
+W1's own mu report, verified here, with distance measured in log2 units where the genes actually live:
+
+| gene | V1 start | target | mu after gen 0 | leader | target − V1 | mu moved | further from target? |
+|---|---|---|---|---|---|---|---|
+| 4 sensory→central | 1.232 | 1.120 | 1.181 | 1.360 | −0.138 | −0.061 | no, closer |
+| 7 central→DN | 0.865 | 0.871 | 0.973 | 1.092 | +0.010 | **+0.170** | **yes — overshot** |
+| 9 DN→cord | 0.710 | **1.424** | 0.713 | 0.867 | **+1.004** | +0.006 | no, barely moved |
+| 10 cord E→E | 0.612 | 0.711 | 0.570 | 0.485 | +0.216 | −0.103 | **yes — wrong way** |
+| 11 cord I→all | 0.953 | 1.096 | 0.980 | 1.042 | +0.202 | +0.040 | no, closer |
+
+A second subtlety the table exposes, which cost the first reading its accuracy: **the direction of a step and the
+change in distance are different things, and only the second matters.** Gene 7's mu moved +0.170 in the same
+direction as its target, which a sign test calls "toward" — but the target is only +0.010 away, so the search
+overshot it and now sits 0.160 out, worse than the 0.010 it started at. W1 labelled gene 7 "away" and was right;
+labelling it "toward" from the sign alone is the same category of mistake as reading a noisy draw as a measurement.
+Distances, not directions, from here on.
+
+**The honest live question, in W1's words rather than the manager's:** it is not that the search walks away from
+the known-good point. It is that **the search has barely moved on the one axis that matters, while buying
+sugarStop cheaply on gene 10 in the opposite direction from the target.** Gene 9 accounts for **90% of the squared
+log2 distance** from V1 to the splice, and mu has covered 0.006 of its 1.004. The distance of mu to the splice went
+from 1.056 to 1.075 over generation 0 — essentially unmoved, a hair further out. If CEM is going to find the
+splice it must make a large move on gene 9, and it has not started. Three generations should say whether gene 9
+breaks loose.
+
+W1 also notes, correctly, how to read mu across teams: it is the elite mean after the generation's update, and
+with `sd` floored at 0.15 and only 12 candidates it moves slowly by construction, so the leader's gains are the
+faster and noisier number. Both are being reported by every team from here.
