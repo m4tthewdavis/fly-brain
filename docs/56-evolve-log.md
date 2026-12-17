@@ -1989,3 +1989,14 @@ not from sugarStop.
 So the splice is not a finished brain. It is evidence that the two round-9 leads were failing for *independent*
 reasons, which is what expectation 1 was built to test, and it hands the W4 search a start that already clears the
 wall round 9 could not. Expectations 2-5 remain open until the four searches finish.
+
+**Provenance, and why the fix is not in `evolve.mjs`.** W4 found that `evolve.mjs` rewrites its `--out` JSON in
+full at the end of every generation, so a `capabilityVersion` field added once to a live search file is erased by
+the next write. Recording the objective version therefore has to happen after each chunk exits, not once at the
+start. The obvious fix — a line inside `evolve.mjs`'s own write — was declined: it would mean changing the search
+driver in the middle of a round, across four teams already running it, for a provenance field. That is not a trade
+worth making while results are being produced. Instead `scripts/evolve/stamp_version.mjs` stamps the field from
+outside, touching no search code; it refuses to run if `CAPABILITY_V` is unset, is idempotent, and warns if a file
+is already stamped with a different version, which would mean two objectives had touched one run. All four teams
+run it at every chunk boundary before committing. The `evolve.mjs` change can be made on the round 11 branch,
+where it can be tested before anything depends on it.
