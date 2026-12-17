@@ -1912,9 +1912,24 @@ expectations pre-registered above. Round 9 itself did set the variable: its held
 C 0.6205 ± 0.0810 in `public/data/evolve/r9/V1_brainsmell.json`, which is the v10 value.
 
 Fix: every call in round 10 is prefixed `CAPABILITY_V=10` — the search, the held-out scoring and the shuffled
-controls alike. All four teams relaunched from a fresh output file rather than resuming a v8 checkpoint, so no run
-mixes the two objectives. The objective code itself is untouched; the fix is the environment variable only. The
-pre-registered expectations are unchanged, because no v10 result existed when this was found.
+controls alike. What each team reported, recorded exactly rather than summarised, because the point of a
+deviation note is that it can be checked:
+
+| team | first launch | what was voided | state now |
+|---|---|---|---|
+| W1 | v8, no prefix | killed in generation 0, before any scored JSON was written; partial log kept as `W1_brainsmell_v8_void.log` and marked void | relaunched from scratch under v10 |
+| W2 | **already v10** — caught the default independently before its first call | nothing; no v8 call was ever made in that session | continuing, generation 0 |
+| W3 | v8, no prefix | killed in generation 0, before any scored JSON was written; partial log moved out of the repo | relaunched from scratch under v10 |
+| W4 | v10 from the start; the session that found the bug | nothing | continuing with the pre-search baseline |
+
+So two of the four were affected, and neither had written a scored result when it was caught: **no v8 number
+entered round 10's data at any point**, and no output file mixes the two objectives. W1 also checked something
+the others did not, which matters here — a `fork()` child inherits the variable, so the four capability workers
+run v10 as well as the parent. That is not cosmetic: the v10-only probes (`sugarWin`, `mix41`, `flyRest`,
+`baseFwd`, `sugarFwd`) are computed in the worker, not the parent.
+
+The objective code itself is untouched; the fix is the environment variable only. The pre-registered expectations
+are unchanged, because no v10 result existed when this was found.
 
 **A second hole, worth more than the bug.** The result files do not record which objective produced them.
 `V1_brainsmell.json` has no version field anywhere, and neither does any other searched brain in this project: the
