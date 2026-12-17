@@ -1,0 +1,139 @@
+{
+ "capabilityVersion": 10,
+ "N": 165124,
+ "E": 10511481,
+ "augment": {
+  "neurons": 2,
+  "edges": 443,
+  "N": 165124,
+  "E": 10511481,
+  "firstNewIndex": 165122
+ },
+ "spec": "public/data/evolve/neuronadd/steer_v2.json",
+ "seeds": [
+  2000,
+  2003
+ ],
+ "perSeed": {
+  "2000": {
+   "C": 0.6932497636731811,
+   "ratio": {
+    "odour": 1.0001024673504186,
+    "escape": 0.7238095238095238,
+    "feeding": 0.0546875,
+    "energy": 0.989404228348952,
+    "memory": 1.0044464434420592
+   },
+   "guard": {
+    "fly": 1,
+    "alarm": 1,
+    "poison": 1,
+    "kcSignal": 1,
+    "restMN9": 0.978125,
+    "restDN": 1,
+    "gfReal": 1,
+    "dnFloor": 1,
+    "kcSparse": 0.9393811997289929,
+    "optomotor": 1,
+    "loomSteer": 1,
+    "memSign": 1,
+    "sugarStop": 1,
+    "takeoff": 1,
+    "mix41": 1,
+    "csRetain": 1,
+    "memFloor": 1,
+    "memBoth": 1
+   }
+  },
+  "2001": {
+   "C": 0.8949234411967203,
+   "ratio": {
+    "odour": 1.0553986412630816,
+    "escape": 1.2,
+    "feeding": 0.46875,
+    "energy": 1.0165471273349707,
+    "memory": 1.0428593736561325
+   },
+   "guard": {
+    "fly": 1,
+    "alarm": 1,
+    "poison": 1,
+    "kcSignal": 1,
+    "restMN9": 1,
+    "restDN": 0.9354166666666667,
+    "gfReal": 1,
+    "dnFloor": 1,
+    "kcSparse": 1,
+    "optomotor": 1,
+    "loomSteer": 1,
+    "memSign": 1,
+    "sugarStop": 1,
+    "takeoff": 1,
+    "mix41": 1,
+    "csRetain": 1,
+    "memFloor": 1,
+    "memBoth": 1
+   }
+  },
+  "2002": {
+   "C": 0.7825562307251543,
+   "ratio": {
+    "odour": 0.8920642350561294,
+    "escape": 1.0666666666666667,
+    "feeding": 5e-8,
+    "energy": 0.9976149393806603,
+    "memory": 0.9734617208099521
+   },
+   "guard": {
+    "fly": 1,
+    "alarm": 1,
+    "poison": 1,
+    "kcSignal": 1,
+    "restMN9": 1,
+    "restDN": 1,
+    "gfReal": 1,
+    "dnFloor": 1,
+    "kcSparse": 0.995667355766725,
+    "optomotor": 1,
+    "loomSteer": 1,
+    "memSign": 1,
+    "sugarStop": 1,
+    "takeoff": 1,
+    "mix41": 1,
+    "csRetain": 1,
+    "memFloor": 1,
+    "memBoth": 1
+   }
+  },
+  "2003": {
+   "C": 0.9056439878671616,
+   "ratio": {
+    "odour": 0.8902224083281677,
+    "escape": 0.8761904761904762,
+    "feeding": 1,
+    "energy": 1.007521275320628,
+    "memory": 1.066924572635534
+   },
+   "guard": {
+    "fly": 1,
+    "alarm": 1,
+    "poison": 1,
+    "kcSignal": 1,
+    "restMN9": 1,
+    "restDN": 0.9354166666666667,
+    "gfReal": 1,
+    "dnFloor": 1,
+    "kcSparse": 1,
+    "optomotor": 1,
+    "loomSteer": 1,
+    "memSign": 1,
+    "sugarStop": 1,
+    "takeoff": 1,
+    "mix41": 1,
+    "csRetain": 1,
+    "memFloor": 1,
+    "memBoth": 1
+   }
+  }
+ }
+}

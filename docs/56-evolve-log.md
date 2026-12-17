@@ -2274,3 +2274,90 @@ held-out seeds and capability C on the twelve are both running on this design no
 Named for the record before the numbers arrive: **iteration 3** is 2 cells and 443 synapses — T2, T2a
 and T3 only, azimuth 8–60°, |elevation| ≤ 15°, 1,000 synapses per input edge, 500 onto each of the three
 ipsilateral steering DNs — with its contralateral control built from the same file.
+
+### Iteration 3 scored. Expectations 2, 3 and 4 all met — and the fly is better, not merely unbroken.
+
+Two cells, 443 synapses: T2, T2a and T3 only, azimuth 8–60°, |elevation| ≤ 15°, 1,000 synapses per input
+edge, 500 onto each of the three ipsilateral steering DNs. Its control is the same file with the output
+side swapped and nothing else changed.
+
+**Pong, held-out seeds 1–10, 20 balls a game, paired per seed against the still paddle:**
+
+| arm | per-game hits | total | vs still | paired t |
+|---|---|---|---|---|
+| iteration 1 (ten types, w_out 1,500) | 17,20,19,19,19,19,17,19,19,19 | 187/200 | +138 | 25.88 |
+| **iteration 3 (three types, w_out 500)** | 15,16,16,18,15,14,13,16,16,18 | **157/200** | **+108** | **13.74** |
+| original fly | 11,3,9,5,5,5,9,5,6,7 | 65/200 | +16 | 1.41 |
+| best of ten gain searches (X5) | — | 54/200 | +5 | 0.77 |
+| still paddle | 4,8,8,3,4,7,2,4,4,5 | 49/200 | — | — |
+| iteration 1's control | 4,1,1,3,4,1,4,3,3,0 | 24/200 | −25 | −2.34 |
+| iteration 3's control | 4,1,1,4,4,2,4,3,1,0 | 24/200 | −25 | −2.37 |
+
+**Capability C, the same 12 held-out seeds, objective v10:**
+
+| brain | mean C | loomSteer | optomotor | lowest other guard |
+|---|---|---|---|---|
+| original fly | 0.5316 | 0.858 | 0.937 | fly 0.932 |
+| iteration 1 | **0.0000** | 0.000 | 0.323 | — |
+| **iteration 3** | **0.6519** | **1.000** | **0.986** | fly 0.932 |
+| iteration 3's control | **0.0000** | 0.000 | — | fly 0.932 |
+
+Per seed, iteration 3 against the original: 0.693/0.396, 0.895/0.509, 0.783/0.527, 0.906/0.912,
+0.178/0.213, 0.283/0.244, 0.479/0.017, 0.560/0.621, 0.839/0.838, 0.563/0.535, 0.831/0.809, 0.814/0.757.
+Paired, **+0.1203, t 2.33**. No guard anywhere below 0.8; the largest fall in any of the sixteen guards
+that are not loomSteer or optomotor is 0.001 (kcSparse 0.955 → 0.954).
+
+**Scoring the registered expectations.**
+
+* **Expectation 2 — beats the still paddle by ≥ 10 hits at paired t > 2: MET.** +108 at t 13.74
+  (iteration 1: +138 at t 25.88).
+* **Expectation 3 — the ipsilateral cell beats its contralateral control by ≥ 8 hits at t > 2: MET.**
+  +133 at t 16.01. The control is not just worse: at 24/200 it is **below a paddle that never moves**
+  (−2.5 a game, t −2.37) and its capability C is **0.000 on all twelve seeds** with loomSteer at 0.000.
+  Same two cells, the same 437 input synapses from the same cells, the same 6 output synapses at the same
+  weight — only which side's steering neurons the output reaches. Every claim here is side-specific.
+* **Expectation 4 — C within 0.05 of the brain it was added to and no guard below 0.8: MET, in the
+  direction the expectation did not anticipate.** C rose by 0.120 rather than staying within 0.05 of
+  where it was. The expectation was written to catch damage and it would have; what it did not consider
+  is that the cell might *help*. loomSteer 0.858 → 1.000 and optomotor 0.937 → 0.986 are both
+  improvements on the fly's own values, and they are why.
+
+**What the three-type input actually did.** Iteration 1's cell fired for anything dark in a 52° window,
+which is why a looming disc captured it. T2, T2a and T3 are the small-object-selective types, and with
+only those as input the cell steers *away* from a loom — index +53.5 against the fly's own +1.90, which
+clamps the guard at 1.0. The cell is not merely harmless to the escape response; it sharpens it. The
+output weight does the rest: 500 is enough to decide a Pong rally and not enough to swamp a
+whole-field grating, where iteration 1's 1,500 was enough to swamp both.
+
+So the price of keeping the fly intact is 30 Pong hits, 187 → 157. Both brains exist on this branch and
+neither is hidden: `steer_ipsi.json` is the specialist that cannot see a predator, `steer_v2.json` is the
+one worth calling an improvement.
+
+### The headline, stated as carefully as I can
+
+Nine daily rounds of evolution over 25 gains, five Pong teams and five Pong-split teams never raised
+held-out capability above the fly's own, and never beat a paddle that does not move. **Two added cells —
+0.0012% of 165,122 neurons, 0.0042% of 10,511,038 synapses — raised held-out capability C by 0.120
+(t 2.33) and took Pong from 65/200 to 157/200 (t 13.74), at the same time, and a mis-wired copy of the
+same two cells scores 0.000 and 24/200.**
+
+The caveats that belong in the same breath. The capability gain is t 2.33 on twelve seeds — real at 2σ,
+not at 3σ, and it wants the full 24-seed set before it is quoted as a headline number. The Pong harness
+and the capability objective are both this project's own instruments. The cell's input weight of 1,000
+synapses is in the real connectome's distribution but far out in its tail, and the earlier entry's
+finding stands: at that weight the cell is closer to a trigger than an integrator. And the cell was
+designed against the static-ball tuning curve, with the input types and the output weight chosen by
+sweeping them against loomSteer and optomotor — which are two of the eighteen guards inside C. That last
+one matters most and is the reason the 24-seed re-score is the next thing on this branch: **two of the
+numbers that went up are numbers I tuned against.** The Pong result is not exposed to that, and neither
+are the other sixteen guards, but the headline C is, and it will be re-stated on seeds the design never
+saw.
+
+### A discrepancy resolved rather than left standing
+
+An earlier entry today flagged that this worktree measures the original fly's C as 0.5316 where round 9
+measured 0.6205. They are the same instrument: round 9's `rescore_r9_v10.json` scores **24** seeds
+(2000–2023) and returns 0.6235 ± 0.0630; 0.5316 ± 0.0799 is the 2000–2011 half of that set. The guards
+agree to within the seed noise as well (round 9: optomotor 0.857, loomSteer 0.919, sugarStop 0.934).
+Nothing is wrong, and every comparison above is paired within the twelve-seed set, so none of it depends
+on which half is quoted.
