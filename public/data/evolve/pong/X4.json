@@ -47,8 +47,334 @@
    -0.3328136036928248,
    -0.31466293926011485
   ],
-  "F": 0.015227460410327631,
-  "hits": 0.30000000000000004
+  "F": -0.19571748823846002,
+  "rules": [
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 1.1067
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "+"
+    },
+    "scale": 0.8396
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 1.0803
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "cb_intrinsic",
+     "sign": "-"
+    },
+    "scale": 0.8044
+   },
+   {
+    "pre": {
+     "sc": "cb_sensory|ol_sensory"
+    },
+    "post": {
+     "notCls": "Kenyon_Cell"
+    },
+    "scale": 0.9232
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 1.109
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.2828
+   },
+   {
+    "pre": {
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "scale": 1.2431
+   },
+   {
+    "pre": {
+     "sc": "ascending_neuron"
+    },
+    "post": {
+     "sc": "cb_intrinsic|descending_neuron"
+    },
+    "scale": 0.8911
+   },
+   {
+    "pre": {
+     "sc": "descending_neuron"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 0.9317
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic"
+    },
+    "scale": 0.9458
+   },
+   {
+    "pre": {
+     "sign": "-",
+     "sc": "vnc_intrinsic"
+    },
+    "post": {
+     "sc": "vnc_intrinsic|vnc_motor"
+    },
+    "scale": 0.9935
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": true,
+    "scale": 0.8577
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "sameGlom": false,
+    "scale": 0.9257
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 0.9813
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.2021
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "scale": 1.0474
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 1.2468
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "scale": 1.2416
+   },
+   {
+    "pre": {
+     "cls": "ALLN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "scale": 1.2145
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "+"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.0451
+   },
+   {
+    "pre": {
+     "cls": "ALPN",
+     "sign": "-"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.9752
+   },
+   {
+    "pre": {
+     "type": "APL"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.2401
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "type": "APL"
+    },
+    "scale": 1.1333
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 1.6793
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "sameSide": true,
+    "scale": 0.8902
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "sameSide": false,
+    "scale": 1.0889
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "sameSide": true,
+    "scale": 1.169
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "sameSide": false,
+    "scale": 0.8498
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": true,
+    "scale": 1.0059
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": false,
+    "scale": 1.077
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": true,
+    "scale": 0.794
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": false,
+    "scale": 0.804
+   }
+  ]
  },
  "history": [
   {
@@ -86,79 +412,19 @@
    "best": 0.0152,
    "bestHits": 0.3,
    "mean": -0.2309
+  },
+  {
+   "gen": 6,
+   "best": -0.1057,
+   "bestHits": 0.26,
+   "mean": -0.2453
+  },
+  {
+   "gen": 7,
+   "best": -0.0451,
+   "bestHits": 0.26,
+   "mean": -0.2001
   }
  ],
- "state": {
-  "gen": 5,
-  "mu": [
-   0.01788269300348229,
-   0.01651948341013333,
-   0.07983078665535412,
-   -0.6145387544680779,
-   -0.12270260474730514,
-   0.2298267858546007,
-   0.2084256253112609,
-   0.7286560528003259,
-   -0.0854071435709815,
-   -0.07487292746354014,
-   0.08658995581524863,
-   -0.14185597142716977,
-   -0.22592115200883783,
-   -0.13440445614497656,
-   0.04578934934342574,
-   0.16293982452423303,
-   0.21145125491072375,
-   0.09697287927958634,
-   0.5479598756294194,
-   0.2574378762982557,
-   0.11158784563474944,
-   0.017243460028092253,
-   0.3721950889551413,
-   0.11897508027995013,
-   0.6706764961319305,
-   -0.09553064254254565,
-   0.007186344173807563,
-   0.34521573530770333,
-   -0.1510067801183027,
-   -0.13644803249103038,
-   0.10685135265064027,
-   -0.3139831908233012,
-   -0.31390803737767314
-  ],
-  "sd": [
-   0.1,
-   0.18063368185427703,
-   0.1,
-   0.7494470308985995,
-   0.1,
-   0.1,
-   0.12295207874057701,
-   0.42849807413496604,
-   0.1,
-   0.1,
-   0.17314191144789134,
-   0.10061187388951857,
-   0.1,
-   0.11472370683414122,
-   0.1338962481572964,
-   0.11410958412887774,
-   0.20359400052455048,
-   0.12931444316224044,
-   0.2428934462214843,
-   0.1,
-   0.1080617243539817,
-   0.14182911712876253,
-   0.1,
-   0.1,
-   0.1360900125275725,
-   0.1,
-   0.1,
-   0.1,
-   0.1,
-   0.16683157327942066,
-   0.1,
-   0.1,
-   0.1
-  ]
- }
+ "final": true
 }
