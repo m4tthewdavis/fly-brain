@@ -24,3 +24,6 @@ continuing public/data/evolve/pong/X2.json from generation 7
   1/24     2/24     3/24     4/24   
 [container restarted during gen 7; resumed with --continue]
 continuing public/data/evolve/pong/X2.json from generation 7
+  1/24     2/24     3/24     4/24     5/24     6/24     7/24     8/24     9/24     10/24     11/24     12/24     13/24     14/24     15/24     16/24     17/24     18/24     19/24     20/24     21/24     22/24     23/24     24/24   
+gen 7 best -0.095 (hits 38%) mean -0.191
+  1/8     2/8     3/8     4/8     5/8     6/8     7/8     8/8   final pick: distribution mean -0.373 vs -0.213
