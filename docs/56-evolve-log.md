@@ -1951,3 +1951,103 @@ Any departure from the above is recorded here with its reason before the results
 defaults `VERSION` to 8 when `CAPABILITY_V` is unset. Expectations 1 and 4 above are both stated in terms of
 held-out capability C, so every scoring call on this branch is prefixed `CAPABILITY_V=10`, and the version is
 written into every result file this branch produces. A v8 score would silently answer a different question.
+
+### Expectation 1 scored: MET
+
+The equivalence check ran both arms over the 12 held-out seeds, one with `NEURON_ADD` unset and one with a spec
+that adds nothing, and compared the raw doubles with no tolerance at all rather than the 1e-6 the expectation
+asked for.
+
+```
+A: equiv_plain.json  N 165122 E 10511038 augment null    objective v10
+B: equiv_empty.json  N 165122 E 10511038 augment {neurons:0, edges:0}  objective v10
+ 2000  0.3963244401451736   2001  0.5094889467859116   2002  0.5270731648171512
+ 2003  0.9117651914307038   2004  0.21253977037136396  2005  0.2444519589831091
+ 2006  0.01677237376138631  2007  0.6207819044751569   2008  0.8384588494417656
+ 2009  0.5353598491404087   2010  0.8090897613585192   2011  0.7569860842856391
+PASS: all 12 seeds bit-identical.
+```
+
+The augmented path with nothing added **is** the unaugmented brain, not a brain that resembles it. Every result
+below can therefore be attributed to what was added rather than to the machinery that added it.
+
+### The designed cell, as built
+
+The pre-registration described the cell in one sentence. Here is what it actually is, so it can be criticised.
+
+**Input.** Retinotopy comes from the flyvis lattice (`public/vision/flyvis_map.json`), whose note gives
+`az = ±(thetaC − kTheta·v)` with left positive and `el = elC − kEl·(u + v/2)`. Each lattice node maps to the
+connectome neuron it drives, so an azimuth/elevation window selects a real set of connectome cells. The cell
+takes input from the cells in its own eye's window **8°–60° ipsilateral azimuth, |elevation| ≤ 15°** — the band
+of the frontal field a ball crosses on its way in — and only from the ten types that carry small dark objects:
+T2, T2a, T3, Tm1, Tm2, Tm4, Tm9, L2, L3, Tm5c. That is 450 cells for the left eye and 690 for the right.
+
+**Output.** 1,500 synapses onto each of DNa02, DNa01 and DNp09 on its own side. Those are one cell per side each,
+not two as the pre-registration said — corrected below.
+
+**Weights.** 1,000 synapses per input edge. Synapse counts are the connectome's own units, and 1,000 is inside
+the real distribution's range though far out in its tail: 515 of the fly's 10,511,038 edges are ≥ 500 and 60 are
+≥ 1,000, with a maximum of 2,591. It is a strong synapse, not an impossible one.
+
+**Size.** 2 neurons and 1,146 synapses, against 165,122 neurons and 10,511,038 synapses: 0.0012% of the cells and
+0.0109% of the connections.
+
+### Why this cell and not a gain
+
+The readout the Pong harness uses is (left turn-DN rate − right turn-DN rate), z-scored against the brain's own
+resting imbalance. The tuning curve below measures what that readout does in the **unmodified** fly when a
+stationary ball is held at nine lateral offsets at two depths, and the answer is the whole reason nine rounds of
+gain search could not fix Pong:
+
+| | original fly | with the designed cell |
+|---|---|---|
+| correct side, near depth (by 0.35) | 1/8 | **7/8** |
+| correct side, far depth (by 0.70) | 0/8 | 0/8 |
+| decisions that cross threshold at all, near | 2/9 | 7/9 |
+| left turn-DN rate, range over the sweep | 0–12.7 Hz | 0–170.6 Hz |
+
+In the original fly the left steering DNs are nearly silent (0–12.7 Hz) while the right ones run at 20–63 Hz — a
+resting imbalance of mu −28.2 with sd 18.6 — and the difference does not track azimuth: 1 of 16 offsets produced
+a move to the correct side, and 14 of 16 produced no move at all. There is no cell in the fly whose rate carries
+frontal horizontal position of a small object into that readout, so no multiplier on an existing edge can
+produce one. That is a statement about what the gain search could reach, and it is why this branch adds a cell.
+
+At the far depth nothing responds in either brain. At by = 0.70 the ball subtends 2.15°, below the lattice's
+~5.8° column spacing, so it can fall between columns entirely. That is an acuity limit of the fly's eye, not of
+the cell, and no addition behind the retina can repair it.
+
+**The added cell is silent at rest** — 0.0 spikes per 120-step window with a grey field, in both cells, over 34
+calibration windows. It is a detector that contributes nothing until a small object is in its window, which is
+what expectation 4 (no cost to the rest of the fly) needs to be true.
+
+### Deviations
+
+**The design parameters were chosen on the tuning curve, not on Pong.** The input types, the azimuth and
+elevation window and both synapse weights were picked by sweeping them against the static-ball tuning curve
+above — three input weights (100, 300, 1,000) and two input sets. No Pong game was played during that sweep, so
+held-out seeds 1–10 are untouched by it. Recorded because choosing a design on one measurement and testing it on
+another is only honest if the separation is stated.
+
+**DN target count corrected.** The pre-registration says DNa01, DNa02 and DNp09 are "2 cells each, one per
+side". They are one cell each per side: `byType` returns 1 for every one of the six. The cell therefore drives
+three target cells, not six.
+
+**The baselines are being re-run after all.** The pre-registration said the original fly's 65 hits, S5's 47 and
+the still paddle's 49 would be taken from last night and not re-run. The still paddle has been re-run in this
+worktree and returned 4,8,8,3,4,7,2,4,4,5 = **49**, identical. The original fly is being re-run alongside the two
+added-cell arms rather than quoted, because a stale baseline is the easiest way to manufacture a result.
+
+### Prediction, written while the three Pong arms are still running
+
+Three arms, seeds 1–10, 20 balls each, identical harness, run in parallel and none of them read yet: the original
+fly, the original fly plus the ipsilateral cell, and the original fly plus the contralateral control (same two
+cells, same 1,140 input synapses, same 6 output synapses at the same weight, only the side of the DN target
+swapped).
+
+What the tuning curve supports, and what it does not. It supports the claim that the readout now tracks which
+side a resolvable ball is on. It does **not** support a prediction of 10 extra hits: the cell is sparse and
+coarse — it answers strongly at ±34° and ±42° and barely at ±12°, and not at all beyond the acuity limit — so it
+should move the paddle in the right direction late rather than aim it early. My expectation is therefore that
+expectation 3 (side matters) is more likely to be met than expectation 2 (beats the still paddle by 10), and that
+if expectation 2 fails it will fail by the paddle arriving correct but late. I am writing that down before
+reading the arms so it can be wrong on the record.
