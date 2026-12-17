@@ -2051,3 +2051,67 @@ should move the paddle in the right direction late rather than aim it early. My 
 expectation 3 (side matters) is more likely to be met than expectation 2 (beats the still paddle by 10), and that
 if expectation 2 fails it will fail by the paddle arriving correct but late. I am writing that down before
 reading the arms so it can be wrong on the record.
+
+### Expectations 2 and 3 scored: both MET
+
+Four arms, Pong held-out seeds 1–10, 20 balls per game, the same harness `scripts/bench/pong.mjs` the
+Pong swarms used, nothing about it changed.
+
+| arm | per-game hits | total | paddle moving |
+|---|---|---|---|
+| original + **ipsilateral designed cell** | 17, 20, 19, 19, 19, 19, 17, 19, 19, 19 | **187/200 (93.5%)** | 70.9% |
+| original fly | 11, 3, 9, 5, 5, 5, 9, 5, 6, 7 | 65/200 (32.5%) | 37.7% |
+| original + **contralateral control** | 4, 1, 1, 3, 4, 1, 4, 3, 3, 0 | 24/200 (12.0%) | 71.2% |
+| still paddle | 4, 8, 8, 3, 4, 7, 2, 4, 4, 5 | 49/200 (24.5%) | 0% |
+
+**The re-run baseline returned 65/200, identical to last night's figure**, and the still paddle returned
+49/200, identical. The harness and this worktree are the same instrument that measured the ten Pong
+teams, so these numbers sit on the same scale as theirs.
+
+Paired by seed, over the 10 games:
+
+| comparison | total | per game | paired t |
+|---|---|---|---|
+| **expectation 2** — ipsilateral vs still paddle | **+138** | +13.8 | **25.88** |
+| **expectation 3** — ipsilateral vs contralateral | **+163** | +16.3 | **23.29** |
+| ipsilateral vs the original fly | +122 | +12.2 | 11.72 |
+| contralateral vs still paddle | −25 | −2.5 | −2.34 |
+| the original fly vs still paddle | +16 | +1.6 | 1.41 |
+
+**Expectation 2** asked for at least 10 hits over the still paddle at paired t > 2. It is met by 138 hits
+at t 25.88. For scale: the best of the ten Pong searches, X5, scored 54 against the same 49 at t 0.77,
+and the original fly beats a paddle that never moves by 1.6 hits a game at t 1.41 — which is to say, it
+does not reliably beat it at all.
+
+**Expectation 3** asked for at least 8 hits over the contralateral control at paired t > 2. It is met by
+163 hits at t 23.29, and the control is not merely worse than the designed cell: at 24/200 it is
+**significantly worse than not moving the paddle at all** (−2.5 a game, t −2.34). The two arms are
+identical in every respect that is not the hypothesis — the same two cells, the same 1,140 input
+synapses from the same cells, the same 6 output synapses at the same weight, the same silent resting
+state, the same 71% duty cycle of paddle movement — and differ only in which side's descending neurons
+the output reaches. An improvement from added excitation, or from a busier paddle, would appear in both.
+It appears in one and inverts in the other.
+
+So the cell is doing the computation it was designed to do, and the direction it sends the answer is the
+whole of its value.
+
+### What this says about nine rounds of gain search
+
+Nine daily rounds of evolution over the brainsmell genome, five Pong teams searching from S5, and five
+more searching a split ipsi/contra genome never beat a paddle that does not move. Two cells, 0.0012% of
+the model's neurons and 0.0109% of its synapses, took it from 32.5% to 93.5%.
+
+The reason is not that the searches were short. It is that the quantity they search over cannot express
+the answer. The paddle follows the difference between the left and right steering descending neurons,
+and in the fly no cell's rate carries the frontal horizontal position of a small object into those
+neurons — measured above: the original fly picks the correct side on 1 of 16 static-ball offsets and
+does not cross threshold on 14 of them. A gain multiplies a signal that is already present on an edge. If
+the signal is in no cell, every point in the search space is equally blind, and the search is not failing
+to find the answer, it is searching somewhere the answer is not.
+
+That is the result this branch was opened to test, and it is the clearest thing the project has produced:
+**for this task, adding one cell per side beat every gain the project has ever found, by a factor of
+three, and a matched mis-wired copy of the same cell made it worse.**
+
+Still open on this branch: expectation 4 (whether the cell costs the fly anything else — capability C on
+the 12 held-out seeds is running) and expectation 5 (the extra Kenyon cells). Neither is read yet.
