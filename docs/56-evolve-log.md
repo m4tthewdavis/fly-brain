@@ -2132,3 +2132,47 @@ between the last leader and the distribution mean, decided on six seeds. The pro
 estimate of a searched genome's worth, and acquiring one would cost a dedicated re-measurement on fresh seeds at
 the end of every search. Whether that is worth the compute is a question for round 11, not a change to make
 mid-round.
+
+### W1 generation 0, and a reference point that was already in hand
+
+W1's first v10 generation: best F 0.389, sugarStop 0.67, takeoff 0.53. sugarStop is **moving** — V1 starts at
+0.461 — so the guard is not stuck on V1's background, which was the premise of W1's run. The cost so far is
+takeoff, 0.776 at V1 and 0.53 now, and W1 asked the right question: are sugarStop and takeoff genuinely opposed
+along these five genes, or does the search balance them later?
+
+**They are not opposed, and the proof was already measured.** W4's splice holds both:
+
+| brain | sugarStop | takeoff |
+|---|---|---|
+| V1 (round 9) | 0.461 | 0.776 |
+| V2 (round 9) | 0.949 | 0.558 |
+| **W4 splice** | **0.999** | **0.782** |
+
+The splice has V2's sugarStop *and* V1's takeoff. And the splice is not outside W1's reach: it **is** V1's genome
+with V2's values at exactly genes 4, 7, 9, 10 and 11 — which is precisely the five-gene subspace W1 is searching.
+The point W1 is looking for is a point in W1's own search space, and its coordinates are known:
+
+| gene | V1 (W1's start) | V2 / the splice | W1 generation 0 |
+|---|---|---|---|
+| 4 sensory→central | 1.232 | 1.120 | 1.36 |
+| 7 central→DN | 0.865 | 0.871 | 1.09 |
+| 9 DN→cord | 0.710 | **1.424** | **0.87** |
+| 10 cord E→E | 0.612 | 0.711 | 0.48 |
+| 11 cord I→all | 0.953 | 1.096 | 1.04 |
+
+W1's search is heading away from it, most sharply on gene 9: the known-good value is 1.424 and W1 is at 0.87,
+having started at 0.710. It is raising sugarStop by a different route — dropping cord E→E to 0.48 — and paying
+takeoff for it.
+
+**This is not a reason to redirect W1, and it has not been redirected.** W1's question is whether CEM can *find*
+that point from V1 by searching those five genes, and handing it the answer would destroy the only thing the run
+measures. If W1 converges on V2's values, that is a positive result about searchability. If it converges somewhere
+else with worse takeoff while a strictly better point sits in the same subspace, that is a result about the
+objective's landscape — a local optimum the search prefers — and it is more interesting than the first. Either way
+W1 has been given the reference coordinates to compare its converged values against, and asked to report that
+comparison rather than only its final score.
+
+W1 also checked the round 9 correction against the file and added a detail worth keeping: V1's per-generation
+sequence is 0.139, 0.106, 0.333, 0.282, 0.089, 0.202, 0.187, 0.183, 0.374, **0.578** — the 0.578 is the final
+generation and stands clear of a series that never otherwise passes 0.374. That is the selection-statistic
+diagnosis visible directly in the trajectory, independent of the re-measurement argument.
