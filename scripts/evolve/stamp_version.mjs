@@ -15,11 +15,16 @@
 // a provenance field -- not a trade worth making while results are being produced. This script touches
 // no search code and can be run as often as needed; it is idempotent.
 //
+// It REFUSES to restamp a file that already carries a different version (exit 1) unless --force is
+// passed. A warning that still wrote would have recorded the last prefix used rather than the prefix
+// that produced the scores.
+//
 // Run it at every chunk boundary, after the call exits and before committing:
 //   node scripts/evolve/stamp_version.mjs public/data/evolve/r10/W1_brainsmell.json
 import fs from 'node:fs';
 
-const files = process.argv.slice(2);
+const FORCE = process.argv.includes('--force');
+const files = process.argv.slice(2).filter(a => a !== '--force');
 if (!files.length) { console.error('usage: node scripts/evolve/stamp_version.mjs <file.json> [...]'); process.exit(2); }
 
 const V = process.env.CAPABILITY_V;
@@ -33,7 +38,14 @@ for (const f of files) {
   try { j = JSON.parse(fs.readFileSync(f)); }
   catch (e) { console.error(`${f}: cannot read or parse (${e.message})`); bad++; continue; }
   const had = j.capabilityVersion;
-  if (had !== undefined && had !== version) console.error(`${f}: WARNING -- already stamped ${had}, now stamping ${version}. Two objectives in one file is exactly what this guards against; check the run before committing.`);
+  if (had !== undefined && had !== version && !FORCE) {
+    // W1 and W2 both found this independently: a warning that still writes is not a guard. It would
+    // record the last prefix used rather than the prefix that produced the scores, so a wrong prefix on
+    // the stamp command would mislabel a correct run and exit 0, and a pipeline checking exit codes
+    // would sail past it. Refusing is the only behaviour that makes a clean exit mean anything.
+    console.error(`${f}: REFUSING -- already stamped ${had}, asked to stamp ${version}. One file scored under two objectives is exactly what this guards against. Check which objective actually produced these scores; pass --force only if you are certain the existing stamp is the wrong one.`);
+    bad++; continue;
+  }
   j.capabilityVersion = version;
   j.capabilityVersionNote = `Objective version ${version}, set by the CAPABILITY_V environment variable on the scoring command line. scripts/evolve/capability.mjs defaults to 8 when it is unset. Stamped by scripts/evolve/stamp_version.mjs; evolve.mjs rewrites this file in full each generation, so re-run the stamp after every chunk.`;
   fs.writeFileSync(f, JSON.stringify(j, null, 1));

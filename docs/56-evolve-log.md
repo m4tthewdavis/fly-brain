@@ -2024,3 +2024,58 @@ belongs to the round branch and would duplicate or conflict when the branches me
 instruction was wrong; it is corrected here and was corrected to the other two teams. Both also re-verified the
 script's four behaviours themselves rather than trusting the manager's self-test, which is the correct instinct for
 a tool that writes to result files.
+
+### Correction to round 9, found while round 10 was running: the overfitting gap was mostly a choice of statistic
+
+W2's first chunk prompted this and round 9's own data settled it, so it is a correction to a conclusion this log
+already published rather than a new result. Round 9 reported a mean train-to-held-out gap of 0.27 and round 10 was
+built to shrink it by doubling the evaluations per candidate. **That gap was largely an artefact of which training
+number round 9 quoted.**
+
+`scripts/evolve/evolve.mjs` produces three different scores for a run, and round 9's table used the first:
+
+- `history[g].genBest` — the best candidate's C in generation g, on that generation's common random seeds. The
+  **maximum of this over generations** is what round 9 tabulated as "training best". It is the most
+  selection-biased statistic in the file: the largest of ten draws, each itself the largest of twelve.
+- `best.C` — the finally picked genome **re-scored on six fresh seeds** (evolve.mjs lines 115-121). This is a
+  measurement, not a selection.
+- `heldOut` — the same genome on the 12 held-out seeds 2000-2011.
+
+Both gaps, computed from the round 9 files:
+
+| team | max `genBest` (gen) | `best.C`, 6 fresh seeds | held-out C, 12 seeds | gap from max | gap from `best.C` |
+|---|---|---|---|---|---|
+| V1 | 0.578 (gen 9) | 0.304 | 0.344 | +0.234 | **−0.040** |
+| V2 | 0.417 (gen 3) | 0.154 | 0.144 | +0.273 | +0.011 |
+| V3 | 0.233 (gen 9) | 0.103 | 0.105 | +0.128 | **−0.002** |
+| V4 | 0.791 (gen 8) | 0.575 | 0.362 | +0.429 | +0.213 |
+| **mean** | | | | **+0.266** | **+0.045** |
+
+Round 9's 0.27 reproduces exactly from the first definition. Under the second it is **0.045**, and for V1 and V3
+the held-out score is *higher* than the training score. Only V4 keeps a real gap (+0.213), and V4 is the team that
+searched all 25 genes — the one with the most freedom to overfit.
+
+**So three of the four round 9 brains were not overfitting at all.** What the 0.27 measured was the distance
+between the luckiest generation and the final pick, and evolve.mjs already removes that by re-scoring the chosen
+genome on fresh seeds. Its own comment says as much: "the incumbent is candidate 0 and is re-scored on fresh seeds
+every generation, so a lucky draw cannot hold the lead." The search was already guarded. The write-up was not.
+
+**What this does to expectation 3.** It was pre-registered as "mean training-to-held-out gap across the four teams
+is under 0.25 (round 9 mean was 0.27)", which inherits the mis-specified statistic. It will be scored **both ways**
+and both reported: as written, against max `genBest`, and against `best.C`, which is the comparison that answers
+the question it was asking. If they disagree, the disagreement is the finding. The expectation is not being
+rewritten after the fact — it is being scored as written and also scored correctly, with this note standing as the
+reason.
+
+**What it does to the round's premise.** Doubling evals from 4 to 8 attacks evaluation noise within a generation,
+which does shrink the max-over-generations inflation, so the change is not wasted. But the diagnosis behind it was
+wrong: round 9's brains were not failing on held-out seeds because the search had overfit them. They were failing
+because they are genuinely worse than the original, which is what the held-out numbers said plainly all along.
+W3's generation-0 re-measurement remains the cleanest live test and still stands as predicted above.
+
+**The stamp script's warning was not a guard.** W1 and W2 independently found that
+`scripts/evolve/stamp_version.mjs` printed its version-mismatch warning and then wrote anyway, exiting 0 — so it
+recorded the last prefix used rather than the prefix that produced the scores, and a pipeline checking exit codes
+would have sailed past it. Fixed: it now refuses and exits 1, leaving the file byte-unchanged, unless `--force` is
+passed. Restamping with the same version is still idempotent and still exits 0. Both teams were right to report it
+rather than work around it.
