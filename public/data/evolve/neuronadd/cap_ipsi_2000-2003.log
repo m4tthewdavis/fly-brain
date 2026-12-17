@@ -1,1 +1,6 @@
 [augment] public/data/evolve/neuronadd/steer_ipsi.json: +2 neurons, +1146 synapses -> N 165124, E 10512184
+seed 2000  C 0
+seed 2001  C 0
+seed 2002  C 0
+seed 2003  C 0
+wrote public/data/evolve/neuronadd/cap_ipsi_2000-2003.json

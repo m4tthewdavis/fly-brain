@@ -1,0 +1,17 @@
+{
+ "brain": "original",
+ "mode": "fly",
+ "episodes": [
+  {
+   "seed": 1,
+   "hits": 11,
+   "balls": 20,
+   "moves": 103,
+   "steps": 680,
+   "calib": {
+    "mu": -28.2,
+    "sd": 18.61
+   }
+  }
+ ]
+}

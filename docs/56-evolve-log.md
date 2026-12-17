@@ -2115,3 +2115,67 @@ three, and a matched mis-wired copy of the same cell made it worse.**
 
 Still open on this branch: expectation 4 (whether the cell costs the fly anything else — capability C on
 the 12 held-out seeds is running) and expectation 5 (the extra Kenyon cells). Neither is read yet.
+
+### Expectation 4 scored: NOT MET. The Pong win was bought by breaking the fly.
+
+Capability C, 12 held-out seeds, objective v10, the designed cell added to the original brain:
+
+| seed | original | + designed cell |
+|---|---|---|
+| 2000–2011 | 0.396, 0.510, 0.527, 0.912, 0.213, 0.244, 0.017, 0.621, 0.838, 0.535, 0.809, 0.757 | **0.000 on every one** |
+| mean C | 0.5316 ± 0.0799 | **0.0000 ± 0.0000** |
+
+Expectation 4 asked for C within 0.05 and no guard below 0.8. C fell by 0.532, to exactly zero, on all
+twelve seeds. Two guards did it:
+
+| guard | original | + designed cell |
+|---|---|---|
+| **loomSteer** | 0.858 | **0.000** |
+| **optomotor** | 0.937 | **0.323** |
+| every other guard (16 of them) | — | within 0.007 of the original |
+
+C is a product over the guards, so a guard at zero makes C zero whatever the rest of the brain does.
+Nothing else moved: `fly` 0.932 both ways, `sugarStop` 0.919 both ways, `kcSparse` 0.955 → 0.954,
+`restDN` 0.978 both ways. The damage is precisely localised, and in hindsight it was predictable from
+the design rather than a surprise about biology:
+
+* **loomSteer** presents a dark disc at azimuth ±40°, elevation 10°, expanding from 5° to 75°. Azimuth
+  40° and elevation 10° are *inside* the cell's window. So a looming disc on the left drives the left
+  cell, which drives the left steering DNs, and the fly turns **toward** the thing coming at it. A real
+  fly turns away (Card & Dickinson 2008). The index is (turn away) and it went to zero.
+* **optomotor** rotates a square-wave grating over the whole field. Every OFF edge in the grating sweeps
+  through both windows, so both cells fire and the left-minus-right difference the task reads is
+  swamped: 0.937 → 0.323.
+
+The honest reading: **iteration 1 did not give the fly a position sense, it gave the fly a hijack.** It
+wins Pong by seizing the steering pathway whenever anything dark is in a 52° window, and a looming
+predator is also something dark in a 52° window. Expectation 4 exists exactly to catch this, which is
+the only reason the result is in hand rather than in a press release. My own note written before reading
+it said "the cell is silent at rest, so I expect it holds" — silent at rest was true and irrelevant: the
+cost is not at rest, it is on every other visual stimulus.
+
+### Iteration 2: the surround
+
+The fault is not the idea of the cell, it is that the cell has no size tuning. A real small-object
+detector gets it from inhibition by the surrounding field: LC11 and its relatives respond to a small
+spot and stop responding when the spot grows. Iteration 1 omitted that, so anything dark looked like a
+ball.
+
+Added: one GABAergic wide-field cell per side, reading the same ten types over the **rest of its eye** —
+everything within |elevation| ≤ 40° that is *not* in the steering cell's window, 5,338 cells on the left
+and 5,123 on the right, at 100 synapses each — and inhibiting its own side's steering cell at 2,000
+synapses. The circuit is now 4 cells and 11,609 synapses: 0.0024% of the neurons, 0.11% of the synapses.
+
+A small object inside the window drives the centre and leaves the surround cold. A 75° disc, or a
+full-field grating, spills across the whole eye and shuts the centre off.
+
+The first thing to check was that the surround does not cost the ball. On the same static-ball tuning
+curve, with the surround present: the surround cells fire **0 spikes, with 0 of 5,338 and 0 of 5,123
+inputs active, at every one of the 18 ball positions**, and the centre cells' spike counts are
+unchanged to the last spike (10, 3, 4, 9, 13, 14 at the same offsets as before). Same 7 of 8 correct at
+the resolvable depth.
+
+Whether it restores loomSteer and optomotor is running now and is not read yet. If it does, the Pong
+arms get re-run on the four-cell circuit and the honest headline becomes whatever that pair of numbers
+says together — the 187/200 above belongs to a brain that cannot see a looming predator, and is not a
+result about a better fly.

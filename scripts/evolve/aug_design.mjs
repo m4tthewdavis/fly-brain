@@ -33,6 +33,16 @@ const ELMAX = +opt('--el', '15');
 const WIN = +opt('--win', '40'), WOUT = +opt('--wout', '400');
 const TYPES = opt('--types', 'T2,T2a,T3').split(',');
 const CONTRA = args.includes('--contra');
+// --surround: the second design iteration. Adds one GABAergic wide-field cell per side that reads the
+// REST of its eye -- everything outside the steering cell's window -- and inhibits the steering cell.
+// A small object inside the window drives the centre and leaves the surround cold; a looming disc or a
+// full-field grating spills over the whole eye and shuts the steering cell off. This is the mechanism
+// real small-object detectors use for size tuning, and it is here because iteration 1 won Pong by
+// hijacking the steering pathway: with the bare centre, loomSteer went to 0.000 and optomotor to 0.323.
+const SURR = args.includes('--surround');
+const SELMAX = +opt('--selmax', '40');          // surround elevation half-width
+const WSURR = +opt('--wsurr', '100');           // per-edge weight into the surround cell
+const WINH = +opt('--winh', '2000');            // surround -> centre inhibitory weight
 if (!OUT) { console.error('need --out'); process.exit(2); }
 
 const D = loadAll();
@@ -61,28 +71,50 @@ for (const [sd, side] of SIDES) {
     if (az < AZ0 || az > AZ1 || Math.abs(el) > ELMAX) continue;
     pre.add(neuron); seenType[t] = (seenType[t] || 0) + 1;
   }
+  // the surround: every cell of the same types in this eye that is NOT in the centre's window
+  const surr = new Set();
+  if (SURR) for (const [neuron, node] of pairs) {
+    const t = FVM.types[FVM.tid[node]];
+    if (!TYPES.includes(t)) continue;
+    const u = FVM.u[node], v = FVM.v[node];
+    const az = L.thetaC - L.kTheta * v, el = L.elC - L.kEl * (u + v / 2);
+    if (Math.abs(el) > SELMAX) continue;
+    if (az >= AZ0 && az <= AZ1 && Math.abs(el) <= ELMAX) continue;   // that is the centre
+    surr.add(neuron);
+  }
   // soma: the mean soma position of the cells that project into it, so the new cell sits where its
   // input does rather than at the origin
   let sx = 0, sy = 0, sz = 0, n = 0;
   for (const i of pre) { sx += D.soma[i * 3]; sy += D.soma[i * 3 + 1]; sz += D.soma[i * 3 + 2]; n++; }
   neurons.push({ type: `XSTEER_${sd}`, nt: 'acetylcholine', sc: D.meta.superclasses.indexOf('visual_projection'),
     side, cls: 0, soma: n ? [sx / n, sy / n, sz / n] : [0, 0, 0] });
-  report.push({ side: sd, inputs: pre.size, perType: seenType, _pre: [...pre].sort((a, b) => a - b) });
+  report.push({ side: sd, inputs: pre.size, perType: seenType, surround: surr.size,
+    _pre: [...pre].sort((a, b) => a - b), _surr: [...surr].sort((a, b) => a - b) });
 }
+
+// cell order: the two centres first (so their indices do not move between the surround and no-surround
+// versions), then the two surrounds
+if (SURR) for (const [sd, side] of SIDES) neurons.push({ type: `XSURR_${sd}`, nt: 'gaba',
+  sc: D.meta.superclasses.indexOf('visual_projection'), side, cls: 0, soma: [0, 0, 0] });
 
 for (const [i, r] of report.entries()) {
   const self = D.N + i;
+  if (SURR) { const su = D.N + SIDES.length + i;
+    for (const p of r._surr) edges.push([p, su, WSURR]);
+    edges.push([su, self, WINH]);
+    r.surrTarget = su; }
   for (const p of r._pre) edges.push([p, self, WIN]);
   // output side: ipsilateral by design, contralateral for the mis-wired control
   const outSide = CONTRA ? (r.side === 'L' ? 2 : 1) : (r.side === 'L' ? 1 : 2);
   const targets = DN.flatMap(t => D.byType(t, outSide));
   for (const q of targets) edges.push([self, q, WOUT]);
-  r.outSide = outSide; r.outTargets = targets.length; delete r._pre;
+  r.outSide = outSide; r.outTargets = targets.length; delete r._pre; delete r._surr;
 }
 
 const spec = { neurons, edges,
-  _design: { az: [AZ0, AZ1], el: ELMAX, win: WIN, wout: WOUT, types: TYPES, wiring: CONTRA ? 'contralateral (control)' : 'ipsilateral',
+  _design: { az: [AZ0, AZ1], el: ELMAX, win: WIN, wout: WOUT, types: TYPES,
+    surround: SURR ? { elmax: SELMAX, wsurr: WSURR, winh: WINH } : null, wiring: CONTRA ? 'contralateral (control)' : 'ipsilateral',
     dnTargets: DN, report } };
 fs.writeFileSync(OUT, JSON.stringify(spec));
 console.log(`${OUT}: ${neurons.length} neurons, ${edges.length} synapses, ${CONTRA ? 'CONTRALATERAL control' : 'ipsilateral'}`);
-for (const r of report) console.log(`  ${r.type || 'XSTEER_' + r.side}: ${r.inputs} inputs ${JSON.stringify(r.perType)} -> ${r.outTargets} DNs on side ${r.outSide}`);
+for (const r of report) console.log(`  XSTEER_${r.side}: ${r.inputs} inputs ${JSON.stringify(r.perType)} -> ${r.outTargets} DNs on side ${r.outSide}` + (SURR ? `; surround ${r.surround} cells -> inhibits it at ${WINH}` : ''));
