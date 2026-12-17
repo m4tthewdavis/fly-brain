@@ -8,8 +8,33 @@ import { DEFAULTS as LIF_DEFAULTS } from '../src/lif.js';
 import { FlyVis, parseFlyVis, flyvisBytes } from '../src/flyvis.js';
 import { Neuromod } from '../src/sim/neuromod.js';
 import { rewireGains } from '../src/rewire.js';
-export const D = loadAll(); const SIZE = new Float32Array(fs.readFileSync('public/data/neuron_size.bin').buffer.slice(0));
-const SIGN = new Float32Array(fs.readFileSync('public/data/ntsign.bin').buffer.slice(0));
+import { augment, growTable } from '../src/augment.js';
+// NEURON_ADD (branch claude/neuron-add, docs/56-evolve-log.md): a JSON spec of neurons and synapses to
+// append to the connectome before anything is built. Unset -- which is every run outside that branch's
+// experiments -- loadAll() is used exactly as before and not one byte of this file's behaviour changes.
+// A spec that adds nothing is required to reproduce the unaugmented brain bit for bit; that is the
+// equivalence check in scripts/evolve/aug_equiv.mjs, and every result on the branch depends on it.
+const AUG_SPEC = process.env.NEURON_ADD ? JSON.parse(fs.readFileSync(process.env.NEURON_ADD)) : null;
+const RAW = loadAll();
+export const D = AUG_SPEC ? augment(RAW, AUG_SPEC) : RAW;
+export const AUG = D.added || null;
+if (AUG) console.error(`[augment] ${process.env.NEURON_ADD}: +${AUG.neurons} neurons, +${AUG.edges} synapses -> N ${AUG.N}, E ${AUG.E}`);
+const SIZE0 = new Float32Array(fs.readFileSync('public/data/neuron_size.bin').buffer.slice(0));
+const SIGN0 = new Float32Array(fs.readFileSync('public/data/ntsign.bin').buffer.slice(0));
+// Per-neuron tables ship at the connectome's N and have to cover the appended cells too. A new cell
+// takes the median size of its own declared type where that type already exists, and the median over
+// all cells otherwise -- stated here rather than hidden, because size feeds inScale and so sets how
+// strongly the cell is driven. Its sign comes from its neurotransmitter, the same rule the data uses.
+const median = a => { const b = Float32Array.from(a).sort(); return b.length ? b[b.length >> 1] : 1; };
+const SIZE = AUG && AUG.neurons ? growTable(SIZE0, D.N, j => {
+  const t = D.meta.types[j], peers = [];
+  for (let i = 0; i < SIZE0.length; i++) if (D.meta.types[i] === t) peers.push(SIZE0[i]);
+  return peers.length ? median(peers) : median(SIZE0);
+}) : SIZE0;
+const SIGN = AUG && AUG.neurons ? growTable(SIGN0, D.N, j => {
+  const name = (D.meta.nts || [])[D.nt[j]];
+  return (name === 'gaba' || name === 'glutamate') ? -1 : 1;
+}) : SIGN0;
 const T = (...ts) => ts.flatMap(t => D.byType(t));
 const DATA = { ...D, superclass: D.sc };
 const WASM = fs.readFileSync('public/lif.wasm');
