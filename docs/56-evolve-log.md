@@ -2361,3 +2361,54 @@ measured 0.6205. They are the same instrument: round 9's `rescore_r9_v10.json` s
 agree to within the seed noise as well (round 9: optomotor 0.857, loomSteer 0.919, sugarStop 0.934).
 Nothing is wrong, and every comparison above is paired within the twelve-seed set, so none of it depends
 on which half is quoted.
+
+### The capability gain does not replicate. Withdrawn.
+
+The previous entry promised a re-score on twelve seeds the design never saw, because two of the eighteen
+guards inside C — loomSteer and optomotor — were quantities the input types and output weight had been
+swept against. Seeds 2012–2023, same objective v10, same code, both arms run together:
+
+| | seeds 2000–2011 (swept against) | seeds 2012–2023 (never seen) | all 24 |
+|---|---|---|---|
+| original fly | 0.5316 ± 0.0799 | 0.5870 ± 0.1023 | 0.5593 |
+| + the two cells | 0.6519 ± 0.0698 | **0.5870 ± 0.0884** | 0.6195 |
+| paired difference | **+0.1203, t 2.33** | **−0.0000, t −0.00** | **+0.0602, t 0.80** |
+
+On fresh seeds the gain is zero — to four decimal places, which is a coincidence of the means rather
+than a sign of stability, because the per-seed values move a long way in both directions (0.000 → 0.735
+on seed 2016, 0.885 → 0.000 on seed 2017). Over all 24 seeds the difference is +0.060 at t 0.80, which
+is not distinguishable from nothing.
+
+**So "the cell makes the fly better" is withdrawn.** It was stated here and to the project's owner on the
+strength of +0.120 at t 2.33, and that number came from the half of the held-out set the design was
+tuned against. The correct statement is that the cell leaves held-out capability **unchanged**: +0.060
+± 0.075 over 24 seeds. That is what expectation 4 actually asked for — "C stays within 0.05 of the brain
+it was added to" — and it is met within error, with the point estimate just outside the bar and the
+confidence interval straddling zero.
+
+The guards on the fresh twelve, for completeness: loomSteer 0.981 → **1.000** (still an improvement,
+on seeds the sweep never touched), optomotor 0.777 → 0.774, gfReal 1.000 → 0.993, sugarStop 0.949 →
+0.953, everything else within 0.001. Note that optomotor is **below 0.8 on these seeds in the original
+fly too** (0.777), so expectation 4's "no guard below 0.8" is violated by the unmodified brain on this
+seed set and cannot be charged to the addition. The defensible reading of that clause is "no guard falls
+relative to the brain it was added to", and under that reading it holds: the largest fall in any guard
+is 0.007 (gfReal).
+
+**What still stands, unaffected.** The Pong result is not exposed to any of this: 157/200 against the
+still paddle's 49 (+108, paired t 13.74) on seeds 1–10, which were held out of the design, against the
+original fly's 65 and the best gain search's 54; the matched contralateral control at 24/200, below a
+paddle that never moves; and that control's capability C of 0.000 with loomSteer 0.000, which shows the
+whole effect is side-specific. The measurement that motivated the cell stands too — the unmodified fly
+picks the correct side on 1 of 16 static-ball offsets and does not move on 14 — and so does the finding
+about the integrator at `lif.c:59`.
+
+The honest one-line result of this branch, after three iterations: **two added cells, 0.0012% of the
+neurons, take Pong from 65/200 to 157/200 at t 13.74 where ten gain searches could not beat a still
+paddle, and leave the rest of the fly where they found it.** Not "a better fly". A fly that can do one
+more thing at no measurable cost, which is a smaller and truer claim.
+
+A note for round 11, which this is the second instance of today: round 9's "overfitting gap" turned on
+which statistic was tabulated, and this turned on which half of the held-out set was read. **A held-out
+set that any design decision was swept against is not held out.** The 12 seeds 2000–2011 have now been
+used to choose input types and an output weight on this branch, so they are training seeds for anything
+built here from now on, and 2012–2023 is what is left.

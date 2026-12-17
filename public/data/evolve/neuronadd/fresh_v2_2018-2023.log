@@ -1,0 +1,8 @@
+[augment] public/data/evolve/neuronadd/steer_v2.json: +2 neurons, +443 synapses -> N 165124, E 10511481
+seed 2018  C 0.8156708562883435
+seed 2019  C 0.8339626549157544
+seed 2020  C 0.7896617844929683
+seed 2021  C 0.15017825256465375
+seed 2022  C 0.45984430871124926
+seed 2023  C 0.42603177631901534
+wrote public/data/evolve/neuronadd/fresh_v2_2018-2023.json
