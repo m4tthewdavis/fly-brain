@@ -2079,3 +2079,28 @@ recorded the last prefix used rather than the prefix that produced the scores, a
 would have sailed past it. Fixed: it now refuses and exits 1, leaving the file byte-unchanged, unless `--force` is
 passed. Restamping with the same version is still idempotent and still exits 0. Both teams were right to report it
 rather than work around it.
+
+**Amendment, within the hour, because the correction above over-read its own numbers.** W3 reproduced the table
+independently from the round 9 files — it is exact — and then pointed out two things the correction got wrong.
+
+**First, `best.C` is not a precise measurement.** It rests on six fresh seeds, and the per-seed spread of these
+scores is large: V1's per-seed standard deviation over the held-out set is 0.260, V4's 0.280, which puts the
+standard error of a six-seed estimate at **0.106 and 0.114**. It is also itself the winner of a two-way pick
+between the last leader and the distribution mean (evolve.mjs lines 115-121), so it carries a little selection
+bias of its own. V1's −0.040 and V3's −0.002 are therefore **not** evidence that held-out performance exceeds
+training performance; they are consistent with zero. The defensible statement is that three of the four teams
+show **no detectable gap**, not that they show a negative one. Only V4's +0.213 clears its own noise, and at
+1.9 standard errors even that is not decisive at two sigma.
+
+That matters more than the wording, because reading −0.040 as "held out better than training" is the same error
+this entry was written to correct: treating a draw from a noisy distribution as a measurement. It is recorded here
+rather than quietly edited, and the sentence above has been left standing with this amendment beneath it.
+
+**Second, the like-for-like comparison for a generation-0 re-measurement is the maximum, not `best.C`.** W3's
+generation 0 best is also a maximum over 12 candidates on shared random seeds — the order statistic is still in
+it, just taken over 8 evaluations each instead of 4. So a drop from 0.791 to generation 0 **understates** the pure
+seed-luck component rather than overstating it, and the honest reference point for that comparison is 0.791.
+`best.C` answers a different question: what the chosen genome is worth when it is simply measured.
+
+Per-seed standard deviations on the held-out set, for anyone reading a six-seed number in this project again:
+V1 0.260, V2 0.141, V3 0.082, V4 0.280.
