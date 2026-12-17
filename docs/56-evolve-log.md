@@ -1898,3 +1898,27 @@ baseline. Each search runs its held-out stage on seeds 2000–2011, and the best
 5. No team beats the original (0.621). Stated as the null to be honest about the odds: nine rounds have not produced a
    brain that beats the original under the objective it was scored on, and one round of better sampling is unlikely to
    close a gap of 0.26.
+
+### Round 10 deviation, logged before any result: the objective version was not being set
+
+Found by the W4 session a few minutes after the four searches started, and verified at the source before acting
+on it. `scripts/evolve/capability.mjs` line 192 reads
+
+&nbsp;&nbsp;&nbsp;&nbsp;`export const VERSION = +(process.env.CAPABILITY_V || 8);`
+
+so the objective defaults to **v8**, and the commands in the round 10 team briefs carried no `CAPABILITY_V=10`
+prefix. Anything run under those commands was scored against v8 and is not comparable either to round 9 or to the
+expectations pre-registered above. Round 9 itself did set the variable: its held-out original scores
+C 0.6205 ± 0.0810 in `public/data/evolve/r9/V1_brainsmell.json`, which is the v10 value.
+
+Fix: every call in round 10 is prefixed `CAPABILITY_V=10` — the search, the held-out scoring and the shuffled
+controls alike. All four teams relaunched from a fresh output file rather than resuming a v8 checkpoint, so no run
+mixes the two objectives. The objective code itself is untouched; the fix is the environment variable only. The
+pre-registered expectations are unchanged, because no v10 result existed when this was found.
+
+**A second hole, worth more than the bug.** The result files do not record which objective produced them.
+`V1_brainsmell.json` has no version field anywhere, and neither does any other searched brain in this project: the
+only way to tell a v8 score from a v10 score is to recognise the number. For a record meant to support a
+publication that is not good enough — a reader cannot check it, and nor could we. From round 10 on, every result
+file carries the objective version explicitly, and every team states in its log how the version was set. Earlier
+rounds cannot be fixed retroactively, and that limitation belongs in any write-up that cites them.
