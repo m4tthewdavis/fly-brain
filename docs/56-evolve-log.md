@@ -1853,3 +1853,96 @@ while also slowing on sugar. sugarStop is the shared wall. Only V2, which search
 paid with takeoff and CS− retention. No new lead is adopted; S5 stays the round 8 brain, and the original is the best
 brain under v10. Round 10 should start from V1 or V4, search the walking-path genes (4, 7, 9, 10, 11) with V2's values
 as a second start, and train on more seeds to cut the overfitting.
+
+## 2026-12-17 · Branch claude/neuron-add: does adding neurons do what re-tuning could not? Pre-registration
+
+Written before any addition was built or tested. This branch is an extension: it adds a build path alongside the
+existing one, changes no scored objective, and nothing here touches S5 or the daily rounds.
+`scripts/evolve/capability.mjs` is not modified.
+
+### The question
+
+Every brain this project has produced was made the same way: take the connections the real fly already has and
+scale their strengths. 25 genes, each a log2 gain on a named pathway. No neuron has ever been added, and no
+synapse has ever been created — S5 cuts 0 edges and creates 0 edges, and so does every searched brain since.
+
+Last night gave a concrete reason to ask whether that is the binding constraint. Five searches (X1-X5) tried to
+teach the fly to play Pong by splitting its vision-to-steering genes by body side, so left and right could differ.
+All five failed; the best scored 54 hits against the original fly's 65. The diagnosis written up in the Pong split
+results was that **the missing piece is a cell, not a gain**: scaling a whole pathway by one number cannot invent a
+"ball on the left → turn left" mapping unless the wiring already carries it. A purpose-built interneuron can. That
+claim is testable, and this branch tests it.
+
+### The engineering problem, which comes first
+
+The simulator assumes a fixed neuron list. The connectome is a CSR triple — `indptr` (N+1), `indices` (E),
+`weights` (E) — plus per-neuron tables for neurotransmitter sign, superclass, size and type, and the WebAssembly
+memory is allocated once at `graphBytes(N, E) + brainBytes(N, 20)` for the fixed N = 165,122 and
+E = 10,511,038 (`scripts/calib_eval.mjs`, `src/lifwasm.js`). Appending a neuron therefore means: extend the CSR
+and every per-neuron table, re-index, and size the memory for the larger graph.
+
+The plan is a module that takes the loaded connectome and a specification of new cells and returns an augmented
+connectome, used by a parallel build path behind a flag. The existing path is not modified.
+
+**The equivalence check gates everything else.** A build with zero added neurons must reproduce the existing
+brain's scores *exactly* — same capability C, same guards, same per-seed values. If adding the capability moves
+the baseline at all, no result after it is interpretable, and the check is reported before any addition is tested.
+
+### The two additions
+
+Each is tested separately, against its own matched control.
+
+**Addition 1 — a designed steering cell.** One interneuron per side: 2 neurons, 0.0012% of the model's 165,122.
+Input from the ipsilateral visual projection neurons that carry horizontal position; output to the ipsilateral
+steering descending neurons DNa01, DNa02 and DNp09 (2 cells each, one per side). Excitatory. This is precisely the
+cell the Pong searches could not create.
+
+Tested on Pong, held-out seeds 1-10, 20 balls each, paired per seed, against three baselines already measured
+last night and **not re-run**: the original fly 65 hits, S5 47, a still paddle 49.
+
+**Addition 2 — extra Kenyon cells.** The model has 4,064 KCs and 44,042 KC→MBON edges. New KCs are appended wired
+like the existing ones — the same claw count and the same projection-neuron sampling statistics, both measured
+from the connectome rather than assumed — in three sizes:
+
+| condition | KCs added | % of the 4,064 | % of the 165,122-neuron model |
+|---|---|---|---|
+| +5% | 203 | 5.0% | 0.12% |
+| +20% | 813 | 20.0% | 0.49% |
+| +50% | 2,032 | 50.0% | 1.23% |
+
+Tested on memory: the existing two-odour job, plus a harder version that trains more odours than two, to ask
+whether the fly's memory limit is a capacity limit at all. That second test matters because of what the
+memory-erase branch measured today on the same connectome — the model's odour code occupies 17-28% of the
+mushroom body, against about 5% in a real fly. A code that dense may be limited by its own overlap rather than by
+cell count, in which case more cells will not help, and that is worth knowing.
+
+### Controls
+
+For each addition, a matched control adding the same number of cells with the same input statistics but wired to
+the wrong place: for the steering cell, projecting to the *contralateral* DNs; for the Kenyon cells, sampling
+projection neurons at random rather than by the measured claw statistics. An improvement a mis-wired cell
+reproduces is not an improvement from the design — it is an improvement from having more neurons, which is a
+different and much less interesting claim.
+
+### Expectations
+
+Numbered, falsifiable, scored afterwards whatever they say.
+
+1. **The equivalence check passes.** Zero added neurons reproduces the current held-out capability C to within
+   1e-6 on every one of the 12 held-out seeds. Not a result about biology, but everything else depends on it.
+2. **The steering cell beats the still paddle.** With the designed cell, Pong hits exceed the still paddle's 49
+   by at least 10 over the 10 held-out games, paired t > 2. The split-gene searches never managed this: their
+   best, X5, scored 54 against 49, paired t 0.77.
+3. **Side matters.** The ipsilateral cell beats its contralateral control by at least 8 hits, paired t > 2. If
+   wiring it to the wrong side works just as well, the cell is not doing the computation it was designed to do.
+4. **It does not cost the fly anything else.** With the steering cell added, held-out capability C stays within
+   0.05 of the brain it was added to, and no guard falls below 0.8. A Pong win bought by breaking the fly is not
+   a win — this is the constraint the project has held to since round 1.
+5. **Extra Kenyon cells do not improve two-odour memory.** Stated as the honest null: at +5%, +20% and +50%, the
+   memory trace is within 15% of the unmodified brain's, and the harder many-odour test shows the limit is
+   overlap rather than capacity. If more cells *do* help, this expectation is wrong and the result is the more
+   interesting one.
+
+### Deviations
+
+Any departure from the above is recorded here with its reason before the results are written.
