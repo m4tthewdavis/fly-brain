@@ -21,3 +21,5 @@ gen 5 best -0.065 (hits 30%) mean -0.222
 gen 6 best -0.136 (hits 18%) mean -0.238
 chunk done at generation 6; run again with --continue
 continuing public/data/evolve/pong/X2.json from generation 7
+  1/24     2/24     3/24     4/24   
+[container restarted during gen 7; resumed with --continue]
