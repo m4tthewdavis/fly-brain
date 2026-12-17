@@ -1898,3 +1898,61 @@ baseline. Each search runs its held-out stage on seeds 2000–2011, and the best
 5. No team beats the original (0.621). Stated as the null to be honest about the odds: nine rounds have not produced a
    brain that beats the original under the objective it was scored on, and one round of better sampling is unlikely to
    close a gap of 0.26.
+
+## 2026-12-17 · Daily round 10, team W1: can V1 regain sugarStop from the walking-path genes?
+
+Written on `claude/daily-round-2026-12-17-W1` as the search runs, per the manager's instruction to keep the team's own
+record rather than wait on acknowledgement. **Every number here is objective v10**, set by `CAPABILITY_V=10` on the
+scoring command line; `scripts/evolve/capability.mjs` defaults to 8 when that variable is unset, and the result JSON
+carries `capabilityVersion: 10` stamped by `scripts/evolve/stamp_version.mjs` after every chunk. The objective and
+every guard are untouched.
+
+**The run.** Start V1 (round 9, smell + memory), search genes 4, 7, 9, 10, 11 — sensory→central, central→DN, DN→cord,
+cord E→E, cord I→all. `--evals 8 --crn --pop 12 --sd 0.25 --gens 8 --chunk 1 --workers 4`.
+
+**A deviation, recorded first.** The first launch of this search carried no `CAPABILITY_V=10` prefix and so was scored
+under v8. It was killed during generation 0, before `evolve.mjs` wrote its first JSON, so no v8 score ever reached a
+result file; the partial log is kept as `public/data/evolve/r10/W1_brainsmell_v8_void.log` and is void for scoring. The
+search was relaunched from the start under v10. This is the same fault that cost three other teams their first
+generations, and the reason it was hard to see is that no result file in this project recorded which objective produced
+it — which is what the stamping script now fixes.
+
+**What the start is actually worth.** Round 9 reported V1's training best as 0.578. That is the maximum `genBest` over
+ten generations, each itself the best of twelve candidates, and V1's per-generation series is
+`0.139 0.106 0.333 0.282 0.089 0.202 0.187 0.183 0.374 0.578` — the 0.578 is the last generation and a clear outlier
+against a series that otherwise never passes 0.374. V1's honestly measured values are `best.C` 0.304 (final pick, six
+fresh seeds) and held-out C 0.344 (twelve seeds). The gap between them is −0.040 against SE 0.130, t −0.31: no
+detectable gap, in either direction. 0.578 is therefore not a bar to clear, and a result near 0.30–0.34 is not a
+failure.
+
+**The known-good point is inside this search space.** `public/data/evolve/r10/W4_start.json` is exactly V1's values
+with V2's substituted at genes 4, 7, 9, 10, 11 — all five match V2 to 1e-6 and all twenty other genes match V1 to 1e-6,
+verified here. Unsearched, it scores held-out C 0.424 ± 0.149 with sugarStop 0.999 (team W4). So sugarStop ≥ 0.8 and
+V1's takeoff are not opposed along these genes: a point holding both exists, and its coordinates lie in the subspace
+this search moves in. Whether cross-entropy search can *find* it from V1 is the only thing this run measures, so those
+values were deliberately not injected.
+
+| gene | V1 (start) | V2 / splice (target) | log2 distance |
+|---|---|---|---|
+| 4 sensory→central | 1.233 | 1.120 | 0.138 |
+| 7 central→DN | 0.865 | 0.871 | 0.010 |
+| 9 DN→cord | 0.710 | **1.424** | **1.003** |
+| 10 cord E→E | 0.612 | 0.711 | 0.215 |
+| 11 cord I→all | 0.953 | 1.096 | 0.203 |
+
+Gene 9 is 90% of the squared log2 distance from V1 to the splice. It is the axis the run turns on.
+
+**Generations.** `mu` is the elite mean after each generation's update; with `sd` floored at 0.15 and twelve candidates
+it moves slowly by construction, so the leader's own gains are the faster and noisier number and both are given. Guard
+and ratio figures on a generation line come from the leader's first seed only and are indicative; the held-out stage is
+the measurement.
+
+| gen | best F | sugarStop | takeoff | fly | mu dist to splice | gene 9 mu | gene 9 leader |
+|---|---|---|---|---|---|---|---|
+| — (V1 start) | 0.304 | 0.461 | 0.776 | 0.75 | 1.055 | 0.710 | — |
+| 0 | 0.389 | 0.67 | 0.53 | 0.64 | 1.075 | 0.713 | 0.867 |
+
+Distances, not step directions: at generation 0 gene 7's `mu` moved +0.170 in log2, the same sign as the target, and
+still ended 0.161 away from a target only 0.010 off — a tenfold overshoot. A step toward and a distance closed are
+different things, and only the second counts.
+
