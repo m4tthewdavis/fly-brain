@@ -1,1 +1,6 @@
 [augment] public/data/evolve/neuronadd/steer_surr.json: +4 neurons, +11609 synapses -> N 165126, E 10522647
+seed 2008  C 0
+seed 2009  C 0
+seed 2010  C 0
+seed 2011  C 0
+wrote public/data/evolve/neuronadd/cap_surr_2008-2011.json

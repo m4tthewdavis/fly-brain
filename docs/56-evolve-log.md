@@ -2179,3 +2179,98 @@ Whether it restores loomSteer and optomotor is running now and is not read yet. 
 arms get re-run on the four-cell circuit and the honest headline becomes whatever that pair of numbers
 says together — the 187/200 above belongs to a brain that cannot see a looming predator, and is not a
 result about a better fly.
+
+### Why the surround failed, and what it says about the simulator
+
+The surround did not work. Capability C with the four-cell circuit is **0.000 on all twelve seeds**,
+loomSteer **0.000**, optomotor 0.338 against 0.323 without it. Raising the inhibitory synapse from 2,000
+to 20,000 to 50,000 changed the centre's loom response from 218 spikes to 217. Putting in a *population*
+of 20 inhibitory cells a side, each drawing a random half of the surround field — 42 cells and 105,378
+synapses in all — took it to 211. At the largest weight the Uint16 synapse count can hold, 65,535 across
+20 cells a side, the loom response went from 203 spikes to 185: a 9% reduction from the strongest
+inhibition this model can express.
+
+Two measurements say why, and neither is about biology.
+
+**The centre is a trigger, not an integrator.** In the tuning table at w_in 1,000, the ball at bx 0.4
+drives **1** presynaptic spike and the centre answers with **3**. Eight presynaptic spikes give 10. A
+looming disc gives 7,148 presynaptic spikes and the centre gives 203 — which is the model's maximum rate,
+about 218 spikes per 2,000 steps. Ball and loom therefore produce the *same* output. A synapse of 1,000
+counts puts a single presynaptic spike past threshold on its own, so nothing downstream of it can
+distinguish 1 input from 7,000.
+
+**Strong inhibition reverses sign in the integrator.** `src/wasm/lif.c:59` steps the membrane as
+
+```c
+dv = (vRest - vi + gE[i]*(eExc - vi)*cE + gI[i]*(vi - eInh)*cI + bias[i]) * kM;
+```
+
+`gI` accumulates negative values (line 42), so the inhibitory term is negative while `vi > eInh`. There
+is no clamp on `v`. A conductance large enough to drive `v` below `eInh` (−69.08 mV) in one explicit
+Euler step of 0.5 ms makes `(vi - eInh)` negative, and negative times negative is **depolarising**: the
+inhibition becomes excitation on the next step. The cleanest demonstration is a cell built for the
+purpose — a GABAergic twin of the left steering cell, same 182 inputs, same weight, inhibiting it at
+65,535:
+
+| | centre spikes on the ball at bx 0.2 |
+|---|---|
+| no twin | 10 |
+| twin firing 10 inhibitory spikes at the maximum weight | **12** |
+
+The strongest inhibition the model can express did not reduce the cell. It raised it.
+
+**This does not touch any earlier result.** The instability needs a conductance far outside the real
+connectome's range: edge counts average 9.91 with a maximum of 2,591, and at `wSyn` 0.562 and `inhGain`
+0.577 a real inhibitory spike moves the membrane about 1.4 mV — three orders of magnitude from the
+regime above. The claim is an argument from magnitude, not a proof, and it is stated as one. What it
+does mean is that **a design which needs gating cannot be built in this simulator as it stands.** Fixing
+that is a change to the kernel (clamp `v` to `[eInh, eExc]`, or sub-step, or integrate the conductance
+exponentially), it belongs in its own commit behind its own equivalence gate — capability C on the 12
+held-out seeds must come back bit-identical, since the clamp can only engage where the existing brain
+never goes — and it is not being done inside this experiment.
+
+### The trade is along the output weight, and the input types move it
+
+With the ten-type input, sweeping only the synapse from the cell onto the steering DNs:
+
+| w_out | ball, correct side | loomSteer index | optomotor index |
+|---|---|---|---|
+| original fly, no cell | 1/16 | +1.90 | +0.76 |
+| 30 | 0/16 | **+3.43** | **+2.14** |
+| 60 | 3/16 | — | — |
+| 100 | — | −0.71 | +9.24 |
+| 300 | — | −19.02 | +2.33 |
+| 1,500 | 7/16 | −60.81 | +0.38 |
+
+At an output weight small enough to leave the fly's vision intact the cell stops deciding anything, and
+at one large enough to decide it takes the steering channel over. Both tasks read the same two numbers —
+the left and right turn DN rates — so on this axis the trade is not a tuning artefact.
+
+The input types move it, though, and that was not expected. Dropping the seven generic OFF-pathway types
+and keeping only the three small-object-selective ones (T2, T2a, T3 — 182 and 255 cells instead of 450
+and 690) **flips the loom response from fighting the fly to helping it**:
+
+| input types, w_out 1,500 | ball | loomSteer | optomotor |
+|---|---|---|---|
+| T2, T2a, T3, Tm1, Tm2, Tm4, Tm9, L2, L3, Tm5c | 7/16 | **−60.81** | +0.38 |
+| T2, T2a, T3 | 5/16 | **+80.83** | −0.17 |
+| T3 alone | 2/16 | +77.74 | −2.12 |
+
+loomSteer's reference is half the original fly's +1.90, so +80.83 clamps the guard at 1.0 — the cell
+steers *away* from a loom, harder than the fly does. Optomotor is then the only guard left failing, and
+sweeping the output weight on the three-type input finds a point where it passes too:
+
+| w_out, T2/T2a/T3 | ball | loomSteer | optomotor |
+|---|---|---|---|
+| 200 | 2/16 | +24.81 | −0.07 |
+| **500** | **3/16** | **+53.52** | **+2.69** |
+| 1,500 | 5/16 | +80.83 | −0.17 |
+
+At w_out 500 both guards are above the original fly's own values. Whether the ball survives it is the
+question, and the static sweep cannot answer it — the original fly scores 1/16 on that sweep and 65/200
+in a real game, because a moving ball generates transients a held frame does not. So Pong on the ten
+held-out seeds and capability C on the twelve are both running on this design now, and neither is read.
+
+Named for the record before the numbers arrive: **iteration 3** is 2 cells and 443 synapses — T2, T2a
+and T3 only, azimuth 8–60°, |elevation| ≤ 15°, 1,000 synapses per input edge, 500 onto each of the three
+ipsilateral steering DNs — with its contralateral control built from the same file.

@@ -43,6 +43,14 @@ const SURR = args.includes('--surround');
 const SELMAX = +opt('--selmax', '40');          // surround elevation half-width
 const WSURR = +opt('--wsurr', '100');           // per-edge weight into the surround cell
 const WINH = +opt('--winh', '2000');            // surround -> centre inhibitory weight
+// How many surround cells per side. One is not enough and the reason is a rate limit, not a weight:
+// a cell in this model saturates near 218 spikes per 2,000 steps, while the 251 centre inputs a looming
+// disc recruits fire 7,148 between them. A single inhibitory cell cannot out-rate that however large
+// its synapse -- raising the weight from 2,000 to 50,000 moved the centre from 218 spikes to 217. Wide-
+// field inhibition in the optic glomeruli is a population, so this is a population: each surround cell
+// draws a random half of the surround field, which keeps them near-identical for a full-field stimulus
+// and graded for a partial one.
+const NSURR = +opt('--nsurr', '1');
 if (!OUT) { console.error('need --out'); process.exit(2); }
 
 const D = loadAll();
@@ -94,15 +102,17 @@ for (const [sd, side] of SIDES) {
 
 // cell order: the two centres first (so their indices do not move between the surround and no-surround
 // versions), then the two surrounds
-if (SURR) for (const [sd, side] of SIDES) neurons.push({ type: `XSURR_${sd}`, nt: 'gaba',
+if (SURR) for (const [sd, side] of SIDES) for (let n = 0; n < NSURR; n++) neurons.push({ type: `XSURR_${sd}`, nt: 'gaba',
   sc: D.meta.superclasses.indexOf('visual_projection'), side, cls: 0, soma: [0, 0, 0] });
+const srng = (a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(20261217);
 
 for (const [i, r] of report.entries()) {
   const self = D.N + i;
-  if (SURR) { const su = D.N + SIDES.length + i;
-    for (const p of r._surr) edges.push([p, su, WSURR]);
-    edges.push([su, self, WINH]);
-    r.surrTarget = su; }
+  if (SURR) { const first = D.N + SIDES.length + i * NSURR;
+    for (let n = 0; n < NSURR; n++) { const su = first + n;
+      for (const p of r._surr) if (NSURR === 1 || srng() < 0.5) edges.push([p, su, WSURR]);
+      edges.push([su, self, WINH]); }
+    r.surrCells = NSURR; r.surrFirst = first; }
   for (const p of r._pre) edges.push([p, self, WIN]);
   // output side: ipsilateral by design, contralateral for the mis-wired control
   const outSide = CONTRA ? (r.side === 'L' ? 2 : 1) : (r.side === 'L' ? 1 : 2);
@@ -113,8 +123,8 @@ for (const [i, r] of report.entries()) {
 
 const spec = { neurons, edges,
   _design: { az: [AZ0, AZ1], el: ELMAX, win: WIN, wout: WOUT, types: TYPES,
-    surround: SURR ? { elmax: SELMAX, wsurr: WSURR, winh: WINH } : null, wiring: CONTRA ? 'contralateral (control)' : 'ipsilateral',
+    surround: SURR ? { elmax: SELMAX, wsurr: WSURR, winh: WINH, cells: NSURR } : null, wiring: CONTRA ? 'contralateral (control)' : 'ipsilateral',
     dnTargets: DN, report } };
 fs.writeFileSync(OUT, JSON.stringify(spec));
 console.log(`${OUT}: ${neurons.length} neurons, ${edges.length} synapses, ${CONTRA ? 'CONTRALATERAL control' : 'ipsilateral'}`);
-for (const r of report) console.log(`  XSTEER_${r.side}: ${r.inputs} inputs ${JSON.stringify(r.perType)} -> ${r.outTargets} DNs on side ${r.outSide}` + (SURR ? `; surround ${r.surround} cells -> inhibits it at ${WINH}` : ''));
+for (const r of report) console.log(`  XSTEER_${r.side}: ${r.inputs} inputs ${JSON.stringify(r.perType)} -> ${r.outTargets} DNs on side ${r.outSide}` + (SURR ? `; surround field ${r.surround} cells into ${NSURR} inhibitory cell(s) -> inhibits it at ${WINH}` : ''));

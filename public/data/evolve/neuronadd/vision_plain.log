@@ -1,0 +1,15 @@
+cells: 
+
+loom az -40    turn     0.86  new cells grey [] / stimulus []
+               inputs active during stimulus []
+loom az +40    turn    -2.95  new cells grey [] / stimulus []
+               inputs active during stimulus []
+
+loomSteer index (away) = 1.90
+
+grating left   turn    -4.76  new cells grey [] / stimulus []
+               inputs active during stimulus []
+grating right  turn    -6.29  new cells grey [] / stimulus []
+               inputs active during stimulus []
+
+optomotor index = 0.76
