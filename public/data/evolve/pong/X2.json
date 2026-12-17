@@ -1,0 +1,187 @@
+{
+ "kind": "pong",
+ "init": "original",
+ "genome": "pongsplit",
+ "settings": {
+  "GENS": 8,
+  "POP": 12,
+  "EVALS": 2,
+  "NB": 25,
+  "SD0": 0.6,
+  "ONLY": "25,26,27,28,29,30,31,32",
+  "FIT": "gainm"
+ },
+ "best": {
+  "values": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.07519650468311656,
+   -0.22499553962011948,
+   0.02607143812319436,
+   -0.2195559462573471,
+   -0.5412325536911125,
+   0.11567144838437088,
+   -0.6788207233533898,
+   0.2371050393452212
+  ],
+  "F": -0.213114627130425,
+  "rules": [
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "sameSide": true,
+    "scale": 1.0535
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "sameSide": false,
+    "scale": 0.8556
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "sameSide": true,
+    "scale": 1.0182
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "cb_intrinsic"
+    },
+    "sameSide": false,
+    "scale": 0.8588
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": true,
+    "scale": 0.6872
+   },
+   {
+    "pre": {
+     "sign": "+",
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": false,
+    "scale": 1.0835
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": true,
+    "scale": 0.6247
+   },
+   {
+    "pre": {
+     "sign": "-"
+    },
+    "post": {
+     "type": "DNa01|DNa02|DNp09"
+    },
+    "sameSide": false,
+    "scale": 1.1786
+   }
+  ]
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": -0.0758,
+   "bestHits": 0.4,
+   "mean": -0.3476
+  },
+  {
+   "gen": 1,
+   "best": -0.1279,
+   "bestHits": 0.32,
+   "mean": -0.2567
+  },
+  {
+   "gen": 2,
+   "best": -0.1166,
+   "bestHits": 0.2,
+   "mean": -0.1918
+  },
+  {
+   "gen": 3,
+   "best": -0.1707,
+   "bestHits": 0.26,
+   "mean": -0.2415
+  },
+  {
+   "gen": 4,
+   "best": -0.1315,
+   "bestHits": 0.26,
+   "mean": -0.2198
+  },
+  {
+   "gen": 5,
+   "best": -0.065,
+   "bestHits": 0.3,
+   "mean": -0.2221
+  },
+  {
+   "gen": 6,
+   "best": -0.1364,
+   "bestHits": 0.18,
+   "mean": -0.2381
+  },
+  {
+   "gen": 7,
+   "best": -0.0952,
+   "bestHits": 0.38,
+   "mean": -0.191
+  }
+ ],
+ "final": true
+}
