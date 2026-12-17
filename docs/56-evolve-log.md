@@ -1898,3 +1898,59 @@ baseline. Each search runs its held-out stage on seeds 2000–2011, and the best
 5. No team beats the original (0.621). Stated as the null to be honest about the odds: nine rounds have not produced a
    brain that beats the original under the objective it was scored on, and one round of better sampling is unlikely to
    close a gap of 0.26.
+
+### Round 10, team W3: V4 re-measured on 8 evaluations (branch `claude/daily-round-2026-12-17-W3`)
+
+All numbers below are **objective v10**, set by prefixing `CAPABILITY_V=10` to every command line.
+`scripts/evolve/capability.mjs:192` reads `+(process.env.CAPABILITY_V || 8)`, so an unset variable silently scores
+v8. W3's first launch carried no prefix and was void; it was stopped before generation 0 finished, so no v8 state was
+ever written to the search file and no v8 generation enters it. Result files are stamped `capabilityVersion` by
+`scripts/evolve/stamp_version.mjs` after each chunk, since `evolve.mjs` rewrites its `--out` file in full every
+generation.
+
+**The search.** `brainsmell`, all 25 genes, `--init public/data/evolve/r9/V4_brainsmell.json --evals 8 --crn --pop 12
+--sd 0.25 --gens 8 --chunk 1 --workers 4`.
+
+**Generation 0 is a re-measurement, not a search result.** CEM carries the starting brain as candidate 0, so
+generation 0 scores V4's own values on 8 seeds before anything has been searched. It won: `best.values` differs from
+V4's saved values in **0 of 25 genes** (byte-identical), so the generation 0 figure *is* V4's eight-seed score, not an
+upper bound on it. The maximum over 12 candidates selected which candidate was reported, not the value reported, so no
+order-statistic bias sits inside it.
+
+| V4's saved genome, measured four ways | C | seeds |
+|---|---|---|
+| its own training score, generation 9 of round 9 | 0.301 | 4 (CRN) |
+| **W3 generation 0** | **0.310** | 8 (CRN) |
+| round 9 final pick (`best.C`) | 0.575 | 6 fresh |
+| round 9 held-out | 0.362 ± 0.081 | 12 (2000–2011) |
+
+Per-seed SD for this brain is 0.280 (from round 9's held-out file), so an eight-seed estimate carries SE ≈ 0.10 and
+the six-seed `best.C` carries SE ≈ 0.114.
+
+**On that chain V4 shows no train-to-held-out gap at all**: its own training score (0.301) and its eight-seed
+re-measurement (0.310) agree to within 0.01, and the held-out score (0.362) is above both. The outlier is the six-seed
+final pick at 0.575, which sits 2.3 SE above the eight-seed measurement.
+
+**Round 9's 0.791 is not this brain's number.** `evolve.mjs` reassigns `best = scored[0]` every generation, and the
+final pick keeps the leader, so the genome that was saved, held out and handed to W3 as `--init` is **generation 9's**
+leader, whose `genBest` was 0.301. The 0.791 is generation 8's `genBest`. Whether the two are the same genome depends
+on whether the incumbent won generation 9, and that is **not recoverable**: `public/data/evolve/r9/V4_brainsmell.json`
+has exactly one commit (66384ea) with no intermediate chunk state, and the per-generation log prints `mu`, not the
+leader's values. Two cases, which the files cannot separate:
+
+- the incumbent won generation 9 — one brain scored 0.791 and 0.301 on two different four-seed draws, and the drop is
+  seed luck on a single genome;
+- a mutant won generation 9 — the 0.791 brain was discarded at the end of generation 8 and never held out, so round
+  9's "training 0.791, held-out 0.362, drop 0.43" compares **two different genomes**.
+
+What holds in both cases: the 0.481 drop from 0.791 to 0.310 cannot be attributed to seed luck on one genome, because
+0.791 may not be this genome's number; and V4's saved brain scores 0.301 on 4 evals, 0.310 on 8 and 0.362 held out, so
+for this brain there is no gap to explain. This is a sharper problem with the quoted statistic than noise: the maximum
+over generations of a per-generation maximum may be a score belonging to a brain that was thrown away.
+
+**Guards, generation 0's best brain.** Below 0.9: mix41 0.37, sugarStop 0.81, kcSparse 0.84. Also fly 0.97, gfReal
+0.92; alarm, poison, kcSignal, restMN9, restDN, dnFloor, optomotor, loomSteer, memSign, takeoff, csRetain, memFloor
+and memBoth all 1.00. Ratios: odour 1.70, escape 1.26, feeding 1.69, energy 1.19, memory 1.94. **These are indicative
+only** — `evolve.mjs` records `cap[0]`, the first of the eight evaluation seeds, not the eight-seed mean. Only the C of
+0.310 is a measurement. sugarStop 0.81 against V4's held-out 0.40 is therefore not yet evidence that the guard has been
+regained.
