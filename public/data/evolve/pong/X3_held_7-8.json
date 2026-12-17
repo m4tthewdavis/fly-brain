@@ -1,0 +1,28 @@
+{
+ "brain": "public/data/evolve/pong/X3.json",
+ "mode": "fly",
+ "episodes": [
+  {
+   "seed": 7,
+   "hits": 3,
+   "balls": 20,
+   "moves": 182,
+   "steps": 680,
+   "calib": {
+    "mu": -9.43,
+    "sd": 13.95
+   }
+  },
+  {
+   "seed": 8,
+   "hits": 6,
+   "balls": 20,
+   "moves": 343,
+   "steps": 680,
+   "calib": {
+    "mu": -10.74,
+    "sd": 9.65
+   }
+  }
+ ]
+}
