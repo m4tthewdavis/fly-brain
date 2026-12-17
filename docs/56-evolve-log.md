@@ -2104,3 +2104,31 @@ seed-luck component rather than overstating it, and the honest reference point f
 
 Per-seed standard deviations on the held-out set, for anyone reading a six-seed number in this project again:
 V1 0.260, V2 0.141, V3 0.082, V4 0.280.
+
+**Second amendment, from W2, which strengthens the first.** The standard error quoted above was that of `best.C`
+alone, which understates the uncertainty on the *gap*: both terms are noisy and are measured on disjoint seed
+sets, so the right quantity is `SE(gap) = sqrt(SE(best.C)² + SE(held-out)²)`. Computed from the round 9 files:
+
+| team | `best.C` | held-out | gap | SE(`best.C`, n=6) | SE(held-out, n=12) | SE(gap) | t |
+|---|---|---|---|---|---|---|---|
+| V1 | 0.304 | 0.344 | −0.040 | 0.106 | 0.075 | 0.130 | −0.31 |
+| V2 | 0.154 | 0.144 | +0.011 | 0.058 | 0.041 | 0.070 | +0.15 |
+| V3 | 0.103 | 0.105 | −0.002 | 0.034 | 0.024 | 0.041 | −0.05 |
+| V4 | 0.575 | 0.362 | **+0.213** | 0.114 | 0.081 | 0.140 | **+1.52** |
+
+V4's gap is 1.52 sigma, not the 1.86 quoted in the first amendment. **On the `best.C` reading not one of the four
+teams shows a gap distinguishable from zero, V4 included.** The first amendment said three of four; the correct
+figure is four of four. Round 9's overfitting conclusion has no support at all on the measurement-based reading —
+the only reading under which it survives is the one that compares held-out performance against the luckiest
+generation of a search.
+
+That makes expectation 3 trivially met on one reading and comfortably failed on the other, which is the clearest
+possible argument for reporting both columns rather than choosing between them.
+
+**Neither reading is clean, and the write-up should say so in one sentence.** `max genBest` carries two layers of
+selection on noise — the maximum over generations of a per-generation maximum over 12 candidates. `best.C` is the
+better of the two available training numbers but is not unbiased either: it is itself the winner of a two-way pick
+between the last leader and the distribution mean, decided on six seeds. The project has no clean training-side
+estimate of a searched genome's worth, and acquiring one would cost a dedicated re-measurement on fresh seeds at
+the end of every search. Whether that is worth the compute is a question for round 11, not a change to make
+mid-round.
