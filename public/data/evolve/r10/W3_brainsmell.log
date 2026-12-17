@@ -4,3 +4,4 @@ gen 0 best 0.310 gen-best 0.310 mean 0.026  E->E central=0.81 I->E central=1.10 
 
 chunk done at generation 0; run again with --continue
 continuing public/data/evolve/r10/W3_brainsmell.json from generation 1
+  1/96     2/96     3/96     4/96   
