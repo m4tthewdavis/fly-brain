@@ -2488,3 +2488,29 @@ and the best-ever leader are scored on one common set of seeds neither was selec
 This also sharpens expectation 4's null. The question is not "is the best-ever leader better" — on its own score it
 is better by construction. It is whether a genome picked for topping one generation survives being re-measured on
 seeds that had no part in picking it.
+
+### Container restart, and what it cost — one generation, because the checkpoint was there
+
+The container running this session was restarted at about 20:25 UTC, taking both background tasks with it. This is
+not the same event as a time limit killing a command, and the standing rule distinguishes them: resuming from a
+saved checkpoint with the identical `--continue` command is allowed, and that is what happened. What was lost:
+
+| job | saved before the restart | in flight, lost | cost |
+|---|---|---|---|
+| round 10, W4 | generation 0, written 19:44 | generation 1, started 19:44 | ~41 min |
+| round 11, check B | the pre-patch `--rescore`, written 20:02 | the patched `--rescore`, started 20:02 | ~23 min |
+
+W4 came back with `continuing public/data/evolve/r10/W4_brainsmell.json from generation 1`. Check B's second half is
+a clean re-run rather than a retry of a killed computation, because `rescore` has no unseeded randomness in it — the
+shuffled controls draw from `mulberry32` with fixed seeds — so the patched run will produce the same doubles it
+would have produced at 20:02. Three mechanisms have now ended running work in two days, and `--chunk 1` with
+`--continue` is the only reason the bill was one generation rather than a round.
+
+**W4 generation 0, and a result worth recording on its own.** Best of twelve candidates: F 0.330 on its eight
+common random seeds, and the leader **is the unsearched splice itself** — candidate 0, byte-identical to
+`W4_start.json`. None of the eleven perturbations at `--sd 0.25` beat it.
+
+One generation is not a basin, and twelve candidates on eight seeds is a weak test given that the same genome
+scored 0.900 and 0.458 in the toy search above. But it is the first evidence about the splice's neighbourhood, and
+it points the same way as expectation 1: the splice is a point the search can neither improve on quickly nor fall
+off, which is what one would expect of a brain assembled from two searches' answers rather than found by one.
