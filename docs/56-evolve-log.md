@@ -2326,3 +2326,48 @@ chunk and can be resumed from the files, rather than from a live session, would 
 generation 1. And **a stall is invisible**: nothing distinguished "generation 1 is still running" from
 "the session died" for ten hours, because the teams were self-reporting and a dead team reports nothing.
 The round 11 brief should have the manager check the team sessions' status rather than wait to be told.
+
+### Expectation 1 scored: the two fixes compose, and the splice is the best non-original brain so far
+
+W4's unsearched splice — V1's genome with V2's values at genes 4, 7, 9, 10, 11 — was measured on the held-out
+seeds 2000–2011 before its search began, and that file (`public/data/evolve/r10/W4_start_heldout.json`) survived
+the usage-limit stall. It is the one round-10 result that is complete.
+
+| brain | C on seeds 2000–2011 | sugarStop | takeoff |
+|---|---|---|---|
+| original | 0.6205 ± 0.0810 | 0.919 | 1.000 |
+| **W4 splice (unsearched)** | **0.4238 ± 0.1492** | **0.999** | 0.782 |
+| V4 (round 9 best) | 0.3623 | 0.402 | — |
+| V1 (the splice's background) | 0.3435 | 0.461 | — |
+| V2 (the donor of genes 4,7,9,10,11) | 0.1436 | 0.949 | — |
+| V3 | 0.1052 | 0.504 | — |
+| three shuffled-wiring controls | 0.0000 each | 0.713 / 0.937 / 0.738 | — |
+
+**The comparison is genuinely paired.** The original's twelve per-seed C values in W4's file are bit-identical to
+the original's twelve values in round 9's V4 file — `0.408 0.519 0.555 1.000 0.567 0.277 0.031 0.800 0.850 0.800
+0.813 0.825` in both. Same instrument, same seeds, so the per-seed differences below are real differences between
+brains and not two separate measurements of a moving reference.
+
+Paired differences, splice minus the other brain, over the twelve seeds:
+
+| comparison | difference | SE | t |
+|---|---|---|---|
+| splice − V3 | +0.3186 | 0.1529 | 2.08 |
+| splice − V2 | +0.2802 | 0.1630 | 1.72 |
+| splice − V1 | +0.0803 | 0.1510 | 0.53 |
+| splice − V4 | +0.0615 | 0.1563 | 0.39 |
+| splice − original | −0.1967 | 0.1819 | −1.08 |
+
+**Expectation 1 as written is met: above both parents, sugarStop ≥ 0.8.** But the honest reading is narrower than
+the point estimates suggest. The margin over V1 and over V4 is well inside the noise (t 0.53 and 0.39), so the
+splice is not *measurably* a better brain than either. What it does show, and this is the result worth keeping, is
+that **the transfer of V2's walking genes carries V2's sugarStop into V1's background at no detectable cost to C**:
+sugarStop goes 0.461 → 0.999, and C does not fall. Round 9's reading of sugarStop as a shared wall said those five
+genes fix the guard; expectation 1 confirms the fix survives transplanting into a brain that was selected for other
+things. The two fixes do not conflict.
+
+The splice is still below the original by 0.197 (t −1.08), which is the shape expectation 5 predicted.
+
+One caution for whoever reads the mean: the splice's per-seed scores run 0.000 to 1.408 — `0.475 0.065 0.000 1.408
+0.021 0.494 1.315 0.364 0.053 0.878 0.000 0.013`. Two seeds at exactly 0.000 mean a guard went to zero on those
+seeds, and the brain's average is carried by three good seeds. A brain this uneven is not yet a brain that works.
