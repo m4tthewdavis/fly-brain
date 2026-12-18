@@ -2542,3 +2542,48 @@ is the weakest link in this round.
 records `bestEver` from **generation 2** onward — generation 1 was already in flight when the gate passed, and
 nothing about generation 0 or 1 is restated by the change. `scripts/evolve/_prepatch.mjs`, the temporary copy the
 gate compared against, is removed from the branch; `git show HEAD~4:scripts/evolve/evolve.mjs` recovers it.
+
+### The background time limit is the third way running work has been lost
+
+Round 10's driver was relaunched as harness-tracked background task `b0gd4az7n` at 2026-12-18T20:26:15Z with the
+longest background window available. It was **stopped by that time limit at about 22:22Z**, after roughly 1 h 56 m.
+It was not restarted: a run the time limit kills is not relaunched.
+
+What survived and what did not:
+
+| | |
+|---|---|
+| checkpoint on disk | `W4_brainsmell.json`, generation 1 complete, written 21:47:15Z |
+| lost | generation 2 at 42 of 96 evaluations |
+| still to do for W4 | generations 2-9, then the 12-seed held-out stage, then the fresh-seed stage |
+
+**Measured generation cost, cleanly, for the first time.** Generation 1 ran inside one window with nothing else
+competing: 20:26:15Z to 21:47:15Z, **1 h 21 m** for 96 evaluations at `--pop 12 --evals 8 --workers 2`. That is
+50 s of wall clock per evaluation at two workers, consistent with the ~100 s single-core figure measured from
+`--reference`.
+
+**This is a structural problem, not an accident.** One generation costs 1 h 21 m and the longest window is about
+1 h 56 m. So every launch completes exactly one generation and then begins a second one it cannot finish. W4 needs
+eight more generations and W1 six; at one generation per launch that is fourteen launches, and each one throws away
+whatever the fifteenth to ninety-sixth evaluation of the next generation had computed. The search as configured
+cannot reach its held-out stage this way.
+
+Three distinct causes have now each destroyed a partial generation of this one search:
+
+| cause | lost | fix |
+|---|---|---|
+| detached process reaped at turn end (`setsid nohup`) | gen 0, 24/96 | run as a harness-tracked background task |
+| container restart | gen 1, 72/96 | resume with the identical `--continue` command |
+| background time limit | gen 2, 42/96 | **no fix applied; the run is not restarted** |
+
+The per-generation checkpoint (`--chunk 1 --continue`) means none of this corrupts the search: each loss costs only
+the evaluations since the last generation boundary. But a configuration whose generation does not fit comfortably
+inside one window spends a growing fraction of its compute on work it discards. Any continuation of round 10 should
+first shrink the chunk — fewer candidates or fewer evaluations per candidate — so that a generation finishes with
+margin, and that is a change to the pre-registered search, so it is recorded here before it is made rather than
+after.
+
+**Search progress so far, for the record.** Generation 0's leader scored 0.330 and generation 1's 0.236, each on
+its own eight CRN seeds. Those two numbers are not comparable to each other — different seed sets — and neither is
+comparable to the 0.4238 the unsearched splice scored on the twelve held-out seeds. Nothing here yet says the
+search is improving the splice or damaging it.
