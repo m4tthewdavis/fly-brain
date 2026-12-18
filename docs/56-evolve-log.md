@@ -2428,3 +2428,33 @@ its own branch, its own equivalence gate, and a re-measurement of the held-out s
 cost in model usage beyond the writing. Round 10's searches were lost yesterday because their state lived in four
 cloud sessions that hit the account's five-hour limit; nothing about the search itself failed. Local background
 processes with `--chunk 1` and `--continue` cannot lose a generation to a session ending.
+
+### An operational finding, logged because it is the second time this round's compute has been lost
+
+The round-10 searches and the round-11 gate were first launched with `setsid nohup`, detached from the shell, on
+the reasoning that a detached process outlives the call that started it. **It does not outlive the end of a turn.**
+Both jobs stopped within about two minutes of the session going idle — W4 at evaluation 24 of 96, the gate partway
+through its second determinism run. There was no out-of-memory kill in the kernel log and the machine was reporting
+all 15 GB free afterwards, so this was not resource exhaustion: the process group goes away with the turn.
+
+The correct mechanism is a harness-tracked background task, which the session keeps alive and reports back on when
+it exits. Combined with `--chunk 1` and `--continue`, a task that hits its own time limit mid-generation costs one
+generation, not a search.
+
+So the two ways this project has now lost running searches are a five-hour usage limit ending the cloud sessions
+that held their state, and a detached local process ending with the turn that started it. Neither was a failure of
+the search. Both were failures to ask where the state lives and what kills it. The generation-0 checkpoints are
+what made yesterday recoverable, and `--continue` is what made today's relaunch cost nothing.
+
+**What did survive, and it is the first half of check A.** The determinism run that finished before the processes
+were reaped produced, under `EVOLVE_SEED=7`:
+
+```
+gen 0  best 0.9001071745943323  genBest 0.9001071745943323  genMean 0.22502679364858308
+gen 1  best 0.4574338444019868  genBest 0.4574338444019868  genMean 0.1143584611004967
+```
+
+and the second run reached generation 0 before it died with `0.9001071745943323` and `0.22502679364858308` —
+identical to the digit. The seeded RNG does what it claims for at least one generation. The gate is being run again
+in full, and until it reports on two complete runs plus the `--rescore` comparison, check A is not passed, only
+unfalsified.
