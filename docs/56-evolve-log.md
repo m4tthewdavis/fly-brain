@@ -2299,3 +2299,30 @@ retain the best genome it ever found; it retains the last generation's leader. E
 has quoted from a `history` array is therefore a number that may belong to a genome no longer in the file. Saving
 the best-ever genome alongside the final leader would cost nothing and would make the training figures mean what
 they appear to mean. It is not a change to make mid-round.
+
+### Round 10 stopped on the account's usage limit, not on a result
+
+All four team sessions ended between 17:41 and 18:04 UTC on 2026-12-17 with HTTP 429
+`usage_limit_reached` — "You've hit your 5-hour limit · resets 8:40pm (UTC)". `terminal_reason` is
+`api_error` on each; nothing in the search failed. The limit reset at 20:40 UTC and no team restarted,
+because by then each session was already idle and nothing was watching them.
+
+Where each stopped, all v10:
+
+| team | from | genes | last reported |
+|---|---|---|---|
+| W1 | V1 | 4, 7, 9, 10, 11 | generation 1, ~11/96 evaluations; generation 0 F 0.389, sugarStop 0.67 |
+| W2 | V2 | 12–24 | generation 1, 37/96; generation 0 F 0.219 with no gene moved |
+| W3 | V4 | all 25, 8 evals | generation 1 running; generation 0 best F 0.310, candidate 0 winning |
+| W4 | the splice | all 25 | generation 0, 52/96 |
+
+Expectations 2–5 are unanswered. Expectation 1 was scored before the limit and stands.
+
+Two things this changes for round 11. **A multi-team round has to survive a usage limit**: four teams
+each holding a long-running search in a cloud session is four processes that all die at the same moment
+and none of which resumes itself, and the manager cannot restart them without spending more of the
+owner's budget — which is the owner's decision, not the manager's. A round that saves its state per
+chunk and can be resumed from the files, rather than from a live session, would not have lost
+generation 1. And **a stall is invisible**: nothing distinguished "generation 1 is still running" from
+"the session died" for ten hours, because the teams were self-reporting and a dead team reports nothing.
+The round 11 brief should have the manager check the team sessions' status rather than wait to be told.
