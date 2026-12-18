@@ -1853,3 +1853,521 @@ while also slowing on sugar. sugarStop is the shared wall. Only V2, which search
 paid with takeoff and CS− retention. No new lead is adopted; S5 stays the round 8 brain, and the original is the best
 brain under v10. Round 10 should start from V1 or V4, search the walking-path genes (4, 7, 9, 10, 11) with V2's values
 as a second start, and train on more seeds to cut the overfitting.
+
+## 2026-12-17 · Daily round 10: fix sugarStop, and test whether round 9's gains were overfitting. Pre-registration
+
+Written at 16:20 UTC. No round 10 search had run. Objective v10 is **unchanged** from round 9: no guard is added, removed
+or re-ramped, so every number here is directly comparable to the round 9 table above. Fixation is still not a scored job.
+
+**What round 9 established.** Under v10 the original scores 0.621 ± 0.081 on held-out seeds 2000–2011 and no evolved
+brain beats it. The four searches landed at V4 0.362, V1 0.344, V2 0.144, V3 0.105. Two facts drive this round:
+
+1. **sugarStop is the shared wall.** Walking must slow on leg sugar; the original slows 32%. V1 scores 0.46, V4 0.40,
+   V3 0.50. The single exception is V2, at 0.95, the original's own level — and V2 is the team that searched the
+   walking path (genes 4, 7, 9, 10, 11). So the guard is fixable, and those are the genes that fix it.
+2. **Round 9 overfit.** V4 reached 0.791 in training and 0.362 on held-out seeds, a drop of 0.43. With `--evals 4`, four
+   seeds per candidate, the search was selecting on seed luck.
+
+**Method changes** (the objective is untouched; only the search changes):
+- `--evals 8` instead of 4, with `--crn`. Twice the seeds per candidate, so half the selection noise.
+- `--pop 12` instead of 16 and `--chunk 1` instead of 2, to keep each call near two hours at the higher eval count.
+- `--sd 0.25`, slightly tighter than round 9's 0.3, since all four starts are already-searched brains.
+
+**The four searches**, each in its own cloud session, pushing to `claude/daily-round-2026-12-17-W<n>`:
+
+| team | starts from | genes searched | the question |
+|---|---|---|---|
+| **W1** | V1 (C 0.344, best ratios: memory 3.00, feeding 2.93) | 4, 7, 9, 10, 11 (walking path) | Can V1 regain sugarStop without giving up its ratios? |
+| **W2** | V2 (C 0.144, **sugarStop 0.95**) | 12–24 (smell + memory) | Can V2 regain the smell and memory gains while keeping the one guard it passes? |
+| **W3** | V4 (C 0.362, the round 9 best) | all 25 | With 8 evals instead of 4, does V4's advantage survive, or was 0.791 seed luck? |
+| **W4** | spliced: V1's genes with V2's walking genes 4, 7, 9, 10, 11 (`public/data/evolve/r10/W4_start.json`) | all 25 | Do the two fixes compose? V1 has the ratios, V2 has sugarStop; splicing tests whether they conflict. |
+
+W4's start is a constructed brain, not a searched one, so its unsearched score is reported before its search as a
+baseline. Each search runs its held-out stage on seeds 2000–2011, and the best brain then goes to the fresh seeds
+3000–3023 against the original and S5. Three shuffled-wiring controls per team, as in round 9.
+
+**Expectations.**
+1. The W4 splice, before any search, scores above both V1 (0.344) and V2 (0.144) on held-out seeds, and keeps
+   sugarStop ≥ 0.8. If the two fixes conflict, it will instead fall between them or below both.
+2. At least one team reaches sugarStop ≥ 0.8 **and** C ≥ 0.45 on held-out seeds, beating V4's 0.362 by more than 0.08,
+   paired t > 2.
+3. The training-to-held-out drop is smaller than round 9's. Averaged over the four teams, the gap between the final
+   training best and the held-out C is under 0.25 (round 9: V4 0.43, V1 0.23, V3 0.13, V2 0.27, mean 0.27).
+4. W1 reaches sugarStop ≥ 0.8, because it searches exactly the genes that gave V2 0.95. If it does not, the guard is
+   not reachable from V1's starting point and the round-9 reading of it was wrong.
+5. No team beats the original (0.621). Stated as the null to be honest about the odds: nine rounds have not produced a
+   brain that beats the original under the objective it was scored on, and one round of better sampling is unlikely to
+   close a gap of 0.26.
+
+### Round 10 deviation, logged before any result: the objective version was not being set
+
+Found by the W4 session a few minutes after the four searches started, and verified at the source before acting
+on it. `scripts/evolve/capability.mjs` line 192 reads
+
+&nbsp;&nbsp;&nbsp;&nbsp;`export const VERSION = +(process.env.CAPABILITY_V || 8);`
+
+so the objective defaults to **v8**, and the commands in the round 10 team briefs carried no `CAPABILITY_V=10`
+prefix. Anything run under those commands was scored against v8 and is not comparable either to round 9 or to the
+expectations pre-registered above. Round 9 itself did set the variable: its held-out original scores
+C 0.6205 ± 0.0810 in `public/data/evolve/r9/V1_brainsmell.json`, which is the v10 value.
+
+Fix: every call in round 10 is prefixed `CAPABILITY_V=10` — the search, the held-out scoring and the shuffled
+controls alike. What each team reported, recorded exactly rather than summarised, because the point of a
+deviation note is that it can be checked:
+
+| team | first launch | what was voided | state now |
+|---|---|---|---|
+| W1 | v8, no prefix | killed in generation 0, before any scored JSON was written; partial log kept as `W1_brainsmell_v8_void.log` and marked void | relaunched from scratch under v10 |
+| W2 | **already v10** — caught the default independently before its first call | nothing; no v8 call was ever made in that session | continuing, generation 0 |
+| W3 | v8, no prefix | killed in generation 0, before any scored JSON was written; partial log moved out of the repo | relaunched from scratch under v10 |
+| W4 | v10 from the start; the session that found the bug | nothing | continuing with the pre-search baseline |
+
+So two of the four were affected, and neither had written a scored result when it was caught: **no v8 number
+entered round 10's data at any point**, and no output file mixes the two objectives. W1 also checked something
+the others did not, which matters here — a `fork()` child inherits the variable, so the four capability workers
+run v10 as well as the parent. That is not cosmetic: the v10-only probes (`sugarWin`, `mix41`, `flyRest`,
+`baseFwd`, `sugarFwd`) are computed in the worker, not the parent.
+
+The objective code itself is untouched; the fix is the environment variable only. The pre-registered expectations
+are unchanged, because no v10 result existed when this was found.
+
+**A second hole, worth more than the bug.** The result files do not record which objective produced them.
+`V1_brainsmell.json` has no version field anywhere, and neither does any other searched brain in this project: the
+only way to tell a v8 score from a v10 score is to recognise the number. For a record meant to support a
+publication that is not good enough — a reader cannot check it, and nor could we. From round 10 on, every result
+file carries the objective version explicitly, and every team states in its log how the version was set. Earlier
+rounds cannot be fixed retroactively, and that limitation belongs in any write-up that cites them.
+
+### Round 10, expectation 1 scored: the two fixes compose, and the splice is the closest any brain has come
+
+W4's step 1, run and pushed before its search began, exactly as the pre-registration required. Held-out seeds
+2000-2011, objective v10, the same `--resume` code path round 9 used, three shuffled-wiring controls all at
+C 0.000. Data: `public/data/evolve/r10/W4_start_heldout.{json,log}` on
+`claude/daily-round-2026-12-17-W4`. Every number below was re-read from that file by the manager session rather
+than taken from the team's report.
+
+**Sanity check first.** The original scores C 0.6205 ± 0.0810 on these seeds, with feeding ratio 0.24 — identical
+to round 9, to four decimal places. Objective and seed set are confirmed the same, so the comparison with round 9
+is sound.
+
+**The unsearched splice — V1's olfactory and memory genes with V2's five walking-path genes (4, 7, 9, 10, 11)
+dropped in, no search of any kind — scores C 0.4238 ± 0.1492.**
+
+| brain | held-out C | vs splice, paired | sugarStop |
+|---|---|---|---|
+| original | 0.6205 ± 0.0810 | −0.197, t −1.08 | 0.919 |
+| **W4 splice (unsearched)** | **0.4238 ± 0.1492** | — | **0.999** |
+| V1 (round 9, smell+memory, searched) | 0.344 | +0.080, t 0.53 | 0.46 |
+| V2 (round 9, walking path, searched) | 0.144 | +0.280, t 1.72 | 0.95 |
+
+**Expectation 1: met on the point estimate, not on significance.** It asked that the splice beat both V1 (0.344)
+and V2 (0.144) before any search and hold sugarStop ≥ 0.8. It does all three: 0.4238 is above both parents, and
+sugarStop is 0.999 — better than V2's own 0.95, the brain the genes came from. But neither margin is significant
+paired across the 12 seeds (+0.080, t 0.53 against V1; +0.280, t 1.72 against V2), so the honest reading is that
+the splice is *at least as good as its better parent and plausibly better*, not that it is proven better.
+
+**What the splice actually shows, which is more than the expectation asked.** V2's five walking-path genes
+transplant onto V1 cleanly and carry their effect with them: sugarStop goes from V1's 0.46 to 0.999 while V1's
+ratios survive almost untouched (memory 3.00 against V1's 3.00, feeding 2.89 against 2.93). The raw behaviour
+confirms it rather than just the guard — the splice slows 35% on leg sugar (`sugarFwd` 4.84 against `baseFwd`
+7.41) where the original slows 31% (5.24 / 7.58). **sugarStop is a property of those five genes, independent of
+the olfactory and memory block.** Round 9's diagnosis — that sugarStop was the shared wall — was right, and the
+wall has a key.
+
+**It is also the closest any brain has come to the original under v10.** Against the original it is −0.197 at
+t −1.08: not significantly worse. Round 9's best were V4 at −0.258 (t −2.15) and V1 at −0.277 (t −2.39), both
+significantly worse. This is the first brain in the project that the original does not beat at the 2-sigma level,
+and it got there with no search at all.
+
+**The cost, stated plainly, because it is new.** The splice opens a hole neither parent had: `gfReal` 0.507,
+`alarm` 0.708, `fly` 0.691, `takeoff` 0.782, `mix41` 0.846, `loomSteer` 0.818 (the team's report omitted that last
+one; the original is 0.858 there, so it is barely changed and not a new hole). The giant-fibre and escape path is
+where the damage is, and neither V1 nor V2 failed those badly. The wide error bar has a specific cause: 2 of the
+12 seeds score exactly 0 (2002 and 2010) while 2 score above 1.3, and the zeros come from those new weak guards,
+not from sugarStop.
+
+So the splice is not a finished brain. It is evidence that the two round-9 leads were failing for *independent*
+reasons, which is what expectation 1 was built to test, and it hands the W4 search a start that already clears the
+wall round 9 could not. Expectations 2-5 remain open until the four searches finish.
+
+**Provenance, and why the fix is not in `evolve.mjs`.** W4 found that `evolve.mjs` rewrites its `--out` JSON in
+full at the end of every generation, so a `capabilityVersion` field added once to a live search file is erased by
+the next write. Recording the objective version therefore has to happen after each chunk exits, not once at the
+start. The obvious fix — a line inside `evolve.mjs`'s own write — was declined: it would mean changing the search
+driver in the middle of a round, across four teams already running it, for a provenance field. That is not a trade
+worth making while results are being produced. Instead `scripts/evolve/stamp_version.mjs` stamps the field from
+outside, touching no search code; it refuses to run if `CAPABILITY_V` is unset, is idempotent, and warns if a file
+is already stamped with a different version, which would mean two objectives had touched one run. All four teams
+run it at every chunk boundary before committing. The `evolve.mjs` change can be made on the round 11 branch,
+where it can be tested before anything depends on it.
+
+**A free re-measurement of round 9's training best, noted before the number arrives.** W3 pointed out something
+the pre-registration missed. Its search starts from V4's values, and CEM carries the start as candidate 0, so
+**generation 0's best under `--evals 8` is a direct re-measurement of round 9's training best — 0.791, obtained on
+4 evals — on twice as many seeds, with no search having happened yet.** That makes it a clean test of the
+overfitting hypothesis for free:
+
+- if generation 0 comes in well below 0.791, the 0.791 was largely seed luck, and round 9's 0.27 train-to-held-out
+  gap is mostly a *selection*-noise artefact — the search picked whichever candidate got the kind seeds;
+- if it comes in near 0.791, the gap cannot be explained that way and has to come from somewhere else, which
+  would mean doubling the evals is treating the wrong cause.
+
+This is recorded here before the number exists, so it counts as a prediction rather than a reading. It does not
+replace expectation 3, which is still scored as written on the mean gap across the four teams; it is a sharper
+test of the same question, and if the two disagree, that disagreement is the finding. Round 9's per-team gaps for
+reference: V4 0.43, V2 0.27, V1 0.23, V3 0.13.
+
+**A note on method, since two teams corrected the same instruction.** The manager told the teams to "rebase or
+cherry-pick" `stamp_version.mjs` onto their branches. W3 and W4 independently declined and took the file alone
+(`git checkout <sha> -- scripts/evolve/stamp_version.mjs`), because the commit also carries a `docs/56` entry that
+belongs to the round branch and would duplicate or conflict when the branches meet. They were right and the
+instruction was wrong; it is corrected here and was corrected to the other two teams. Both also re-verified the
+script's four behaviours themselves rather than trusting the manager's self-test, which is the correct instinct for
+a tool that writes to result files.
+
+### Correction to round 9, found while round 10 was running: the overfitting gap was mostly a choice of statistic
+
+W2's first chunk prompted this and round 9's own data settled it, so it is a correction to a conclusion this log
+already published rather than a new result. Round 9 reported a mean train-to-held-out gap of 0.27 and round 10 was
+built to shrink it by doubling the evaluations per candidate. **That gap was largely an artefact of which training
+number round 9 quoted.**
+
+`scripts/evolve/evolve.mjs` produces three different scores for a run, and round 9's table used the first:
+
+- `history[g].genBest` — the best candidate's C in generation g, on that generation's common random seeds. The
+  **maximum of this over generations** is what round 9 tabulated as "training best". It is the most
+  selection-biased statistic in the file: the largest of ten draws, each itself the largest of twelve.
+- `best.C` — the finally picked genome **re-scored on six fresh seeds** (evolve.mjs lines 115-121). This is a
+  measurement, not a selection.
+- `heldOut` — the same genome on the 12 held-out seeds 2000-2011.
+
+Both gaps, computed from the round 9 files:
+
+| team | max `genBest` (gen) | `best.C`, 6 fresh seeds | held-out C, 12 seeds | gap from max | gap from `best.C` |
+|---|---|---|---|---|---|
+| V1 | 0.578 (gen 9) | 0.304 | 0.344 | +0.234 | **−0.040** |
+| V2 | 0.417 (gen 3) | 0.154 | 0.144 | +0.273 | +0.011 |
+| V3 | 0.233 (gen 9) | 0.103 | 0.105 | +0.128 | **−0.002** |
+| V4 | 0.791 (gen 8) | 0.575 | 0.362 | +0.429 | +0.213 |
+| **mean** | | | | **+0.266** | **+0.045** |
+
+Round 9's 0.27 reproduces exactly from the first definition. Under the second it is **0.045**, and for V1 and V3
+the held-out score is *higher* than the training score. Only V4 keeps a real gap (+0.213), and V4 is the team that
+searched all 25 genes — the one with the most freedom to overfit.
+
+**So three of the four round 9 brains were not overfitting at all.** What the 0.27 measured was the distance
+between the luckiest generation and the final pick, and evolve.mjs already removes that by re-scoring the chosen
+genome on fresh seeds. Its own comment says as much: "the incumbent is candidate 0 and is re-scored on fresh seeds
+every generation, so a lucky draw cannot hold the lead." The search was already guarded. The write-up was not.
+
+**What this does to expectation 3.** It was pre-registered as "mean training-to-held-out gap across the four teams
+is under 0.25 (round 9 mean was 0.27)", which inherits the mis-specified statistic. It will be scored **both ways**
+and both reported: as written, against max `genBest`, and against `best.C`, which is the comparison that answers
+the question it was asking. If they disagree, the disagreement is the finding. The expectation is not being
+rewritten after the fact — it is being scored as written and also scored correctly, with this note standing as the
+reason.
+
+**What it does to the round's premise.** Doubling evals from 4 to 8 attacks evaluation noise within a generation,
+which does shrink the max-over-generations inflation, so the change is not wasted. But the diagnosis behind it was
+wrong: round 9's brains were not failing on held-out seeds because the search had overfit them. They were failing
+because they are genuinely worse than the original, which is what the held-out numbers said plainly all along.
+W3's generation-0 re-measurement remains the cleanest live test and still stands as predicted above.
+
+**The stamp script's warning was not a guard.** W1 and W2 independently found that
+`scripts/evolve/stamp_version.mjs` printed its version-mismatch warning and then wrote anyway, exiting 0 — so it
+recorded the last prefix used rather than the prefix that produced the scores, and a pipeline checking exit codes
+would have sailed past it. Fixed: it now refuses and exits 1, leaving the file byte-unchanged, unless `--force` is
+passed. Restamping with the same version is still idempotent and still exits 0. Both teams were right to report it
+rather than work around it.
+
+**Amendment, within the hour, because the correction above over-read its own numbers.** W3 reproduced the table
+independently from the round 9 files — it is exact — and then pointed out two things the correction got wrong.
+
+**First, `best.C` is not a precise measurement.** It rests on six fresh seeds, and the per-seed spread of these
+scores is large: V1's per-seed standard deviation over the held-out set is 0.260, V4's 0.280, which puts the
+standard error of a six-seed estimate at **0.106 and 0.114**. It is also itself the winner of a two-way pick
+between the last leader and the distribution mean (evolve.mjs lines 115-121), so it carries a little selection
+bias of its own. V1's −0.040 and V3's −0.002 are therefore **not** evidence that held-out performance exceeds
+training performance; they are consistent with zero. The defensible statement is that three of the four teams
+show **no detectable gap**, not that they show a negative one. Only V4's +0.213 clears its own noise, and at
+1.9 standard errors even that is not decisive at two sigma.
+
+That matters more than the wording, because reading −0.040 as "held out better than training" is the same error
+this entry was written to correct: treating a draw from a noisy distribution as a measurement. It is recorded here
+rather than quietly edited, and the sentence above has been left standing with this amendment beneath it.
+
+**Second, the like-for-like comparison for a generation-0 re-measurement is the maximum, not `best.C`.** W3's
+generation 0 best is also a maximum over 12 candidates on shared random seeds — the order statistic is still in
+it, just taken over 8 evaluations each instead of 4. So a drop from 0.791 to generation 0 **understates** the pure
+seed-luck component rather than overstating it, and the honest reference point for that comparison is 0.791.
+`best.C` answers a different question: what the chosen genome is worth when it is simply measured.
+
+Per-seed standard deviations on the held-out set, for anyone reading a six-seed number in this project again:
+V1 0.260, V2 0.141, V3 0.082, V4 0.280.
+
+**Second amendment, from W2, which strengthens the first.** The standard error quoted above was that of `best.C`
+alone, which understates the uncertainty on the *gap*: both terms are noisy and are measured on disjoint seed
+sets, so the right quantity is `SE(gap) = sqrt(SE(best.C)² + SE(held-out)²)`. Computed from the round 9 files:
+
+| team | `best.C` | held-out | gap | SE(`best.C`, n=6) | SE(held-out, n=12) | SE(gap) | t |
+|---|---|---|---|---|---|---|---|
+| V1 | 0.304 | 0.344 | −0.040 | 0.106 | 0.075 | 0.130 | −0.31 |
+| V2 | 0.154 | 0.144 | +0.011 | 0.058 | 0.041 | 0.070 | +0.15 |
+| V3 | 0.103 | 0.105 | −0.002 | 0.034 | 0.024 | 0.041 | −0.05 |
+| V4 | 0.575 | 0.362 | **+0.213** | 0.114 | 0.081 | 0.140 | **+1.52** |
+
+V4's gap is 1.52 sigma, not the 1.86 quoted in the first amendment. **On the `best.C` reading not one of the four
+teams shows a gap distinguishable from zero, V4 included.** The first amendment said three of four; the correct
+figure is four of four. Round 9's overfitting conclusion has no support at all on the measurement-based reading —
+the only reading under which it survives is the one that compares held-out performance against the luckiest
+generation of a search.
+
+That makes expectation 3 trivially met on one reading and comfortably failed on the other, which is the clearest
+possible argument for reporting both columns rather than choosing between them.
+
+**Neither reading is clean, and the write-up should say so in one sentence.** `max genBest` carries two layers of
+selection on noise — the maximum over generations of a per-generation maximum over 12 candidates. `best.C` is the
+better of the two available training numbers but is not unbiased either: it is itself the winner of a two-way pick
+between the last leader and the distribution mean, decided on six seeds. The project has no clean training-side
+estimate of a searched genome's worth, and acquiring one would cost a dedicated re-measurement on fresh seeds at
+the end of every search. Whether that is worth the compute is a question for round 11, not a change to make
+mid-round.
+
+### W1 generation 0, and a reference point that was already in hand
+
+W1's first v10 generation: best F 0.389, sugarStop 0.67, takeoff 0.53. sugarStop is **moving** — V1 starts at
+0.461 — so the guard is not stuck on V1's background, which was the premise of W1's run. The cost so far is
+takeoff, 0.776 at V1 and 0.53 now, and W1 asked the right question: are sugarStop and takeoff genuinely opposed
+along these five genes, or does the search balance them later?
+
+**They are not opposed, and the proof was already measured.** W4's splice holds both:
+
+| brain | sugarStop | takeoff |
+|---|---|---|
+| V1 (round 9) | 0.461 | 0.776 |
+| V2 (round 9) | 0.949 | 0.558 |
+| **W4 splice** | **0.999** | **0.782** |
+
+The splice has V2's sugarStop *and* V1's takeoff. And the splice is not outside W1's reach: it **is** V1's genome
+with V2's values at exactly genes 4, 7, 9, 10 and 11 — which is precisely the five-gene subspace W1 is searching.
+The point W1 is looking for is a point in W1's own search space, and its coordinates are known:
+
+| gene | V1 (W1's start) | V2 / the splice | W1 generation 0 |
+|---|---|---|---|
+| 4 sensory→central | 1.232 | 1.120 | 1.36 |
+| 7 central→DN | 0.865 | 0.871 | 1.09 |
+| 9 DN→cord | 0.710 | **1.424** | **0.87** |
+| 10 cord E→E | 0.612 | 0.711 | 0.48 |
+| 11 cord I→all | 0.953 | 1.096 | 1.04 |
+
+W1's search is heading away from it, most sharply on gene 9: the known-good value is 1.424 and W1 is at 0.87,
+having started at 0.710. It is raising sugarStop by a different route — dropping cord E→E to 0.48 — and paying
+takeoff for it.
+
+**This is not a reason to redirect W1, and it has not been redirected.** W1's question is whether CEM can *find*
+that point from V1 by searching those five genes, and handing it the answer would destroy the only thing the run
+measures. If W1 converges on V2's values, that is a positive result about searchability. If it converges somewhere
+else with worse takeoff while a strictly better point sits in the same subspace, that is a result about the
+objective's landscape — a local optimum the search prefers — and it is more interesting than the first. Either way
+W1 has been given the reference coordinates to compare its converged values against, and asked to report that
+comparison rather than only its final score.
+
+W1 also checked the round 9 correction against the file and added a detail worth keeping: V1's per-generation
+sequence is 0.139, 0.106, 0.333, 0.282, 0.089, 0.202, 0.187, 0.183, 0.374, **0.578** — the 0.578 is the final
+generation and stands clear of a series that never otherwise passes 0.374. That is the selection-statistic
+diagnosis visible directly in the trajectory, independent of the re-measurement argument.
+
+**Correction to the entry above, from W1: the gene 9 reading was backwards.** The claim was that W1's search is
+"heading away from it, most sharply on gene 9". That is wrong, and the error was comparing the current value to
+the target without accounting for where the search started. V1 begins gene 9 at 0.710 and the target is 1.424, so
+the entire distance is *upward*. W1's leader at 0.867 is **closer** to the target than its start, in both readings:
+linear |1.424 − 0.710| = 0.714 against |1.424 − 0.867| = 0.557; in log2, 1.004 against 0.716. Gene 9 is the one
+gene where nothing has gone wrong.
+
+W1's own mu report, verified here, with distance measured in log2 units where the genes actually live:
+
+| gene | V1 start | target | mu after gen 0 | leader | target − V1 | mu moved | further from target? |
+|---|---|---|---|---|---|---|---|
+| 4 sensory→central | 1.232 | 1.120 | 1.181 | 1.360 | −0.138 | −0.061 | no, closer |
+| 7 central→DN | 0.865 | 0.871 | 0.973 | 1.092 | +0.010 | **+0.170** | **yes — overshot** |
+| 9 DN→cord | 0.710 | **1.424** | 0.713 | 0.867 | **+1.004** | +0.006 | no, barely moved |
+| 10 cord E→E | 0.612 | 0.711 | 0.570 | 0.485 | +0.216 | −0.103 | **yes — wrong way** |
+| 11 cord I→all | 0.953 | 1.096 | 0.980 | 1.042 | +0.202 | +0.040 | no, closer |
+
+A second subtlety the table exposes, which cost the first reading its accuracy: **the direction of a step and the
+change in distance are different things, and only the second matters.** Gene 7's mu moved +0.170 in the same
+direction as its target, which a sign test calls "toward" — but the target is only +0.010 away, so the search
+overshot it and now sits 0.160 out, worse than the 0.010 it started at. W1 labelled gene 7 "away" and was right;
+labelling it "toward" from the sign alone is the same category of mistake as reading a noisy draw as a measurement.
+Distances, not directions, from here on.
+
+**The honest live question, in W1's words rather than the manager's:** it is not that the search walks away from
+the known-good point. It is that **the search has barely moved on the one axis that matters, while buying
+sugarStop cheaply on gene 10 in the opposite direction from the target.** Gene 9 accounts for **90% of the squared
+log2 distance** from V1 to the splice, and mu has covered 0.006 of its 1.004. The distance of mu to the splice went
+from 1.056 to 1.075 over generation 0 — essentially unmoved, a hair further out. If CEM is going to find the
+splice it must make a large move on gene 9, and it has not started. Three generations should say whether gene 9
+breaks loose.
+
+W1 also notes, correctly, how to read mu across teams: it is the elite mean after the generation's update, and
+with `sd` floored at 0.15 and only 12 candidates it moves slowly by construction, so the leader's gains are the
+faster and noisier number. Both are being reported by every team from here.
+
+### W3 generation 0: the free re-measurement lands, and round 9's 0.791 was seed luck
+
+The prediction logged above, before the number existed, has its answer. W3's generation 0 under `--evals 8`, with
+V4's values carried as candidate 0 and no search yet performed: **best F 0.310** (generation mean 0.026). Every
+figure below was re-derived from the round 9 files by the manager session rather than taken from the report.
+
+| reference | value | gen 0 is below it by | in standard errors |
+|---|---|---|---|
+| V4 max `genBest`, 4 evals — the same statistic, half the seeds | 0.791 | **0.481** | — |
+| V4 `best.C`, 6 fresh seeds (SE 0.114) | 0.575 | 0.265 | **2.32 SE** |
+| V4 held-out C, 12 seeds (SE 0.081) | 0.362 | 0.052 | 0.65 SE |
+
+**Generation 0 lands nearest the held-out value**, within 0.65 SE of it, and far from both training numbers.
+Doubling the seeds on an unchanged genome drops the same statistic from 0.791 to 0.310 — straight onto where round
+9's held-out stage had already put that brain. **The 0.791 was seed luck**, and the prediction is confirmed in its
+strong form.
+
+The bias direction matters and runs the right way: generation 0's best is itself a maximum over 12 candidates, so
+the order statistic is still inside the 0.310. The 0.481 drop therefore **understates** the pure seed-luck
+component rather than overstating it.
+
+**W3's further point goes beyond the correction above.** 0.310 is below `best.C` by 2.32 SE, so V4 was worth less
+than even the six-fresh-seed measurement said. Part of V4's round 9 gap was real, not only an artefact of the
+quoted statistic — which is consistent with the amended table, where V4 is the one team whose gap comes anywhere
+near its own noise (t 1.52). So the two readings do not simply disagree: **the artefact explains most of the gap
+for three teams, and for V4 there is a real residue on top of it.**
+
+**Guards, with the caveat they need.** Below 0.9: mix41 0.37, sugarStop 0.81, kcSparse 0.84; everything else at or
+above 0.92. Ratios odour 1.70, escape 1.26, feeding 1.69, energy 1.19, memory 1.94. sugarStop 0.81 against V4's
+held-out 0.402 is striking — close to expectation 2's 0.8 bar before any search — **but these come from
+`cap[0]`, the first of the candidate's 8 evaluation seeds, not the 8-seed mean.** Only the F of 0.310 is a
+multi-seed figure. Given that today has twice turned on exactly this distinction, the single-seed guards are
+recorded as indicative and nothing is concluded from them. W3 flagged the limitation itself.
+
+**One question outstanding**, which decides how strong the claim can be: W3 has not yet said whether candidate 0
+won generation 0. If V4's own values took the lead, 0.310 *is* V4's eight-seed re-measurement. If a mutant won,
+0.310 is an upper bound on it and V4's own score is lower still — strengthening the conclusion. Asked.
+
+**Amendment, from W3, and it withdraws the "same genome" claim in the entry above.** W3 asked that the previous
+wording be held, and was right to. Two parts.
+
+**First, the question is answered: candidate 0 won W3's generation 0.** Diffing `best.values` against V4's saved
+values gives 0 of 25 genes different. So **0.310 is V4's saved genome's own eight-seed score exactly**, not an
+upper bound on it. W3 adds the point that makes it clean: the maximum over 12 candidates selected *which*
+candidate was reported, not the value reported, so no order-statistic bias attaches to V4's own number. It is an
+unbiased eight-seed estimate, SE about 0.10.
+
+**Second, and this is the withdrawal. The entry above said doubling the seeds dropped the same statistic "on an
+unchanged genome" from 0.791 to 0.310. That cannot be supported.** `evolve.mjs` line 105 reassigns
+`best = scored[0]` **unconditionally, every generation** — it keeps the *last* generation's leader, not the
+best-ever. Verified in V4's history: generation 8's `genBest` is 0.7913 and generation 9's is 0.3008, and
+`history[-1].best` equals 0.3008. **The genome round 9 saved, held out, and handed to W3 as `--init` is generation
+9's leader. The 0.791 belongs to generation 8's leader, which may be a different brain.**
+
+The honest same-genome chain for the brain actually being measured:
+
+| measurement | value |
+|---|---|
+| 4 evals, generation 9's own seeds | 0.301 |
+| 8 evals, W3's generation 0, genome confirmed bit-identical | 0.310 |
+| 6 fresh seeds, the final pick | **0.575** |
+| 12 held-out seeds | 0.362 ± 0.081 |
+
+**On that chain V4 has no train-to-held-out gap at all.** 0.301 and 0.310 agree to within 0.01, and the held-out
+0.362 is above both. The outlier is 0.575 — the six-seed final pick — not the held-out score.
+
+Whether the 0.791 brain is this brain is **not recoverable**: V4's JSON has one commit with no intermediate chunk
+state, and the per-generation log prints `mu`, not the leader's values. Two cases cannot be separated — (a) the
+incumbent won generation 9, so one brain scored 0.791 and 0.301 on two 4-seed draws; or (b) a mutant won
+generation 9, in which case **the 0.791 brain was discarded at the end of generation 8 and never held out**, and
+round 9's "training 0.791, held-out 0.362, drop 0.429" compares two different genomes.
+
+Case (b) is a worse indictment of the quoted statistic than seed luck, and it is not covered by the `best.C`
+correction: `max genBest` may not be a biased estimate of the saved brain's score, it may be **a score belonging to
+a brain that was thrown away**. Only what holds in both cases is claimed from here: the 0.481 drop cannot be
+attributed to seed luck on one genome, because 0.791 may not be this genome's number; what is exact is that V4's
+saved brain scores 0.301 on 4 evals, 0.310 on 8, and 0.362 held out, so **for this brain there is nothing to
+explain**.
+
+The 2.32 SE below `best.C` stands unchanged — 0.575 and 0.310 are the same genome.
+
+**A note for round 11, since this is a property of the search driver and not of round 9.** `evolve.mjs` does not
+retain the best genome it ever found; it retains the last generation's leader. Every "training best" this project
+has quoted from a `history` array is therefore a number that may belong to a genome no longer in the file. Saving
+the best-ever genome alongside the final leader would cost nothing and would make the training figures mean what
+they appear to mean. It is not a change to make mid-round.
+
+### Round 10 stopped on the account's usage limit, not on a result
+
+All four team sessions ended between 17:41 and 18:04 UTC on 2026-12-17 with HTTP 429
+`usage_limit_reached` — "You've hit your 5-hour limit · resets 8:40pm (UTC)". `terminal_reason` is
+`api_error` on each; nothing in the search failed. The limit reset at 20:40 UTC and no team restarted,
+because by then each session was already idle and nothing was watching them.
+
+Where each stopped, all v10:
+
+| team | from | genes | last reported |
+|---|---|---|---|
+| W1 | V1 | 4, 7, 9, 10, 11 | generation 1, ~11/96 evaluations; generation 0 F 0.389, sugarStop 0.67 |
+| W2 | V2 | 12–24 | generation 1, 37/96; generation 0 F 0.219 with no gene moved |
+| W3 | V4 | all 25, 8 evals | generation 1 running; generation 0 best F 0.310, candidate 0 winning |
+| W4 | the splice | all 25 | generation 0, 52/96 |
+
+Expectations 2–5 are unanswered. Expectation 1 was scored before the limit and stands.
+
+Two things this changes for round 11. **A multi-team round has to survive a usage limit**: four teams
+each holding a long-running search in a cloud session is four processes that all die at the same moment
+and none of which resumes itself, and the manager cannot restart them without spending more of the
+owner's budget — which is the owner's decision, not the manager's. A round that saves its state per
+chunk and can be resumed from the files, rather than from a live session, would not have lost
+generation 1. And **a stall is invisible**: nothing distinguished "generation 1 is still running" from
+"the session died" for ten hours, because the teams were self-reporting and a dead team reports nothing.
+The round 11 brief should have the manager check the team sessions' status rather than wait to be told.
+
+### Expectation 1 scored: the two fixes compose, and the splice is the best non-original brain so far
+
+W4's unsearched splice — V1's genome with V2's values at genes 4, 7, 9, 10, 11 — was measured on the held-out
+seeds 2000–2011 before its search began, and that file (`public/data/evolve/r10/W4_start_heldout.json`) survived
+the usage-limit stall. It is the one round-10 result that is complete.
+
+| brain | C on seeds 2000–2011 | sugarStop | takeoff |
+|---|---|---|---|
+| original | 0.6205 ± 0.0810 | 0.919 | 1.000 |
+| **W4 splice (unsearched)** | **0.4238 ± 0.1492** | **0.999** | 0.782 |
+| V4 (round 9 best) | 0.3623 | 0.402 | — |
+| V1 (the splice's background) | 0.3435 | 0.461 | — |
+| V2 (the donor of genes 4,7,9,10,11) | 0.1436 | 0.949 | — |
+| V3 | 0.1052 | 0.504 | — |
+| three shuffled-wiring controls | 0.0000 each | 0.713 / 0.937 / 0.738 | — |
+
+**The comparison is genuinely paired.** The original's twelve per-seed C values in W4's file are bit-identical to
+the original's twelve values in round 9's V4 file — `0.408 0.519 0.555 1.000 0.567 0.277 0.031 0.800 0.850 0.800
+0.813 0.825` in both. Same instrument, same seeds, so the per-seed differences below are real differences between
+brains and not two separate measurements of a moving reference.
+
+Paired differences, splice minus the other brain, over the twelve seeds:
+
+| comparison | difference | SE | t |
+|---|---|---|---|
+| splice − V3 | +0.3186 | 0.1529 | 2.08 |
+| splice − V2 | +0.2802 | 0.1630 | 1.72 |
+| splice − V1 | +0.0803 | 0.1510 | 0.53 |
+| splice − V4 | +0.0615 | 0.1563 | 0.39 |
+| splice − original | −0.1967 | 0.1819 | −1.08 |
+
+**Expectation 1 as written is met: above both parents, sugarStop ≥ 0.8.** But the honest reading is narrower than
+the point estimates suggest. The margin over V1 and over V4 is well inside the noise (t 0.53 and 0.39), so the
+splice is not *measurably* a better brain than either. What it does show, and this is the result worth keeping, is
+that **the transfer of V2's walking genes carries V2's sugarStop into V1's background at no detectable cost to C**:
+sugarStop goes 0.461 → 0.999, and C does not fall. Round 9's reading of sugarStop as a shared wall said those five
+genes fix the guard; expectation 1 confirms the fix survives transplanting into a brain that was selected for other
+things. The two fixes do not conflict.
+
+The splice is still below the original by 0.197 (t −1.08), which is the shape expectation 5 predicted.
+
+One caution for whoever reads the mean: the splice's per-seed scores run 0.000 to 1.408 — `0.475 0.065 0.000 1.408
+0.021 0.494 1.315 0.364 0.053 0.878 0.000 0.013`. Two seeds at exactly 0.000 mean a guard went to zero on those
+seeds, and the brain's average is carried by three good seeds. A brain this uneven is not yet a brain that works.
