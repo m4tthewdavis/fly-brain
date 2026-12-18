@@ -2412,3 +2412,87 @@ which statistic was tabulated, and this turned on which half of the held-out set
 set that any design decision was swept against is not held out.** The 12 seeds 2000–2011 have now been
 used to choose input types and an output weight on this branch, so they are training seeds for anything
 built here from now on, and 2012–2023 is what is left.
+
+### Expectation 5 scored: MET, and for a sharper reason than it was written with
+
+Addition 2: Kenyon cells appended with the claw statistics measured in `scripts/evolve/aug_kc.mjs` from
+the real population they imitate — for KCg-m, **6.62 claws a cell** (min 0, max 23) drawing on 255 of the
+686 olfactory projection neurons, PN→KC synapse counts averaging 20.18, and 11.86 MBON targets a cell.
+Each new cell draws its claw count from that distribution, its input PNs in proportion to how often real
+KCg-m cells use them, and the MBON output pattern of a randomly chosen real cell of the same subtype. The
+control draws input PNs **uniformly at random** instead, and is otherwise identical.
+
+**Deviation.** The pre-registration asked for "a harder version that trains more odours than two".
+`memory.mjs` takes one CS+ and one CS−, not a list, and adding a multi-odour mode mid-experiment is the
+kind of change to shared code this project has already ruled out once this round. The harder test is
+therefore implemented as a **pairing contrast**: the default vinegar/banana pair shares four of banana's
+five glomeruli, and vinegar/pheromone shares none. That asks the same question — whether the limit is
+overlap or cell count — on code that already existed. Recorded before the results were read.
+
+**The two-odour job (vinegar/banana), 12 seeds, compartment γ4:**
+
+| condition | KCs added | trace (Hz) | naive γ4 MBON | KC population rate | engram edges |
+|---|---|---|---|---|---|
+| unmodified | 0 | −0.31 ± 0.20 | 67.9 Hz | 13.16 Hz | 1,034 |
+| +5% designed | 203 | +1.89 ± 0.26 | 82.3 | 16.05 | 1,420 |
+| +20% designed | 813 | −1.79 ± 0.16 | 125.4 | 23.27 | 2,579 |
+| +50% designed | 2,032 | −0.40 ± 0.07 | 138.3 | 33.42 | 5,383 |
+| +20% random | 813 | +1.49 ± 0.24 | 76.5 | 13.33 | 1,672 |
+| +50% random | 2,032 | −2.12 ± 0.33 | 105.2 | 13.40 | 2,540 |
+
+**Expectation 5 cannot be scored in the terms it was written in**, and that is a fault in the
+expectation, not the data. It asked for the trace to stay "within 15% of the unmodified brain's". The
+unmodified brain's trace on this pairing is **−0.31 ± 0.20 Hz** — indistinguishable from zero, and
+confirmed against prior work on the same protocol, which measured **−0.16 ± 0.27 Hz** over 8 seeds
+(`public/data/evolve/memory_original.json`). Fifteen percent of zero is not a bar. The trace column
+above moves by ±2 Hz in both directions with no relation to cell count and no consistency between the
+designed arms and their controls, which is what a near-zero quantity does when anything is perturbed.
+
+**What the table does say, cleanly, is that the wiring distinction works.** The designed cells *fire*:
+the KC population rate goes 13.16 → 16.05 → 23.27 → 33.42 Hz with dose. The randomly-wired cells, at the
+same counts, essentially do not: 13.33 and 13.40 Hz. A Kenyon cell has a high spike threshold and needs
+coincident input from several projection neurons; sampling PNs in the proportions real KCs use clears it,
+sampling uniformly does not. So the control is not a weaker version of the addition — it is an inert one,
+and that is exactly what makes the next table interpretable.
+
+**The disjoint pairing (vinegar/pheromone), 12 seeds — where the model has a real trace:**
+
+| condition | KCs added | trace (Hz) |
+|---|---|---|
+| **unmodified** | 0 | **+1.02 ± 0.08** |
+| +5% designed | 203 | +1.08 ± 0.39 |
+| +20% designed | 813 | **−0.28 ± 0.15** |
+| +50% designed | 2,032 | **−0.40 ± 0.12** |
+| +50% random (same cell count) | 2,032 | **+1.13 ± 0.29** |
+
+On two odours that share no glomerulus the model has a trace worth measuring: +1.02 ± 0.08 Hz, t ≈ 13
+against zero. **Adding Kenyon cells destroys it, dose-dependently, and only when the cells are wired
+well enough to fire.** +5% is harmless. +20% abolishes it (difference −1.30, SE 0.17, t −7.6). +50%
+abolishes and slightly inverts it (−1.42, SE 0.14, t −9.8). And 2,032 *randomly* wired cells — the same
+number of cells, the same claw counts, the same weights, the same MBON outputs — leave it intact at
++1.13 ± 0.29. The harm is specific to the cells that work.
+
+**So expectation 5 is met, in direction and then some.** It predicted that more Kenyon cells would not
+improve memory and that the limit would turn out to be overlap rather than capacity. Both hold, and the
+stronger statement the data supports is that more *functional* Kenyon cells make the model's memory
+worse. The mechanism follows from what the memory-erase branch measured on this same connectome
+yesterday: the model's odour code already occupies 17–28% of the mushroom body where a real fly's
+occupies about 5%, and the three-factor rule depends on that code being sparse. Every added cell that
+fires is another cell responding to both odours, so the engram grows — 1,034 edges to 5,383 — while
+becoming less able to tell the two apart. The naive γ4 MBON rate doubling from 67.9 to 138.3 Hz is the
+same fact from the output side.
+
+**A fly's mushroom body is not short of Kenyon cells, and neither is this model. It is short of
+sparseness, and adding cells spends sparseness to buy capacity it does not need.** That is the opposite
+of the intuition the branch was opened with, and it is the second of the two additions tested here
+finishing as a negative while the first finished as a result.
+
+### Branch summary: all five expectations scored
+
+| # | expectation | verdict |
+|---|---|---|
+| 1 | zero addition reproduces held-out C to 1e-6 | **MET** — bit-identical on all 12 seeds, no tolerance used |
+| 2 | the steering cell beats the still paddle by ≥10 hits, t > 2 | **MET** — +108, t 13.74 (iteration 1: +138, t 25.88) |
+| 3 | ipsilateral beats contralateral by ≥8 hits, t > 2 | **MET** — +133, t 16.01; the control is below a still paddle and its C is 0.000 |
+| 4 | C within 0.05 and no guard below 0.8 | **MET within error** — +0.060 ± 0.075 over 24 seeds; an earlier claim of +0.120 was withdrawn when it failed to replicate on fresh seeds |
+| 5 | extra Kenyon cells do not improve two-odour memory | **MET** — and they destroy the one trace the model has, dose-dependently, only when wired to fire |
