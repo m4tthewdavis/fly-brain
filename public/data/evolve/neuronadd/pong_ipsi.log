@@ -1,0 +1,11 @@
+[augment] public/data/evolve/neuronadd/steer_ipsi.json: +2 neurons, +1146 synapses -> N 165124, E 10512184
+pong original fly seed 1: 17/20 hits, moving 62% | 298 s
+pong original fly seed 2: 20/20 hits, moving 68% | 267 s
+pong original fly seed 3: 19/20 hits, moving 67% | 245 s
+pong original fly seed 4: 19/20 hits, moving 74% | 234 s
+pong original fly seed 5: 19/20 hits, moving 69% | 229 s
+pong original fly seed 6: 19/20 hits, moving 74% | 221 s
+pong original fly seed 7: 17/20 hits, moving 71% | 237 s
+pong original fly seed 8: 19/20 hits, moving 79% | 218 s
+pong original fly seed 9: 19/20 hits, moving 74% | 210 s
+pong original fly seed 10: 19/20 hits, moving 71% | 242 s

@@ -1,0 +1,6 @@
+[augment] public/data/evolve/neuronadd/steer_v2.json: +2 neurons, +443 synapses -> N 165124, E 10511481
+seed 2000  C 0.6932497636731811
+seed 2001  C 0.8949234411967203
+seed 2002  C 0.7825562307251543
+seed 2003  C 0.9056439878671616
+wrote public/data/evolve/neuronadd/cap_v2_2000-2003.json

@@ -1,0 +1,14 @@
+[augment] public/data/evolve/neuronadd/kc_50r.json: +2032 neurons, +37283 synapses -> N 167154, E 10548321
+kc50rDisj    seed 3000 trace 1.88 Hz  behav 0.026  novel -0.017  compMBON naive 105.2 Hz  KC 13.40 Hz  edges 2531
+kc50rDisj    seed 3001 trace 1.88 Hz  behav 0.004  novel 0.009  compMBON naive 105.0 Hz  KC 13.33 Hz  edges 2542
+kc50rDisj    seed 3002 trace -0.21 Hz  behav -0.044  novel 0.048  compMBON naive 105.4 Hz  KC 13.36 Hz  edges 2533
+kc50rDisj    seed 3003 trace 3.13 Hz  behav 0.079  novel -0.051  compMBON naive 104.4 Hz  KC 13.31 Hz  edges 2551
+kc50rDisj    seed 3004 trace -0.00 Hz  behav 0.005  novel -0.027  compMBON naive 105.2 Hz  KC 13.34 Hz  edges 2554
+kc50rDisj    seed 3005 trace 0.42 Hz  behav -0.066  novel 0.021  compMBON naive 106.0 Hz  KC 13.36 Hz  edges 2546
+kc50rDisj    seed 3006 trace 2.08 Hz  behav -0.012  novel -0.050  compMBON naive 105.6 Hz  KC 13.39 Hz  edges 2537
+kc50rDisj    seed 3007 trace 1.04 Hz  behav 0.054  novel 0.043  compMBON naive 104.8 Hz  KC 13.33 Hz  edges 2518
+kc50rDisj    seed 3008 trace 1.25 Hz  behav -0.038  novel -0.027  compMBON naive 105.0 Hz  KC 13.31 Hz  edges 2559
+kc50rDisj    seed 3009 trace 0.00 Hz  behav 0.054  novel 0.023  compMBON naive 104.6 Hz  KC 13.38 Hz  edges 2524
+kc50rDisj    seed 3010 trace 0.83 Hz  behav 0.004  novel -0.025  compMBON naive 104.4 Hz  KC 13.18 Hz  edges 2532
+kc50rDisj    seed 3011 trace 1.25 Hz  behav 0.058  novel 0.018  compMBON naive 104.4 Hz  KC 13.35 Hz  edges 2551
+== kc50rDisj: trace 1.13 ± 0.29 Hz, behaviour 0.010 ± 0.013 (avoid-ward on 4/12), novel -0.003

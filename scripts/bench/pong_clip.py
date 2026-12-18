@@ -2,6 +2,8 @@
 """Top-down side-by-side Pong clip: the original fly and the evolved fly on the same balls (seed 1).
 
   python3 scripts/bench/pong_clip.py <trace_original.json> <trace_winner.json> <out.gif> [n_balls] [right label]
+  python3 scripts/bench/pong_clip.py <trace_original.json> <trace_2.json> <out.gif> <n_balls> <label 2> <trace_3.json> <label 3>
+      (three panels: original, then the two others)
 
 Traces come from scripts/bench/pong.mjs --trace: one [paddle x, ball x, ball y] per 60 ms decision, with
 ['ball', hit] after each ball. The clip plays at real time (60 ms a frame).
@@ -40,10 +42,14 @@ def panel(state, name):
     if flash: d.text((x0 + W // 2, y0 + H // 2), flash[0], fill=(120, 255, 120) if flash[0] == 'HIT' else (255, 90, 90), font=font, anchor='mm')
     return im
 
-fo, fw = frames(to), frames(tw); n = max(len(fo), len(fw)); seq = []
+runs = [(frames(to), 'Original fly'), (frames(tw), RIGHT)]
+if len(sys.argv) > 7: runs.append((frames(sys.argv[6]), sys.argv[7]))
+n = max(len(f) for f, _ in runs); seq = []
 for k in range(n):
-    a, b = panel(fo[min(k, len(fo) - 1)], 'Original fly'), panel(fw[min(k, len(fw) - 1)], RIGHT)
-    c = Image.new('RGB', (a.width * 2 + 8, a.height), (18, 18, 22)); c.paste(a, (0, 0)); c.paste(b, (a.width + 8, 0)); seq.append(c)
+    ps = [panel(f[min(k, len(f) - 1)], lab) for f, lab in runs]
+    c = Image.new('RGB', (ps[0].width * len(ps) + 8 * (len(ps) - 1), ps[0].height), (18, 18, 22))
+    for j, im in enumerate(ps): c.paste(im, (j * (im.width + 8), 0))
+    seq.append(c)
 seq += [seq[-1]] * 15
 seq[0].save(out, save_all=True, append_images=seq[1:], duration=60, loop=0, optimize=True)
 print(out, len(seq), 'frames')
