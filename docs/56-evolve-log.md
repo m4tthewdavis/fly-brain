@@ -2514,3 +2514,31 @@ One generation is not a basin, and twelve candidates on eight seeds is a weak te
 scored 0.900 and 0.458 in the toy search above. But it is the first evidence about the splice's neighbourhood, and
 it points the same way as expectation 1: the splice is a point the search can neither improve on quickly nor fall
 off, which is what one would expect of a brain assembled from two searches' answers rather than found by one.
+
+### Check B passes: the patch does not move the instrument
+
+`--rescore` on `public/data/evolve/r9/V4_brainsmell.json`, seeds 2000–2011, pre-patch driver versus patched:
+
+| entry | pre-patch C | patched C | twelve per-seed doubles |
+|---|---|---|---|
+| original | 0.620516 | 0.620516 | identical |
+| V4 (`brainsmell`) | 0.362311 | 0.362311 | identical |
+
+**Twenty-four raw doubles compared at full precision with no tolerance, zero differences**, and the comparison was
+not limited to C: every stored ratio, every guard and every raw measurement (`flyScore`, `flyRest`, `baseFwd`,
+`sugarFwd` and the rest) is identical between the two files as well. V4's 0.362311 also reproduces round 9's
+published 0.3623 exactly, which is a second, independent check that the measurement has not drifted since.
+
+**What check B does not cover, stated plainly.** It exercises `rescore()` — the function every held-out and
+fresh-seed number in this project comes out of — and not the generation loop. The generation loop cannot be
+compared against its pre-patch self at all, because the pre-patch driver had no seed to hold fixed; that is the
+whole reason change 1 exists. So the coverage is: the measurement path is proven byte-identical, the search loop is
+proven deterministic under a seed, and the search loop's equality with the old one rests on an argument from the
+code rather than a measurement — with `EVOLVE_SEED` unset, `rnd` is bound to `Math.random` itself, so the sequence
+of draws is the same sequence, and the only other edits add keys to the output. That is weaker than check B, and it
+is the weakest link in this round.
+
+**Expectations 1 and 2 are met.** The patched driver is now in place in the round-10 worktree as well, so W4
+records `bestEver` from **generation 2** onward — generation 1 was already in flight when the gate passed, and
+nothing about generation 0 or 1 is restated by the change. `scripts/evolve/_prepatch.mjs`, the temporary copy the
+gate compared against, is removed from the branch; `git show HEAD~4:scripts/evolve/evolve.mjs` recovers it.
