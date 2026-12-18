@@ -2371,3 +2371,60 @@ The splice is still below the original by 0.197 (t −1.08), which is the shape 
 One caution for whoever reads the mean: the splice's per-seed scores run 0.000 to 1.408 — `0.475 0.065 0.000 1.408
 0.021 0.494 1.315 0.364 0.053 0.878 0.000 0.013`. Two seeds at exactly 0.000 mean a guard went to zero on those
 seeds, and the brain's average is carried by three good seeds. A brain this uneven is not yet a brain that works.
+
+## Round 11 (2026-12-18) — pre-registered before anything was run
+
+**The question: does the search driver throw away the best brain it finds?**
+
+Round 9's headline number could not be read because `evolve.mjs` line 105 reassigns `best = scored[0]` every
+generation without comparison. The saved genome is the leader of the **last** generation, not the best leader the
+search ever had. Nine rounds of saved files cannot settle how much that costs, because `history` kept each
+generation's scores and never its genomes — the evidence was discarded at the time it was made. So round 11 is a
+methods round: fix the driver, prove the fix changes nothing else, and then measure the thing the fix exposes.
+
+Three changes, all in `scripts/evolve/evolve.mjs`, none to the objective:
+
+1. **`EVOLVE_SEED=n` makes a search reproducible.** Every random draw in the search path — the Gaussian
+   perturbations, each generation's evaluation seeds, the final pick's seeds — goes through one `rnd()`. With the
+   variable unset, `rnd` *is* `Math.random`, so an ordinary run is draw-for-draw the run the driver made before
+   today. This exists to make check A below possible; nine rounds of searches have not been reproducible.
+2. **`bestEver`** records the best generation leader by its own common-random-number score, with its genome, saved
+   alongside — never instead of — the final pick. Restored across `--continue` chunks.
+3. **A fresh-seed re-measurement at the end of every search.** Seeds 3000–3011, after the held-out stage, scoring
+   the final pick, the best-ever leader (when it differs) and the same three shuffled-wiring controls. This is here
+   because the 2000–2011 set is no longer unseen: the neuron-addition branch found a +0.120 capability "gain" that
+   came entirely from the half of that set its design had been swept against, and it vanished on seeds 3000+.
+
+**The gate, before any result from the patched driver is believed.**
+
+- **A. Determinism.** With `EVOLVE_SEED=7`, two runs of the patched driver must produce byte-identical `best`,
+  `history` and `state`. If they do not, the seeding is incomplete and nothing below is reproducible.
+- **B. The measurement is untouched.** `--rescore` on the same input file, pre-patch driver versus patched, must
+  return identical raw doubles — no tolerance, full precision. If it does not, the patch moved the instrument and
+  every number taken with it afterwards is suspect.
+
+Both are byte-level, as on the neuron-addition branch, where the same style of gate is what made the "the fly is
+unchanged when nothing is added" claim worth anything.
+
+**Expectations.**
+
+1. Check A passes. 2. Check B passes.
+3. In round 10's completed searches, the best-ever leader differs from the final pick in at least one. If the final
+   pick is always the best-ever, the round-9 criticism was about nothing and change 2 is dead weight.
+4. **The null:** on seeds 3000–3011 the best-ever leader does *not* beat the final pick by more than one standard
+   error of the paired difference. A leader is a leader partly because its eight common random seeds were kind to
+   it, and re-scoring on unseen seeds should wash that out. If best-ever *does* beat the final pick on fresh seeds,
+   the driver has been discarding real gains since round 1 and every round's reported brain is the wrong one.
+5. Round 10's winner scores **lower** on 3000–3011 than on 2000–2011 by more than one standard error. Stated as the
+   suspicion to be tested rather than a hope: if it holds, "held out" has been meaning "swept against slowly".
+
+**What round 11 does not do.** The `lif.c` inhibition clamp stays on the list and out of this round. Line 59 has no
+clamp on `v`, so a conductance large enough to drive the membrane below `eInh` in one 0.5 ms Euler step makes the
+inhibitory term depolarising; the neuron-addition branch demonstrated it with a GABAergic twin that *raised* its
+target's firing from 10 spikes to 12. Fixing it changes every number this project has ever produced, so it needs
+its own branch, its own equivalence gate, and a re-measurement of the held-out set before and after. Not today.
+
+**Compute.** Round 10's two remaining searches and this round's gate run in this container, on four cores, at no
+cost in model usage beyond the writing. Round 10's searches were lost yesterday because their state lived in four
+cloud sessions that hit the account's five-hour limit; nothing about the search itself failed. Local background
+processes with `--chunk 1` and `--continue` cannot lose a generation to a session ending.
