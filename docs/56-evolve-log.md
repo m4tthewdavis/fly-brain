@@ -2458,3 +2458,33 @@ and the second run reached generation 0 before it died with `0.9001071745943323`
 identical to the digit. The seeded RNG does what it claims for at least one generation. The gate is being run again
 in full, and until it reports on two complete runs plus the `--rescore` comparison, check A is not passed, only
 unfalsified.
+
+### Check A passes, and the toy search it ran on immediately complicates the round's premise
+
+Two complete runs under `EVOLVE_SEED=7`, 2 generations, population 4, one eval per candidate:
+
+| | run a | run b |
+|---|---|---|
+| gen 0 genBest / genMean | 0.9001071745943323 / 0.22502679364858308 | identical |
+| gen 1 genBest / genMean | 0.4574338444019868 / 0.1143584611004967 | identical |
+
+**The two output files are byte-identical in their entirety**, and both reproduce the run that completed before the
+detached processes were reaped — the same digits across both generations, three independent runs in agreement.
+**Check A passes.** Searches are reproducible for the first time in eleven rounds.
+
+**Now the part that matters more.** In that toy search `bestEver` is generation 0 at C 0.900 and the saved `best`
+is generation 1 at C 0.458 — and **the genome is the same genome**. Candidate 0 of each generation is the
+incumbent, so generation 1's leader *was* generation 0's leader, re-scored on a fresh set of common random seeds.
+One brain, scored twice, 0.900 and 0.458.
+
+That is not the driver discarding a better brain. It is the same brain's score moving by 0.44 between two sets of
+eight seeds, and it means something uncomfortable for change 2: **`bestEver` as defined compares scores taken on
+different seed sets, so it selects the generation whose seeds were kindest, not the best brain.** The round-9
+correction was about exactly this kind of statistic. Recording it is still right — the genome was being thrown away
+and now it is not — but `bestEver.C` is not evidence that the genome is better, and no entry in this log should
+treat it as such. The number that can settle it is the fresh-seed re-measurement in change 3, where the final pick
+and the best-ever leader are scored on one common set of seeds neither was selected on.
+
+This also sharpens expectation 4's null. The question is not "is the best-ever leader better" — on its own score it
+is better by construction. It is whether a genome picked for topping one generation survives being re-measured on
+seeds that had no part in picking it.
