@@ -2678,3 +2678,104 @@ Round 10's search cannot: one generation costs 1 h 21 m against a ~1 h 56 m wind
 of a generation. Round 12 runs **no search at all** — it is seven brains × twelve seeds = 84 evaluations, about
 35 minutes at four workers, inside one window with an hour to spare. The expensive part of this project was never
 the measurement; it was the search, and this round does not need one.
+
+### Round 12 scored
+
+Seeds 2000–2011, `CAPABILITY_V=10`, four workers, 84 evaluations in one call.
+
+| brain | C | d vs original (paired) | t |
+|---|---|---|---|
+| **original** | **0.6205 ± 0.0810** | — | — |
+| B walk V2 | 0.4795 ± 0.0827 | −0.1411 ± 0.1227 | −1.15 |
+| Bflip walk V2 negated | 0.1526 ± 0.0624 | −0.4679 ± 0.1123 | −4.17 |
+| Aflip vision V1 negated | 0.0344 ± 0.0187 | −0.5861 ± 0.0913 | −6.42 |
+| A vision V1 | 0.0000 | −0.6205 ± 0.0810 | −7.66 |
+| A2 vision V3 | 0.0000 | −0.6205 ± 0.0810 | −7.66 |
+| AB vision+walk | 0.0000 | −0.6205 ± 0.0810 | −7.66 |
+
+| guard | original | A | A2 | B | AB | Aflip | Bflip |
+|---|---|---|---|---|---|---|---|
+| fly | 1.000 | 0.289 | 0.352 | 0.938 | 0.363 | 0.993 | 0.796 |
+| **alarm** | 1.000 | **0.000** | **0.000** | 1.000 | **0.000** | 1.000 | 1.000 |
+| restDN | 1.000 | 0.908 | 0.929 | 0.900 | 0.892 | 0.994 | 0.954 |
+| gfReal | 1.000 | 0.833 | 0.674 | 1.000 | 0.868 | 0.688 | 1.000 |
+| kcSparse | 1.000 | 1.000 | 1.000 | 0.949 | 0.932 | 1.000 | 0.990 |
+| optomotor | 0.937 | 0.485 | 0.767 | 0.833 | 0.585 | 0.364 | 0.905 |
+| **loomSteer** | 0.858 | **1.000** | **1.000** | 0.770 | **1.000** | 0.189 | 0.388 |
+| **sugarStop** | 0.919 | 0.895 | 0.916 | **1.000** | **1.000** | 0.923 | 0.759 |
+| takeoff | 1.000 | 0.899 | 0.994 | 1.000 | 0.851 | 0.714 | 1.000 |
+| poison, kcSignal, restMN9, dnFloor, memSign, mix41, csRetain, memFloor, memBoth | 1.000 | ≥0.970 | ≥1.000 | ≥0.980 | ≥0.968 | ≥0.978 | ≥0.975 |
+
+**Expectation 1 — MET, exactly.** The original returned `C = 0.6205160723529476`, bit-identical to round 9's
+value, with the same twelve per-seed numbers and optomotor 0.937, loomSteer 0.858, sugarStop 0.919. The harness
+has not drifted. (Round 10's log quoted seed 2010 as 0.813; the stored value is 0.8125, so that was my rounding,
+not a change.)
+
+**Expectation 2 — HALF MET, and the half that failed is the interesting one.** Block A took loomSteer from 0.858
+to a perfect **1.000**, and the raw measure says it is real and large: `loomAway` 4.063 → **10.984**, 2.7× the
+original's steering-away response. But optomotor went the wrong way, 0.937 → **0.485**, and the prediction of
+≥0.98 failed badly.
+
+**Expectation 3 — MET.** Block B took sugarStop from 0.919 to a perfect **1.000**.
+
+**Expectation 4 — MET, cleanly, for both blocks.** Negating block A's two genes drove loomSteer to 0.189 and
+`loomAway` to **−0.639** — a fly that steers *toward* the looming stimulus. Negating block B drove sugarStop to
+0.759, below the original. Both gains are specific to the direction of the edit, not to perturbing those pathways
+at all. This is the strongest control result the project has produced.
+
+**Expectation 5 — FAILED, as predicted.** No edit beat the original. The best, block B at 0.4795, is 0.1411 below
+it (t −1.15).
+
+**Expectation 6 — the mean-level arithmetic is good to about 1–3%.** `mean(ratios) × product(guards)` against the
+actual C: original 0.6267 vs 0.6205, B 0.4649 vs 0.4795. So the Jensen term is small and the 0.840 ceiling
+estimate stands as an estimate.
+
+#### What actually happened to block A: the fly sets off its own alarm
+
+`capability.mjs:224` defines `alarm` as `clamp(1 − flowGF/2, 0, 1) × …`, where `flowGF` is giant-fibre firing to
+**translational optic flow** — the visual field a fly sees when it flies forward. The original fires **0 spikes**.
+Block A fires **20.3**. Block A2 fires **24.0**. The sign-flipped control fires **0**.
+
+Strengthening `visual proj→central` by 2.35× builds a brain that cannot tell its own forward motion from an
+approaching predator: it triggers the escape reflex at ordinary optic flow. `alarm` goes to zero, and because
+`C = mean(ratios) × product(guards)`, **one guard at zero makes C exactly zero** — which is why three of the six
+edits score 0.0000 despite A and AB holding loomSteer at a perfect 1.000.
+
+**This falsifies the premise the round was designed on.** I pre-registered these blocks as composable because they
+sit in different parts of the brain. They are not independent of the background they sit in. V1 carries the same
+gene 5 at the same +1.232 and keeps `alarm` at 0.958 — so V1's *other* genes, most likely the central
+excitation/inhibition block (genes 0–3, where V1 runs `I→E central` at +0.411, a third more inhibition onto
+excitatory central neurons), are what keep the false alarm suppressed. A gene block that is safe inside one genome
+is not safe on its own.
+
+#### Block B is the real result, and it is the best non-original brain so far
+
+C = 0.4795 ± 0.0827 beats round 10's splice (0.4238) and is **not significantly below the original** (t −1.15).
+More striking is where it wins and loses:
+
+| | original | B walk V2 |
+|---|---|---|
+| odour | 1.000 | 1.036 |
+| escape | 1.000 | 1.213 |
+| feeding | 0.242 | **0.327** |
+| energy | 1.000 | 1.015 |
+| memory | 1.000 | 1.024 |
+| **mean(ratios)** | 0.8483 | **0.9230** |
+| **product(guards)** | **0.7388** | 0.5037 |
+
+**Block B improves every one of the five reward terms and loses only on guards.** Five genes of the walking path
+make the fly better at every job the objective scores — feeding by 35% — and the entire loss comes from
+collateral: `restDN` 1.000 → 0.900, `optomotor` 0.937 → 0.833, `loomSteer` 0.858 → 0.770, `kcSparse` 1.000 →
+0.949, `fly` 1.000 → 0.938. Not one of those is catastrophic. Multiplied together they cost 32%.
+
+If block B's sugarStop gain could be had without the collateral, C would be 0.6205 / 0.919 = **0.675** — the first
+brain in this project to beat the fly evolution built.
+
+#### A limitation this round exposed in the harness
+
+Block B's twelve per-seed scores are `0, 0.686, 0.25, 0, 0.539, 0.549, 0.685, 0.647, 0.717, 0.632, 0.828, 0.22`.
+**Two of the twelve are exactly zero**, so some guard collapses completely on seeds 2000 and 2003 while averaging
+near 1.000 across the rest. `rescore()` stores only the mean of each guard, so a mean of 0.938 cannot be
+distinguished from "1.000 on ten seeds and 0 on two" — and those are very different brains. Recording per-seed
+guards is a one-key addition to the output and belongs in its own commit behind its own equivalence gate, like
+round 11's changes. Logged, not yet done.
