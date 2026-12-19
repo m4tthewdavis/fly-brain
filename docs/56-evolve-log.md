@@ -2779,3 +2779,48 @@ near 1.000 across the rest. `rescore()` stores only the mean of each guard, so a
 distinguished from "1.000 on ten seeds and 0 on two" — and those are very different brains. Recording per-seed
 guards is a one-key addition to the output and belongs in its own commit behind its own equivalence gate, like
 round 11's changes. Logged, not yet done.
+
+## Round 12, second measurement — pre-registration: decompose block B
+
+Written before any brain of this measurement was scored. The window freed by the first measurement finishing in
+35 minutes is spent on the question that measurement raised.
+
+### Why
+
+Block B improved all five reward terms and lost only on guards, none of them catastrophic on its own. Its sugarStop
+gain is perfect (0.919 → 1.000) and its collateral is spread across five guards that each cost 5–11%. If the gain
+and the collateral are carried by *different genes of the block*, a smaller edit beats the original: C would be
+0.6205 / 0.919 = 0.675.
+
+Block B is five genes. This measurement scores each of them alone on the original's background, plus two subsets,
+on the same twelve seeds:
+
+| brain | genes | value from V2 |
+|---|---|---|
+| B4 | sensory→central | +0.163 |
+| B7 | central→DN | −0.200 |
+| B9 | DN→cord | +0.510 |
+| B10 | cord E→E | −0.493 |
+| B11 | cord I→all | +0.132 |
+| B79 | central→DN, DN→cord | the DN-directed pair, no cord genes |
+| Bno10 | 4, 7, 9, 11 | block B less the largest single cut |
+
+### Expectations
+
+1. **sugarStop is carried by gene 9, `DN→cord` at +0.510.** Prediction: B9's sugarStop ≥ 0.98, and no
+   single-gene edit other than B9 reaches 0.98. Gene 9 is the one gene where V2 is uniquely positive among V1–V4
+   (V1 −0.493, V3 −1.069, V4 −0.391), and V2 and the splice are the only brains that ever scored sugarStop above
+   0.94. If instead the gain needs several genes together, B9 falls short and `Bno10` or `B79` carries it.
+2. **The collateral separates from the gain.** At least one single-gene edit holds `restDN`, `optomotor` and
+   `loomSteer` all within 0.02 of the original while reaching sugarStop ≥ 0.98. If every edit that buys sugarStop
+   also loses those three, the gain and the collateral are the same mechanism and block B is a dead end.
+3. **Additivity.** Block B's guard product (0.5037) is approximately the product of its five single-gene guard
+   products, each taken relative to the original. Deviation beyond 10% means the genes interact, as block A's did
+   with its background.
+4. **The headline: some edit beats the original**, C > 0.6205 paired over the twelve seeds with t > 2. Unlike
+   expectation 5 of the first measurement I am not predicting this one to fail — block B's ratio/guard split is
+   the most favourable this project has seen. But the base rate is twelve rounds and no wins, so the honest prior
+   is still against it.
+5. **No edit zeroes a guard.** None of these genes touches the visual projection, so the `alarm` collapse that
+   zeroed A, A2 and AB should not recur. If a walking-path gene zeroes a guard, that is a new finding and the
+   round's most important one.
