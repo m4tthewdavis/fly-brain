@@ -2902,3 +2902,35 @@ pre-registered, and that is the next measurement.
 worst seed is 2009 as well. **Seed 2009 is where the walking-path edits break**, and the harness cannot presently
 say which guard does it, because `rescore()` stores only guard means. That limitation, logged earlier today as a
 nice-to-have, is now blocking a specific question.
+
+## Round 12, third measurement — pre-registration: confirm B7 on fresh seeds at higher power
+
+Written before any brain of this measurement was scored.
+
+B7 exceeds the original's capability score by +0.1814 but misses the pre-registered t > 2 at t = 1.69, so it does
+not yet count. Two things are wrong with the evidence and both have the same fix.
+
+**Power.** At the observed effect (d 0.1814, sd 0.3718) a paired t of 2 needs **17 seeds**. Twelve were used.
+
+**Seed family.** Nothing selected B7 by search — it is a single-gene edit named in a pre-registration — but the
+*choice* of block B came from its performance on seeds 2000–2011, and B7 was then found by decomposing that block
+on the same twelve seeds. There is a selection path, so the number must be re-measured on seeds the choice never
+touched.
+
+This measurement scores the original, B7, B9 and Bno10 on **seeds 3000–3023**, twenty-four seeds that no decision
+in this project has used, under `CAPABILITY_V=10`. 96 evaluations, about 40 minutes.
+
+### Expectations
+
+1. **The test. B7 beats the original on fresh seeds: d > 0 with paired t > 2.** This is the whole point of the
+   measurement. If it misses again, B7 does not beat the original and this log will say so in those words. No
+   substitute statistic will be adopted afterwards to rescue it.
+2. **B7's guard profile reproduces.** sugarStop ≥ 0.98, `fly` ≥ 0.98, `optomotor` within 0.02 of the original's on
+   the same seeds, and `flowGF` = 0 (none of block A's false alarm). If the profile does not reproduce, the
+   twelve-seed profile was noise.
+3. **B9 also beats the original, by less than B7.** Predicted 0 < d(B9) < d(B7).
+4. **Bno10 does not beat B7.** Adding the other three genes back to B7 does not help, consistent with the
+   additivity failure already measured.
+5. **The outlier is a property of the brain, not of seed 2009.** At least one of the twenty-four fresh seeds puts
+   B7 below 0.30. If none does, the 0.133 at seed 2009 was specific to that seed and B7's true variance is much
+   lower than the twelve-seed estimate — which would make it stronger, not weaker, and would need saying.
