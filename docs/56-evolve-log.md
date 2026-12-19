@@ -2587,3 +2587,94 @@ after.
 its own eight CRN seeds. Those two numbers are not comparable to each other — different seed sets — and neither is
 comparable to the 0.4238 the unsearched splice scored on the twelve held-out seeds. Nothing here yet says the
 search is improving the splice or damaging it.
+
+## Round 12 (2026-12-19) — pre-registration: minimal targeted edits to the original
+
+Written before any brain of this round was scored.
+
+### What eleven rounds of searching missed
+
+Round 10's held-out stage scored the splice, V1, V2, V3, V4 and the original on the same twelve seeds
+(2000–2011), and for the first time this round reads the **per-guard** columns of that table rather than the C
+column alone:
+
+| guard | original | splice | V1 | V2 | V3 | V4 |
+|---|---|---|---|---|---|---|
+| fly | **1.000** | 0.691 | 0.753 | 0.873 | 0.655 | 0.799 |
+| alarm | **1.000** | 0.708 | 0.958 | 0.958 | 1.000 | 0.958 |
+| gfReal | **1.000** | 0.507 | 0.722 | 0.910 | 0.917 | 1.000 |
+| kcSparse | **1.000** | 0.971 | 0.938 | 0.990 | 1.000 | 0.992 |
+| optomotor | 0.937 | 0.942 | **1.000** | 0.923 | **1.000** | 0.908 |
+| loomSteer | 0.858 | 0.818 | **1.000** | 0.577 | **1.000** | **1.000** |
+| sugarStop | 0.919 | **0.999** | 0.461 | 0.949 | 0.504 | 0.402 |
+| takeoff | **1.000** | 0.782 | 0.776 | 0.558 | 0.764 | 0.987 |
+| mix41 | **1.000** | 0.846 | 0.905 | 0.770 | 0.602 | 0.819 |
+| csRetain | **1.000** | 0.939 | **1.000** | 0.472 | 0.528 | **1.000** |
+| poison, kcSignal, restMN9, restDN, dnFloor, memSign, memFloor, memBoth | 1.000 | ≥0.990 | ≥0.994 | ≥0.909 | ≥0.982 | ≥0.987 |
+
+`capability.mjs:295` is the whole story: `C = mean(ratios) × product(guards)`. Two things follow.
+
+**First, the original is not perfect on its own objective.** It scores 1.000 on fifteen of eighteen guards and
+loses on exactly three: optomotor 0.937, loomSteer 0.858, sugarStop 0.919. Their product is 0.7388, so **26% of
+the original fly's capability score is thrown away by three guards.**
+
+**Second, every one of those three guards has already been reached by an evolved brain** — optomotor 1.000 by V1
+and V3, loomSteer 1.000 by V1, V3 and V4, sugarStop 0.999 by the splice and 0.949 by V2. Evolution has never
+failed to find these gains. It has failed to *keep* them: every brain that wins one of the three pays for it in
+`fly`, `gfReal`, `takeoff`, `mix41` or `csRetain`, and because C is a product, one guard at 0.5 halves everything.
+
+This also sharpens round 10's finding rather than overturning it. The splice's sugarStop gain (0.461 → 0.999) was
+reported as costing nothing detectable in C, and at the level of C that is still true (+0.0803 ± 0.1510 over V1,
+t 0.53). The guard columns show where the cost actually went: `gfReal` 0.722 → 0.507, `alarm` 0.958 → 0.708,
+`loomSteer` 1.000 → 0.818. It was not free; it was a trade that roughly cancelled.
+
+### The question
+
+Eleven rounds have started every search from an evolved brain or from scratch and tried to re-optimise globally.
+Round 12 inverts that: **start from the original, which already holds fifteen guards at 1.000, and apply the
+smallest gene block that is known to buy one of its three imperfect guards.** Everything else stays at the fly's
+own wiring.
+
+Two blocks, read off the table above:
+
+- **A, vision** — genes 5 (`visual proj→central`) and 6 (`visual proj→DN`), taken from V1 (+1.232, −0.798).
+  Targets optomotor and loomSteer. A second route, **A2**, takes the same two genes from V3 (+1.306, −0.329),
+  which reaches the same two guards by a much weaker cut to `visual proj→DN`.
+- **B, walking** — genes 4, 7, 9, 10, 11 (`sensory→central`, `central→DN`, `DN→cord`, `cord E→E`, `cord I→all`),
+  taken from V2 (+0.163, −0.200, +0.510, −0.493, +0.132). Targets sugarStop. This is the block round 10 proved
+  carries sugarStop into a foreign background.
+
+Plus **AB** (both blocks together), and a sign-flipped control for each block (**Aflip**, **Bflip**: the same
+genes, every value negated), which asks whether a guard gain is specific to the direction of the edit or follows
+from perturbing those pathways at all.
+
+Eight brains in total including the original, scored on seeds 2000–2011 — the same held-out set as the table
+above, so every number here is directly comparable to it, and the original's twelve per-seed values are a
+built-in check that nothing in the harness has drifted.
+
+### Expectations
+
+1. **The original reproduces exactly.** Its twelve per-seed C values come back bit-identical to round 9's
+   `0.408 0.519 0.555 1.000 0.567 0.277 0.031 0.800 0.850 0.800 0.813 0.825`, C = 0.6205, with optomotor 0.937,
+   loomSteer 0.858 and sugarStop 0.919. Same seeds, same code: anything else means the harness moved.
+2. **Block A raises its two target guards.** optomotor and loomSteer both ≥ 0.98, against the original's 0.937
+   and 0.858.
+3. **Block B raises sugarStop** to ≥ 0.98, against the original's 0.919.
+4. **The sign-flipped controls do not.** Aflip's optomotor ≤ 0.937 and Bflip's sugarStop ≤ 0.919. If a flip buys
+   the guard too, the gain is not about the direction of the edit and expectations 2 and 3 mean much less.
+5. **At least one edit beats the original on C**, paired over the twelve seeds, t > 2. **This is the expectation
+   I expect to fail.** Every block that bought a guard in V1–V4 also cost `gfReal`, `alarm`, `takeoff` or `fly`,
+   and in the original those four start at 1.000, so they have only one direction to move. The outcome I actually
+   predict is each block raising its target guard while lowering two or three others, leaving C within noise of
+   0.6205 or below it. Recording the prediction so the failure counts as one.
+6. **Ceiling, for scale.** If all three guards reached 1.000 and nothing else moved, C would be
+   0.6205 / (0.937 × 0.858 × 0.919) = **0.840** — a 35% gain over the fly evolution built, and the first brain in
+   this project to beat it. This is an approximation and not a target: C averages a per-seed product, not a
+   product of per-seed means, so the mean-level arithmetic is off by a Jensen term of unknown sign.
+
+### Why this round can actually finish
+
+Round 10's search cannot: one generation costs 1 h 21 m against a ~1 h 56 m window, so every launch discards part
+of a generation. Round 12 runs **no search at all** — it is eight brains × twelve seeds = 96 evaluations, about
+40 minutes at four workers, inside one window with an hour to spare. The expensive part of this project was never
+the measurement; it was the search, and this round does not need one.
