@@ -2934,3 +2934,77 @@ in this project has used, under `CAPABILITY_V=10`. 96 evaluations, about 40 minu
 5. **The outlier is a property of the brain, not of seed 2009.** At least one of the twenty-four fresh seeds puts
    B7 below 0.30. If none does, the 0.133 at seed 2009 was specific to that seed and B7's true variance is much
    lower than the twelve-seed estimate — which would make it stronger, not weaker, and would need saying.
+
+### Round 12, third measurement scored — B7 does not beat the original
+
+Seeds 3000–3023, twenty-four seeds, `CAPABILITY_V=10`, 96 evaluations.
+
+| brain | C | d vs original (paired, n=24) | t | seeds won |
+|---|---|---|---|---|
+| **original** | **0.6784 ± 0.0649** | — | — | — |
+| B7 `central→DN` × 0.87 | 0.6866 ± 0.0501 | **+0.0081 ± 0.0754** | **0.11** | 11/24 |
+| B9 `DN→cord` × 1.42 | 0.5621 ± 0.0792 | −0.1163 ± 0.0919 | −1.27 | 11/24 |
+| Bno10 | 0.4822 ± 0.0664 | −0.1962 ± 0.1097 | −1.79 | 8/24 |
+
+**Expectation 1 — FAILED. B7 does not beat the original.** I committed in advance to writing that in those words
+if the test missed a second time, and it missed by a distance: the advantage falls from +0.1814 (t 1.69, winning
+11 of 12 seeds) to **+0.0081 (t 0.11, winning 11 of 24)**. Not a smaller effect — no effect. The fresh measurement
+also *excludes* the twelve-seed estimate: +0.1814 sits 2.30 standard errors above the fresh value. No substitute
+statistic is being adopted, as promised. **The +0.1814 was a property of seeds 2000–2011, not of the brain.**
+
+**Expectation 2 — not met.** B7's guard profile did not reproduce. sugarStop held (0.992 ≥ 0.98 ✓) and `flowGF`
+stayed at 0 ✓, but `fly` fell to 0.935, below the 0.98 predicted, and `optomotor` moved by +0.112 rather than
+staying within 0.02 of the original's.
+
+**Expectation 3 — FAILED.** B9 was predicted to beat the original by less than B7. It is *worse* than the original
+by 0.1163.
+
+**Expectation 4 — met.** Bno10 (−0.1962) does not beat B7. Adding genes back still hurts, which is the one
+conclusion from the second measurement that survives.
+
+**Expectation 5 — met, and it was the warning sign.** At least one fresh seed was predicted to put B7 below 0.30.
+Three did: 0.227, 0.234, 0.248. The collapse at seed 2009 was a property of the brain, not of that seed — which
+means the twelve-seed run simply happened to catch one instance of it instead of three.
+
+#### Why the round's founding observation was also seed-dependent
+
+The round was built on "the original loses 26% of its score to three guards: optomotor 0.937, loomSteer 0.858,
+sugarStop 0.919." On seeds 3000–3023 the same original scores **optomotor 0.848, loomSteer 0.927, sugarStop
+0.969**, and C = 0.6784 rather than 0.6205. The guard product is similar (0.7622 against 0.7388) but its
+*composition* is not: optomotor is now the largest loss and sugarStop has nearly closed. **The three weak guards
+the entire round aimed at are not stable across seed families.** An edit aimed at the weakest guard of one family
+is aimed at nothing in particular in another.
+
+#### The finding that actually matters, and it is methodological
+
+This is the **third** time in this project that an apparent capability gain has evaporated on fresh seeds. The
+reason is now measurable rather than mysterious. The paired per-seed standard deviation of C between two brains is
+about **0.37**. For a paired t of 2 that requires
+
+| effect in C | seeds needed |
+|---|---|
+| 0.18 | 17 |
+| 0.10 | 55 |
+| 0.05 | 218 |
+
+Every held-out stage in this project has used **twelve**. Twelve seeds can only detect a difference of roughly
+0.18 in C, which is 29% of the original's score — an enormous effect. Every gain this project has reported below
+that size, in eleven rounds, was below its own detection threshold, and the ones that looked significant were the
+ones where noise happened to line up. The searches were not finding brains; they were finding seed sets.
+
+Nothing is wrong with the objective, the connectome or the driver. The measurement was never powerful enough to
+answer the question being asked of it, and no amount of further searching fixes that. **The next round's work is
+to raise the held-out stage to at least 55 seeds and re-measure what the project already believes**, starting with
+the original against B7 and against round 10's splice, before any new brain is proposed.
+
+#### What survives from round 12
+
+- **The alarm failure is real and large**: strengthening `visual proj→central` takes giant-fibre firing to
+  translational optic flow from 0 spikes to 20.3, on both seed families. A 20-spike difference is not a noise
+  effect. The fly genuinely cannot distinguish its own forward motion from an approaching predator.
+- **Gene blocks are not independent of their background.** V1 carries the same gene 5 at the same value and keeps
+  `alarm` at 0.958; alone on the original it goes to zero.
+- **The sign-flipped controls worked**, on both measurements, and are the cleanest control result the project has.
+- **Adding genes to a working edit makes it worse**, confirmed on both seed families (Bno10 < B7 on each).
+- **Nothing beats the original.** After twelve rounds the best honest statement is unchanged: no rewiring of this
+  connectome has been shown to improve on the fly's own.
