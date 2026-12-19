@@ -2824,3 +2824,81 @@ on the same twelve seeds:
 5. **No edit zeroes a guard.** None of these genes touches the visual projection, so the `alarm` collapse that
    zeroed A, A2 and AB should not recur. If a walking-path gene zeroes a guard, that is a new finding and the
    round's most important one.
+
+### Round 12, second measurement scored — one gene beats the original
+
+Seeds 2000–2011, `CAPABILITY_V=10`, four workers, 96 evaluations.
+
+| brain | gene(s) edited | C | d vs original (paired) | t |
+|---|---|---|---|---|
+| **B7** | `central→DN` × 0.87 | **0.8019 ± 0.0000** | **+0.1814 ± 0.1073** | **1.69** |
+| B9 | `DN→cord` × 1.42 | 0.6870 | +0.0665 ± 0.0856 | 0.78 |
+| Bno10 | 4, 7, 9, 11 | 0.6258 | +0.0053 ± 0.1188 | 0.04 |
+| **original** | — | **0.6205** | — | — |
+| B79 | 7 + 9 | 0.5833 | −0.0372 ± 0.1439 | −0.26 |
+| B11 | `cord I→all` × 1.10 | 0.5663 | −0.0542 ± 0.1114 | −0.49 |
+| B10 | `cord E→E` × 0.71 | 0.4665 | −0.1540 ± 0.1331 | −1.16 |
+| B (all five) | 4, 7, 9, 10, 11 | 0.4795 | −0.1411 ± 0.1227 | −1.15 |
+| B4 | `sensory→central` × 1.12 | 0.3916 | −0.2290 ± 0.1577 | −1.45 |
+
+| guard | original | B4 | B7 | B9 | B10 | B11 | B79 | Bno10 |
+|---|---|---|---|---|---|---|---|---|
+| fly | 1.000 | 0.780 | **1.000** | 0.963 | 0.901 | 0.924 | 0.972 | 0.942 |
+| restMN9 | 1.000 | 0.953 | 0.997 | 0.952 | 0.944 | 0.952 | 0.983 | 0.986 |
+| restDN | 1.000 | 0.871 | 0.954 | **1.000** | 0.967 | **1.000** | 0.948 | 0.906 |
+| gfReal | 1.000 | 1.000 | **1.000** | 1.000 | 1.000 | 1.000 | 1.000 | 0.993 |
+| kcSparse | 1.000 | 0.941 | **1.000** | 1.000 | 1.000 | 1.000 | 1.000 | 0.933 |
+| optomotor | 0.937 | 0.750 | **0.937** | 0.905 | 1.000 | 0.794 | 0.861 | 0.964 |
+| loomSteer | 0.858 | 0.944 | **0.955** | 0.948 | 0.920 | 0.999 | 0.752 | 0.887 |
+| sugarStop | 0.919 | 0.818 | **1.000** | 0.999 | 0.709 | 0.945 | 1.000 | 1.000 |
+| **guard product** | **0.7388** | 0.3530 | **0.8516** | 0.7852 | 0.5358 | 0.6596 | 0.5868 | 0.6670 |
+| **mean(ratios)** | 0.8483 | 0.8847 | **0.9248** | 0.8584 | 0.8532 | 0.8925 | 0.8962 | 0.9344 |
+
+**B7 is a single gene — `central→DN` weakened to 0.87× — and it is the first brain in this project whose
+capability score exceeds the original's.** It raises both halves of the objective at once: mean(ratios) 0.8483 →
+0.9248 and guard product 0.7388 → **0.8516**. It is the only brain ever scored here that holds `fly`, `gfReal`,
+`kcSparse` at 1.000 and `optomotor` at exactly the original's 0.937 while raising `sugarStop` to 1.000 and
+`loomSteer` to 0.955. Its only losses anywhere are `restDN` 1.000 → 0.954 and `restMN9` 1.000 → 0.997.
+
+The raw measures say what it did: `sugarWin` 4.062 → **7.708**, so the fly's slowing on leg sugar nearly doubles;
+`mix41` −16.354 → −9.792; `baseDN` 8.287 → 7.233 Hz, a lower resting descending drive, which is exactly what
+weakening `central→DN` should do; `flowGF` stays at **0**, so none of block A's false alarm. One interpretation —
+and it is an interpretation, not a measurement — is that the original's `central→DN` is strong enough to keep
+descending neurons partly driven by central background activity, and damping it 13% lets genuine sensory signals
+stand out. Nothing here tests that.
+
+#### Scoring the expectations, including the one that matters
+
+**Expectation 1 — half met.** Gene 9 does carry sugarStop, as predicted: 0.919 → 0.999. The other half of the
+prediction, that no other single gene reaches 0.98, **failed**: B7 reaches 1.000. Two genes of the block carry
+sugarStop independently.
+
+**Expectation 2 — not met as written, but substantively supported.** No edit held `restDN`, `optomotor` and
+`loomSteer` all within 0.02 of the original while reaching sugarStop ≥ 0.98: B7 misses on restDN (0.954) and B9 on
+optomotor (0.905). The *point* of the expectation — that the gain separates from the collateral — is carried
+decisively: B7 reaches sugarStop 1.000 with a guard product of 0.8516 against the full block's 0.5037.
+
+**Expectation 3 — failed, decisively, and informatively.** Multiplying the five single-gene guard products
+(relative to the original: 0.478, 1.153, 1.063, 0.725, 0.893) predicts a block-B guard product of 0.2801. The
+actual value is 0.5037 — the block is **80% better than additivity predicts**, so these genes strongly compensate
+one another. And the reverse of what the round assumed is also true: **the best single gene beats the whole block
+by 0.32 in C.** Adding the other four genes to B7 makes the brain worse.
+
+**Expectation 4 — NOT met at the pre-registered threshold.** I registered "C > 0.6205 paired, t > 2". B7 clears
+the first (0.8019) and misses the second: **t = 1.69**, two-sided p ≈ 0.12. Three edits exceed the original's
+point estimate (B7, B9, Bno10); none clears t > 2. **This does not yet count as beating the original.**
+
+Why the t is low is worth stating exactly, because it changes what to do next rather than what to claim. B7's
+twelve per-seed scores are `0.871, 0.920, 0.842, 0.886, 0.759, 0.942, 0.741, 0.852, 0.872, 0.133, 0.922, 0.883`.
+Eleven of the twelve sit between 0.74 and 0.94, and B7 beats the original on **11 of 12 seeds**, several of them
+by enormous margins (0.408 → 0.871, 0.277 → 0.942, 0.031 → 0.741). The whole of the variance is one seed, 2009,
+where it falls to 0.133 against the original's 0.800. A sign test on 11 of 12 would give p = 0.003, but **I did not
+pre-register a sign test and am not going to adopt one after seeing the data** — it is recorded here as an
+observation about where the variance lives, not as a result. The right response to a t of 1.69 is more seeds,
+pre-registered, and that is the next measurement.
+
+**Expectation 5 — met at the mean level, failed at the per-seed level.** No brain's *mean* guard is zero. But
+`Bno10` scored exactly **0** on seed 2009, which can only happen if a guard collapsed completely there, and B7's
+worst seed is 2009 as well. **Seed 2009 is where the walking-path edits break**, and the harness cannot presently
+say which guard does it, because `rescore()` stores only guard means. That limitation, logged earlier today as a
+nice-to-have, is now blocking a specific question.
