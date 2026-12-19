@@ -2648,7 +2648,7 @@ Plus **AB** (both blocks together), and a sign-flipped control for each block (*
 genes, every value negated), which asks whether a guard gain is specific to the direction of the edit or follows
 from perturbing those pathways at all.
 
-Eight brains in total including the original, scored on seeds 2000–2011 — the same held-out set as the table
+Seven brains in total including the original, scored on seeds 2000–2011 — the same held-out set as the table
 above, so every number here is directly comparable to it, and the original's twelve per-seed values are a
 built-in check that nothing in the harness has drifted.
 
@@ -2675,6 +2675,6 @@ built-in check that nothing in the harness has drifted.
 ### Why this round can actually finish
 
 Round 10's search cannot: one generation costs 1 h 21 m against a ~1 h 56 m window, so every launch discards part
-of a generation. Round 12 runs **no search at all** — it is eight brains × twelve seeds = 96 evaluations, about
-40 minutes at four workers, inside one window with an hour to spare. The expensive part of this project was never
+of a generation. Round 12 runs **no search at all** — it is seven brains × twelve seeds = 84 evaluations, about
+35 minutes at four workers, inside one window with an hour to spare. The expensive part of this project was never
 the measurement; it was the search, and this round does not need one.
