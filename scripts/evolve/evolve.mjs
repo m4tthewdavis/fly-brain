@@ -44,8 +44,8 @@ if (REFERENCE) {
   fs.writeFileSync('scripts/evolve/reference.json', JSON.stringify({ ...ref, ...Object.fromEntries(Object.entries(old).filter(([, v]) => v != null)) }, null, 1)); console.log('\n', ref); process.exit(0);
 }
 const { capability } = await import('./capability.mjs');
-async function rescore(entries) {   // entries: [{ label, rules }]
-  const seeds = [...Array(HELD)].map((_, s) => SEED0 + s), p = pool();
+async function rescore(entries, seed0 = SEED0) {   // entries: [{ label, rules }]
+  const seeds = [...Array(HELD)].map((_, s) => seed0 + s), p = pool();
   const rs = await p.run(entries.flatMap(e => seeds.map(seed => ({ ...BASE, seed, rewire: e.rules, ...(e.typeGain ? { typeGain: e.typeGain } : {}) })))); p.close();
   const per = entries.map((e, k) => rs.slice(k * seeds.length, (k + 1) * seeds.length));
   // ratios are taken against the original measured on the *same* held-out seeds, paired seed by seed
@@ -77,9 +77,18 @@ if (RESCORE) {
 
 const NAME = args[0]; if (!GENOMES[NAME]) { console.error('genome must be one of', Object.keys(GENOMES).join(', ')); process.exit(1); }
 const genes = GENOMES[NAME], K = genes.length, OUT = opt('--out', `public/data/evolve/${NAME}.json`);
-const gauss = () => { const u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+// round 11: EVOLVE_SEED=n makes every random draw in the search deterministic -- the Gaussian
+// perturbations, each generation's evaluation seeds and the final pick's seeds. With the variable
+// unset (the default) rnd IS Math.random, so an ordinary run is the run this driver made before
+// the change, draw for draw. Reusing mulberry32, already in this file for the shuffled controls.
+const rnd = process.env.EVOLVE_SEED ? mulberry32(+process.env.EVOLVE_SEED | 0) : Math.random;
+const gauss = () => { const u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const clampV = v => Math.max(LO, Math.min(HI, v));
 let mu = new Array(K).fill(0), sd = new Array(K).fill(1.0), best = null; const history = [];
+// round 11: `best` below is reassigned to whoever topped the CURRENT generation, so a search that
+// drifts downhill saves a genome worse than one it already had. bestEver keeps the best generation
+// leader by its own common-random-number score, alongside -- not instead of -- the final pick.
+let bestEver = null;
 // --init file: start the search from a previous run's winner instead of the fly's own wiring
 if (INIT) { const j = JSON.parse(fs.readFileSync(INIT)); mu = j.best.values.slice(); sd = sd.map(() => SD0); }
 // --resume file: stop a search early -- take its saved leader and go straight to the held-out stage
@@ -88,7 +97,7 @@ if (RESUME) { const j = JSON.parse(fs.readFileSync(RESUME)); best = { values: j.
 const FROZEN = ONLY ? new Set([...Array(K).keys()].filter(i => !ONLY.split(',').map(Number).includes(i))) : new Set();
 let G0 = 0, DONE = false;
 if (flag('--continue') && fs.existsSync(OUT)) { const j = JSON.parse(fs.readFileSync(OUT));
-  if (j.state && !j.heldOut) { mu = j.state.mu; sd = j.state.sd; G0 = j.state.gen + 1; best = { values: j.best.values, C: j.best.C }; history.push(...(j.history || [])); console.log(`continuing ${OUT} from generation ${G0}`); }
+  if (j.state && !j.heldOut) { mu = j.state.mu; sd = j.state.sd; G0 = j.state.gen + 1; best = { values: j.best.values, C: j.best.C }; bestEver = j.bestEver || null; history.push(...(j.history || [])); console.log(`continuing ${OUT} from generation ${G0}`); }
   // generations and final pick already done, killed during the held-out stage: go straight back to it
   // (before 2026-12-16 this case silently started a new search that overwrote the finished one)
   else if (!j.state && j.best && !j.heldOut) { best = { values: j.best.values, C: j.best.C }; history.push(...(j.history || [])); DONE = true; console.log(`continuing ${OUT}: held-out stage only`); } }
@@ -97,30 +106,43 @@ const GEND = CHUNK ? Math.min(GENS, G0 + CHUNK) : GENS;
 for (let g = G0; g < (RESUME || DONE ? 0 : GEND); g++) {
   const V = [...Array(POP)].map((_, n) => n === 0 ? (best ? best.values : mu.slice()) : mu.map((m, i) => FROZEN.has(i) ? m : clampV(m + sd[i] * gauss())));
   // two seeds per candidate, averaged: the objective is noisy and selection on one seed rewards luck
-  const g0 = (Math.random() * 1e9) | 0, seeds = V.map(() => CRN ? g0 : (Math.random() * 1e9) | 0), KS = [...Array(EVALS).keys()];
+  const g0 = (rnd() * 1e9) | 0, seeds = V.map(() => CRN ? g0 : (rnd() * 1e9) | 0), KS = [...Array(EVALS).keys()];
   const rs = await p.run(V.flatMap((v, n) => KS.map(k => ({ ...BASE, seed: seeds[n] + k, rewire: toRules(genes, v) }))));
   const scored = V.map((v, n) => { const c = KS.map(k => capability(rs[EVALS * n + k])); return { values: v, C: mean(c.map(x => x.C)), cap: c[0], raw: rs[EVALS * n] }; }).sort((a, b) => b.C - a.C);
   // the incumbent is candidate 0 and is re-scored on fresh seeds every generation, so a lucky draw
   // cannot hold the lead: the leader is whoever tops *this* generation
   best = scored[0];
+  if (!bestEver || scored[0].C > bestEver.C) bestEver = { gen: g, C: scored[0].C, values: scored[0].values.slice() };
   const elite = scored.slice(0, Math.max(4, POP >> 2));
   mu = mu.map((_, i) => mean(elite.map(e => e.values[i])));
   sd = sd.map((_, i) => Math.max(0.15, Math.sqrt(mean(elite.map(e => (e.values[i] - mu[i]) ** 2)))));
   history.push({ gen: g, best: best.C, genBest: scored[0].C, genMean: mean(scored.map(s => s.C)) });
   console.log(`\ngen ${g} best ${best.C.toFixed(3)} gen-best ${scored[0].C.toFixed(3)} mean ${history.at(-1).genMean.toFixed(3)}  ` + genes.map(([n], i) => `${n}=${(2 ** mu[i]).toFixed(2)}`).join(' '));
   console.log('   ratios', JSON.stringify(scored[0].cap.ratio, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v), 'guard', JSON.stringify(scored[0].cap.guard, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v));
-  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history, state: { gen: g, mu, sd } }, null, 1));
+  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, bestEver: bestEver && { ...bestEver, gains: bestEver.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, bestEver.values) }, history, state: { gen: g, mu, sd } }, null, 1));
 }
 if (CHUNK && !RESUME && !DONE && GEND < GENS) { p.close(); console.log(`\nchunk done at generation ${GEND - 1}; run again with --continue`); process.exit(0); }
 // final pick between the last leader and the distribution mean, on six fresh seeds each
-if (!RESUME && !DONE) { const cands = [best.values, mu.map(clampV)], sd0 = (Math.random() * 1e9) | 0;
+if (!RESUME && !DONE) { const cands = [best.values, mu.map(clampV)], sd0 = (rnd() * 1e9) | 0;
   const rs = await p.run(cands.flatMap(v => [...Array(6)].map((_, k) => ({ ...BASE, seed: sd0 + k, rewire: toRules(genes, v) }))));
   const sc = cands.map((v, n) => mean(rs.slice(6 * n, 6 * n + 6).map(r => capability(r).C)));
   console.log(`\nfinal pick: leader ${sc[0].toFixed(3)} vs mean ${sc[1].toFixed(3)}`);
   if (sc[1] > sc[0]) best = { values: cands[1], C: sc[1] }; else best = { ...best, C: sc[0] };
-  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, history, finalPicked: true }, null, 1));
+  fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, bestEver: bestEver && { ...bestEver, gains: bestEver.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, bestEver.values) }, history, finalPicked: true }, null, 1));
   if (CHUNK) { p.close(); console.log('final pick saved; run again with --continue for the held-out stage'); process.exit(0); } }
 p.close();
 console.log('\nheld-out rescoring (seeds 2000+), with the winner\'s gains shuffled across pathways as controls');
 const rr = await rescore(controlsFor(genes, best.values, NAME));
 const j = JSON.parse(fs.readFileSync(OUT)); fs.writeFileSync(OUT, JSON.stringify({ ...j, heldOut: rr }, null, 1));
+
+// round 11: the 2000-2011 set has been swept against across rounds -- the neuron-addition branch
+// found a +0.120 "gain" that came entirely from the half of it the design had been tuned on -- so a
+// number from it is no longer a number from unseen seeds. Every search now ends on 3000-3011 too,
+// and the best-ever generation leader is measured there beside the final pick, which is the one
+// comparison nine rounds of saved files cannot answer: the histories kept scores, never genomes.
+console.log('\nfresh-seed re-measurement (seeds 3000+), never used for selection');
+{ const entries = controlsFor(genes, best.values, NAME);
+  if (bestEver && JSON.stringify(bestEver.values) !== JSON.stringify(best.values))
+    entries.splice(2, 0, { label: `${NAME} best-ever (gen ${bestEver.gen})`, rules: toRules(genes, bestEver.values) });
+  const fr = await rescore(entries, 3000);
+  const k = JSON.parse(fs.readFileSync(OUT)); fs.writeFileSync(OUT, JSON.stringify({ ...k, fresh: fr }, null, 1)); }

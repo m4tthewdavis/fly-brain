@@ -2371,3 +2371,219 @@ The splice is still below the original by 0.197 (t −1.08), which is the shape 
 One caution for whoever reads the mean: the splice's per-seed scores run 0.000 to 1.408 — `0.475 0.065 0.000 1.408
 0.021 0.494 1.315 0.364 0.053 0.878 0.000 0.013`. Two seeds at exactly 0.000 mean a guard went to zero on those
 seeds, and the brain's average is carried by three good seeds. A brain this uneven is not yet a brain that works.
+
+## Round 11 (2026-12-18) — pre-registered before anything was run
+
+**The question: does the search driver throw away the best brain it finds?**
+
+Round 9's headline number could not be read because `evolve.mjs` line 105 reassigns `best = scored[0]` every
+generation without comparison. The saved genome is the leader of the **last** generation, not the best leader the
+search ever had. Nine rounds of saved files cannot settle how much that costs, because `history` kept each
+generation's scores and never its genomes — the evidence was discarded at the time it was made. So round 11 is a
+methods round: fix the driver, prove the fix changes nothing else, and then measure the thing the fix exposes.
+
+Three changes, all in `scripts/evolve/evolve.mjs`, none to the objective:
+
+1. **`EVOLVE_SEED=n` makes a search reproducible.** Every random draw in the search path — the Gaussian
+   perturbations, each generation's evaluation seeds, the final pick's seeds — goes through one `rnd()`. With the
+   variable unset, `rnd` *is* `Math.random`, so an ordinary run is draw-for-draw the run the driver made before
+   today. This exists to make check A below possible; nine rounds of searches have not been reproducible.
+2. **`bestEver`** records the best generation leader by its own common-random-number score, with its genome, saved
+   alongside — never instead of — the final pick. Restored across `--continue` chunks.
+3. **A fresh-seed re-measurement at the end of every search.** Seeds 3000–3011, after the held-out stage, scoring
+   the final pick, the best-ever leader (when it differs) and the same three shuffled-wiring controls. This is here
+   because the 2000–2011 set is no longer unseen: the neuron-addition branch found a +0.120 capability "gain" that
+   came entirely from the half of that set its design had been swept against, and it vanished on seeds 3000+.
+
+**The gate, before any result from the patched driver is believed.**
+
+- **A. Determinism.** With `EVOLVE_SEED=7`, two runs of the patched driver must produce byte-identical `best`,
+  `history` and `state`. If they do not, the seeding is incomplete and nothing below is reproducible.
+- **B. The measurement is untouched.** `--rescore` on the same input file, pre-patch driver versus patched, must
+  return identical raw doubles — no tolerance, full precision. If it does not, the patch moved the instrument and
+  every number taken with it afterwards is suspect.
+
+Both are byte-level, as on the neuron-addition branch, where the same style of gate is what made the "the fly is
+unchanged when nothing is added" claim worth anything.
+
+**Expectations.**
+
+1. Check A passes. 2. Check B passes.
+3. In round 10's completed searches, the best-ever leader differs from the final pick in at least one. If the final
+   pick is always the best-ever, the round-9 criticism was about nothing and change 2 is dead weight.
+4. **The null:** on seeds 3000–3011 the best-ever leader does *not* beat the final pick by more than one standard
+   error of the paired difference. A leader is a leader partly because its eight common random seeds were kind to
+   it, and re-scoring on unseen seeds should wash that out. If best-ever *does* beat the final pick on fresh seeds,
+   the driver has been discarding real gains since round 1 and every round's reported brain is the wrong one.
+5. Round 10's winner scores **lower** on 3000–3011 than on 2000–2011 by more than one standard error. Stated as the
+   suspicion to be tested rather than a hope: if it holds, "held out" has been meaning "swept against slowly".
+
+**What round 11 does not do.** The `lif.c` inhibition clamp stays on the list and out of this round. Line 59 has no
+clamp on `v`, so a conductance large enough to drive the membrane below `eInh` in one 0.5 ms Euler step makes the
+inhibitory term depolarising; the neuron-addition branch demonstrated it with a GABAergic twin that *raised* its
+target's firing from 10 spikes to 12. Fixing it changes every number this project has ever produced, so it needs
+its own branch, its own equivalence gate, and a re-measurement of the held-out set before and after. Not today.
+
+**Compute.** Round 10's two remaining searches and this round's gate run in this container, on four cores, at no
+cost in model usage beyond the writing. Round 10's searches were lost yesterday because their state lived in four
+cloud sessions that hit the account's five-hour limit; nothing about the search itself failed. Local background
+processes with `--chunk 1` and `--continue` cannot lose a generation to a session ending.
+
+### An operational finding, logged because it is the second time this round's compute has been lost
+
+The round-10 searches and the round-11 gate were first launched with `setsid nohup`, detached from the shell, on
+the reasoning that a detached process outlives the call that started it. **It does not outlive the end of a turn.**
+Both jobs stopped within about two minutes of the session going idle — W4 at evaluation 24 of 96, the gate partway
+through its second determinism run. There was no out-of-memory kill in the kernel log and the machine was reporting
+all 15 GB free afterwards, so this was not resource exhaustion: the process group goes away with the turn.
+
+The correct mechanism is a harness-tracked background task, which the session keeps alive and reports back on when
+it exits. Combined with `--chunk 1` and `--continue`, a task that hits its own time limit mid-generation costs one
+generation, not a search.
+
+So the two ways this project has now lost running searches are a five-hour usage limit ending the cloud sessions
+that held their state, and a detached local process ending with the turn that started it. Neither was a failure of
+the search. Both were failures to ask where the state lives and what kills it. The generation-0 checkpoints are
+what made yesterday recoverable, and `--continue` is what made today's relaunch cost nothing.
+
+**What did survive, and it is the first half of check A.** The determinism run that finished before the processes
+were reaped produced, under `EVOLVE_SEED=7`:
+
+```
+gen 0  best 0.9001071745943323  genBest 0.9001071745943323  genMean 0.22502679364858308
+gen 1  best 0.4574338444019868  genBest 0.4574338444019868  genMean 0.1143584611004967
+```
+
+and the second run reached generation 0 before it died with `0.9001071745943323` and `0.22502679364858308` —
+identical to the digit. The seeded RNG does what it claims for at least one generation. The gate is being run again
+in full, and until it reports on two complete runs plus the `--rescore` comparison, check A is not passed, only
+unfalsified.
+
+### Check A passes, and the toy search it ran on immediately complicates the round's premise
+
+Two complete runs under `EVOLVE_SEED=7`, 2 generations, population 4, one eval per candidate:
+
+| | run a | run b |
+|---|---|---|
+| gen 0 genBest / genMean | 0.9001071745943323 / 0.22502679364858308 | identical |
+| gen 1 genBest / genMean | 0.4574338444019868 / 0.1143584611004967 | identical |
+
+**The two output files are byte-identical in their entirety**, and both reproduce the run that completed before the
+detached processes were reaped — the same digits across both generations, three independent runs in agreement.
+**Check A passes.** Searches are reproducible for the first time in eleven rounds.
+
+**Now the part that matters more.** In that toy search `bestEver` is generation 0 at C 0.900 and the saved `best`
+is generation 1 at C 0.458 — and **the genome is the same genome**. Candidate 0 of each generation is the
+incumbent, so generation 1's leader *was* generation 0's leader, re-scored on a fresh set of common random seeds.
+One brain, scored twice, 0.900 and 0.458.
+
+That is not the driver discarding a better brain. It is the same brain's score moving by 0.44 between two sets of
+eight seeds, and it means something uncomfortable for change 2: **`bestEver` as defined compares scores taken on
+different seed sets, so it selects the generation whose seeds were kindest, not the best brain.** The round-9
+correction was about exactly this kind of statistic. Recording it is still right — the genome was being thrown away
+and now it is not — but `bestEver.C` is not evidence that the genome is better, and no entry in this log should
+treat it as such. The number that can settle it is the fresh-seed re-measurement in change 3, where the final pick
+and the best-ever leader are scored on one common set of seeds neither was selected on.
+
+This also sharpens expectation 4's null. The question is not "is the best-ever leader better" — on its own score it
+is better by construction. It is whether a genome picked for topping one generation survives being re-measured on
+seeds that had no part in picking it.
+
+### Container restart, and what it cost — one generation, because the checkpoint was there
+
+The container running this session was restarted at about 20:25 UTC, taking both background tasks with it. This is
+not the same event as a time limit killing a command, and the standing rule distinguishes them: resuming from a
+saved checkpoint with the identical `--continue` command is allowed, and that is what happened. What was lost:
+
+| job | saved before the restart | in flight, lost | cost |
+|---|---|---|---|
+| round 10, W4 | generation 0, written 19:44 | generation 1, started 19:44 | ~41 min |
+| round 11, check B | the pre-patch `--rescore`, written 20:02 | the patched `--rescore`, started 20:02 | ~23 min |
+
+W4 came back with `continuing public/data/evolve/r10/W4_brainsmell.json from generation 1`. Check B's second half is
+a clean re-run rather than a retry of a killed computation, because `rescore` has no unseeded randomness in it — the
+shuffled controls draw from `mulberry32` with fixed seeds — so the patched run will produce the same doubles it
+would have produced at 20:02. Three mechanisms have now ended running work in two days, and `--chunk 1` with
+`--continue` is the only reason the bill was one generation rather than a round.
+
+**W4 generation 0, and a result worth recording on its own.** Best of twelve candidates: F 0.330 on its eight
+common random seeds, and the leader **is the unsearched splice itself** — candidate 0, byte-identical to
+`W4_start.json`. None of the eleven perturbations at `--sd 0.25` beat it.
+
+One generation is not a basin, and twelve candidates on eight seeds is a weak test given that the same genome
+scored 0.900 and 0.458 in the toy search above. But it is the first evidence about the splice's neighbourhood, and
+it points the same way as expectation 1: the splice is a point the search can neither improve on quickly nor fall
+off, which is what one would expect of a brain assembled from two searches' answers rather than found by one.
+
+### Check B passes: the patch does not move the instrument
+
+`--rescore` on `public/data/evolve/r9/V4_brainsmell.json`, seeds 2000–2011, pre-patch driver versus patched:
+
+| entry | pre-patch C | patched C | twelve per-seed doubles |
+|---|---|---|---|
+| original | 0.620516 | 0.620516 | identical |
+| V4 (`brainsmell`) | 0.362311 | 0.362311 | identical |
+
+**Twenty-four raw doubles compared at full precision with no tolerance, zero differences**, and the comparison was
+not limited to C: every stored ratio, every guard and every raw measurement (`flyScore`, `flyRest`, `baseFwd`,
+`sugarFwd` and the rest) is identical between the two files as well. V4's 0.362311 also reproduces round 9's
+published 0.3623 exactly, which is a second, independent check that the measurement has not drifted since.
+
+**What check B does not cover, stated plainly.** It exercises `rescore()` — the function every held-out and
+fresh-seed number in this project comes out of — and not the generation loop. The generation loop cannot be
+compared against its pre-patch self at all, because the pre-patch driver had no seed to hold fixed; that is the
+whole reason change 1 exists. So the coverage is: the measurement path is proven byte-identical, the search loop is
+proven deterministic under a seed, and the search loop's equality with the old one rests on an argument from the
+code rather than a measurement — with `EVOLVE_SEED` unset, `rnd` is bound to `Math.random` itself, so the sequence
+of draws is the same sequence, and the only other edits add keys to the output. That is weaker than check B, and it
+is the weakest link in this round.
+
+**Expectations 1 and 2 are met.** The patched driver is now in place in the round-10 worktree as well, so W4
+records `bestEver` from **generation 2** onward — generation 1 was already in flight when the gate passed, and
+nothing about generation 0 or 1 is restated by the change. `scripts/evolve/_prepatch.mjs`, the temporary copy the
+gate compared against, is removed from the branch; `git show HEAD~4:scripts/evolve/evolve.mjs` recovers it.
+
+### The background time limit is the third way running work has been lost
+
+Round 10's driver was relaunched as harness-tracked background task `b0gd4az7n` at 2026-12-18T20:26:15Z with the
+longest background window available. It was **stopped by that time limit at about 22:22Z**, after roughly 1 h 56 m.
+It was not restarted: a run the time limit kills is not relaunched.
+
+What survived and what did not:
+
+| | |
+|---|---|
+| checkpoint on disk | `W4_brainsmell.json`, generation 1 complete, written 21:47:15Z |
+| lost | generation 2 at 42 of 96 evaluations |
+| still to do for W4 | generations 2-9, then the 12-seed held-out stage, then the fresh-seed stage |
+
+**Measured generation cost, cleanly, for the first time.** Generation 1 ran inside one window with nothing else
+competing: 20:26:15Z to 21:47:15Z, **1 h 21 m** for 96 evaluations at `--pop 12 --evals 8 --workers 2`. That is
+50 s of wall clock per evaluation at two workers, consistent with the ~100 s single-core figure measured from
+`--reference`.
+
+**This is a structural problem, not an accident.** One generation costs 1 h 21 m and the longest window is about
+1 h 56 m. So every launch completes exactly one generation and then begins a second one it cannot finish. W4 needs
+eight more generations and W1 six; at one generation per launch that is fourteen launches, and each one throws away
+whatever the fifteenth to ninety-sixth evaluation of the next generation had computed. The search as configured
+cannot reach its held-out stage this way.
+
+Three distinct causes have now each destroyed a partial generation of this one search:
+
+| cause | lost | fix |
+|---|---|---|
+| detached process reaped at turn end (`setsid nohup`) | gen 0, 24/96 | run as a harness-tracked background task |
+| container restart | gen 1, 72/96 | resume with the identical `--continue` command |
+| background time limit | gen 2, 42/96 | **no fix applied; the run is not restarted** |
+
+The per-generation checkpoint (`--chunk 1 --continue`) means none of this corrupts the search: each loss costs only
+the evaluations since the last generation boundary. But a configuration whose generation does not fit comfortably
+inside one window spends a growing fraction of its compute on work it discards. Any continuation of round 10 should
+first shrink the chunk — fewer candidates or fewer evaluations per candidate — so that a generation finishes with
+margin, and that is a change to the pre-registered search, so it is recorded here before it is made rather than
+after.
+
+**Search progress so far, for the record.** Generation 0's leader scored 0.330 and generation 1's 0.236, each on
+its own eight CRN seeds. Those two numbers are not comparable to each other — different seed sets — and neither is
+comparable to the 0.4238 the unsearched splice scored on the twelve held-out seeds. Nothing here yet says the
+search is improving the splice or damaging it.
