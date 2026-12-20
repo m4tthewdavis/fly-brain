@@ -3135,3 +3135,26 @@ told apart from "1.000 on fifty-six seeds, 0 on four". Adding per-seed guards to
 `rescore()`'s output — logged as pending since round 12 — is now the item
 blocking every quantitative claim this project can make. It is an additive
 output key behind its own equivalence gate and should be the next commit.
+
+#### Per-seed guards in `rescore()` — equivalence gate
+
+Pending since round 12, and promoted to blocking by round 13's first measurement.
+One additive output key, `perSeedGuard`, holding each guard's value on every
+held-out seed instead of only its mean.
+
+Gate: the same rescore (`B7.json`, seeds 4000–4001, `CAPABILITY_V=10`) run with
+the file before the patch and after it.
+
+```
+pre  keys: C,ratio,guard,raw,perSeedC,rules
+post keys: C,ratio,guard,perSeedGuard,raw,perSeedC,rules
+identical ignoring perSeedGuard: true
+pre C : [0.40676614703230546, 0.5190376556965182]
+post C: [0.40676614703230546, 0.5190376556965182]
+```
+
+Bit-identical on every pre-existing key, and the new key resolves exactly the
+ambiguity it was added for — on those two seeds `loomSteer` reads 0.858 as a
+mean and `[0.964, 0.752]` per seed, `fly` reads 0.694 and `[0.536, 0.852]`.
+Round 13's own call-1 and call-2 files predate the patch and still carry guard
+means only; from round 14 the zero-collapse seeds can be attributed.
