@@ -3049,3 +3049,89 @@ Two calls, each well inside one window: 3 brains × 60 seeds = 180 evaluations, 
 4. **The power model generalises.** The observed `sem(d)` for B7 at 60 seeds is predicted to fall in 0.040–0.060,
    i.e. a per-seed paired sd of 0.31–0.46 against the 0.37 measured at 24 seeds. This expectation tests the table
    that the rest of this round's design rests on; if it misses, the seed counts above are wrong.
+
+### Round 13, first measurement — B7 and the splice on 60 fresh seeds
+
+Seeds 4000–4059, 180 evaluations, `CAPABILITY_V=10`, objective v10, four workers.
+Command and output: `public/data/evolve/r13/call1.json`, `call1.log`.
+
+| brain | C (mean ± sd) | d vs original | sem(d) | t | seeds won | seeds scoring 0 |
+|---|---|---|---|---|---|---|
+| original | 0.5813 ± 0.3616 | — | — | — | — | 10 / 60 |
+| B7 `central->DN` ×0.87 | 0.5894 ± 0.3181 | **+0.0080** | 0.0623 | **0.13** | 28 / 60 | 6 / 60 |
+| W4 splice (V1+V2 walking) | 0.2641 ± 0.3058 | **−0.3173** | 0.0584 | **−5.44** | 14 / 60 | 16 / 60 |
+
+**E1 — MET.** B7's null holds and is now tight. d = +0.0080 with sem 0.0623; the
+twelve-seed estimate of +0.1814 that round 12 reported sits 2.78 sem above this
+value, so sixty seeds exclude it. B7 wins 28 of 60 seeds, which is a coin flip.
+Two independent fresh-seed measurements (24 seeds at 3000+, 60 seeds at 4000+)
+now agree: **the single best edit found in thirteen rounds does nothing.**
+
+**E2 — MET decisively, and larger than predicted.** The splice is worse by
+−0.3173 at t = −5.44. Round 10 measured −0.1967 ± 0.1819 (t −1.08) on twelve
+seeds and called the splice the best non-original brain; the true effect is
+**1.6× larger and in the direction round 10 could not resolve.** This is the
+first claim in the project to be overturned rather than merely unconfirmed.
+
+Where the splice's damage lives is not where round 10 looked. Its **task
+performance is far better than the original's** — mean of the five ratios 2.103
+against 0.862, with odour 2.38, feeding 2.91, memory 2.98 (`sugarWin` 61.4 vs
+5.7, `memRel` 0.389 vs 0.121). Its **guard product is 0.131 against 0.681**:
+`gfReal` 0.476 (`loomGF` 6.20 vs 1.99 — the giant fibre fires well past the
+three-spike ceiling), `takeoff` 0.748, `fly` 0.779, `loomSteer` 0.766,
+`alarm` 0.817. The splice is a fly that is better at every task and no longer
+behaves like a fly. Round 10's framing of it as "the best non-original brain"
+was reading mean(ratios) through a comparison too noisy to show the guards.
+
+**E3 — half met, half missed.** The original's weak guards reshuffled into a
+**third distinct order**: `optomotor` 0.789 < `sugarStop` 0.921 < `loomSteer`
+0.937, matching neither 2000–2011 (loomSteer worst) nor 3000–3023 (optomotor
+worst, sugarStop best). But the predicted band for C was 0.60–0.72 and the
+measurement came in **below it at 0.5813.** The original's score is more
+seed-family dependent than the band allowed. Three families now:
+0.6205 (2000–2011), 0.6784 (3000–3023), 0.5813 (4000–4059).
+
+**E4 — FAILED, and this is the round's real finding.** The paired per-seed sd
+was predicted at 0.31–0.46 and measured at **0.4827** for B7 and 0.4520 for the
+splice. The power table every round since twelve has been designed against used
+0.37. The seed counts it gives are therefore **~1.7× too small**:
+
+| effect in C | seeds (sd 0.37, as used) | seeds (sd 0.48, measured) |
+|---|---|---|
+| 0.18 | 17 | 28 |
+| 0.10 | 55 | **92** |
+| 0.05 | 218 | 369 |
+
+Sixty seeds resolve d = 0.125, not 0.10. The re-measurement the owner approved
+at "55 seeds" was itself under-powered for its stated target, by the same kind
+of error it was built to catch.
+
+#### Why pairing is not buying what it was assumed to buy
+
+The original's per-seed C is **bimodal, not spread**: 36 of 60 seeds fall in
+0.78–0.99, 19 fall below 0.40, and 10 are exactly 0. Almost nothing sits in
+between. A seed does not make the fly a little worse; it either works or a
+guard collapses to zero and takes C with it.
+
+The zero events are **not shared between brains on the same seed**, which is
+what common random numbers were supposed to deliver:
+
+| | zero seeds | also zero in the original |
+|---|---|---|
+| original | 4001 4016 4019 4022 4034 4035 4039 4050 4052 4055 | — |
+| B7 | 4003 4010 4018 4022 4031 4040 | 1 of 6 |
+| splice | 4000 4008 4010 4012 4013 4017 4022 4025 4028 4031 4034 4035 4036 4038 4049 4053 | 3 of 16 |
+
+So the dominant noise term is a per-brain, per-seed Bernoulli catastrophe at
+roughly 17–27%, and it is close to independent across brains. **CRN pairing
+cancels almost none of it.** That is the whole reason the paired sd is 0.48
+instead of something near zero, and no number of seeds makes a 0.05 effect
+cheap while this term stands.
+
+The fix is not more seeds. It is finding out *which guard* goes to zero and
+whether it is a real behavioural failure or an artefact of the measurement.
+`rescore()` currently stores guard **means** only, so a mean of 0.938 cannot be
+told apart from "1.000 on fifty-six seeds, 0 on four". Adding per-seed guards to
+`rescore()`'s output — logged as pending since round 12 — is now the item
+blocking every quantitative claim this project can make. It is an additive
+output key behind its own equivalence gate and should be the next commit.
