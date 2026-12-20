@@ -3008,3 +3008,44 @@ the original against B7 and against round 10's splice, before any new brain is p
 - **Adding genes to a working edit makes it worse**, confirmed on both seed families (Bno10 < B7 on each).
 - **Nothing beats the original.** After twelve rounds the best honest statement is unchanged: no rewiring of this
   connectome has been shown to improve on the fly's own.
+
+## Round 13 (2026-12-20) — pre-registration: re-measure what the project believes, at 60 seeds
+
+Written before any brain of this round was scored. The owner approved spending this round on re-measurement
+rather than on proposing new brains.
+
+### Why
+
+Round 12 established that the paired per-seed standard deviation of C between two brains is about **0.37**, so a
+paired t of 2 needs 17 seeds for an effect of 0.18, **55 for 0.10** and 218 for 0.05. Every held-out stage in
+twelve rounds used **twelve**. Every claim this project has made about a difference smaller than 0.18 in C was
+therefore made below its own detection threshold, and at least three apparent gains have since evaporated on fresh
+seeds.
+
+This round does not propose a brain. It re-measures the claims the project is actually resting on, at **60 seeds**
+— enough for t ≈ 2.1 at an effect of 0.10 — on seed family **4000–4059**, which no search, selection or report in
+this project has ever touched.
+
+Two calls, each well inside one window: 3 brains × 60 seeds = 180 evaluations, about 75 minutes at four workers.
+
+- **Call 1 (running): original, B7, W4 splice.** The two headline claims — today's single-gene near-miss and
+  round 10's "best non-original brain".
+- **Call 2 (after): original, V4, S5.** Round 9's lead and round 8's lead.
+
+### Expectations
+
+1. **B7's null holds.** |d| < 0.10 against the original with t < 2. Round 12's third measurement put it at
+   +0.0081 ± 0.0754 on 24 seeds; 60 seeds should keep it near zero and tighten the interval. If instead a real
+   effect of ≥ 0.10 appears, the 24-seed measurement was underpowered too and the whole power table needs redoing.
+2. **The splice is significantly worse than the original**, t < −2. Round 10 reported it at 0.4238 against 0.6205
+   — d −0.1967 ± 0.1819, t −1.08 — and called it the best non-original brain on the strength of a comparison that
+   could not resolve its own sign. At 60 seeds the sign should become certain, and the prediction is that the
+   project's best non-original brain is *reliably* worse than the fly, not "statistically indistinguishable".
+3. **The original's own score is seed-family dependent, and its weak guards reshuffle again.** It scored C 0.6205
+   on 2000–2011 and 0.6784 on 3000–3023; predicted 0.60–0.72 here. More specifically, `optomotor`, `loomSteer` and
+   `sugarStop` are predicted **not** to come back in the same rank order as either earlier family (2000–2011:
+   loomSteer worst; 3000–3023: optomotor worst). If they do hold rank, the guard profile is stable after all and
+   round 12's premise was better than its conclusion.
+4. **The power model generalises.** The observed `sem(d)` for B7 at 60 seeds is predicted to fall in 0.040–0.060,
+   i.e. a per-seed paired sd of 0.31–0.46 against the 0.37 measured at 24 seeds. This expectation tests the table
+   that the rest of this round's design rests on; if it misses, the seed counts above are wrong.
