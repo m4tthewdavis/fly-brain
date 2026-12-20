@@ -1,0 +1,6 @@
+{
+ "label": "original (duplicate, no rules)",
+ "genome": "brainsmell",
+ "note": "An empty rule set: the same brain as entry 0. Scored a second time on the same seeds to test whether the per-seed collapses are deterministic properties of the seed or harness nondeterminism.",
+ "best": { "values": [], "rules": [] }
+}

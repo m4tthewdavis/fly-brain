@@ -3008,3 +3008,308 @@ the original against B7 and against round 10's splice, before any new brain is p
 - **Adding genes to a working edit makes it worse**, confirmed on both seed families (Bno10 < B7 on each).
 - **Nothing beats the original.** After twelve rounds the best honest statement is unchanged: no rewiring of this
   connectome has been shown to improve on the fly's own.
+
+## Round 13 (2026-12-20) — pre-registration: re-measure what the project believes, at 60 seeds
+
+Written before any brain of this round was scored. The owner approved spending this round on re-measurement
+rather than on proposing new brains.
+
+### Why
+
+Round 12 established that the paired per-seed standard deviation of C between two brains is about **0.37**, so a
+paired t of 2 needs 17 seeds for an effect of 0.18, **55 for 0.10** and 218 for 0.05. Every held-out stage in
+twelve rounds used **twelve**. Every claim this project has made about a difference smaller than 0.18 in C was
+therefore made below its own detection threshold, and at least three apparent gains have since evaporated on fresh
+seeds.
+
+This round does not propose a brain. It re-measures the claims the project is actually resting on, at **60 seeds**
+— enough for t ≈ 2.1 at an effect of 0.10 — on seed family **4000–4059**, which no search, selection or report in
+this project has ever touched.
+
+Two calls, each well inside one window: 3 brains × 60 seeds = 180 evaluations, about 75 minutes at four workers.
+
+- **Call 1 (running): original, B7, W4 splice.** The two headline claims — today's single-gene near-miss and
+  round 10's "best non-original brain".
+- **Call 2 (after): original, V4, S5.** Round 9's lead and round 8's lead.
+
+### Expectations
+
+1. **B7's null holds.** |d| < 0.10 against the original with t < 2. Round 12's third measurement put it at
+   +0.0081 ± 0.0754 on 24 seeds; 60 seeds should keep it near zero and tighten the interval. If instead a real
+   effect of ≥ 0.10 appears, the 24-seed measurement was underpowered too and the whole power table needs redoing.
+2. **The splice is significantly worse than the original**, t < −2. Round 10 reported it at 0.4238 against 0.6205
+   — d −0.1967 ± 0.1819, t −1.08 — and called it the best non-original brain on the strength of a comparison that
+   could not resolve its own sign. At 60 seeds the sign should become certain, and the prediction is that the
+   project's best non-original brain is *reliably* worse than the fly, not "statistically indistinguishable".
+3. **The original's own score is seed-family dependent, and its weak guards reshuffle again.** It scored C 0.6205
+   on 2000–2011 and 0.6784 on 3000–3023; predicted 0.60–0.72 here. More specifically, `optomotor`, `loomSteer` and
+   `sugarStop` are predicted **not** to come back in the same rank order as either earlier family (2000–2011:
+   loomSteer worst; 3000–3023: optomotor worst). If they do hold rank, the guard profile is stable after all and
+   round 12's premise was better than its conclusion.
+4. **The power model generalises.** The observed `sem(d)` for B7 at 60 seeds is predicted to fall in 0.040–0.060,
+   i.e. a per-seed paired sd of 0.31–0.46 against the 0.37 measured at 24 seeds. This expectation tests the table
+   that the rest of this round's design rests on; if it misses, the seed counts above are wrong.
+
+### Round 13, first measurement — B7 and the splice on 60 fresh seeds
+
+Seeds 4000–4059, 180 evaluations, `CAPABILITY_V=10`, objective v10, four workers.
+Command and output: `public/data/evolve/r13/call1.json`, `call1.log`.
+
+| brain | C (mean ± sd) | d vs original | sem(d) | t | seeds won | seeds scoring 0 |
+|---|---|---|---|---|---|---|
+| original | 0.5813 ± 0.3616 | — | — | — | — | 10 / 60 |
+| B7 `central->DN` ×0.87 | 0.5894 ± 0.3181 | **+0.0080** | 0.0623 | **0.13** | 28 / 60 | 6 / 60 |
+| W4 splice (V1+V2 walking) | 0.2641 ± 0.3058 | **−0.3173** | 0.0584 | **−5.44** | 14 / 60 | 16 / 60 |
+
+**E1 — MET.** B7's null holds and is now tight. d = +0.0080 with sem 0.0623; the
+twelve-seed estimate of +0.1814 that round 12 reported sits 2.78 sem above this
+value, so sixty seeds exclude it. B7 wins 28 of 60 seeds, which is a coin flip.
+Two independent fresh-seed measurements (24 seeds at 3000+, 60 seeds at 4000+)
+now agree: **the single best edit found in thirteen rounds does nothing.**
+
+**E2 — MET decisively, and larger than predicted.** The splice is worse by
+−0.3173 at t = −5.44. Round 10 measured −0.1967 ± 0.1819 (t −1.08) on twelve
+seeds and called the splice the best non-original brain; the true effect is
+**1.6× larger and in the direction round 10 could not resolve.** This is the
+first claim in the project to be overturned rather than merely unconfirmed.
+
+Where the splice's damage lives is not where round 10 looked. Its **task
+performance is far better than the original's** — mean of the five ratios 2.103
+against 0.862, with odour 2.38, feeding 2.91, memory 2.98 (`sugarWin` 61.4 vs
+5.7, `memRel` 0.389 vs 0.121). Its **guard product is 0.131 against 0.681**:
+`gfReal` 0.476 (`loomGF` 6.20 vs 1.99 — the giant fibre fires well past the
+three-spike ceiling), `takeoff` 0.748, `fly` 0.779, `loomSteer` 0.766,
+`alarm` 0.817. The splice is a fly that is better at every task and no longer
+behaves like a fly. Round 10's framing of it as "the best non-original brain"
+was reading mean(ratios) through a comparison too noisy to show the guards.
+
+**E3 — half met, half missed.** The original's weak guards reshuffled into a
+**third distinct order**: `optomotor` 0.789 < `sugarStop` 0.921 < `loomSteer`
+0.937, matching neither 2000–2011 (loomSteer worst) nor 3000–3023 (optomotor
+worst, sugarStop best). But the predicted band for C was 0.60–0.72 and the
+measurement came in **below it at 0.5813.** The original's score is more
+seed-family dependent than the band allowed. Three families now:
+0.6205 (2000–2011), 0.6784 (3000–3023), 0.5813 (4000–4059).
+
+**E4 — FAILED, and this is the round's real finding.** The paired per-seed sd
+was predicted at 0.31–0.46 and measured at **0.4827** for B7 and 0.4520 for the
+splice. The power table every round since twelve has been designed against used
+0.37. The seed counts it gives are therefore **~1.7× too small**:
+
+| effect in C | seeds (sd 0.37, as used) | seeds (sd 0.48, measured) |
+|---|---|---|
+| 0.18 | 17 | 28 |
+| 0.10 | 55 | **92** |
+| 0.05 | 218 | 369 |
+
+Sixty seeds resolve d = 0.125, not 0.10. The re-measurement the owner approved
+at "55 seeds" was itself under-powered for its stated target, by the same kind
+of error it was built to catch.
+
+#### Why pairing is not buying what it was assumed to buy
+
+The original's per-seed C is **bimodal, not spread**: 36 of 60 seeds fall in
+0.78–0.99, 19 fall below 0.40, and 10 are exactly 0. Almost nothing sits in
+between. A seed does not make the fly a little worse; it either works or a
+guard collapses to zero and takes C with it.
+
+The zero events are **not shared between brains on the same seed**, which is
+what common random numbers were supposed to deliver:
+
+| | zero seeds | also zero in the original |
+|---|---|---|
+| original | 4001 4016 4019 4022 4034 4035 4039 4050 4052 4055 | — |
+| B7 | 4003 4010 4018 4022 4031 4040 | 1 of 6 |
+| splice | 4000 4008 4010 4012 4013 4017 4022 4025 4028 4031 4034 4035 4036 4038 4049 4053 | 3 of 16 |
+
+So the dominant noise term is a per-brain, per-seed Bernoulli catastrophe at
+roughly 17–27%, and it is close to independent across brains. **CRN pairing
+cancels almost none of it.** That is the whole reason the paired sd is 0.48
+instead of something near zero, and no number of seeds makes a 0.05 effect
+cheap while this term stands.
+
+The fix is not more seeds. It is finding out *which guard* goes to zero and
+whether it is a real behavioural failure or an artefact of the measurement.
+`rescore()` currently stores guard **means** only, so a mean of 0.938 cannot be
+told apart from "1.000 on fifty-six seeds, 0 on four". Adding per-seed guards to
+`rescore()`'s output — logged as pending since round 12 — is now the item
+blocking every quantitative claim this project can make. It is an additive
+output key behind its own equivalence gate and should be the next commit.
+
+#### Per-seed guards in `rescore()` — equivalence gate
+
+Pending since round 12, and promoted to blocking by round 13's first measurement.
+One additive output key, `perSeedGuard`, holding each guard's value on every
+held-out seed instead of only its mean.
+
+Gate: the same rescore (`B7.json`, seeds 4000–4001, `CAPABILITY_V=10`) run with
+the file before the patch and after it.
+
+```
+pre  keys: C,ratio,guard,raw,perSeedC,rules
+post keys: C,ratio,guard,perSeedGuard,raw,perSeedC,rules
+identical ignoring perSeedGuard: true
+pre C : [0.40676614703230546, 0.5190376556965182]
+post C: [0.40676614703230546, 0.5190376556965182]
+```
+
+Bit-identical on every pre-existing key, and the new key resolves exactly the
+ambiguity it was added for — on those two seeds `loomSteer` reads 0.858 as a
+mean and `[0.964, 0.752]` per seed, `fly` reads 0.694 and `[0.536, 0.852]`.
+Round 13's own call-1 and call-2 files predate the patch and still carry guard
+means only; from round 14 the zero-collapse seeds can be attributed.
+
+### Round 13, second measurement — V4 and S5 on the same 60 seeds
+
+Seeds 4000–4059, 180 evaluations, `CAPABILITY_V=10`, four workers.
+Files: `public/data/evolve/r13/call2.json`, `call2.log`.
+
+| brain | C (mean ± sd) | d vs original | sem(d) | t | seeds won | seeds scoring 0 |
+|---|---|---|---|---|---|---|
+| original | 0.5813 ± 0.3616 | — | — | — | — | 10 / 60 |
+| V4 (round 9 lead) | 0.4014 ± 0.3313 | **−0.1799** | 0.0650 | **−2.77** | 22 / 60 | 8 / 60 |
+| S5 (round 8 lead) | 0.0462 ± 0.0595 | **−0.5351** | 0.0471 | **−11.36** | 8 / 60 | 19 / 60 |
+
+**One caveat, stated before the conclusion.** S5 was selected in round 8, before
+the v10 objective existed. Part of its loss here is being scored against an
+objective it was never selected under, not seed count. **V4 is the clean case**:
+it was selected in round 9 under v10, on twelve held-out seeds, and on sixty it
+is significantly worse than the fly it was supposed to improve.
+
+#### Every brain this project ever selected has the same defect
+
+Put the four re-measured brains beside each other and the pattern is not
+subtle. All four beat the original on the task ratios. All four lose on guards,
+and by more than they gain.
+
+| | original | B7 | V4 | splice | S5 |
+|---|---|---|---|---|---|
+| mean(ratios) | 0.862 | 0.868 | **1.608** | **2.103** | **1.667** |
+| guard product | **0.681** | 0.672 | 0.259 | 0.131 | 0.032 |
+| C | **0.581** | 0.589 | 0.401 | 0.264 | 0.046 |
+| `sugarWin` | 5.69 | 3.88 | 38.79 | 61.38 | 61.46 |
+| `mix41` | −15.10 | −13.77 | **+9.23** | +10.75 | **+15.92** |
+| `sugarStop` guard | 0.921 | 0.963 | 0.527 | 0.996 | **0.191** |
+| `memRetain` | 0.656 | 0.656 | 0.536 | 0.478 | 0.355 |
+
+`sugarWin` is how long the fly keeps feeding; `mix41` is its response to sugar
+laced with bitter, negative meaning it rejects the mixture. The original rejects
+it at −15.1 and feeds for 5.7. V4 and S5 **accept** it at +9.2 and +15.9 and
+feed for 39 and 61. The search did not find a smarter fly. It found
+**hyperphagia** — a fly that eats everything, forever, and forgets faster
+(`memRetain` 0.656 → 0.355).
+
+That is exactly what the guards exist to prevent, and the guards worked: they
+drove S5's product to 0.032 and its C to 0.046, 8% of the original's. The
+failure was never in the objective. It was that **twelve held-out seeds cannot
+resolve guard damage of this size**, so every round scored its winner, saw a
+plausible number, and shipped it. S5 is the brain this project benchmarked at
+Doom and Pong and made media of for months.
+
+#### What thirteen rounds actually produced
+
+Four brains re-measured on sixty fresh seeds against the original:
+
+| claim as reported at the time | seeds then | re-measured | verdict |
+|---|---|---|---|
+| B7 `central->DN` ×0.87, +0.1814 (round 12) | 12 | +0.0080, t 0.13 | **null** |
+| W4 splice, best non-original brain (round 10) | 12 | −0.3173, t −5.44 | **reversed** |
+| V4, round 9 lead under v10 | 12 | −0.1799, t −2.77 | **worse** |
+| S5, round 8 lead, the "super fly" | 12 | −0.5351, t −11.36 | **far worse** (pre-v10) |
+
+**Nothing this project has built beats the fly.** Not one edit, not one evolved
+genome, not the splice, not the combination. The original Drosophila wiring is
+still the best brain in the repository, and the honest summary of thirteen
+rounds is that we spent them measuring noise at twelve seeds and believing it.
+
+The zero-collapse pattern repeats in call 2 as it did in call 1: V4 shares 1 of
+its 8 zero seeds with the original, S5 shares 3 of 19. The catastrophes are
+per-brain, not per-seed, so pairing does not cancel them.
+
+#### Round 13's expectations, scored
+
+1. **MET** — B7's null holds at 60 seeds and the twelve-seed estimate is excluded.
+2. **MET** — the splice is worse at t −5.44, and its sign is the opposite of round 10's.
+3. **Half met** — the weak guards reshuffled into a third distinct order, but C
+   came in at 0.5813, below the pre-registered 0.60–0.72 band.
+4. **FAILED** — paired sd is 0.48, not 0.31–0.46. The power table in use since
+   round 12 understates every seed count by ~1.7×.
+
+Expectation 4 is the one that matters, because it was the round's own design
+assumption. Correct counts, from the measured sd of 0.48: d = 0.18 needs 28
+seeds, d = 0.10 needs 92, d = 0.05 needs 369. Sixty seeds resolve 0.125.
+
+#### What round 14 should not do
+
+Not another brain. Not more seeds on the same apparatus either: at 0.48 paired
+sd, chasing a 0.05 effect costs 369 seeds, and the bimodality means most of that
+spend buys resolution on a Bernoulli catastrophe rather than on the edit. The
+per-seed guard key landed in this round; the next question it can answer is
+**which guard zeroes on which seed, and whether the original's ten zero seeds in
+sixty are a real behavioural failure or an artefact of the harness.** If it is
+an artefact, removing it collapses the paired sd and every comparison in this
+project gets cheaper at once. If it is real, the objective is telling us the
+wild-type fly fails 17% of trials, and that needs saying out loud before any
+further search.
+
+### Round 13, diagnostic — why the original fly scores zero on ten seeds in sixty
+
+Not a new brain. The original scored twice on the identical seeds 4000–4059, the
+second time through an empty rule set (`public/data/evolve/r13/nullbrain.json`),
+with the per-seed guard key from this round's patch. 120 evaluations.
+Files: `public/data/evolve/r13/call3_determinism.json`, `call3_determinism.log`.
+
+**The harness is fully deterministic.** The two runs are bit-identical on all 60
+per-seed C values, and both match call 1's original exactly. There is no
+nondeterminism to blame. Every zero is a reproducible property of its seed.
+
+**Nine of the ten zeros are one guard.**
+
+| zero-C seed | guard at 0 |
+|---|---|
+| 4001, 4016, 4019, 4034, 4035, 4039, 4050, 4052, 4055 | `optomotor` |
+| 4022 | `loomSteer` |
+
+The `optomotor` guard across the 60 seeds: **44 at 1.000, 7 graded between, 9 at
+exactly 0.** `capability.mjs:261` is
+`clamp(r.optomotor / (0.5 * REF.optomotor), 0, 1)` with `REF.optomotor` 2.3333,
+so the guard reads 1 above a raw index of 1.1667 and 0 at or below zero. Nine
+seeds in sixty — **15% of trials — put the wild-type fly's optomotor index at or
+below zero**: it does not turn with a drifting grating, or turns against it.
+
+#### Both halves of the round-13 question are answered, and the answer is "both"
+
+The zeros are **real**, not an artefact: deterministic, reproducible, and the
+objective genuinely records the wild-type fly as having no measurable optomotor
+turn on 15% of seeds. And the guard **converts that into annihilation**: it is a
+multiplicative term with a hard floor at zero, so a raw index of −0.001 and one
+of −50 are equally fatal, and either one zeroes C entirely — odour, memory,
+feeding, escape and energy along with it. Seed 4028's raw index of 0.143 scales C
+by 0.122 and survives; a raw index a thousandth below zero does not. That cliff,
+on one assay, is the whole of the 0.48 paired sd.
+
+#### Where the noise is actually made
+
+`capability.mjs:56`, `optomotorTask`. For each of the two directions it builds
+one brain at `seed`, runs 1000 steps of grey for a baseline turn rate, runs 2000
+steps of drifting grating, and subtracts. The index is
+`(turn(+1) − turn(−1)) / 2`.
+
+That is **one trial per direction**, with no repeats, and the per-direction
+baseline is estimated over **half the window** of the stimulus it is subtracted
+from. Four separately-estimated rates, two of them short, combined by
+differencing — and a sign flip anywhere in that stack annihilates the score.
+Nothing in the design averages this down.
+
+So the cheap fix is not 369 seeds. **It is repeats inside the assay**: k
+presentations per direction cuts the index's sd by about √k, at k× the cost of
+one assay rather than k× the cost of a whole evaluation, and equalising the
+baseline window to 2000 steps is free. If that removes most of the 15%, the
+paired sd collapses and every comparison this project makes gets cheaper at once.
+
+**The cost of that fix, stated plainly:** it changes `optomotorTask`, so it
+changes `REF.optomotor`, so it changes every C this project has reported across
+thirteen rounds. Like the `lif.c:59` clamp, it needs its own branch, its own
+before/after equivalence gate, and a re-measured reference — and it makes the
+historical numbers non-comparable rather than merely wrong. That is a decision
+for the owner, not for me, and it is pre-registered here as unmade.
