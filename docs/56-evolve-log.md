@@ -3251,3 +3251,65 @@ an artefact, removing it collapses the paired sd and every comparison in this
 project gets cheaper at once. If it is real, the objective is telling us the
 wild-type fly fails 17% of trials, and that needs saying out loud before any
 further search.
+
+### Round 13, diagnostic — why the original fly scores zero on ten seeds in sixty
+
+Not a new brain. The original scored twice on the identical seeds 4000–4059, the
+second time through an empty rule set (`public/data/evolve/r13/nullbrain.json`),
+with the per-seed guard key from this round's patch. 120 evaluations.
+Files: `public/data/evolve/r13/call3_determinism.json`, `call3_determinism.log`.
+
+**The harness is fully deterministic.** The two runs are bit-identical on all 60
+per-seed C values, and both match call 1's original exactly. There is no
+nondeterminism to blame. Every zero is a reproducible property of its seed.
+
+**Nine of the ten zeros are one guard.**
+
+| zero-C seed | guard at 0 |
+|---|---|
+| 4001, 4016, 4019, 4034, 4035, 4039, 4050, 4052, 4055 | `optomotor` |
+| 4022 | `loomSteer` |
+
+The `optomotor` guard across the 60 seeds: **44 at 1.000, 7 graded between, 9 at
+exactly 0.** `capability.mjs:261` is
+`clamp(r.optomotor / (0.5 * REF.optomotor), 0, 1)` with `REF.optomotor` 2.3333,
+so the guard reads 1 above a raw index of 1.1667 and 0 at or below zero. Nine
+seeds in sixty — **15% of trials — put the wild-type fly's optomotor index at or
+below zero**: it does not turn with a drifting grating, or turns against it.
+
+#### Both halves of the round-13 question are answered, and the answer is "both"
+
+The zeros are **real**, not an artefact: deterministic, reproducible, and the
+objective genuinely records the wild-type fly as having no measurable optomotor
+turn on 15% of seeds. And the guard **converts that into annihilation**: it is a
+multiplicative term with a hard floor at zero, so a raw index of −0.001 and one
+of −50 are equally fatal, and either one zeroes C entirely — odour, memory,
+feeding, escape and energy along with it. Seed 4028's raw index of 0.143 scales C
+by 0.122 and survives; a raw index a thousandth below zero does not. That cliff,
+on one assay, is the whole of the 0.48 paired sd.
+
+#### Where the noise is actually made
+
+`capability.mjs:56`, `optomotorTask`. For each of the two directions it builds
+one brain at `seed`, runs 1000 steps of grey for a baseline turn rate, runs 2000
+steps of drifting grating, and subtracts. The index is
+`(turn(+1) − turn(−1)) / 2`.
+
+That is **one trial per direction**, with no repeats, and the per-direction
+baseline is estimated over **half the window** of the stimulus it is subtracted
+from. Four separately-estimated rates, two of them short, combined by
+differencing — and a sign flip anywhere in that stack annihilates the score.
+Nothing in the design averages this down.
+
+So the cheap fix is not 369 seeds. **It is repeats inside the assay**: k
+presentations per direction cuts the index's sd by about √k, at k× the cost of
+one assay rather than k× the cost of a whole evaluation, and equalising the
+baseline window to 2000 steps is free. If that removes most of the 15%, the
+paired sd collapses and every comparison this project makes gets cheaper at once.
+
+**The cost of that fix, stated plainly:** it changes `optomotorTask`, so it
+changes `REF.optomotor`, so it changes every C this project has reported across
+thirteen rounds. Like the `lif.c:59` clamp, it needs its own branch, its own
+before/after equivalence gate, and a re-measured reference — and it makes the
+historical numbers non-comparable rather than merely wrong. That is a decision
+for the owner, not for me, and it is pre-registered here as unmade.
