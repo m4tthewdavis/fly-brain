@@ -3158,3 +3158,96 @@ ambiguity it was added for — on those two seeds `loomSteer` reads 0.858 as a
 mean and `[0.964, 0.752]` per seed, `fly` reads 0.694 and `[0.536, 0.852]`.
 Round 13's own call-1 and call-2 files predate the patch and still carry guard
 means only; from round 14 the zero-collapse seeds can be attributed.
+
+### Round 13, second measurement — V4 and S5 on the same 60 seeds
+
+Seeds 4000–4059, 180 evaluations, `CAPABILITY_V=10`, four workers.
+Files: `public/data/evolve/r13/call2.json`, `call2.log`.
+
+| brain | C (mean ± sd) | d vs original | sem(d) | t | seeds won | seeds scoring 0 |
+|---|---|---|---|---|---|---|
+| original | 0.5813 ± 0.3616 | — | — | — | — | 10 / 60 |
+| V4 (round 9 lead) | 0.4014 ± 0.3313 | **−0.1799** | 0.0650 | **−2.77** | 22 / 60 | 8 / 60 |
+| S5 (round 8 lead) | 0.0462 ± 0.0595 | **−0.5351** | 0.0471 | **−11.36** | 8 / 60 | 19 / 60 |
+
+**One caveat, stated before the conclusion.** S5 was selected in round 8, before
+the v10 objective existed. Part of its loss here is being scored against an
+objective it was never selected under, not seed count. **V4 is the clean case**:
+it was selected in round 9 under v10, on twelve held-out seeds, and on sixty it
+is significantly worse than the fly it was supposed to improve.
+
+#### Every brain this project ever selected has the same defect
+
+Put the four re-measured brains beside each other and the pattern is not
+subtle. All four beat the original on the task ratios. All four lose on guards,
+and by more than they gain.
+
+| | original | B7 | V4 | splice | S5 |
+|---|---|---|---|---|---|
+| mean(ratios) | 0.862 | 0.868 | **1.608** | **2.103** | **1.667** |
+| guard product | **0.681** | 0.672 | 0.259 | 0.131 | 0.032 |
+| C | **0.581** | 0.589 | 0.401 | 0.264 | 0.046 |
+| `sugarWin` | 5.69 | 3.88 | 38.79 | 61.38 | 61.46 |
+| `mix41` | −15.10 | −13.77 | **+9.23** | +10.75 | **+15.92** |
+| `sugarStop` guard | 0.921 | 0.963 | 0.527 | 0.996 | **0.191** |
+| `memRetain` | 0.656 | 0.656 | 0.536 | 0.478 | 0.355 |
+
+`sugarWin` is how long the fly keeps feeding; `mix41` is its response to sugar
+laced with bitter, negative meaning it rejects the mixture. The original rejects
+it at −15.1 and feeds for 5.7. V4 and S5 **accept** it at +9.2 and +15.9 and
+feed for 39 and 61. The search did not find a smarter fly. It found
+**hyperphagia** — a fly that eats everything, forever, and forgets faster
+(`memRetain` 0.656 → 0.355).
+
+That is exactly what the guards exist to prevent, and the guards worked: they
+drove S5's product to 0.032 and its C to 0.046, 8% of the original's. The
+failure was never in the objective. It was that **twelve held-out seeds cannot
+resolve guard damage of this size**, so every round scored its winner, saw a
+plausible number, and shipped it. S5 is the brain this project benchmarked at
+Doom and Pong and made media of for months.
+
+#### What thirteen rounds actually produced
+
+Four brains re-measured on sixty fresh seeds against the original:
+
+| claim as reported at the time | seeds then | re-measured | verdict |
+|---|---|---|---|
+| B7 `central->DN` ×0.87, +0.1814 (round 12) | 12 | +0.0080, t 0.13 | **null** |
+| W4 splice, best non-original brain (round 10) | 12 | −0.3173, t −5.44 | **reversed** |
+| V4, round 9 lead under v10 | 12 | −0.1799, t −2.77 | **worse** |
+| S5, round 8 lead, the "super fly" | 12 | −0.5351, t −11.36 | **far worse** (pre-v10) |
+
+**Nothing this project has built beats the fly.** Not one edit, not one evolved
+genome, not the splice, not the combination. The original Drosophila wiring is
+still the best brain in the repository, and the honest summary of thirteen
+rounds is that we spent them measuring noise at twelve seeds and believing it.
+
+The zero-collapse pattern repeats in call 2 as it did in call 1: V4 shares 1 of
+its 8 zero seeds with the original, S5 shares 3 of 19. The catastrophes are
+per-brain, not per-seed, so pairing does not cancel them.
+
+#### Round 13's expectations, scored
+
+1. **MET** — B7's null holds at 60 seeds and the twelve-seed estimate is excluded.
+2. **MET** — the splice is worse at t −5.44, and its sign is the opposite of round 10's.
+3. **Half met** — the weak guards reshuffled into a third distinct order, but C
+   came in at 0.5813, below the pre-registered 0.60–0.72 band.
+4. **FAILED** — paired sd is 0.48, not 0.31–0.46. The power table in use since
+   round 12 understates every seed count by ~1.7×.
+
+Expectation 4 is the one that matters, because it was the round's own design
+assumption. Correct counts, from the measured sd of 0.48: d = 0.18 needs 28
+seeds, d = 0.10 needs 92, d = 0.05 needs 369. Sixty seeds resolve 0.125.
+
+#### What round 14 should not do
+
+Not another brain. Not more seeds on the same apparatus either: at 0.48 paired
+sd, chasing a 0.05 effect costs 369 seeds, and the bimodality means most of that
+spend buys resolution on a Bernoulli catastrophe rather than on the edit. The
+per-seed guard key landed in this round; the next question it can answer is
+**which guard zeroes on which seed, and whether the original's ten zero seeds in
+sixty are a real behavioural failure or an artefact of the harness.** If it is
+an artefact, removing it collapses the paired sd and every comparison in this
+project gets cheaper at once. If it is real, the objective is telling us the
+wild-type fly fails 17% of trials, and that needs saying out loud before any
+further search.
