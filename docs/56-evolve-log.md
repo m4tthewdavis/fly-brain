@@ -3313,3 +3313,59 @@ thirteen rounds. Like the `lif.c:59` clamp, it needs its own branch, its own
 before/after equivalence gate, and a re-measured reference — and it makes the
 historical numbers non-comparable rather than merely wrong. That is a decision
 for the owner, not for me, and it is pre-registered here as unmade.
+
+## Round 14 — pre-registration: are the optomotor zeros noise, or are they the fly?
+
+Branch `claude/daily-round-2026-12-21`, stacked on round 13.
+
+Round 13 ended with the owner holding one decision — whether to change
+`optomotorTask`, which would re-measure `REF.optomotor` and make thirteen rounds
+of C values non-comparable. That decision is still theirs and this round does not
+take it. **Nothing here touches `capability.mjs`, `reference.json`, or any scored
+path.** It adds one standalone diagnostic script and reports what it measures.
+
+The round exists because yesterday's log made a prescription I should test before
+anyone acts on it. I wrote that "repeats inside the assay" would cut the
+optomotor index's sd by about √k. But `optomotorTask(cfg, seed)` builds its
+network with `makeBrain({ ...cfg, seed })`, and if that is the only source of
+randomness then a repeat at the same seed is the *same brain seeing the same
+grating* and must return the identical number. If so there is nothing to average
+and my prescription was wrong as written — the lever would be **window length**,
+not repetition, and the 15% would not be measurement noise at all but 15% of
+network instances that genuinely lack the reflex.
+
+Four window settings, as (baseline steps, stimulus steps), against the current
+(1000, 2000): **A** (1000, 2000) current, **B** (2000, 2000) equal baseline,
+**C** (2000, 4000) double, **D** (4000, 8000) quadruple. The index is already a
+rate — it divides by the window duration — so the settings are comparable.
+Eighteen seeds: the nine whose optomotor guard read exactly 0 in round 13
+(4001, 4016, 4019, 4034, 4035, 4039, 4050, 4052, 4055) and nine that read
+exactly 1.000 (4000, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009).
+
+### Expectations
+
+**E1 — repeats at a fixed seed are bit-identical.** Two calls to
+`optomotorTask` with the same cfg and seed return exactly the same value. I
+expect this to hold, which would make yesterday's √k claim **wrong**, and I am
+recording that here rather than quietly dropping it.
+
+**E2 — the zeros survive a longer look.** I predict **at most 2 of the 9** zero
+seeds rise above zero at setting D. If E1 holds, the seed fixes the network
+instance, and a longer window measures the same absent reflex more precisely
+rather than finding one that was hidden. If instead 5 or more turn positive, the
+zeros were a finite-sample artefact of a one-second window, my round-13
+conclusion that they are "real, not an artefact" was wrong, and the owner's
+pending decision becomes much easier — lengthen the window and the cliff mostly
+disappears.
+
+**E3 — control: the responders stay responders.** All nine guard-1.000 seeds
+stay above the guard's threshold of 1.1667 at every setting. If any of them
+collapse at D, longer windows introduce their own artefact and E2's comparison
+is void — in which case I report E2 as uninterpretable rather than as evidence.
+
+**E4 — the index converges.** For at least 12 of the 18 seeds,
+|index(D) − index(C)| < |index(C) − index(A)|. If the index wanders instead of
+settling as the window grows, the assay is not measuring a stable property at
+any length, and the guard needs rethinking rather than re-tuning.
+
+E2 is the one that matters. E1 is me checking my own homework from yesterday.
