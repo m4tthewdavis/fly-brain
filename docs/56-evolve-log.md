@@ -3369,3 +3369,80 @@ settling as the window grows, the assay is not measuring a stable property at
 any length, and the guard needs rethinking rather than re-tuning.
 
 E2 is the one that matters. E1 is me checking my own homework from yesterday.
+
+### Round 14, measurement — the optomotor zeros are an artefact of a one-second look
+
+`scripts/evolve/optomotor_window.mjs`, output `public/data/evolve/r14/window.json`.
+Eighteen seeds — the nine whose optomotor guard read exactly 0 in round 13 and
+nine that read exactly 1.000 — at four window settings. The script's copy of the
+assay was checked against the shipped `optomotorTask` first and is **bit-identical**
+at setting A (seed 4028: 0.1428571428571459 both ways; seed 4001:
+−0.7142857142857189 both ways), so what follows applies to the real thing.
+
+| setting | baseline / stimulus steps | index > 0 | index ≥ 1.1667 (guard reads 1.000) | of the nine zero seeds, ≥ threshold |
+|---|---|---|---|---|
+| **A** (shipped) | 1000 / 2000 | 9 / 18 | 9 / 18 | **0 / 9** |
+| B | 2000 / 2000 | 16 / 18 | 15 / 18 | 7 / 9 |
+| C | 2000 / 4000 | 18 / 18 | 15 / 18 | 8 / 9 |
+| **D** | 4000 / 8000 | **18 / 18** | **18 / 18** | **9 / 9** |
+
+**I was wrong in round 13, and this is the retraction.** I wrote that the zeros
+were "real, not an artefact: deterministic, reproducible." Both of those
+properties still hold — E1 confirms a repeat at a fixed seed is bit-identical —
+but I treated determinism as evidence of validity, and it is not. **A
+reproducible artefact is still an artefact.** Lengthen the observation and every
+one of the nine flies I reported as having no optomotor response turns out to
+have a normal one.
+
+The sharpest number in the table is setting **B**, which has the *identical*
+2000-step stimulus window. Only the baseline changes, from 1000 steps to 2000.
+That alone takes the nine zero seeds from 0 of 9 above threshold to 7 of 9. The
+dominant defect is not the stimulus window at all — it is that the resting turn
+bias is estimated over half the window of the thing it is subtracted from, so
+when it is mis-estimated the whole index flips sign. Seed 4001 reads −0.7143 at
+the shipped setting and +4.2857 at D.
+
+#### Expectations, scored
+
+**E1 — MET.** `optomotorTask` repeats are bit-identical at a fixed seed
+(4001: −0.7142857142857189 twice; 4000: 1.1904761904761916 twice). So round
+13's claim that "repeats inside the assay cut the sd by about √k" is **wrong as
+written** — the seed fixes the network and there is nothing to average. The
+lever is window length. Recorded as predicted this morning.
+
+**E2 — FAILED, and failed as hard as it could.** I predicted at most 2 of the 9
+zero seeds would rise above zero at D. **All 9 do, and all 9 clear the guard
+threshold.** This is the pre-registered condition under which "my round-13
+conclusion that they are real was wrong," and it is met.
+
+**E3 — the void-condition is not triggered, but the claim half fails.** I wrote
+that if any responder collapsed *at D* the comparison would be void. At D all
+nine responders sit between 2.21 and 4.12, every one above threshold, so E2 is
+interpretable. But the stated claim was "at every setting," and that fails:
+responder 4008 reads 2.2381 at A, **−1.2381** at B and 0.5476 at C. The index is
+unstable in both directions at intermediate windows, not merely too low at short
+ones.
+
+**E4 — MET.** |D − C| < |C − A| for 14 of 18 seeds against a pre-registered
+threshold of 12. The index does settle as the window grows, though four seeds
+(4001, 4007, 4008, 4009) still move more between C and D than between A and C.
+
+#### What this changes, and the one thing it does not settle
+
+The 15% zero rate, the hard multiplicative cliff it was hitting, and a large
+share of the 0.48 paired sd that made thirteen rounds unresolvable all trace to
+one undersized baseline window. That reframes the owner's pending decision: it
+is not a judgment call about what the objective ought to mean, it is a
+measurement bug with a known fix.
+
+What it does not settle is whether **D is itself converged**. Four of eighteen
+seeds had not stopped moving by D, and the responders' instability at B and C
+shows the index can wander. Setting **E (8000 / 16000)** is running on the same
+eighteen seeds to test exactly that. If D and E agree, D is the answer. If they
+do not, the assay needs more than a longer window and I should not have called
+it a bug with a known fix.
+
+**Still unmade, and still the owner's:** changing `optomotorTask` re-measures
+`REF.optomotor` and makes every C this project has reported non-comparable.
+Nothing in round 14 has touched `capability.mjs`, `reference.json`, or any
+scored path.
