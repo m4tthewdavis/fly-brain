@@ -3446,3 +3446,63 @@ it a bug with a known fix.
 `REF.optomotor` and makes every C this project has reported non-comparable.
 Nothing in round 14 has touched `capability.mjs`, `reference.json`, or any
 scored path.
+
+### Round 14, convergence — setting E confirms setting D
+
+Setting **E** (8000 / 16000 steps, eight times the shipped window) on the same
+eighteen seeds. Output `public/data/evolve/r14/window_E.json`.
+
+| setting | baseline / stimulus | index > 0 | ≥ threshold | mean | **sd across seeds** |
+|---|---|---|---|---|---|
+| A (shipped) | 1000 / 2000 | 9 / 18 | 9 / 18 | 1.056 | **2.125** |
+| B | 2000 / 2000 | 16 / 18 | 15 / 18 | 2.333 | 1.910 |
+| C | 2000 / 4000 | 18 / 18 | 15 / 18 | 2.447 | 1.249 |
+| D | 4000 / 8000 | 18 / 18 | 18 / 18 | 2.768 | 0.928 |
+| **E** | 8000 / 16000 | **18 / 18** | **18 / 18** | 2.650 | **0.537** |
+
+The spread across seeds falls **monotonically, by a factor of four**, from the
+shipped window to E. D and E put the same eighteen seeds above the threshold —
+identical classification — and the step between them is smaller than the step
+before it (mean |E − D| 0.848 against mean |D − C| 1.536, smaller on 12 of 18
+seeds individually). The assay converges.
+
+**The two groups were never two groups.** Round 13's nine "non-responders" and
+nine responders, by group mean:
+
+| | shipped (A) | D | E |
+|---|---|---|---|
+| the nine zero seeds | **−0.640** | 2.337 | **2.579** |
+| the nine responders | 2.751 | 3.198 | **2.722** |
+
+At the shipped window they look like different kinds of animal. At E they are
+indistinguishable — 2.579 against 2.722, inside a between-seed sd of 0.537.
+They were the same distribution all along, measured too briefly to tell apart.
+
+#### The round's conclusion
+
+The fix is a longer window with the baseline equal to the stimulus window.
+**4000 / 8000 is already sufficient for the guard** — it saturates at 1.000 on
+all eighteen seeds — and 8000 / 16000 confirms it at half the spread. The guard
+does not need a converged index, only one that stays above threshold, and from
+D onward it does.
+
+What that is predicted to buy, stated as a prediction and not a result: the
+original fly loses nine of its ten zero-scoring seeds in sixty, the bimodality
+that produced them largely disappears, and the 0.48 paired sd — the number that
+made thirteen rounds of comparisons unresolvable — should fall substantially.
+**None of that is measured yet.** Measuring it means changing `optomotorTask`,
+which is the decision this round was built to inform and deliberately has not
+taken.
+
+**Unchanged and still the owner's call:** the fix re-measures `REF.optomotor` and
+makes every C this project has reported non-comparable. Round 14 has touched no
+scored path — `capability.mjs` and `reference.json` are byte-identical to round
+13, and `scripts/evolve/optomotor_window.mjs` is a standalone diagnostic that
+imports neither.
+
+My recommendation, for the record: make the change, on its own branch, with its
+own before/after equivalence gate and a re-measured reference, and treat the
+thirteen rounds of C values as a closed series measured on a known-faulty
+instrument rather than trying to bridge them. The alternative — keeping a window
+that misclassifies half its sample to preserve comparability with numbers that
+were wrong — is the worse trade.
