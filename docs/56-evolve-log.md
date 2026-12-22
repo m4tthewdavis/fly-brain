@@ -3583,3 +3583,45 @@ post C: [0.40676614703230546, 0.5190376556965182]
 Bit-identical on every pre-existing key. The new key immediately shows what the
 means hide: `feeding` reads 0.3828 as a mean and `[0.7031, 0.0625]` per seed —
 an eleven-fold spread across two adjacent seeds.
+
+### Round 15, step 3 — the long window on all sixty seeds
+
+`scripts/evolve/optomotor_allseeds.mjs`, setting D (4000 / 8000) on seeds
+4000–4059. Output `public/data/evolve/r15/window_all60.json`.
+
+**A failure first, and how it was handled.** The script was derived from round
+14's by substitution and its `mkdirSync` call still named `r14` while `--out`
+named `r15`, so the whole sixty-seed run completed and then the writer threw
+`ENOENT`. The values had already been printed, so they were recovered from the
+run log rather than re-measured, and cross-checked against round 14's setting D
+on the eighteen shared seeds: **18 of 18 identical.** The recovered file is
+marked in its own `note` field as printed precision (four decimal places), not
+full precision, which is ample for threshold counts but should not be reused as
+if it were exact. The script now derives the directory from `--out`. The
+`| tee` in the command is why the harness reported exit 0 for a failed process.
+
+| | shipped window (1000 / 2000) | long window (4000 / 8000) |
+|---|---|---|
+| index > 0 | 50 / 60 | **60 / 60** |
+| index ≥ threshold (guard = 1.000) | 44 / 60 | **57 / 60** |
+| guard **exactly 0** | **9 / 60** | **0 / 60** |
+| mean optomotor guard | 0.7891 | **0.9883** |
+
+**E3 — MET, exactly at the pre-registered boundary.** I predicted at least 57 of
+60 above threshold; the measurement is 57. Three seeds fall just short — 4024 at
+0.964, 4025 at 0.750, 4028 at 0.964 — and they take graded guards of 0.826,
+0.643 and 0.826. **Not one seed in sixty takes a zero.** The cliff does not
+merely shrink at a longer window, it disappears.
+
+Grouped by what the shipped window said about each seed:
+
+| shipped-window guard | seeds | ≥ threshold at the long window |
+|---|---|---|
+| exactly 0 | 9 | **9 / 9** |
+| graded, 0 < g < 1 | 7 | 5 / 7 |
+| exactly 1.000 | 44 | 43 / 44 |
+
+Round 14 chose its eighteen seeds *by their shipped-window behaviour*, which is a
+selected sample and was flagged as such. On sixty unselected seeds the
+conclusion holds: every seed the shipped window called a total failure is a
+normal responder when watched four times as long.

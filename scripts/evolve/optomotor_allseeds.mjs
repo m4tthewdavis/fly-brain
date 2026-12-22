@@ -12,6 +12,7 @@
 //
 //   node scripts/evolve/optomotor_window.mjs --out public/data/evolve/r14/window.json
 import fs from 'node:fs';
+import path from 'node:path';
 import { D, ORN_ALL, makeBrain, makeEyes, driveFromEyes, COLDIRS } from '../calib_eval.mjs';
 import { DN_ROLES } from '../../src/sim/motor.js';
 
@@ -65,6 +66,6 @@ for (const seed of [...ZERO, ...ONE]) {
   const r = out.index[seed];
   console.log(String(seed).padEnd(6), Object.entries(r).map(([k, v]) => `${k} ${v >= 0 ? ' ' : ''}${v.toFixed(4)}`).join('  '), ZERO.includes(seed) ? '[zero]' : '[responder]');
 }
-fs.mkdirSync('public/data/evolve/r14', { recursive: true });
+fs.mkdirSync(path.dirname(opt('--out', 'public/data/evolve/r15/window.json')), { recursive: true });
 fs.writeFileSync(opt('--out', 'public/data/evolve/r14/window.json'), JSON.stringify(out, null, 1));
 console.log('\nwrote', opt('--out', 'public/data/evolve/r14/window.json'));
