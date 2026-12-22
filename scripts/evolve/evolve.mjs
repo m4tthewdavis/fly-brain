@@ -52,6 +52,9 @@ async function rescore(entries, seed0 = SEED0) {   // entries: [{ label, rules }
   const orig = per[0], out = {};
   entries.forEach((e, k) => { const caps = per[k].map((r, s) => capability(r, orig[s])), C = caps.map(c => c.C);
     out[e.label] = { C: { mean: mean(C), sem: sem(C) }, ratio: Object.fromEntries(Object.keys(caps[0].ratio).map(t => [t, { mean: mean(caps.map(c => c.ratio[t])), sem: sem(caps.map(c => c.ratio[t])) }])),
+      // round 15: per-seed ratio values, the companion to perSeedGuard. C is mean(ratios) x prod(guards),
+      // so with both stored a counterfactual C can be computed for a changed guard without rescoring.
+      perSeedRatio: Object.fromEntries(Object.keys(caps[0].ratio).map(t => [t, caps.map(c => c.ratio[t])])),
       guard: Object.fromEntries(Object.keys(caps[0].guard).map(t => [t, mean(caps.map(c => c.guard[t]))])),
       // round 13: per-seed guard values. A guard mean of 0.938 cannot be told apart from
       // "1.000 on fifty-six seeds, 0 on four", and the zero events are what dominate the variance.

@@ -3506,3 +3506,257 @@ thirteen rounds of C values as a closed series measured on a known-faulty
 instrument rather than trying to bridge them. The alternative — keeping a window
 that misclassifies half its sample to preserve comparability with numbers that
 were wrong — is the worse trade.
+
+## Round 15 — pre-registration: what would the fix actually buy?
+
+Branch `claude/daily-round-2026-12-22`, stacked on round 14.
+
+The decision from round 13 is now three days open: changing `optomotorTask`
+re-measures `REF.optomotor` and makes every C this project has reported
+non-comparable. I have asked three times and will not ask a fourth time
+empty-handed. **This round puts a number on the trade** without taking it.
+
+C is multiplicative — `mean(ratios) × Π guards` — so if the per-seed ratios and
+the per-seed guards are both stored, the C that a fixed optomotor guard *would*
+have produced can be computed arithmetically from measurements already taken,
+with no change to any scored path. Round 13 added `perSeedGuard`. This round
+adds `perSeedRatio` the same way, behind the same kind of gate, and then
+computes the counterfactual.
+
+Three steps:
+1. `perSeedRatio` added to `rescore()`'s output — additive key only, with a
+   before/after equivalence gate exactly as round 13's guard key had.
+2. The original and B7 rescored on seeds 4000–4059 with both per-seed keys.
+3. The round-14 diagnostic run at setting D (4000 / 8000) on the original for
+   **all sixty** seeds, not the eighteen round 14 sampled.
+
+Then: counterfactual C per seed, substituting the long-window optomotor guard
+for the shipped one, and the counterfactual paired sd between original and B7.
+
+### Expectations
+
+**E1 — the paired sd falls a long way.** Measured at 0.4827 for B7 against the
+original. Under the counterfactual I predict **0.20–0.30**. If it lands above
+0.37, the optomotor cliff was not the dominant noise term after all and round
+14's framing of it as "the" bug was too strong.
+
+**E2 — the original's score rises and its zeros nearly vanish.** C 0.5813
+currently, with ten zero seeds in sixty. I predict counterfactual **C 0.70–0.80**
+and **exactly one** zero seed remaining — 4022, whose zero is `loomSteer`, not
+`optomotor`, and which this fix does not touch.
+
+**E3 — round 14's result generalises from 18 seeds to 60.** At setting D I
+predict **at least 57 of 60** of the original's seeds clear the optomotor
+threshold of 1.1667. Round 14 got 18 of 18 but chose those eighteen by their
+shipped-window behaviour, which is a selected sample; sixty unselected seeds are
+the test of whether the conclusion holds.
+
+**E4 — B7 stays null, and this is the one that could surprise.** Under the
+counterfactual I predict |d| < 0.10 and t < 2, as measured. But if removing the
+cliff **reveals** a significant B7 effect, then the noise was masking a real one,
+round 12's +0.1814 deserves re-examination rather than the burial I gave it, and
+three rounds of my own conclusions need revisiting. I think that is unlikely —
+B7 won 28 of 60 seeds, a coin flip, and sign tests are not sensitive to this
+kind of variance — but it is the result that would cost me most, so it is
+pre-registered plainly.
+
+E1 and E2 together are the answer to the owner's question: they say what the
+fix buys. E4 says what it might cost.
+
+Nothing in step 1 or 3 touches `capability.mjs` or `reference.json`. Step 2 runs
+the existing scorer unchanged at `CAPABILITY_V=10`.
+
+### Round 15, step 1 — `perSeedRatio` equivalence gate
+
+The companion to round 13's `perSeedGuard`: one additive output key holding each
+ratio's value on every held-out seed. Gate: the same rescore (`r13/B7.json`,
+seeds 4000–4001, `CAPABILITY_V=10`) run with the file before the patch and after.
+
+```
+pre  keys: C,ratio,guard,perSeedGuard,raw,perSeedC,rules
+post keys: C,ratio,perSeedRatio,guard,perSeedGuard,raw,perSeedC,rules
+identical ignoring perSeedRatio: true
+pre C : [0.40676614703230546, 0.5190376556965182]
+post C: [0.40676614703230546, 0.5190376556965182]
+```
+
+Bit-identical on every pre-existing key. The new key immediately shows what the
+means hide: `feeding` reads 0.3828 as a mean and `[0.7031, 0.0625]` per seed —
+an eleven-fold spread across two adjacent seeds.
+
+### Round 15, step 3 — the long window on all sixty seeds
+
+`scripts/evolve/optomotor_allseeds.mjs`, setting D (4000 / 8000) on seeds
+4000–4059. Output `public/data/evolve/r15/window_all60.json`.
+
+**A failure first, and how it was handled.** The script was derived from round
+14's by substitution and its `mkdirSync` call still named `r14` while `--out`
+named `r15`, so the whole sixty-seed run completed and then the writer threw
+`ENOENT`. The values had already been printed, so they were recovered from the
+run log rather than re-measured, and cross-checked against round 14's setting D
+on the eighteen shared seeds: **18 of 18 identical.** The recovered file is
+marked in its own `note` field as printed precision (four decimal places), not
+full precision, which is ample for threshold counts but should not be reused as
+if it were exact. The script now derives the directory from `--out`. The
+`| tee` in the command is why the harness reported exit 0 for a failed process.
+
+| | shipped window (1000 / 2000) | long window (4000 / 8000) |
+|---|---|---|
+| index > 0 | 50 / 60 | **60 / 60** |
+| index ≥ threshold (guard = 1.000) | 44 / 60 | **57 / 60** |
+| guard **exactly 0** | **9 / 60** | **0 / 60** |
+| mean optomotor guard | 0.7891 | **0.9883** |
+
+**E3 — MET, exactly at the pre-registered boundary.** I predicted at least 57 of
+60 above threshold; the measurement is 57. Three seeds fall just short — 4024 at
+0.964, 4025 at 0.750, 4028 at 0.964 — and they take graded guards of 0.826,
+0.643 and 0.826. **Not one seed in sixty takes a zero.** The cliff does not
+merely shrink at a longer window, it disappears.
+
+Grouped by what the shipped window said about each seed:
+
+| shipped-window guard | seeds | ≥ threshold at the long window |
+|---|---|---|
+| exactly 0 | 9 | **9 / 9** |
+| graded, 0 < g < 1 | 7 | 5 / 7 |
+| exactly 1.000 | 44 | 43 / 44 |
+
+Round 14 chose its eighteen seeds *by their shipped-window behaviour*, which is a
+selected sample and was flagged as such. On sixty unselected seeds the
+conclusion holds: every seed the shipped window called a total failure is a
+normal responder when watched four times as long.
+
+### Round 15, step 2 — the counterfactual, and a validation of the arithmetic
+
+`public/data/evolve/r15/perseed.json` — the original and B7 on seeds 4000–4059
+with both per-seed keys. (The run's `tee` failed because its directory did not
+yet exist when the pipeline opened it, which is why the harness reported exit 1;
+`perseed.json` itself was written and is intact. Same root cause as step 3: both
+commands were launched into a directory created later.)
+
+**The arithmetic is exact.** Before using the counterfactual at all,
+`mean(ratios) × Π guards` was checked against the stored `perSeedC` for all 120
+seed-brain pairs: **maximum absolute error 0.000e+0**, bit-exact for both brains
+on every seed. The substitution is therefore not an approximation of C but the
+same calculation with one input changed.
+
+#### E2 — MET on both halves
+
+The original fly, with the optomotor guard taken from the long window and every
+other input untouched:
+
+| | shipped | counterfactual |
+|---|---|---|
+| C mean | 0.5813 | **0.7335** |
+| C sd | 0.3616 | **0.2451** |
+| C sem | 0.0467 | 0.0316 |
+| seeds at exactly 0 | 10 / 60 | **1 / 60** |
+| seeds below 0.40 | 19 / 60 | 7 / 60 |
+| seeds at or above 0.70 | 36 / 60 | 45 / 60 |
+
+I predicted C of 0.70–0.80 and exactly one surviving zero seed, 4022, on the
+grounds that its zero is `loomSteer` and not something this fix touches.
+**C is 0.7335 and the one surviving zero is 4022.** Its long-window optomotor
+index is 2.6905, a guard of 1.000; `loomSteer` alone holds it at zero.
+
+#### The same defect is in at least one other assay
+
+The counterfactual still leaves seven seeds below 0.40, and they are not
+scattered. Every one is held down by `loomSteer` or `sugarStop`:
+
+| seed | counterfactual C | mean(ratios) | what holds it down |
+|---|---|---|---|
+| 4003 | 0.116 | 0.863 | `loomSteer` 0.135 |
+| 4005 | 0.175 | 0.800 | `sugarStop` 0.218 |
+| 4008 | 0.145 | 0.938 | `loomSteer` 0.154 |
+| 4022 | 0.000 | 0.838 | `loomSteer` 0.000 |
+| 4037 | 0.319 | 0.800 | `sugarStop` 0.399 |
+| 4038 | 0.351 | 0.825 | `sugarStop` 0.425 |
+| 4055 | 0.137 | 0.950 | `loomSteer` 0.655, `sugarStop` 0.220 |
+
+`loomSteerTask` at `capability.mjs:71` is **built from the same template as
+`optomotorTask`** — `const b = run(1000, false); return run(2000, true) - b;`,
+the identical undersized baseline subtracted from a window twice its length,
+read from the same steering DNs. Four of these seven seeds are loomSteer. The
+defect round 14 found is very unlikely to be confined to one assay, and the
+evidence that it is not is sitting in this table.
+
+That is **outside this round's pre-registration** and is not being chased today.
+It is recorded as the obvious next measurement: run the window sweep on
+`loomSteerTask` exactly as round 14 ran it on `optomotorTask`, on seeds selected
+the same way, before concluding anything about it.
+
+E1 and E4 both need B7's long-window optomotor index, which is measuring now;
+the diagnostic script has gained a `--genome` option so a rewired brain can be
+put through it.
+
+### Round 15, result — E1 missed, E4 met, and the fix is worth about half the seeds
+
+B7's long-window optomotor index on all sixty seeds
+(`public/data/evolve/r15/window_all60_B7.json`): **59 of 60** above threshold,
+guard mean 0.9980, **no zeros**. The original's figures were 57 of 60 and 0.9883.
+
+| | shipped | counterfactual |
+|---|---|---|
+| original C | 0.5813 | 0.7335 |
+| B7 C | 0.5894 | 0.6729 |
+| d (B7 − original) | +0.0080 | **−0.0606** |
+| **paired sd** | 0.4827 | **0.3417** |
+| sem(d) | 0.0623 | 0.0441 |
+| t | 0.13 | **−1.37** |
+| B7 wins | 28 / 60 | 22 / 60 |
+| B7 zero seeds | 6 / 60 | 1 / 60 |
+
+**E1 — MISSED.** I predicted a counterfactual paired sd of 0.20–0.30 and it is
+**0.3417**. The direction is right and the pre-registered reversal clause ("above
+0.37 and round 14's framing was too strong") is not triggered, but the band is
+missed and the reason matters: **the optomotor cliff was a dominant noise term,
+not the only one.** `loomSteer` and `sugarStop` keep their own cliffs, and this
+substitution does not touch them. I over-credited one fix.
+
+**E4 — MET, and it was the one that could have cost me.** I pre-registered that
+if removing the cliff revealed a real B7 effect, round 12's +0.1814 deserved
+re-examination rather than the burial I gave it. It does not. |d| is 0.0606
+against a threshold of 0.10, t is −1.37 against 2, and B7 wins 22 of 60 seeds —
+fewer than the 28 it won at the shipped window. **Under a cleaner measurement B7
+looks slightly worse, not better.** The burial stands, and so does round 13's
+headline that nothing this project built beats the fly.
+
+#### What the fix buys, in the only currency that matters
+
+| effect in C | seeds at the shipped sd (0.4827) | seeds at the counterfactual sd (0.3417) |
+|---|---|---|
+| 0.18 | 28 | **15** |
+| 0.10 | 92 | **47** |
+| 0.05 | 369 | **187** |
+
+**Fixing the optomotor window roughly halves the cost of every comparison this
+project will ever make**, and removes nine of the original's ten zero seeds. It
+does not make a 0.05 effect cheap. For that, the same window defect in
+`loomSteerTask` — and whatever `sugarStop` turns out to have — has to go too.
+
+### Round 15's four expectations
+
+1. **MISSED** — paired sd 0.3417 against a predicted 0.20–0.30. One fix, not the
+   only fix.
+2. **MET on both halves** — C 0.7335 inside the predicted 0.70–0.80; exactly one
+   zero seed left, and it is 4022 as named.
+3. **MET at the boundary** — 57 of 60 above threshold against a predicted ≥57.
+4. **MET** — B7 stays null, and nothing was being masked.
+
+### The recommendation, now costed
+
+Make the change. The case is no longer "a window that misclassifies half its
+sample" in the abstract: it is 0.5813 → 0.7335 on the fly's own score, ten zero
+seeds down to one, and the seed cost of every future comparison roughly halved.
+Against that, thirteen rounds of C values become non-comparable — but round 13
+already established that every claim in those rounds fails on fresh seeds, so
+the series being abandoned has no surviving positive result in it.
+
+Do it on its own branch, with a before/after equivalence gate and a re-measured
+`REF.optomotor`, and **sweep `loomSteerTask` the same way first** so both
+windows are fixed in one reference re-measurement rather than two. Two reference
+changes would mean two incomparable series instead of one.
+
+Still the owner's call. Nothing in round 15 has touched `capability.mjs` or
+`reference.json`.
