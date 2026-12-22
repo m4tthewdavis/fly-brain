@@ -3689,3 +3689,74 @@ the same way, before concluding anything about it.
 E1 and E4 both need B7's long-window optomotor index, which is measuring now;
 the diagnostic script has gained a `--genome` option so a rewired brain can be
 put through it.
+
+### Round 15, result — E1 missed, E4 met, and the fix is worth about half the seeds
+
+B7's long-window optomotor index on all sixty seeds
+(`public/data/evolve/r15/window_all60_B7.json`): **59 of 60** above threshold,
+guard mean 0.9980, **no zeros**. The original's figures were 57 of 60 and 0.9883.
+
+| | shipped | counterfactual |
+|---|---|---|
+| original C | 0.5813 | 0.7335 |
+| B7 C | 0.5894 | 0.6729 |
+| d (B7 − original) | +0.0080 | **−0.0606** |
+| **paired sd** | 0.4827 | **0.3417** |
+| sem(d) | 0.0623 | 0.0441 |
+| t | 0.13 | **−1.37** |
+| B7 wins | 28 / 60 | 22 / 60 |
+| B7 zero seeds | 6 / 60 | 1 / 60 |
+
+**E1 — MISSED.** I predicted a counterfactual paired sd of 0.20–0.30 and it is
+**0.3417**. The direction is right and the pre-registered reversal clause ("above
+0.37 and round 14's framing was too strong") is not triggered, but the band is
+missed and the reason matters: **the optomotor cliff was a dominant noise term,
+not the only one.** `loomSteer` and `sugarStop` keep their own cliffs, and this
+substitution does not touch them. I over-credited one fix.
+
+**E4 — MET, and it was the one that could have cost me.** I pre-registered that
+if removing the cliff revealed a real B7 effect, round 12's +0.1814 deserved
+re-examination rather than the burial I gave it. It does not. |d| is 0.0606
+against a threshold of 0.10, t is −1.37 against 2, and B7 wins 22 of 60 seeds —
+fewer than the 28 it won at the shipped window. **Under a cleaner measurement B7
+looks slightly worse, not better.** The burial stands, and so does round 13's
+headline that nothing this project built beats the fly.
+
+#### What the fix buys, in the only currency that matters
+
+| effect in C | seeds at the shipped sd (0.4827) | seeds at the counterfactual sd (0.3417) |
+|---|---|---|
+| 0.18 | 28 | **15** |
+| 0.10 | 92 | **47** |
+| 0.05 | 369 | **187** |
+
+**Fixing the optomotor window roughly halves the cost of every comparison this
+project will ever make**, and removes nine of the original's ten zero seeds. It
+does not make a 0.05 effect cheap. For that, the same window defect in
+`loomSteerTask` — and whatever `sugarStop` turns out to have — has to go too.
+
+### Round 15's four expectations
+
+1. **MISSED** — paired sd 0.3417 against a predicted 0.20–0.30. One fix, not the
+   only fix.
+2. **MET on both halves** — C 0.7335 inside the predicted 0.70–0.80; exactly one
+   zero seed left, and it is 4022 as named.
+3. **MET at the boundary** — 57 of 60 above threshold against a predicted ≥57.
+4. **MET** — B7 stays null, and nothing was being masked.
+
+### The recommendation, now costed
+
+Make the change. The case is no longer "a window that misclassifies half its
+sample" in the abstract: it is 0.5813 → 0.7335 on the fly's own score, ten zero
+seeds down to one, and the seed cost of every future comparison roughly halved.
+Against that, thirteen rounds of C values become non-comparable — but round 13
+already established that every claim in those rounds fails on fresh seeds, so
+the series being abandoned has no surviving positive result in it.
+
+Do it on its own branch, with a before/after equivalence gate and a re-measured
+`REF.optomotor`, and **sweep `loomSteerTask` the same way first** so both
+windows are fixed in one reference re-measurement rather than two. Two reference
+changes would mean two incomparable series instead of one.
+
+Still the owner's call. Nothing in round 15 has touched `capability.mjs` or
+`reference.json`.
