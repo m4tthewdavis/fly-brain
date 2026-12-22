@@ -3565,3 +3565,21 @@ fix buys. E4 says what it might cost.
 
 Nothing in step 1 or 3 touches `capability.mjs` or `reference.json`. Step 2 runs
 the existing scorer unchanged at `CAPABILITY_V=10`.
+
+### Round 15, step 1 — `perSeedRatio` equivalence gate
+
+The companion to round 13's `perSeedGuard`: one additive output key holding each
+ratio's value on every held-out seed. Gate: the same rescore (`r13/B7.json`,
+seeds 4000–4001, `CAPABILITY_V=10`) run with the file before the patch and after.
+
+```
+pre  keys: C,ratio,guard,perSeedGuard,raw,perSeedC,rules
+post keys: C,ratio,perSeedRatio,guard,perSeedGuard,raw,perSeedC,rules
+identical ignoring perSeedRatio: true
+pre C : [0.40676614703230546, 0.5190376556965182]
+post C: [0.40676614703230546, 0.5190376556965182]
+```
+
+Bit-identical on every pre-existing key. The new key immediately shows what the
+means hide: `feeding` reads 0.3828 as a mean and `[0.7031, 0.0625]` per seed —
+an eleven-fold spread across two adjacent seeds.
