@@ -3506,3 +3506,62 @@ thirteen rounds of C values as a closed series measured on a known-faulty
 instrument rather than trying to bridge them. The alternative — keeping a window
 that misclassifies half its sample to preserve comparability with numbers that
 were wrong — is the worse trade.
+
+## Round 15 — pre-registration: what would the fix actually buy?
+
+Branch `claude/daily-round-2026-12-22`, stacked on round 14.
+
+The decision from round 13 is now three days open: changing `optomotorTask`
+re-measures `REF.optomotor` and makes every C this project has reported
+non-comparable. I have asked three times and will not ask a fourth time
+empty-handed. **This round puts a number on the trade** without taking it.
+
+C is multiplicative — `mean(ratios) × Π guards` — so if the per-seed ratios and
+the per-seed guards are both stored, the C that a fixed optomotor guard *would*
+have produced can be computed arithmetically from measurements already taken,
+with no change to any scored path. Round 13 added `perSeedGuard`. This round
+adds `perSeedRatio` the same way, behind the same kind of gate, and then
+computes the counterfactual.
+
+Three steps:
+1. `perSeedRatio` added to `rescore()`'s output — additive key only, with a
+   before/after equivalence gate exactly as round 13's guard key had.
+2. The original and B7 rescored on seeds 4000–4059 with both per-seed keys.
+3. The round-14 diagnostic run at setting D (4000 / 8000) on the original for
+   **all sixty** seeds, not the eighteen round 14 sampled.
+
+Then: counterfactual C per seed, substituting the long-window optomotor guard
+for the shipped one, and the counterfactual paired sd between original and B7.
+
+### Expectations
+
+**E1 — the paired sd falls a long way.** Measured at 0.4827 for B7 against the
+original. Under the counterfactual I predict **0.20–0.30**. If it lands above
+0.37, the optomotor cliff was not the dominant noise term after all and round
+14's framing of it as "the" bug was too strong.
+
+**E2 — the original's score rises and its zeros nearly vanish.** C 0.5813
+currently, with ten zero seeds in sixty. I predict counterfactual **C 0.70–0.80**
+and **exactly one** zero seed remaining — 4022, whose zero is `loomSteer`, not
+`optomotor`, and which this fix does not touch.
+
+**E3 — round 14's result generalises from 18 seeds to 60.** At setting D I
+predict **at least 57 of 60** of the original's seeds clear the optomotor
+threshold of 1.1667. Round 14 got 18 of 18 but chose those eighteen by their
+shipped-window behaviour, which is a selected sample; sixty unselected seeds are
+the test of whether the conclusion holds.
+
+**E4 — B7 stays null, and this is the one that could surprise.** Under the
+counterfactual I predict |d| < 0.10 and t < 2, as measured. But if removing the
+cliff **reveals** a significant B7 effect, then the noise was masking a real one,
+round 12's +0.1814 deserves re-examination rather than the burial I gave it, and
+three rounds of my own conclusions need revisiting. I think that is unlikely —
+B7 won 28 of 60 seeds, a coin flip, and sign tests are not sensitive to this
+kind of variance — but it is the result that would cost me most, so it is
+pre-registered plainly.
+
+E1 and E2 together are the answer to the owner's question: they say what the
+fix buys. E4 says what it might cost.
+
+Nothing in step 1 or 3 touches `capability.mjs` or `reference.json`. Step 2 runs
+the existing scorer unchanged at `CAPABILITY_V=10`.
