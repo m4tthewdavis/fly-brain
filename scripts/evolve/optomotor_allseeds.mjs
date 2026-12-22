@@ -20,6 +20,9 @@ const args = process.argv.slice(2);
 const opt = (f, d) => { const i = args.indexOf(f); return i < 0 ? d : args[i + 1]; };
 const P = JSON.parse(fs.readFileSync('public/data/brain_params.json'));
 const BASE = Object.fromEntries(Object.entries(P).filter(([k]) => !k.startsWith('_')));
+// --genome file.json applies that genome's winning rules, so a rewired brain can be measured too.
+const GF = opt('--genome', null);
+if (GF) { BASE.rewire = JSON.parse(fs.readFileSync(GF)).best.rules; console.log('rewire:', BASE.rewire.length, 'rules from', GF); }
 
 // identical to capability.mjs:53-55
 const pop = (roles, side) => Object.entries(roles).flatMap(([t, w]) => D.byType(t, side).map(i => [i, w]));

@@ -3625,3 +3625,67 @@ Round 14 chose its eighteen seeds *by their shipped-window behaviour*, which is 
 selected sample and was flagged as such. On sixty unselected seeds the
 conclusion holds: every seed the shipped window called a total failure is a
 normal responder when watched four times as long.
+
+### Round 15, step 2 — the counterfactual, and a validation of the arithmetic
+
+`public/data/evolve/r15/perseed.json` — the original and B7 on seeds 4000–4059
+with both per-seed keys. (The run's `tee` failed because its directory did not
+yet exist when the pipeline opened it, which is why the harness reported exit 1;
+`perseed.json` itself was written and is intact. Same root cause as step 3: both
+commands were launched into a directory created later.)
+
+**The arithmetic is exact.** Before using the counterfactual at all,
+`mean(ratios) × Π guards` was checked against the stored `perSeedC` for all 120
+seed-brain pairs: **maximum absolute error 0.000e+0**, bit-exact for both brains
+on every seed. The substitution is therefore not an approximation of C but the
+same calculation with one input changed.
+
+#### E2 — MET on both halves
+
+The original fly, with the optomotor guard taken from the long window and every
+other input untouched:
+
+| | shipped | counterfactual |
+|---|---|---|
+| C mean | 0.5813 | **0.7335** |
+| C sd | 0.3616 | **0.2451** |
+| C sem | 0.0467 | 0.0316 |
+| seeds at exactly 0 | 10 / 60 | **1 / 60** |
+| seeds below 0.40 | 19 / 60 | 7 / 60 |
+| seeds at or above 0.70 | 36 / 60 | 45 / 60 |
+
+I predicted C of 0.70–0.80 and exactly one surviving zero seed, 4022, on the
+grounds that its zero is `loomSteer` and not something this fix touches.
+**C is 0.7335 and the one surviving zero is 4022.** Its long-window optomotor
+index is 2.6905, a guard of 1.000; `loomSteer` alone holds it at zero.
+
+#### The same defect is in at least one other assay
+
+The counterfactual still leaves seven seeds below 0.40, and they are not
+scattered. Every one is held down by `loomSteer` or `sugarStop`:
+
+| seed | counterfactual C | mean(ratios) | what holds it down |
+|---|---|---|---|
+| 4003 | 0.116 | 0.863 | `loomSteer` 0.135 |
+| 4005 | 0.175 | 0.800 | `sugarStop` 0.218 |
+| 4008 | 0.145 | 0.938 | `loomSteer` 0.154 |
+| 4022 | 0.000 | 0.838 | `loomSteer` 0.000 |
+| 4037 | 0.319 | 0.800 | `sugarStop` 0.399 |
+| 4038 | 0.351 | 0.825 | `sugarStop` 0.425 |
+| 4055 | 0.137 | 0.950 | `loomSteer` 0.655, `sugarStop` 0.220 |
+
+`loomSteerTask` at `capability.mjs:71` is **built from the same template as
+`optomotorTask`** — `const b = run(1000, false); return run(2000, true) - b;`,
+the identical undersized baseline subtracted from a window twice its length,
+read from the same steering DNs. Four of these seven seeds are loomSteer. The
+defect round 14 found is very unlikely to be confined to one assay, and the
+evidence that it is not is sitting in this table.
+
+That is **outside this round's pre-registration** and is not being chased today.
+It is recorded as the obvious next measurement: run the window sweep on
+`loomSteerTask` exactly as round 14 ran it on `optomotorTask`, on seeds selected
+the same way, before concluding anything about it.
+
+E1 and E4 both need B7's long-window optomotor index, which is measuring now;
+the diagnostic script has gained a `--genome` option so a rewired brain can be
+put through it.
