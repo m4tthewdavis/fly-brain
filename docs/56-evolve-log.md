@@ -3838,3 +3838,58 @@ what it does for the low seeds.
 
 Step 2 is the whole safety of this change. Everything this project reports after
 it rests on the claim that only the window moved.
+
+### Assay window fix, step 1 — the loomSteer sweep, and my reasoning was wrong
+
+`scripts/evolve/loomsteer_window.mjs`, output
+`public/data/evolve/fix/loomsteer_window.json`. Twelve seeds, five settings.
+Guard threshold 2.4700 (`0.5 × REF.loomAway`, `REF.loomAway` 4.94).
+
+| setting | baseline / stimulus | low seeds ≥ T | responders ≥ T | all ≥ T | mean | **sd** |
+|---|---|---|---|---|---|---|
+| A (shipped) | 1000 / 2000 | **0 / 6** | 6 / 6 | 6 / 12 | 3.183 | 2.671 |
+| B | 2000 / 2000 | **6 / 6** | **4 / 6** | 10 / 12 | 4.325 | 2.425 |
+| C | 4000 / 2000 | 5 / 6 | 6 / 6 | 11 / 12 | 3.825 | 1.161 |
+| D | 2000 / 4000 | 5 / 6 | 5 / 6 | 10 / 12 | 3.812 | 1.334 |
+| **E** | **4000 / 8000** | 5 / 6 | **6 / 6** | **11 / 12** | 4.042 | **0.942** |
+
+**E1 — MET.** At setting C, 5 of 6 low seeds clear the threshold with the
+stimulus window never changed from shipped, against a prediction of at least 5.
+Only 4013 falls short, at 1.810.
+
+**E2 — HALF MET, and the substantive half failed.** I predicted a longer
+stimulus window would hurt because the loom is transient. mean(D) 3.812 <
+mean(B) 4.325 holds, but mean(E) 4.042 > mean(C) 3.825 does not.
+
+**E3 — FAILED, and this is the correction.** I predicted the between-seed spread
+would *not* fall monotonically with stimulus length, specifically sd(E) > sd(C).
+It is sd(E) 0.942 < sd(C) 1.161, and E has the lowest spread of all five
+settings — 0.942 against the shipped window's 2.671, a fall of nearly threefold,
+**the same monotone pattern round 14 measured for optomotor.**
+
+So the reasoning I wrote down this morning was wrong. I argued the loom is
+transient — expanding over 400 ms, so the response lives in that 400 ms and a
+longer stimulus window would dilute it. But `capability.mjs:68` *holds* the disc
+at 75° after it finishes expanding, and the fly keeps steering away from a large
+looming object for as long as it is there. The stimulus is sustained, not
+transient, and loomSteer behaves exactly like optomotor. I had the mechanism in
+front of me in the code I quoted and still read it wrong.
+
+That makes the fix **simpler** than I argued, which is the outcome this round's
+pre-registration named: "If instead E is best, loomSteer behaves like optomotor
+after all, my reasoning above is wrong, and both assays can share round 14's
+window."
+
+**E4 — MET, and the veto earned its place.** Setting B fixes all six low seeds —
+the best result in that column — and **breaks two responders**: 4005 falls to
+2.000 and 4009 to −0.095. The pre-registration said such a setting is "rejected
+regardless of what it does for the low seeds," so B is rejected, and D with it
+(4001 at 2.381). Without that clause written down in advance, B's 6 / 6 would
+have looked like the winner.
+
+**Decision: both assays take 4000 / 8000.** Lowest spread, every responder holds,
+five of six low seeds recovered. One window for both, as round 15 recommended,
+so one reference re-measurement and one series boundary.
+
+The equivalence gate at the shipped values is still running; the constants do
+not move until it passes.
