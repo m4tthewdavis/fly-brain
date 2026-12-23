@@ -3760,3 +3760,81 @@ changes would mean two incomparable series instead of one.
 
 Still the owner's call. Nothing in round 15 has touched `capability.mjs` or
 `reference.json`.
+
+## Assay window fix — pre-registration
+
+Branch `claude/assay-window-fix`, stacked on round 15. **Not a round**: no search,
+no brain proposed. This changes the instrument, so it gets its own branch, its
+own equivalence gate and a re-measured reference, as recommended in round 15 and
+approved by the owner.
+
+The approved plan is to fix the optomotor and loomSteer windows **in one
+reference re-measurement**, so there is one incomparable series boundary rather
+than two. Before either is touched, loomSteer's window has to be swept — and
+there is a reason to expect it will not want the same window as optomotor.
+
+### Why loomSteer may differ, stated before measuring
+
+`optomotorTask` shows a **sustained** stimulus: a grating that drifts for the
+whole window, so every extra step is more signal and lengthening the stimulus
+window averages noise down. Round 14 measured exactly that — the between-seed sd
+fell monotonically from 2.125 to 0.537 as the window grew eightfold.
+
+`loomSteerTask` shows a **transient** one: `capability.mjs:68–70` expands the
+disc from 5° to 75° over 400 ms and then *holds* it. The steering response lives
+in that 400 ms. Lengthening the stimulus window past it adds quiet time, not
+signal, so the response gets **diluted** by the longer normalising divisor.
+Lengthening the *baseline* should still help, because the defect both assays
+share is a bias estimated over half the window it is subtracted from.
+
+If that is right, the two assays need **different** windows: both want a longer
+baseline, only optomotor wants a longer stimulus. The sweep separates the levers
+deliberately:
+
+| setting | baseline / stimulus | what it isolates |
+|---|---|---|
+| A | 1000 / 2000 | shipped |
+| B | 2000 / 2000 | baseline ×2, stimulus unchanged |
+| C | 4000 / 2000 | baseline ×4, stimulus unchanged |
+| D | 2000 / 4000 | both ×2 |
+| E | 4000 / 8000 | round 14's chosen setting |
+
+Twelve seeds: the six whose loomSteer guard is below 0.80 in round 13
+(4003 0.135, 4007 0.733, 4008 0.154, 4013 0.578, 4022 0.000, 4055 0.655) and six
+matched responders at exactly 1.000 (4000, 4001, 4002, 4004, 4005, 4009). Note
+loomSteer's profile already differs from optomotor's: **one** exact zero in sixty
+against optomotor's nine, and a guard mean of 0.9370 against 0.7891.
+
+### Expectations
+
+**E1 — a longer baseline fixes the low seeds.** At setting C I predict **at least
+5 of the 6** low seeds clear the guard threshold, with the stimulus window never
+changed from shipped.
+
+**E2 — a longer stimulus hurts, or helps less.** I predict mean index at D below
+mean at B, and at E below at C, because the loom is transient. If instead E is
+best, loomSteer behaves like optomotor after all, my reasoning above is wrong,
+and both assays can share round 14's window — which would make the fix simpler
+than I have just argued it is.
+
+**E3 — the spread does not fall monotonically with stimulus length.** Optomotor's
+between-seed sd fell at every step from A to E. I predict loomSteer's does not:
+specifically sd(E) > sd(C).
+
+**E4 — control.** The six matched responders stay above threshold at whichever
+setting E1 and E2 select. If they do not, that setting is rejected regardless of
+what it does for the low seeds.
+
+### What happens after the sweep, and the gate that guards it
+
+1. `optomotorTask` and `loomSteerTask` get their window lengths lifted into named
+   constants, set to the shipped values.
+2. **Equivalence gate**: with those constants at the shipped values, the patched
+   `capability.mjs` must reproduce the stored `perSeedC` for the original and B7
+   on seeds 4000–4059 **bit-identically**. The change must be parameter-only.
+   If one value differs, the patch is wrong and is reverted, not explained.
+3. Only then are the constants moved to the swept values, `REF` re-measured on
+   seeds 1000–1011, and the original plus B7 rescored on 4000–4059.
+
+Step 2 is the whole safety of this change. Everything this project reports after
+it rests on the claim that only the window moved.
