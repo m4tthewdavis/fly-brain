@@ -53,6 +53,18 @@ export function odourTask(cfg, seed, ms = 400, hz = 40) {
 const pop = (roles, side) => Object.entries(roles).flatMap(([t, w]) => D.byType(t, side).map(i => [i, w]));
 const TURN_L = pop(DN_ROLES.turn, 1), TURN_R = pop(DN_ROLES.turn, 2);
 const AZ = COLDIRS.map(d => d.map(([x, y]) => Math.atan2(y, x) * 180 / Math.PI));
+// Window lengths for the two steering assays, in simulation steps (dt 0.5 ms, so 2000 steps = 1 s).
+// Lifted out of the function bodies so they can be changed and gated. Both assays shipped with a
+// baseline estimated over HALF the window it is subtracted from, which round 14 showed makes the
+// index flip sign on a large fraction of seeds. Set here to the shipped values; the equivalence gate
+// in docs/56-evolve-log.md requires these exact numbers to reproduce every stored score bit for bit.
+// Changed from the shipped 1000 / 2000 after the round 14 and assay-fix sweeps: a baseline estimated
+// over half the window it is subtracted from makes both indices flip sign on a large fraction of seeds.
+// 4000 / 8000 gave the lowest between-seed spread for both assays with every responder still above
+// threshold. REF.optomotor and REF.loomAway are re-measured for these values; scores from before this
+// commit are NOT comparable with scores after it.
+export const OPTO_BASE = 4000, OPTO_STIM = 8000;
+export const LOOM_BASE = 4000, LOOM_STIM = 8000;
 export function optomotorTask(cfg, seed) {
   const grey = new Float32Array(AZ[0].length).fill(0.5);
   const turn = dir => { const net = makeBrain({ ...cfg, seed }); net.setDrive(ORN_ALL, 6); const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1]; const prev = new Uint32Array(D.N);
@@ -60,7 +72,7 @@ export function optomotorTask(cfg, seed) {
     const run = (steps, stim) => { prev.set(net.spikeCount);
       for (let s = 0; s < steps; s++) { if (s % 40 === 0) { const t = s * net.p.dt / 1000; for (let e = 0; e < 2; e++) { eyes[e].setInput(stim ? Float32Array.from(AZ[e], az => 0.5 + 0.35 * (Math.sin(2 * Math.PI * (az - dir * 60 * t) / 30) >= 0 ? 1 : -1)) : grey); eyes[e].step(); } driveFromEyes(net, eyes, vRest); } net.step(); }
       return (wm(TURN_L) - wm(TURN_R)) / (steps * net.p.dt / 1000); };
-    const b = run(1000, false); return run(2000, true) - b; };
+    const b = run(OPTO_BASE, false); return run(OPTO_STIM, true) - b; };
   return (turn(1) - turn(-1)) / 2;
 }
 // Loom steering (v7): a dark disc expanding at az +40 or -40, el 10, from 5 to 75 deg over 400 ms and then
@@ -77,7 +89,7 @@ export function loomSteerTask(cfg, seed) {
     const run = (steps, stim) => { prev.set(net.spikeCount);
       for (let s = 0; s < steps; s++) { if (s % 40 === 0) { const t = s * net.p.dt / 1000; for (let e = 0; e < 2; e++) { eyes[e].setInput(stim ? disc(e, t, azc) : grey); eyes[e].step(); } driveFromEyes(net, eyes, vRest); } net.step(); }
       return (wm(TURN_L) - wm(TURN_R)) / (steps * net.p.dt / 1000); };
-    const b = run(1000, false); return run(2000, true) - b; };
+    const b = run(LOOM_BASE, false); return run(LOOM_STIM, true) - b; };
   return (turn(-40) - turn(40)) / 2;
 }
 // Reaction to a fast approach (REACTION=1; scripts/bench/swatter.mjs): a dark disc approaching at constant

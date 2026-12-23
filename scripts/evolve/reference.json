@@ -18,8 +18,8 @@
  "baseDN": 8.289573820395736,
  "restTO": 6.354166666666667,
  "kcFrac": 0.1967239446631671,
- "optomotor": 2.3333333333333317,
- "loomAway": 4.94,
+ "optomotor": 2.8263888888888893,
+ "loomAway": 4.482142857142857,
  "swatLead": -62.869264250493075,
  "swatRestGF": 0,
  "memRel": 0.11721925408013352,
@@ -38,5 +38,6 @@
   1011
  ],
  "_swatNote": "swatLead/swatRestGF: original on seeds 1000-1011, capability.mjs swatTask (REACTION=1), measured 2026-12-09",
- "_loomAwayNote": "loomAway: original on seeds 1000-1011, capability.mjs loomSteerTask (v7), measured 2026-12-09"
+ "_loomAwayNote": "loomAway: original on seeds 1000-1011, capability.mjs loomSteerTask (v7), re-measured 2026-12-23 at the 4000/8000 window",
+ "_windowNote": "optomotor/loomAway: re-measured on seeds 1000-1011 at OPTO_BASE/STIM = LOOM_BASE/STIM = 4000/8000 (claude/assay-window-fix, 2026-12-23). Earlier values were 2.3333333333333317 and 4.94 at the shipped 1000/2000 windows; scores taken against those are NOT comparable with scores taken against these."
 }

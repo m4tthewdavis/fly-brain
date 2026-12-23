@@ -3760,3 +3760,245 @@ changes would mean two incomparable series instead of one.
 
 Still the owner's call. Nothing in round 15 has touched `capability.mjs` or
 `reference.json`.
+
+## Assay window fix — pre-registration
+
+Branch `claude/assay-window-fix`, stacked on round 15. **Not a round**: no search,
+no brain proposed. This changes the instrument, so it gets its own branch, its
+own equivalence gate and a re-measured reference, as recommended in round 15 and
+approved by the owner.
+
+The approved plan is to fix the optomotor and loomSteer windows **in one
+reference re-measurement**, so there is one incomparable series boundary rather
+than two. Before either is touched, loomSteer's window has to be swept — and
+there is a reason to expect it will not want the same window as optomotor.
+
+### Why loomSteer may differ, stated before measuring
+
+`optomotorTask` shows a **sustained** stimulus: a grating that drifts for the
+whole window, so every extra step is more signal and lengthening the stimulus
+window averages noise down. Round 14 measured exactly that — the between-seed sd
+fell monotonically from 2.125 to 0.537 as the window grew eightfold.
+
+`loomSteerTask` shows a **transient** one: `capability.mjs:68–70` expands the
+disc from 5° to 75° over 400 ms and then *holds* it. The steering response lives
+in that 400 ms. Lengthening the stimulus window past it adds quiet time, not
+signal, so the response gets **diluted** by the longer normalising divisor.
+Lengthening the *baseline* should still help, because the defect both assays
+share is a bias estimated over half the window it is subtracted from.
+
+If that is right, the two assays need **different** windows: both want a longer
+baseline, only optomotor wants a longer stimulus. The sweep separates the levers
+deliberately:
+
+| setting | baseline / stimulus | what it isolates |
+|---|---|---|
+| A | 1000 / 2000 | shipped |
+| B | 2000 / 2000 | baseline ×2, stimulus unchanged |
+| C | 4000 / 2000 | baseline ×4, stimulus unchanged |
+| D | 2000 / 4000 | both ×2 |
+| E | 4000 / 8000 | round 14's chosen setting |
+
+Twelve seeds: the six whose loomSteer guard is below 0.80 in round 13
+(4003 0.135, 4007 0.733, 4008 0.154, 4013 0.578, 4022 0.000, 4055 0.655) and six
+matched responders at exactly 1.000 (4000, 4001, 4002, 4004, 4005, 4009). Note
+loomSteer's profile already differs from optomotor's: **one** exact zero in sixty
+against optomotor's nine, and a guard mean of 0.9370 against 0.7891.
+
+### Expectations
+
+**E1 — a longer baseline fixes the low seeds.** At setting C I predict **at least
+5 of the 6** low seeds clear the guard threshold, with the stimulus window never
+changed from shipped.
+
+**E2 — a longer stimulus hurts, or helps less.** I predict mean index at D below
+mean at B, and at E below at C, because the loom is transient. If instead E is
+best, loomSteer behaves like optomotor after all, my reasoning above is wrong,
+and both assays can share round 14's window — which would make the fix simpler
+than I have just argued it is.
+
+**E3 — the spread does not fall monotonically with stimulus length.** Optomotor's
+between-seed sd fell at every step from A to E. I predict loomSteer's does not:
+specifically sd(E) > sd(C).
+
+**E4 — control.** The six matched responders stay above threshold at whichever
+setting E1 and E2 select. If they do not, that setting is rejected regardless of
+what it does for the low seeds.
+
+### What happens after the sweep, and the gate that guards it
+
+1. `optomotorTask` and `loomSteerTask` get their window lengths lifted into named
+   constants, set to the shipped values.
+2. **Equivalence gate**: with those constants at the shipped values, the patched
+   `capability.mjs` must reproduce the stored `perSeedC` for the original and B7
+   on seeds 4000–4059 **bit-identically**. The change must be parameter-only.
+   If one value differs, the patch is wrong and is reverted, not explained.
+3. Only then are the constants moved to the swept values, `REF` re-measured on
+   seeds 1000–1011, and the original plus B7 rescored on 4000–4059.
+
+Step 2 is the whole safety of this change. Everything this project reports after
+it rests on the claim that only the window moved.
+
+### Assay window fix, step 1 — the loomSteer sweep, and my reasoning was wrong
+
+`scripts/evolve/loomsteer_window.mjs`, output
+`public/data/evolve/fix/loomsteer_window.json`. Twelve seeds, five settings.
+Guard threshold 2.4700 (`0.5 × REF.loomAway`, `REF.loomAway` 4.94).
+
+| setting | baseline / stimulus | low seeds ≥ T | responders ≥ T | all ≥ T | mean | **sd** |
+|---|---|---|---|---|---|---|
+| A (shipped) | 1000 / 2000 | **0 / 6** | 6 / 6 | 6 / 12 | 3.183 | 2.671 |
+| B | 2000 / 2000 | **6 / 6** | **4 / 6** | 10 / 12 | 4.325 | 2.425 |
+| C | 4000 / 2000 | 5 / 6 | 6 / 6 | 11 / 12 | 3.825 | 1.161 |
+| D | 2000 / 4000 | 5 / 6 | 5 / 6 | 10 / 12 | 3.812 | 1.334 |
+| **E** | **4000 / 8000** | 5 / 6 | **6 / 6** | **11 / 12** | 4.042 | **0.942** |
+
+**E1 — MET.** At setting C, 5 of 6 low seeds clear the threshold with the
+stimulus window never changed from shipped, against a prediction of at least 5.
+Only 4013 falls short, at 1.810.
+
+**E2 — HALF MET, and the substantive half failed.** I predicted a longer
+stimulus window would hurt because the loom is transient. mean(D) 3.812 <
+mean(B) 4.325 holds, but mean(E) 4.042 > mean(C) 3.825 does not.
+
+**E3 — FAILED, and this is the correction.** I predicted the between-seed spread
+would *not* fall monotonically with stimulus length, specifically sd(E) > sd(C).
+It is sd(E) 0.942 < sd(C) 1.161, and E has the lowest spread of all five
+settings — 0.942 against the shipped window's 2.671, a fall of nearly threefold,
+**the same monotone pattern round 14 measured for optomotor.**
+
+So the reasoning I wrote down this morning was wrong. I argued the loom is
+transient — expanding over 400 ms, so the response lives in that 400 ms and a
+longer stimulus window would dilute it. But `capability.mjs:68` *holds* the disc
+at 75° after it finishes expanding, and the fly keeps steering away from a large
+looming object for as long as it is there. The stimulus is sustained, not
+transient, and loomSteer behaves exactly like optomotor. I had the mechanism in
+front of me in the code I quoted and still read it wrong.
+
+That makes the fix **simpler** than I argued, which is the outcome this round's
+pre-registration named: "If instead E is best, loomSteer behaves like optomotor
+after all, my reasoning above is wrong, and both assays can share round 14's
+window."
+
+**E4 — MET, and the veto earned its place.** Setting B fixes all six low seeds —
+the best result in that column — and **breaks two responders**: 4005 falls to
+2.000 and 4009 to −0.095. The pre-registration said such a setting is "rejected
+regardless of what it does for the low seeds," so B is rejected, and D with it
+(4001 at 2.381). Without that clause written down in advance, B's 6 / 6 would
+have looked like the winner.
+
+**Decision: both assays take 4000 / 8000.** Lowest spread, every responder holds,
+five of six low seeds recovered. One window for both, as round 15 recommended,
+so one reference re-measurement and one series boundary.
+
+The equivalence gate at the shipped values is still running; the constants do
+not move until it passes.
+
+### Assay window fix, step 2 — the equivalence gate
+
+With `OPTO_BASE/OPTO_STIM` and `LOOM_BASE/LOOM_STIM` set to the shipped 1000 /
+2000, the patched `capability.mjs` was run through the same rescore as round 15
+(the original and B7, seeds 4000–4059, `CAPABILITY_V=10`) and compared against
+`r15/perseed.json`.
+
+```
+seeds identical: true
+  original   perSeedC bit-identical: true   C mean 0.581317 vs 0.581317
+    whole result object identical: true
+  B7         perSeedC bit-identical: true   C mean 0.589365 vs 0.589365
+    whole result object identical: true
+per-seed values compared: 120   differing: 0
+WHOLE FILE identical: true
+```
+
+Not merely the scores: the entire output file is byte-identical, every ratio,
+every guard, every raw value, every per-seed array. **The refactor is
+parameter-only, and that is now proven on data rather than asserted from the
+diff.** Everything this project reports after the windows move rests on this
+one check.
+
+### Assay window fix, step 3 — the result on all sixty seeds
+
+The original and B7 rescored on seeds 4000–4059 at `CAPABILITY_V=10` with both
+assays at 4000 / 8000 and the re-measured reference. Run as two calls of thirty
+seeds (`newwindow_A.json`, `newwindow_B.json`, concatenated into
+`newwindow_combined.json`) because the fourfold windows make each evaluation
+slower and one 120-evaluation call risked the background time limit, which may
+not be restarted. Pairing is per seed within each call, so splitting does not
+affect the comparison.
+
+| | shipped windows | **4000 / 8000** |
+|---|---|---|
+| original C | 0.5813 | **0.7715** |
+| original C sd | 0.3616 | **0.1910** |
+| **original zero seeds** | **10 / 60** | **0 / 60** |
+| B7 C | 0.5894 | 0.7101 |
+| B7 zero seeds | 6 / 60 | 1 / 60 |
+| d (B7 − original) | +0.0080 | −0.0614 |
+| **paired sd** | 0.4827 | **0.2683** |
+| sem(d) | 0.0623 | 0.0346 |
+| t | 0.13 | −1.77 |
+| B7 wins | 28 / 60 | 23 / 60 |
+
+Guard means for the original, with zero counts:
+
+| guard | shipped | new | zeros |
+|---|---|---|---|
+| `optomotor` | 0.7891 | **0.9769** | 9 → **0** |
+| `loomSteer` | 0.9370 | **0.9965** | 1 → **0** |
+| `sugarStop` | 0.9209 | 0.9209 | 0 → 0 |
+
+`sugarStop` is the control: the one weak guard not touched by this change, and it
+did not move by a single digit. **The fly no longer collapses to zero on any seed
+in sixty.**
+
+#### It beat round 15's forecast, and the reason is instructive
+
+Round 15 predicted C 0.7335 and a paired sd of 0.3417 by substituting a fixed
+optomotor guard arithmetically. The measurement is **0.7715 and 0.2683** — better
+on both. The counterfactual could only model optomotor, because no long-window
+loomSteer data existed when it was computed. Fixing both lands the paired sd
+inside **0.20–0.30**, the band round 15's E1 predicted and missed at 0.3417. The
+band was right for the pair; I had attributed it to one assay.
+
+This held up despite the reference re-measurement **raising** `REF.optomotor` by
+21% and taking that guard's threshold from 1.1667 to 1.4132 — a drag on the
+result, flagged before the rescore, and much smaller than the fix is worth.
+
+#### What every future comparison now costs
+
+| effect in C | seeds, shipped (sd 0.483) | seeds, new (sd 0.268) |
+|---|---|---|
+| 0.18 | 29 | **9** |
+| 0.10 | 94 | **29** |
+| 0.05 | 373 | **116** |
+
+A 0.10 effect was 94 seeds and is now 29. **The twelve held-out seeds every round
+used until round 13 now resolve d ≈ 0.14**, against d ≈ 0.28 before — still not
+enough, but the whole programme is roughly three times cheaper per unit of
+certainty than it was this morning.
+
+#### B7, a fifth time, and one thing to watch
+
+d = −0.0614 at t = −1.77, winning 23 of 60 seeds. Still not significant, so the
+burial stands. But the sign has been negative in all three measurements since the
+cliff was removed, and at this precision t = −1.77 is closer to the line than
+anything before it. **This is not a claim that B7 is worse** — |t| < 2 and the
+effect is under the 0.10 threshold. It is a flag: if it is real, 29 seeds at the
+new noise level would settle it, which is now an affordable question rather than
+a 94-seed one.
+
+#### Scope of this change, stated for the record
+
+`capability.mjs` changed in exactly two ways: four window constants introduced
+and then moved from 1000 / 2000 to 4000 / 8000. `reference.json` changed in
+exactly two measured keys, `optomotor` and `loomAway`; a fresh full measurement
+confirmed **every other key bit-identical**, so the change did not leak into any
+other assay. The equivalence gate proved the refactor itself moved nothing, on
+data.
+
+**Every C value this project reported before this commit was taken on the old
+windows and is not comparable with values taken after it.** Round 13 established
+that no claim in those rounds survives fresh seeds, so the series being closed
+contains no surviving positive result — but the boundary is real and is recorded
+here and in `reference.json`'s `_windowNote`.
