@@ -3916,3 +3916,89 @@ every guard, every raw value, every per-seed array. **The refactor is
 parameter-only, and that is now proven on data rather than asserted from the
 diff.** Everything this project reports after the windows move rests on this
 one check.
+
+### Assay window fix, step 3 — the result on all sixty seeds
+
+The original and B7 rescored on seeds 4000–4059 at `CAPABILITY_V=10` with both
+assays at 4000 / 8000 and the re-measured reference. Run as two calls of thirty
+seeds (`newwindow_A.json`, `newwindow_B.json`, concatenated into
+`newwindow_combined.json`) because the fourfold windows make each evaluation
+slower and one 120-evaluation call risked the background time limit, which may
+not be restarted. Pairing is per seed within each call, so splitting does not
+affect the comparison.
+
+| | shipped windows | **4000 / 8000** |
+|---|---|---|
+| original C | 0.5813 | **0.7715** |
+| original C sd | 0.3616 | **0.1910** |
+| **original zero seeds** | **10 / 60** | **0 / 60** |
+| B7 C | 0.5894 | 0.7101 |
+| B7 zero seeds | 6 / 60 | 1 / 60 |
+| d (B7 − original) | +0.0080 | −0.0614 |
+| **paired sd** | 0.4827 | **0.2683** |
+| sem(d) | 0.0623 | 0.0346 |
+| t | 0.13 | −1.77 |
+| B7 wins | 28 / 60 | 23 / 60 |
+
+Guard means for the original, with zero counts:
+
+| guard | shipped | new | zeros |
+|---|---|---|---|
+| `optomotor` | 0.7891 | **0.9769** | 9 → **0** |
+| `loomSteer` | 0.9370 | **0.9965** | 1 → **0** |
+| `sugarStop` | 0.9209 | 0.9209 | 0 → 0 |
+
+`sugarStop` is the control: the one weak guard not touched by this change, and it
+did not move by a single digit. **The fly no longer collapses to zero on any seed
+in sixty.**
+
+#### It beat round 15's forecast, and the reason is instructive
+
+Round 15 predicted C 0.7335 and a paired sd of 0.3417 by substituting a fixed
+optomotor guard arithmetically. The measurement is **0.7715 and 0.2683** — better
+on both. The counterfactual could only model optomotor, because no long-window
+loomSteer data existed when it was computed. Fixing both lands the paired sd
+inside **0.20–0.30**, the band round 15's E1 predicted and missed at 0.3417. The
+band was right for the pair; I had attributed it to one assay.
+
+This held up despite the reference re-measurement **raising** `REF.optomotor` by
+21% and taking that guard's threshold from 1.1667 to 1.4132 — a drag on the
+result, flagged before the rescore, and much smaller than the fix is worth.
+
+#### What every future comparison now costs
+
+| effect in C | seeds, shipped (sd 0.483) | seeds, new (sd 0.268) |
+|---|---|---|
+| 0.18 | 29 | **9** |
+| 0.10 | 94 | **29** |
+| 0.05 | 373 | **116** |
+
+A 0.10 effect was 94 seeds and is now 29. **The twelve held-out seeds every round
+used until round 13 now resolve d ≈ 0.14**, against d ≈ 0.28 before — still not
+enough, but the whole programme is roughly three times cheaper per unit of
+certainty than it was this morning.
+
+#### B7, a fifth time, and one thing to watch
+
+d = −0.0614 at t = −1.77, winning 23 of 60 seeds. Still not significant, so the
+burial stands. But the sign has been negative in all three measurements since the
+cliff was removed, and at this precision t = −1.77 is closer to the line than
+anything before it. **This is not a claim that B7 is worse** — |t| < 2 and the
+effect is under the 0.10 threshold. It is a flag: if it is real, 29 seeds at the
+new noise level would settle it, which is now an affordable question rather than
+a 94-seed one.
+
+#### Scope of this change, stated for the record
+
+`capability.mjs` changed in exactly two ways: four window constants introduced
+and then moved from 1000 / 2000 to 4000 / 8000. `reference.json` changed in
+exactly two measured keys, `optomotor` and `loomAway`; a fresh full measurement
+confirmed **every other key bit-identical**, so the change did not leak into any
+other assay. The equivalence gate proved the refactor itself moved nothing, on
+data.
+
+**Every C value this project reported before this commit was taken on the old
+windows and is not comparable with values taken after it.** Round 13 established
+that no claim in those rounds survives fresh seeds, so the series being closed
+contains no surviving positive result — but the boundary is real and is recorded
+here and in `reference.json`'s `_windowNote`.
