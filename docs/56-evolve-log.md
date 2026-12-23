@@ -3893,3 +3893,26 @@ so one reference re-measurement and one series boundary.
 
 The equivalence gate at the shipped values is still running; the constants do
 not move until it passes.
+
+### Assay window fix, step 2 — the equivalence gate
+
+With `OPTO_BASE/OPTO_STIM` and `LOOM_BASE/LOOM_STIM` set to the shipped 1000 /
+2000, the patched `capability.mjs` was run through the same rescore as round 15
+(the original and B7, seeds 4000–4059, `CAPABILITY_V=10`) and compared against
+`r15/perseed.json`.
+
+```
+seeds identical: true
+  original   perSeedC bit-identical: true   C mean 0.581317 vs 0.581317
+    whole result object identical: true
+  B7         perSeedC bit-identical: true   C mean 0.589365 vs 0.589365
+    whole result object identical: true
+per-seed values compared: 120   differing: 0
+WHOLE FILE identical: true
+```
+
+Not merely the scores: the entire output file is byte-identical, every ratio,
+every guard, every raw value, every per-seed array. **The refactor is
+parameter-only, and that is now proven on data rather than asserted from the
+diff.** Everything this project reports after the windows move rests on this
+one check.
