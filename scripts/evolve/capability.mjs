@@ -58,8 +58,13 @@ const AZ = COLDIRS.map(d => d.map(([x, y]) => Math.atan2(y, x) * 180 / Math.PI))
 // baseline estimated over HALF the window it is subtracted from, which round 14 showed makes the
 // index flip sign on a large fraction of seeds. Set here to the shipped values; the equivalence gate
 // in docs/56-evolve-log.md requires these exact numbers to reproduce every stored score bit for bit.
-export const OPTO_BASE = 1000, OPTO_STIM = 2000;
-export const LOOM_BASE = 1000, LOOM_STIM = 2000;
+// Changed from the shipped 1000 / 2000 after the round 14 and assay-fix sweeps: a baseline estimated
+// over half the window it is subtracted from makes both indices flip sign on a large fraction of seeds.
+// 4000 / 8000 gave the lowest between-seed spread for both assays with every responder still above
+// threshold. REF.optomotor and REF.loomAway are re-measured for these values; scores from before this
+// commit are NOT comparable with scores after it.
+export const OPTO_BASE = 4000, OPTO_STIM = 8000;
+export const LOOM_BASE = 4000, LOOM_STIM = 8000;
 export function optomotorTask(cfg, seed) {
   const grey = new Float32Array(AZ[0].length).fill(0.5);
   const turn = dir => { const net = makeBrain({ ...cfg, seed }); net.setDrive(ORN_ALL, 6); const [e0, e1, vRest] = makeEyes(), eyes = [e0, e1]; const prev = new Uint32Array(D.N);
