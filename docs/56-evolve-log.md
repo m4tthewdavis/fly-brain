@@ -4245,3 +4245,56 @@ This is a different failure from the previous thirteen rounds. Those rounds
 selected something and it did not survive held-out measurement. This round
 selected nothing: on the fixed instrument, at this mutation size, not one of
 ninety-six mutants was better than leaving the fly alone.
+
+#### Held-out stage: the fly on twenty-four never-selected seeds
+
+With the winner being the original, the held-out stage became a measurement of
+the fly itself. All five rows - original, `brainsmell`, and three shuffled
+controls - are bit-identical, which is the expected result of shuffling a genome
+of zeros and is a useful check that the control machinery is wired correctly.
+
+| | held-out, seeds 5000-5011 | fresh, seeds 3000-3011 |
+|---|---|---|
+| C | **0.8382 ± 0.0353** | **0.8175 ± 0.0321** |
+| odour | 1.000 ± 0 | 1.000 ± 0 |
+| escape | 1.000 ± 0 | 1.000 ± 0 |
+| **feeding** | **0.3268 ± 0.0885** | **0.2292 ± 0.0778** |
+| energy | 1.000 ± 0 | 1.000 ± 0 |
+| memory | 1.000 ± 0 | 1.000 ± 0 |
+| guards below 1.000 | `sugarStop` 0.9671 | `optomotor` 0.9646 |
+
+**Read the four 1.000s correctly - they are tautological.** The rescore path
+divides the brain's raw numbers by the original re-run on the same seed
+(`evolve.mjs:53`), and here the brain *is* the original, so odour, escape,
+energy and memory are 1.000 by construction, with sem exactly 0. They are not
+evidence that the fly is at ceiling. The unpaired twenty-seed measurement
+earlier in this round is what actually showed those four sitting near 1.0
+against the fixed reference, and it remains the evidence for that claim. I am
+stating this because the same mistake - reading a structural identity as a
+measurement - is the one I made on generation 2 two turns ago.
+
+**Feeding is the exception, and that is the whole content of the table.** It is
+the one ratio whose denominator is not the fly: `max(reference, 20 Hz)`, a fixed
+floor. So even measured against itself the fly scores 0.33 and 0.23 on it.
+
+Per-seed feeding, held-out: `0.313 1.000 0.313 0.000 0.125 0.313 0.000 0.438
+0.313 0.063 0.813 0.234`. Fresh: `0.625 0.000 0.000 0.625 0.250 0.000 0.125
+0.688 0.000 0.250 0.188 0.000`. It ranges over the entire interval and hits
+exactly zero on two of twelve and four of twelve seeds respectively.
+
+**All of the variance in paired C comes from feeding and one guard, by
+construction.** Seventeen of eighteen guards are exactly 1.000 on every one of
+the twelve seeds in each set, and four of five ratios are pinned at 1.000. So
+C reduces to `((4 + feeding) / 5) x sugarStop` on the held-out set - which
+reproduces the stored 0.8382 exactly from the per-seed values. The fly's entire
+measured shortfall on this objective, on seeds never used for anything, is one
+ratio with a non-paired denominator plus one guard dipping on a single seed.
+
+#### One log-label fix
+
+The held-out stage announced itself as "(seeds 2000+)" while actually running on
+5000-5011. `--seed0` and `--held` were honoured correctly everywhere that
+matters - the stored `heldOut.seeds` is `5000..5011` - but the printed label was
+a hardcoded string from before those flags existed, and this log is meant to be
+a publishable record. The line now interpolates `SEED0` and `HELD`. No number
+anywhere is affected; the change is to a `console.log` only.
