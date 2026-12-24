@@ -4062,3 +4062,66 @@ the expectation that tests whether the fix helps the *search* rather than only
 the *measurement*, and it is the one I would most like to be right about.
 
 E2 is the question. E4 is whether the last two days were worth anything.
+
+### Round 16, mid-round diagnostic: paired vs unpaired scoring
+
+Reading the generation 0-1 trace I noticed the search and the rescore call the
+objective differently: `evolve.mjs:117` uses `capability(r)`, whose ratios are
+against the fixed constants in `reference.json`, while `evolve.mjs:53` uses
+`capability(r, orig[s])`, against the original re-run on that same seed. Every
+power figure this project has quoted, including this round's pre-registered
+sem of 0.134, came from the paired form. I stopped the search rather than spend
+six more generations before knowing what the unpaired form costs.
+
+The original brain, same 20 seeds, same windows, only the normalization differing:
+
+| | paired (reported) | unpaired (searched) |
+|---|---|---|
+| mean C | 0.7940 | 0.7318 |
+| sd | 0.1804 | **0.2066** |
+| min | 0.1745 | 0.1176 |
+| zeros | 0/20 | 0/20 |
+| **correlation** | — | **0.940** |
+| sem at 4 evals | 0.090 | **0.103** |
+| seeds for d = 0.10 | 14 | 18 |
+
+**The concern was unfounded.** The two scorings correlate at 0.940 and the
+unpaired sd is 14% larger, not twice as large. The unpaired sem of 0.103 is
+*better* than the 0.134 the round pre-registered, because that figure used the
+60-seed paired sd of 0.2683 and these twenty seeds happen to be a calmer
+subset. The search design stands and the round continues unchanged.
+
+#### What actually explains the trace
+
+The real cause of generation 1's leader falling to 0.425 from generation 0's
+0.801 is `--crn`. Every candidate in a generation shares one seed, which makes
+ranking *within* a generation fair, and makes the absolute level *between*
+generations mostly a draw from the seed distribution. The unpaired per-seed
+spread above runs from 0.118 to 0.997, so a generation that draws a hard seed
+scores low across its whole population.
+
+**So `genBest` is not a progress curve, and E1 cannot be read off it.** E1 as
+pre-registered - "the search beats the original on its own search seeds by
+generation 4" - is not answerable from the trace, because each generation's
+number is against a different seed. It will be scored at the held-out stage
+instead, where the comparison is paired. Recorded as a defect in this round's
+pre-registration rather than quietly reinterpreted.
+
+#### The structural finding: where the objective keeps its headroom
+
+Unpaired ratio means for the original: odour 0.98, escape 1.06, **feeding 0.28**,
+energy 1.00, memory 1.03.
+
+The fly scores about 1.0 on four of five ratios and **0.28 on feeding**, because
+v10 scores feeding against `max(reference, 20 Hz)` while the fly's own
+within-window sugar response is 5.69 Hz. Four fifths of the objective is already
+maxed out; the whole remaining gain sits in one term, where a mutant can take
+mean(ratios) from 0.87 towards 1.0 by raising `sugarWin` alone.
+
+**This is why thirteen rounds bred hyperphagia.** It was not an accident of any
+one search - it is where the objective puts its reward. The guards `mix41` and
+`sugarStop` exist to price that in, and round 13 showed they do catch it (the
+selected brains lose more on guards than they gain on ratios). But the search
+will keep walking into the same trap for as long as feeding is the only ratio
+with room in it. That is an objective-design problem, not a search problem, and
+it outranks anything the remaining six generations can show.
