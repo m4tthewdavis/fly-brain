@@ -137,7 +137,7 @@ if (!RESUME && !DONE) { const cands = [best.values, mu.map(clampV)], sd0 = (rnd(
   fs.writeFileSync(OUT, JSON.stringify({ genome: NAME, genes: genes.map(([n]) => n), best: { C: best.C, values: best.values, gains: best.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, best.values) }, bestEver: bestEver && { ...bestEver, gains: bestEver.values.map(v => +(2 ** v).toFixed(4)), rules: toRules(genes, bestEver.values) }, history, finalPicked: true }, null, 1));
   if (CHUNK) { p.close(); console.log('final pick saved; run again with --continue for the held-out stage'); process.exit(0); } }
 p.close();
-console.log('\nheld-out rescoring (seeds 2000+), with the winner\'s gains shuffled across pathways as controls');
+console.log(`\nheld-out rescoring (seeds ${SEED0}-${SEED0 + HELD - 1}), with the winner's gains shuffled across pathways as controls`);
 const rr = await rescore(controlsFor(genes, best.values, NAME));
 const j = JSON.parse(fs.readFileSync(OUT)); fs.writeFileSync(OUT, JSON.stringify({ ...j, heldOut: rr }, null, 1));
 

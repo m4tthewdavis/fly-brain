@@ -4002,3 +4002,299 @@ windows and is not comparable with values taken after it.** Round 13 established
 that no claim in those rounds survives fresh seeds, so the series being closed
 contains no surviving positive result — but the boundary is real and is recorded
 here and in `reference.json`'s `_windowNote`.
+
+## Round 16 — pre-registration: the search, re-run on the fixed instrument
+
+Branch `claude/daily-round-2026-12-24`, stacked on `claude/assay-window-fix`.
+Verified at branch point: `OPTO_BASE/STIM = LOOM_BASE/STIM = 4000/8000`,
+`REF.optomotor` 2.8263888888888893, `REF.loomAway` 4.482142857142857.
+
+Thirteen rounds of search produced nothing that beats the fly, and rounds 13–15
+showed why the evidence was never readable: 15% of evaluations were a coin flip
+on one assay, and a multiplicative guard turned each flip into a zero. That is
+fixed. This round asks the only question left: **does a search find anything,
+now that selection is being made on a signal that works?**
+
+### What the fix changes about how to search, not just how to measure
+
+Measured cost at the new windows: 60 evaluations in ~52 minutes at four workers
+(`newwindow_A` 16:25→17:19, `newwindow_B` 17:19→18:09), so roughly 208 s of
+single-core work per evaluation against ~140 s before. Evaluations got 1.5×
+dearer. But the paired sd fell from 0.4827 to 0.2683, which buys more than that
+back:
+
+| | per-candidate sem during search |
+|---|---|
+| previous rounds, `--evals 8` at sd 0.4827 | 0.171 |
+| **this round, `--evals 4` at sd 0.2683** | **0.134** |
+
+**Four evaluations per candidate now select more precisely than eight did in any
+previous round.** So the round halves evals per candidate and spends the saving
+on generations: `--pop 12 --evals 4 --crn`, 48 evaluations per generation,
+~42 minutes, `--chunk 2` so each call runs two generations and exits by itself
+well inside the background window. Eight generations, resuming from the
+checkpoint, never restarting a call a limit killed.
+
+Held-out stage on **seeds 5000–5011**, a family this project has never touched.
+2000–2011, 3000–3023 and 4000–4059 have all been used for selection or reporting.
+
+### Expectations
+
+**E1 — the search beats the original on its own search seeds.** It always has;
+that is overfitting, not news. Predicted genBest above the original's search
+score by generation 4. If this fails the search is broken, not conservative.
+
+**E2 — the held-out result still does not beat the fly.** On seeds 5000–5011 I
+predict the winner's d against the original is **below +0.10, or negative**.
+Thirteen rounds say so. If it instead clears +0.10 with t > 2, that is the first
+real positive result this project has produced and it will be reported as one.
+
+**E3 — the hyperphagia signature returns.** Nothing in the window fix touched
+feeding. I predict the generation leader shows `sugarWin` > 20 (the fly's own is
+5.69) and `mix41` > 0 (the fly rejects the bitter mixture at −15.1). If it does,
+the lesson of round 13 is confirmed as structural: the search exploits the
+feeding ratio whatever the steering guards do.
+
+**E4 — the coin flips are gone from selection, which is the point.** Across all
+of generation 0's evaluations I predict **fewer than 5%** score exactly 0,
+against the 17% rate the original itself showed at the shipped windows. This is
+the expectation that tests whether the fix helps the *search* rather than only
+the *measurement*, and it is the one I would most like to be right about.
+
+E2 is the question. E4 is whether the last two days were worth anything.
+
+### Round 16, mid-round diagnostic: paired vs unpaired scoring
+
+Reading the generation 0-1 trace I noticed the search and the rescore call the
+objective differently: `evolve.mjs:117` uses `capability(r)`, whose ratios are
+against the fixed constants in `reference.json`, while `evolve.mjs:53` uses
+`capability(r, orig[s])`, against the original re-run on that same seed. Every
+power figure this project has quoted, including this round's pre-registered
+sem of 0.134, came from the paired form. I stopped the search rather than spend
+six more generations before knowing what the unpaired form costs.
+
+The original brain, same 20 seeds, same windows, only the normalization differing:
+
+| | paired (reported) | unpaired (searched) |
+|---|---|---|
+| mean C | 0.7940 | 0.7318 |
+| sd | 0.1804 | **0.2066** |
+| min | 0.1745 | 0.1176 |
+| zeros | 0/20 | 0/20 |
+| **correlation** | — | **0.940** |
+| sem at 4 evals | 0.090 | **0.103** |
+| seeds for d = 0.10 | 14 | 18 |
+
+**The concern was unfounded.** The two scorings correlate at 0.940 and the
+unpaired sd is 14% larger, not twice as large. The unpaired sem of 0.103 is
+*better* than the 0.134 the round pre-registered, because that figure used the
+60-seed paired sd of 0.2683 and these twenty seeds happen to be a calmer
+subset. The search design stands and the round continues unchanged.
+
+#### What actually explains the trace
+
+The real cause of generation 1's leader falling to 0.425 from generation 0's
+0.801 is `--crn`. Every candidate in a generation shares one seed, which makes
+ranking *within* a generation fair, and makes the absolute level *between*
+generations mostly a draw from the seed distribution. The unpaired per-seed
+spread above runs from 0.118 to 0.997, so a generation that draws a hard seed
+scores low across its whole population.
+
+**So `genBest` is not a progress curve, and E1 cannot be read off it.** E1 as
+pre-registered - "the search beats the original on its own search seeds by
+generation 4" - is not answerable from the trace, because each generation's
+number is against a different seed. It will be scored at the held-out stage
+instead, where the comparison is paired. Recorded as a defect in this round's
+pre-registration rather than quietly reinterpreted.
+
+#### The structural finding: where the objective keeps its headroom
+
+Unpaired ratio means for the original: odour 0.98, escape 1.06, **feeding 0.28**,
+energy 1.00, memory 1.03.
+
+The fly scores about 1.0 on four of five ratios and **0.28 on feeding**, because
+v10 scores feeding against `max(reference, 20 Hz)` while the fly's own
+within-window sugar response is 5.69 Hz. Four fifths of the objective is already
+maxed out; the whole remaining gain sits in one term, where a mutant can take
+mean(ratios) from 0.87 towards 1.0 by raising `sugarWin` alone.
+
+**This is why thirteen rounds bred hyperphagia.** It was not an accident of any
+one search - it is where the objective puts its reward. The guards `mix41` and
+`sugarStop` exist to price that in, and round 13 showed they do catch it (the
+selected brains lose more on guards than they gain on ratios). But the search
+will keep walking into the same trap for as long as feeding is the only ratio
+with room in it. That is an objective-design problem, not a search problem, and
+it outranks anything the remaining six generations can show.
+
+#### Generation trace, 2-3
+
+```
+gen 2 best 0.853 gen-best 0.853 mean 0.071
+   ratios {odour 1.05, escape 0.87, feeding 0.50, energy 0.99, memory 1.14}
+   guard  {restDN 0.94, loomSteer 0.81, rest 1}
+gen 3 best 0.706 gen-best 0.706 mean 0.059
+   ratios {odour 1.01, escape 1.15, feeding 0, energy 1, memory 0.92}
+   guard  {restMN9 0.98, rest 1}
+```
+
+Two things worth recording, neither of them progress.
+
+**The level keeps tracking the seed, as the `--crn` diagnosis predicts.** Four
+generations now read 0.801, 0.425, 0.853, 0.706 - a range of 0.43 on a measured
+per-seed spread of 0.118 to 0.997 for the unmutated original. Nothing in this
+sequence can be read as the search climbing.
+
+**Feeding is the only ratio that moves.** Across the four generations the
+leader's feeding ratio reads 0, 0.12, 0.50, 0 while odour stays 0.97-1.06,
+escape 0.87-1.15, energy 0.99-1.02 and memory 0.90-1.14. Generation 2's 0.853 -
+the best leader so far, and above the original's measured 0.7715 - is entirely a
+feeding gain: its other four ratios are no better than generation 3's, and its
+guards are *worse* (`loomSteer` 0.81). This is the structural finding showing up
+in the trace itself: the only lever with room in it is the one that bred
+hyperphagia, and the guards are already starting to pay for it.
+
+Whether generation 2's leader survives a paired re-score on fresh seeds is
+exactly what the held-out stage is for. On the `--crn` evidence, a single
+generation's number against a single shared seed is not evidence either way.
+
+#### The search is over, and it selected nothing
+
+Eight generations ran. The saved winner is this:
+
+```
+best gains:  all 1.0000   (25 of 25 genes)
+best rules:  []
+```
+
+**The final pick is the unmutated original fly.** Not a brain near it - the
+genome is exactly zero on all twenty-five genes, and `toRules` emits an empty
+rewiring list. The search's output is the untouched connectome.
+
+This is provable for the whole run, not just the end. Candidate 0 of every
+generation is the incumbent, `n === 0 ? (best ? best.values : mu.slice())`
+(`evolve.mjs:113`), and `best = scored[0]` replaces it with whoever topped that
+generation. Mutants are drawn from `mu + sd * gauss()`, a continuous
+distribution, so an exactly-zero genome has probability zero of being drawn. If
+a mutant had ever topped a generation, `best` would have become that mutant and
+the all-zero genome could never have returned. The stored `best` after
+generation 7 is all-zero. **Therefore no mutant beat the original in any of the
+eight generations.** `bestEver` is the same all-zero genome, at C 0.8528 -
+generation 2's leader - which confirms it independently.
+
+**E1 is decisively failed.** It predicted the search would beat the original on
+its own seeds by generation 4. The search never beat the original at all, in
+96 candidate evaluations plus the final pick. E2 - "the held-out result still
+does not beat the fly" - is no longer a prediction that can be tested as
+written: the thing being held out *is* the fly. The held-out stage is still
+worth running, as a re-measurement of the original against its shuffled
+controls on twelve never-touched seeds, but it cannot be a verdict on a winner
+that does not exist.
+
+#### Correction: generation 2 was not a mutant
+
+Two turns ago I wrote that generation 2's 0.853 was "entirely a feeding gain"
+by a selected mutant, with its `loomSteer` guard paying for it. **That was
+wrong.** Generation 2's leader was the original fly, on a lucky seed set - the
+same all-zero genome stored as `bestEver` at C 0.8528. The printed ratios I
+read as a mutant's feeding gain (feeding 0.50, `loomSteer` 0.81) were the
+*original's own* first evaluation on those seeds. I was reading per-generation
+trace lines as the behaviour of selected brains when every one of them was the
+same brain.
+
+The structural claim about feeding stands on the twenty-seed measurement above,
+which was made directly and does not depend on the trace. The claim that the
+trace showed it happening does not stand, and I withdraw it.
+
+#### What the trace actually measured
+
+Because the leader was the identical brain in all eight generations, the eight
+`genBest` numbers are eight independent four-seed re-scores of one fixed genome:
+
+```
+0.801  0.425  0.853  0.706  0.771  0.826  0.599  0.672
+mean 0.7066   sd 0.1420   min 0.425   max 0.853
+```
+
+That is an unplanned but clean measurement of the search objective's own noise.
+The mean sits close to the 0.7318 measured on seeds 4000-4019. The sd of 0.1420
+is the spread of a four-seed mean; with only eight samples its own uncertainty
+is about 27%, so it is consistent with the 0.103 predicted from the per-seed
+unpaired sd of 0.2066 (`0.2066 / sqrt(4) = 0.103`) without confirming it.
+
+**`--crn` averages four consecutive seeds, not one.** `seeds[n] + k` for
+`k in 0..EVALS-1` (`evolve.mjs:115`) gives every candidate the same four seeds
+`g0 .. g0+3`. My earlier note that each generation shares "one seed" was
+imprecise - it shares one *seed block* of four. The conclusion is unchanged:
+ranking within a generation is fair, the level between generations is a draw,
+and `genBest` is not a progress curve.
+
+#### The generation means, and what killed every mutant
+
+```
+genMean: 0.067 0.035 0.071 0.059 0.064 0.069 0.050 0.056
+```
+
+With the leader at ~0.71 and the twelve-candidate mean at ~0.06, the other
+eleven candidates average near 0.01. At `sd 0.6` in log2 gain, essentially every
+mutant is a broken brain scoring at or near zero, in every generation, for all
+eight generations. The elite update never had a non-broken mutant to learn from,
+which is why `mu` drifted into a region where the distribution mean itself
+scores 0.003 at the final pick - against the original's 0.846.
+
+This is a different failure from the previous thirteen rounds. Those rounds
+selected something and it did not survive held-out measurement. This round
+selected nothing: on the fixed instrument, at this mutation size, not one of
+ninety-six mutants was better than leaving the fly alone.
+
+#### Held-out stage: the fly on twenty-four never-selected seeds
+
+With the winner being the original, the held-out stage became a measurement of
+the fly itself. All five rows - original, `brainsmell`, and three shuffled
+controls - are bit-identical, which is the expected result of shuffling a genome
+of zeros and is a useful check that the control machinery is wired correctly.
+
+| | held-out, seeds 5000-5011 | fresh, seeds 3000-3011 |
+|---|---|---|
+| C | **0.8382 ± 0.0353** | **0.8175 ± 0.0321** |
+| odour | 1.000 ± 0 | 1.000 ± 0 |
+| escape | 1.000 ± 0 | 1.000 ± 0 |
+| **feeding** | **0.3268 ± 0.0885** | **0.2292 ± 0.0778** |
+| energy | 1.000 ± 0 | 1.000 ± 0 |
+| memory | 1.000 ± 0 | 1.000 ± 0 |
+| guards below 1.000 | `sugarStop` 0.9671 | `optomotor` 0.9646 |
+
+**Read the four 1.000s correctly - they are tautological.** The rescore path
+divides the brain's raw numbers by the original re-run on the same seed
+(`evolve.mjs:53`), and here the brain *is* the original, so odour, escape,
+energy and memory are 1.000 by construction, with sem exactly 0. They are not
+evidence that the fly is at ceiling. The unpaired twenty-seed measurement
+earlier in this round is what actually showed those four sitting near 1.0
+against the fixed reference, and it remains the evidence for that claim. I am
+stating this because the same mistake - reading a structural identity as a
+measurement - is the one I made on generation 2 two turns ago.
+
+**Feeding is the exception, and that is the whole content of the table.** It is
+the one ratio whose denominator is not the fly: `max(reference, 20 Hz)`, a fixed
+floor. So even measured against itself the fly scores 0.33 and 0.23 on it.
+
+Per-seed feeding, held-out: `0.313 1.000 0.313 0.000 0.125 0.313 0.000 0.438
+0.313 0.063 0.813 0.234`. Fresh: `0.625 0.000 0.000 0.625 0.250 0.000 0.125
+0.688 0.000 0.250 0.188 0.000`. It ranges over the entire interval and hits
+exactly zero on two of twelve and four of twelve seeds respectively.
+
+**All of the variance in paired C comes from feeding and one guard, by
+construction.** Seventeen of eighteen guards are exactly 1.000 on every one of
+the twelve seeds in each set, and four of five ratios are pinned at 1.000. So
+C reduces to `((4 + feeding) / 5) x sugarStop` on the held-out set - which
+reproduces the stored 0.8382 exactly from the per-seed values. The fly's entire
+measured shortfall on this objective, on seeds never used for anything, is one
+ratio with a non-paired denominator plus one guard dipping on a single seed.
+
+#### One log-label fix
+
+The held-out stage announced itself as "(seeds 2000+)" while actually running on
+5000-5011. `--seed0` and `--held` were honoured correctly everywhere that
+matters - the stored `heldOut.seeds` is `5000..5011` - but the printed label was
+a hardcoded string from before those flags existed, and this log is meant to be
+a publishable record. The line now interpolates `SEED0` and `HELD`. No number
+anywhere is affected; the change is to a `console.log` only.
