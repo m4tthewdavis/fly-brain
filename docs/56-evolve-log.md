@@ -4125,3 +4125,34 @@ selected brains lose more on guards than they gain on ratios). But the search
 will keep walking into the same trap for as long as feeding is the only ratio
 with room in it. That is an objective-design problem, not a search problem, and
 it outranks anything the remaining six generations can show.
+
+#### Generation trace, 2-3
+
+```
+gen 2 best 0.853 gen-best 0.853 mean 0.071
+   ratios {odour 1.05, escape 0.87, feeding 0.50, energy 0.99, memory 1.14}
+   guard  {restDN 0.94, loomSteer 0.81, rest 1}
+gen 3 best 0.706 gen-best 0.706 mean 0.059
+   ratios {odour 1.01, escape 1.15, feeding 0, energy 1, memory 0.92}
+   guard  {restMN9 0.98, rest 1}
+```
+
+Two things worth recording, neither of them progress.
+
+**The level keeps tracking the seed, as the `--crn` diagnosis predicts.** Four
+generations now read 0.801, 0.425, 0.853, 0.706 - a range of 0.43 on a measured
+per-seed spread of 0.118 to 0.997 for the unmutated original. Nothing in this
+sequence can be read as the search climbing.
+
+**Feeding is the only ratio that moves.** Across the four generations the
+leader's feeding ratio reads 0, 0.12, 0.50, 0 while odour stays 0.97-1.06,
+escape 0.87-1.15, energy 0.99-1.02 and memory 0.90-1.14. Generation 2's 0.853 -
+the best leader so far, and above the original's measured 0.7715 - is entirely a
+feeding gain: its other four ratios are no better than generation 3's, and its
+guards are *worse* (`loomSteer` 0.81). This is the structural finding showing up
+in the trace itself: the only lever with room in it is the one that bred
+hyperphagia, and the guards are already starting to pay for it.
+
+Whether generation 2's leader survives a paired re-score on fresh seeds is
+exactly what the held-out stage is for. On the `--crn` evidence, a single
+generation's number against a single shared seed is not evidence either way.
