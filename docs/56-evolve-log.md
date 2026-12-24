@@ -4156,3 +4156,92 @@ hyperphagia, and the guards are already starting to pay for it.
 Whether generation 2's leader survives a paired re-score on fresh seeds is
 exactly what the held-out stage is for. On the `--crn` evidence, a single
 generation's number against a single shared seed is not evidence either way.
+
+#### The search is over, and it selected nothing
+
+Eight generations ran. The saved winner is this:
+
+```
+best gains:  all 1.0000   (25 of 25 genes)
+best rules:  []
+```
+
+**The final pick is the unmutated original fly.** Not a brain near it - the
+genome is exactly zero on all twenty-five genes, and `toRules` emits an empty
+rewiring list. The search's output is the untouched connectome.
+
+This is provable for the whole run, not just the end. Candidate 0 of every
+generation is the incumbent, `n === 0 ? (best ? best.values : mu.slice())`
+(`evolve.mjs:113`), and `best = scored[0]` replaces it with whoever topped that
+generation. Mutants are drawn from `mu + sd * gauss()`, a continuous
+distribution, so an exactly-zero genome has probability zero of being drawn. If
+a mutant had ever topped a generation, `best` would have become that mutant and
+the all-zero genome could never have returned. The stored `best` after
+generation 7 is all-zero. **Therefore no mutant beat the original in any of the
+eight generations.** `bestEver` is the same all-zero genome, at C 0.8528 -
+generation 2's leader - which confirms it independently.
+
+**E1 is decisively failed.** It predicted the search would beat the original on
+its own seeds by generation 4. The search never beat the original at all, in
+96 candidate evaluations plus the final pick. E2 - "the held-out result still
+does not beat the fly" - is no longer a prediction that can be tested as
+written: the thing being held out *is* the fly. The held-out stage is still
+worth running, as a re-measurement of the original against its shuffled
+controls on twelve never-touched seeds, but it cannot be a verdict on a winner
+that does not exist.
+
+#### Correction: generation 2 was not a mutant
+
+Two turns ago I wrote that generation 2's 0.853 was "entirely a feeding gain"
+by a selected mutant, with its `loomSteer` guard paying for it. **That was
+wrong.** Generation 2's leader was the original fly, on a lucky seed set - the
+same all-zero genome stored as `bestEver` at C 0.8528. The printed ratios I
+read as a mutant's feeding gain (feeding 0.50, `loomSteer` 0.81) were the
+*original's own* first evaluation on those seeds. I was reading per-generation
+trace lines as the behaviour of selected brains when every one of them was the
+same brain.
+
+The structural claim about feeding stands on the twenty-seed measurement above,
+which was made directly and does not depend on the trace. The claim that the
+trace showed it happening does not stand, and I withdraw it.
+
+#### What the trace actually measured
+
+Because the leader was the identical brain in all eight generations, the eight
+`genBest` numbers are eight independent four-seed re-scores of one fixed genome:
+
+```
+0.801  0.425  0.853  0.706  0.771  0.826  0.599  0.672
+mean 0.7066   sd 0.1420   min 0.425   max 0.853
+```
+
+That is an unplanned but clean measurement of the search objective's own noise.
+The mean sits close to the 0.7318 measured on seeds 4000-4019. The sd of 0.1420
+is the spread of a four-seed mean; with only eight samples its own uncertainty
+is about 27%, so it is consistent with the 0.103 predicted from the per-seed
+unpaired sd of 0.2066 (`0.2066 / sqrt(4) = 0.103`) without confirming it.
+
+**`--crn` averages four consecutive seeds, not one.** `seeds[n] + k` for
+`k in 0..EVALS-1` (`evolve.mjs:115`) gives every candidate the same four seeds
+`g0 .. g0+3`. My earlier note that each generation shares "one seed" was
+imprecise - it shares one *seed block* of four. The conclusion is unchanged:
+ranking within a generation is fair, the level between generations is a draw,
+and `genBest` is not a progress curve.
+
+#### The generation means, and what killed every mutant
+
+```
+genMean: 0.067 0.035 0.071 0.059 0.064 0.069 0.050 0.056
+```
+
+With the leader at ~0.71 and the twelve-candidate mean at ~0.06, the other
+eleven candidates average near 0.01. At `sd 0.6` in log2 gain, essentially every
+mutant is a broken brain scoring at or near zero, in every generation, for all
+eight generations. The elite update never had a non-broken mutant to learn from,
+which is why `mu` drifted into a region where the distribution mean itself
+scores 0.003 at the final pick - against the original's 0.846.
+
+This is a different failure from the previous thirteen rounds. Those rounds
+selected something and it did not survive held-out measurement. This round
+selected nothing: on the fixed instrument, at this mutation size, not one of
+ninety-six mutants was better than leaving the fly alone.
