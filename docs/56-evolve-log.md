@@ -4002,3 +4002,63 @@ windows and is not comparable with values taken after it.** Round 13 established
 that no claim in those rounds survives fresh seeds, so the series being closed
 contains no surviving positive result — but the boundary is real and is recorded
 here and in `reference.json`'s `_windowNote`.
+
+## Round 16 — pre-registration: the search, re-run on the fixed instrument
+
+Branch `claude/daily-round-2026-12-24`, stacked on `claude/assay-window-fix`.
+Verified at branch point: `OPTO_BASE/STIM = LOOM_BASE/STIM = 4000/8000`,
+`REF.optomotor` 2.8263888888888893, `REF.loomAway` 4.482142857142857.
+
+Thirteen rounds of search produced nothing that beats the fly, and rounds 13–15
+showed why the evidence was never readable: 15% of evaluations were a coin flip
+on one assay, and a multiplicative guard turned each flip into a zero. That is
+fixed. This round asks the only question left: **does a search find anything,
+now that selection is being made on a signal that works?**
+
+### What the fix changes about how to search, not just how to measure
+
+Measured cost at the new windows: 60 evaluations in ~52 minutes at four workers
+(`newwindow_A` 16:25→17:19, `newwindow_B` 17:19→18:09), so roughly 208 s of
+single-core work per evaluation against ~140 s before. Evaluations got 1.5×
+dearer. But the paired sd fell from 0.4827 to 0.2683, which buys more than that
+back:
+
+| | per-candidate sem during search |
+|---|---|
+| previous rounds, `--evals 8` at sd 0.4827 | 0.171 |
+| **this round, `--evals 4` at sd 0.2683** | **0.134** |
+
+**Four evaluations per candidate now select more precisely than eight did in any
+previous round.** So the round halves evals per candidate and spends the saving
+on generations: `--pop 12 --evals 4 --crn`, 48 evaluations per generation,
+~42 minutes, `--chunk 2` so each call runs two generations and exits by itself
+well inside the background window. Eight generations, resuming from the
+checkpoint, never restarting a call a limit killed.
+
+Held-out stage on **seeds 5000–5011**, a family this project has never touched.
+2000–2011, 3000–3023 and 4000–4059 have all been used for selection or reporting.
+
+### Expectations
+
+**E1 — the search beats the original on its own search seeds.** It always has;
+that is overfitting, not news. Predicted genBest above the original's search
+score by generation 4. If this fails the search is broken, not conservative.
+
+**E2 — the held-out result still does not beat the fly.** On seeds 5000–5011 I
+predict the winner's d against the original is **below +0.10, or negative**.
+Thirteen rounds say so. If it instead clears +0.10 with t > 2, that is the first
+real positive result this project has produced and it will be reported as one.
+
+**E3 — the hyperphagia signature returns.** Nothing in the window fix touched
+feeding. I predict the generation leader shows `sugarWin` > 20 (the fly's own is
+5.69) and `mix41` > 0 (the fly rejects the bitter mixture at −15.1). If it does,
+the lesson of round 13 is confirmed as structural: the search exploits the
+feeding ratio whatever the steering guards do.
+
+**E4 — the coin flips are gone from selection, which is the point.** Across all
+of generation 0's evaluations I predict **fewer than 5%** score exactly 0,
+against the 17% rate the original itself showed at the shipped windows. This is
+the expectation that tests whether the fix helps the *search* rather than only
+the *measurement*, and it is the one I would most like to be right about.
+
+E2 is the question. E4 is whether the last two days were worth anything.
