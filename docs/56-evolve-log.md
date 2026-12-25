@@ -4298,3 +4298,77 @@ matters - the stored `heldOut.seeds` is `5000..5011` - but the printed label was
 a hardcoded string from before those flags existed, and this log is meant to be
 a publishable record. The line now interpolates `SEED0` and `HELD`. No number
 anywhere is affected; the change is to a `console.log` only.
+
+## Round 17 (2026-12-25) - how big is a survivable mutation?
+
+Branch `claude/daily-round-2026-12-25`, stacked on round 16.
+**Pre-registered before any measurement.**
+
+### The question
+
+Round 16 ran eight generations on the fixed instrument and selected nothing: no
+mutant beat the unmutated original in ninety-six candidate evaluations. The
+reason is visible in the generation means - 0.035 to 0.071, against a leader near
+0.71, which puts the other eleven candidates around 0.01 in every single
+generation. At `sd 0.6` in log2 gain, almost every random rewiring appears to be
+a broken brain, so the elite update never has a working mutant to learn from and
+`mu` drifts until the distribution mean itself scores 0.003.
+
+That is an inference from generation means, not a measurement. **This round
+measures it directly: the distribution of C over random genomes as a function of
+mutation size.**
+
+The owner was asked whether the next round should shrink the mutation size or
+change the objective's feeding term. That question is still open. This round
+takes the half that needs no decision - mutation size is a search parameter,
+while the feeding term is the objective itself. **No change to the objective is
+made or proposed here.**
+
+### Method
+
+`scripts/evolve/mutation_size.mjs`, new in this round. For each mutation size
+`sd` in {0.6, 0.3, 0.15, 0.075}, draw 12 random genomes from `N(0, sd)` over all
+25 `brainsmell` genes, clamped to [-4, 2], and score each on 2 evaluations.
+Plus the unmutated original, measured once, on the same seeds.
+
+- **Common random numbers throughout.** Every genome at every `sd` is scored on
+  seeds 6000-6001. Differences between groups are the genome, not the draw.
+- **Seeds 6000-6001 are a new family**, never used for selection or reporting in
+  any previous round.
+- `CAPABILITY_V=10` on every call. One `sd` per background call, appended to one
+  file, so each call ends by itself.
+- Per-sd genomes come from a deterministic RNG seeded from the `sd` value, so
+  any group can be reproduced from its `sd` alone.
+- Two evaluations give a per-genome sem of about 0.15 on the unpaired objective
+  (per-seed sd 0.2066). That is far too coarse to rank two working brains and
+  entirely sufficient to separate "broken, near 0" from "working, near 0.7",
+  which is all this round asks.
+
+### Expectations
+
+- **E1.** The count of mutants scoring above half the original's C rises
+  monotonically as `sd` falls: 0 or 1 of 12 at `sd 0.6`, and at least 6 of 12 at
+  `sd 0.075`.
+- **E2.** At `sd 0.6` the median mutant C is below 0.10. This is the direct test
+  of the inference drawn from round 16's generation means. If it fails, that
+  inference was wrong and this round's whole premise goes with it.
+- **E3.** At `sd 0.075` the best of 12 mutants does **not** beat the original by
+  more than 0.15 (its own two-evaluation noise). The prediction is that
+  survivability and improvement are different problems: shrinking the step should
+  buy a population that is merely worse rather than broken, and should *not*
+  hand over a better brain.
+- **E4.** At least one `sd` in the set has a median C above 0.4 - that is, there
+  exists a mutation size at which a typical random rewiring of this connectome
+  is degraded rather than destroyed. If no `sd` achieves this, then the gene
+  parameterization itself, not the step size, is what makes search impossible,
+  and the next round is about the parameterization.
+
+E3 is the one that matters for interpretation. If E1 and E4 hold and E3 fails -
+a smaller step produces a genuinely better brain on first contact - that would be
+the first positive result this project has had, and it would need its own
+held-out round before anyone says so out loud.
+
+### Cost
+
+4 groups x 12 genomes x 2 evaluations, plus 2 for the original: 98 evaluations,
+about 85 minutes of wall time at 4 workers. Four background calls.
