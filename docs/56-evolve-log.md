@@ -4372,3 +4372,93 @@ held-out round before anyone says so out loud.
 
 4 groups x 12 genomes x 2 evaluations, plus 2 for the original: 98 evaluations,
 about 85 minutes of wall time at 4 workers. Four background calls.
+
+### Results
+
+Original C 0.7209 on seeds 6000-6001. Twelve random genomes per group, two
+evaluations each, same seeds throughout.
+
+| sd | median C | max C | > half original | exact zeros |
+|---|---|---|---|---|
+| 0.6 | 0.0000 | 0.0000 | 0/12 | **12/12** |
+| 0.3 | 0.0000 | 0.0000 | 0/12 | **12/12** |
+| 0.15 | 0.0000 | 0.8370 | 1/12 | 9/12 |
+| 0.075 | 0.0962 | 1.0504 | 4/12 | 5/12 |
+
+Sorted C at `sd 0.075`: `0.000 0.000 0.000 0.000 0.000 0.040 0.153 0.228 0.386
+0.653 0.961 1.050`.
+
+**E1 - half met.** The count above half the original rises monotonically
+(0, 0, 1, 4), as predicted, but reaches 4 of 12 at `sd 0.075`, not the 6 of 12
+predicted. The direction was right and the level was wrong.
+
+**E2 - met.** Median 0.0000 at `sd 0.6`, against a threshold of 0.10. Round 16's
+inference from generation means was correct: at the step size thirteen rounds of
+searching used, a random rewiring of this connectome is not a worse fly, it is
+not a fly.
+
+**E3 - FAILED.** The best of twelve at `sd 0.075` scored 1.0504 against the
+original's 0.7209, a margin of +0.3295, well beyond the +0.15 ceiling predicted.
+Two of twelve beat the original.
+
+**E4 - FAILED.** No group reached a median C above 0.4; the best is 0.0962 at
+`sd 0.075`. There is no mutation size in this set at which a *typical* random
+rewiring is merely degraded. Even at `sd 0.075` - gains almost all within 8% of
+1.0 - five of twelve brains still score exactly zero.
+
+So the population never becomes healthy; it becomes *survivable for a minority*.
+That is a different picture from the one the round was designed around, and it
+is why E1's threshold missed while its direction held.
+
+#### What kills them
+
+Each mutant's guards are now persisted. Tally of guards sitting at exactly zero:
+
+| guard | sd 0.3 | sd 0.15 | sd 0.075 |
+|---|---|---|---|
+| `fly` | **11** | 5 | 2 |
+| `optomotor` | 4 | 5 | 3 |
+| `csRetain` | 4 | 5 | 4 |
+| `memBoth` | 2 | 5 | 3 |
+| `restDN` | 5 | 2 | - |
+| `loomSteer` | 4 | 3 | 1 |
+| `memFloor` | 1 | 3 | 2 |
+
+At `sd 0.3` the dominant killer is `fly`, the viability gate:
+
+```js
+fly: clamp(1 - Math.max(0, ref.flyRest - 0.03 - r.flyRest) * 10, 0, 1)
+```
+
+With `ref.flyRest = 0.7327`, this holds at 1 down to 0.7027 and reaches exactly
+0 at 0.6027. An 18% relative drop in resting behaviour annihilates the whole
+score regardless of every other term. **The binding constraint on this search
+has never been capability. It is viability.** As the step shrinks, `fly` recedes
+(11 -> 5 -> 2) and the memory guards `csRetain`, `memBoth` and `memFloor` take
+over as the limiting terms.
+
+#### The candidates, and why they are not yet a result
+
+Four brains are worth a second look: `sd075_11` (1.0504), `sd075_5` (0.9610),
+`sd15_6` (0.8370) and `sd075_2` (0.6529).
+
+**None of these is a result, and the largest number is the least trustworthy.**
+Two evaluations give a per-genome sem near 0.15, so the sem of a difference is
+about 0.21 and +0.3295 is roughly 1.6 of them. Worse, every one of these numbers
+is a *maximum over twelve draws*, which is biased upward by construction: the
+best of twelve noisy samples is not an estimate of that genome's value. This
+project has already been burned by exactly this - round 13's B7 came in at
++0.1814 and did not replicate.
+
+**Follow-up screen, pre-registered before it runs.** All four candidates plus
+the original, paired, on seeds 7000-7011 - a seed family never used for anything.
+
+- **F1.** The best candidate's paired margin over the original on fresh seeds is
+  below +0.15, i.e. most of the +0.3295 was the winner's curse.
+- **F2.** At least two of the four come back at or below the original.
+- **F3.** No candidate's margin clears twice its own sem.
+
+If F1 and F3 both fail - a candidate holds a real margin on unseen seeds - then
+this is the first brain this project has produced that beats the fly, and it
+then needs shuffled-pathway controls and a thirty-seed confirmation before that
+is said anywhere but in this log.
