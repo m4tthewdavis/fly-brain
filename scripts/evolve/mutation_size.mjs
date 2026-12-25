@@ -47,7 +47,11 @@ const score = n => { const c = [...Array(EVALS).keys()].map(k => capability(rs[E
 const all = cands.map((v, n) => ({ ...score(n), values: v }));
 if (needOrig) j.original = { C: all[0].C, ratio: all[0].cap.ratio, guard: all[0].cap.guard };
 const muts = needOrig ? all.slice(1) : all;
-j.groups[SD] = { sd: SD, C: muts.map(m => m.C), gains: muts.map(m => m.values.map(v => +(2 ** v).toFixed(4))) };
+// Which guard zeroes a brain is the whole diagnostic, and it is already computed; persist it.
+// Purely additive: the scoring, the draws and C are untouched. The sd 0.6 group predates this.
+j.groups[SD] = { sd: SD, C: muts.map(m => m.C), gains: muts.map(m => m.values.map(v => +(2 ** v).toFixed(4))),
+ ratio: muts.map(m => m.cap.ratio), guard: muts.map(m => m.cap.guard),
+ zeroGuards: muts.map(m => Object.entries(m.cap.guard).filter(([, v]) => v === 0).map(([k]) => k)) };
 fs.mkdirSync(OUT.replace(/\/[^/]+$/, ''), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(j, null, 1));
 
