@@ -4462,3 +4462,65 @@ If F1 and F3 both fail - a candidate holds a real margin on unseen seeds - then
 this is the first brain this project has produced that beats the fly, and it
 then needs shuffled-pathway controls and a thirty-seed confirmation before that
 is said anywhere but in this log.
+
+#### Screen result: the winner's curse, in full
+
+Paired, seeds 7000-7011, never used for anything before.
+
+| candidate | screen C (2 evals) | fresh paired d | sem | t | wins |
+|---|---|---|---|---|---|
+| `sd075_11` | 1.0504 | **-0.0086** | 0.0697 | -0.12 | 6/12 |
+| `sd075_5` | 0.9610 | **+0.0232** | 0.0680 | +0.34 | 9/12 |
+| `sd15_6` | 0.8370 | **-0.0412** | 0.0743 | -0.55 | 6/12 |
+| `sd075_2` | 0.6529 | **-0.4249** | 0.0832 | -5.11 | 1/12 |
+
+Original C 0.8186 on these seeds.
+
+- **F1 met.** The best margin is +0.0232, far below the +0.15 ceiling. The
+  +0.3295 that looked like a breakthrough became **-0.0086** - the top candidate
+  is now *below* the fly.
+- **F2 met.** Three of four came back at or below the original.
+- **F3 met.** No margin clears twice its sem; the best t is 0.34.
+
+**The +0.3295 was the winner's curse, entire.** Nothing here beats the fly. The
+pre-registration was worth writing: had I reported the screen number two turns
+ago as a finding, it would have been the fourth non-replicating result in this
+project's history.
+
+#### The decomposition, which is the actual result of this round
+
+| | mean(ratios) | guard product | C |
+|---|---|---|---|
+| original | 0.8544 | **0.9553** | 0.8186 |
+| `sd075_11` | **1.0578** | 0.7601 | 0.8100 |
+| `sd075_5` | 0.9789 | 0.8527 | 0.8418 |
+| `sd15_6` | 0.9667 | 0.8034 | 0.7773 |
+| `sd075_2` | 0.9573 | 0.4211 | 0.3936 |
+
+**All four candidates beat the fly on mean(ratios). All four lose more than that
+on the guard product.** `sd075_11` carries capability 24% above the fly's
+(1.0578 against 0.8544) and still finishes below it, because its guard product
+falls from 0.9553 to 0.7601.
+
+The fly's only weak guard on these seeds is `optomotor` at 0.955. Every
+candidate acquires new ones: `restDN` in all four (0.935, 0.879, 0.879, 0.818),
+then `fly`, `restMN9`, `loomSteer`, `memBoth`.
+
+Round 13 found exactly this for brains the search had *selected*: "every
+selected brain beats the original on mean(ratios) and loses more on guards."
+This round finds it for brains drawn **at random**, at perturbations as small as
+8% in gain, with no selection involved at all. That is a considerably stronger
+statement. It is not a pathology of the search, or of any search: **under this
+objective the fly sits where capability cannot be raised without breaking
+something a guard is watching.** Eight percent is enough to start paying.
+
+That reframes the whole project's negative result. Thirteen rounds did not fail
+to find the improvement; there may be no improvement to find in this
+parameterization, because the fly is at a constrained optimum and every
+direction out of it costs more in viability than it returns in capability.
+
+Two caveats, stated rather than buried. Twelve seeds and four candidates is a
+small basis for a claim about a 25-dimensional space, and all four candidates
+came from the tail of a screen, so they are not a random sample of
+perturbations. The claim deserves a proper random sample measured paired - which
+is a round of its own, not a sentence here.
