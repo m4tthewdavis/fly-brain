@@ -4298,3 +4298,229 @@ matters - the stored `heldOut.seeds` is `5000..5011` - but the printed label was
 a hardcoded string from before those flags existed, and this log is meant to be
 a publishable record. The line now interpolates `SEED0` and `HELD`. No number
 anywhere is affected; the change is to a `console.log` only.
+
+## Round 17 (2026-12-25) - how big is a survivable mutation?
+
+Branch `claude/daily-round-2026-12-25`, stacked on round 16.
+**Pre-registered before any measurement.**
+
+### The question
+
+Round 16 ran eight generations on the fixed instrument and selected nothing: no
+mutant beat the unmutated original in ninety-six candidate evaluations. The
+reason is visible in the generation means - 0.035 to 0.071, against a leader near
+0.71, which puts the other eleven candidates around 0.01 in every single
+generation. At `sd 0.6` in log2 gain, almost every random rewiring appears to be
+a broken brain, so the elite update never has a working mutant to learn from and
+`mu` drifts until the distribution mean itself scores 0.003.
+
+That is an inference from generation means, not a measurement. **This round
+measures it directly: the distribution of C over random genomes as a function of
+mutation size.**
+
+The owner was asked whether the next round should shrink the mutation size or
+change the objective's feeding term. That question is still open. This round
+takes the half that needs no decision - mutation size is a search parameter,
+while the feeding term is the objective itself. **No change to the objective is
+made or proposed here.**
+
+### Method
+
+`scripts/evolve/mutation_size.mjs`, new in this round. For each mutation size
+`sd` in {0.6, 0.3, 0.15, 0.075}, draw 12 random genomes from `N(0, sd)` over all
+25 `brainsmell` genes, clamped to [-4, 2], and score each on 2 evaluations.
+Plus the unmutated original, measured once, on the same seeds.
+
+- **Common random numbers throughout.** Every genome at every `sd` is scored on
+  seeds 6000-6001. Differences between groups are the genome, not the draw.
+- **Seeds 6000-6001 are a new family**, never used for selection or reporting in
+  any previous round.
+- `CAPABILITY_V=10` on every call. One `sd` per background call, appended to one
+  file, so each call ends by itself.
+- Per-sd genomes come from a deterministic RNG seeded from the `sd` value, so
+  any group can be reproduced from its `sd` alone.
+- Two evaluations give a per-genome sem of about 0.15 on the unpaired objective
+  (per-seed sd 0.2066). That is far too coarse to rank two working brains and
+  entirely sufficient to separate "broken, near 0" from "working, near 0.7",
+  which is all this round asks.
+
+### Expectations
+
+- **E1.** The count of mutants scoring above half the original's C rises
+  monotonically as `sd` falls: 0 or 1 of 12 at `sd 0.6`, and at least 6 of 12 at
+  `sd 0.075`.
+- **E2.** At `sd 0.6` the median mutant C is below 0.10. This is the direct test
+  of the inference drawn from round 16's generation means. If it fails, that
+  inference was wrong and this round's whole premise goes with it.
+- **E3.** At `sd 0.075` the best of 12 mutants does **not** beat the original by
+  more than 0.15 (its own two-evaluation noise). The prediction is that
+  survivability and improvement are different problems: shrinking the step should
+  buy a population that is merely worse rather than broken, and should *not*
+  hand over a better brain.
+- **E4.** At least one `sd` in the set has a median C above 0.4 - that is, there
+  exists a mutation size at which a typical random rewiring of this connectome
+  is degraded rather than destroyed. If no `sd` achieves this, then the gene
+  parameterization itself, not the step size, is what makes search impossible,
+  and the next round is about the parameterization.
+
+E3 is the one that matters for interpretation. If E1 and E4 hold and E3 fails -
+a smaller step produces a genuinely better brain on first contact - that would be
+the first positive result this project has had, and it would need its own
+held-out round before anyone says so out loud.
+
+### Cost
+
+4 groups x 12 genomes x 2 evaluations, plus 2 for the original: 98 evaluations,
+about 85 minutes of wall time at 4 workers. Four background calls.
+
+### Results
+
+Original C 0.7209 on seeds 6000-6001. Twelve random genomes per group, two
+evaluations each, same seeds throughout.
+
+| sd | median C | max C | > half original | exact zeros |
+|---|---|---|---|---|
+| 0.6 | 0.0000 | 0.0000 | 0/12 | **12/12** |
+| 0.3 | 0.0000 | 0.0000 | 0/12 | **12/12** |
+| 0.15 | 0.0000 | 0.8370 | 1/12 | 9/12 |
+| 0.075 | 0.0962 | 1.0504 | 4/12 | 5/12 |
+
+Sorted C at `sd 0.075`: `0.000 0.000 0.000 0.000 0.000 0.040 0.153 0.228 0.386
+0.653 0.961 1.050`.
+
+**E1 - half met.** The count above half the original rises monotonically
+(0, 0, 1, 4), as predicted, but reaches 4 of 12 at `sd 0.075`, not the 6 of 12
+predicted. The direction was right and the level was wrong.
+
+**E2 - met.** Median 0.0000 at `sd 0.6`, against a threshold of 0.10. Round 16's
+inference from generation means was correct: at the step size thirteen rounds of
+searching used, a random rewiring of this connectome is not a worse fly, it is
+not a fly.
+
+**E3 - FAILED.** The best of twelve at `sd 0.075` scored 1.0504 against the
+original's 0.7209, a margin of +0.3295, well beyond the +0.15 ceiling predicted.
+Two of twelve beat the original.
+
+**E4 - FAILED.** No group reached a median C above 0.4; the best is 0.0962 at
+`sd 0.075`. There is no mutation size in this set at which a *typical* random
+rewiring is merely degraded. Even at `sd 0.075` - gains almost all within 8% of
+1.0 - five of twelve brains still score exactly zero.
+
+So the population never becomes healthy; it becomes *survivable for a minority*.
+That is a different picture from the one the round was designed around, and it
+is why E1's threshold missed while its direction held.
+
+#### What kills them
+
+Each mutant's guards are now persisted. Tally of guards sitting at exactly zero:
+
+| guard | sd 0.3 | sd 0.15 | sd 0.075 |
+|---|---|---|---|
+| `fly` | **11** | 5 | 2 |
+| `optomotor` | 4 | 5 | 3 |
+| `csRetain` | 4 | 5 | 4 |
+| `memBoth` | 2 | 5 | 3 |
+| `restDN` | 5 | 2 | - |
+| `loomSteer` | 4 | 3 | 1 |
+| `memFloor` | 1 | 3 | 2 |
+
+At `sd 0.3` the dominant killer is `fly`, the viability gate:
+
+```js
+fly: clamp(1 - Math.max(0, ref.flyRest - 0.03 - r.flyRest) * 10, 0, 1)
+```
+
+With `ref.flyRest = 0.7327`, this holds at 1 down to 0.7027 and reaches exactly
+0 at 0.6027. An 18% relative drop in resting behaviour annihilates the whole
+score regardless of every other term. **The binding constraint on this search
+has never been capability. It is viability.** As the step shrinks, `fly` recedes
+(11 -> 5 -> 2) and the memory guards `csRetain`, `memBoth` and `memFloor` take
+over as the limiting terms.
+
+#### The candidates, and why they are not yet a result
+
+Four brains are worth a second look: `sd075_11` (1.0504), `sd075_5` (0.9610),
+`sd15_6` (0.8370) and `sd075_2` (0.6529).
+
+**None of these is a result, and the largest number is the least trustworthy.**
+Two evaluations give a per-genome sem near 0.15, so the sem of a difference is
+about 0.21 and +0.3295 is roughly 1.6 of them. Worse, every one of these numbers
+is a *maximum over twelve draws*, which is biased upward by construction: the
+best of twelve noisy samples is not an estimate of that genome's value. This
+project has already been burned by exactly this - round 13's B7 came in at
++0.1814 and did not replicate.
+
+**Follow-up screen, pre-registered before it runs.** All four candidates plus
+the original, paired, on seeds 7000-7011 - a seed family never used for anything.
+
+- **F1.** The best candidate's paired margin over the original on fresh seeds is
+  below +0.15, i.e. most of the +0.3295 was the winner's curse.
+- **F2.** At least two of the four come back at or below the original.
+- **F3.** No candidate's margin clears twice its own sem.
+
+If F1 and F3 both fail - a candidate holds a real margin on unseen seeds - then
+this is the first brain this project has produced that beats the fly, and it
+then needs shuffled-pathway controls and a thirty-seed confirmation before that
+is said anywhere but in this log.
+
+#### Screen result: the winner's curse, in full
+
+Paired, seeds 7000-7011, never used for anything before.
+
+| candidate | screen C (2 evals) | fresh paired d | sem | t | wins |
+|---|---|---|---|---|---|
+| `sd075_11` | 1.0504 | **-0.0086** | 0.0697 | -0.12 | 6/12 |
+| `sd075_5` | 0.9610 | **+0.0232** | 0.0680 | +0.34 | 9/12 |
+| `sd15_6` | 0.8370 | **-0.0412** | 0.0743 | -0.55 | 6/12 |
+| `sd075_2` | 0.6529 | **-0.4249** | 0.0832 | -5.11 | 1/12 |
+
+Original C 0.8186 on these seeds.
+
+- **F1 met.** The best margin is +0.0232, far below the +0.15 ceiling. The
+  +0.3295 that looked like a breakthrough became **-0.0086** - the top candidate
+  is now *below* the fly.
+- **F2 met.** Three of four came back at or below the original.
+- **F3 met.** No margin clears twice its sem; the best t is 0.34.
+
+**The +0.3295 was the winner's curse, entire.** Nothing here beats the fly. The
+pre-registration was worth writing: had I reported the screen number two turns
+ago as a finding, it would have been the fourth non-replicating result in this
+project's history.
+
+#### The decomposition, which is the actual result of this round
+
+| | mean(ratios) | guard product | C |
+|---|---|---|---|
+| original | 0.8544 | **0.9553** | 0.8186 |
+| `sd075_11` | **1.0578** | 0.7601 | 0.8100 |
+| `sd075_5` | 0.9789 | 0.8527 | 0.8418 |
+| `sd15_6` | 0.9667 | 0.8034 | 0.7773 |
+| `sd075_2` | 0.9573 | 0.4211 | 0.3936 |
+
+**All four candidates beat the fly on mean(ratios). All four lose more than that
+on the guard product.** `sd075_11` carries capability 24% above the fly's
+(1.0578 against 0.8544) and still finishes below it, because its guard product
+falls from 0.9553 to 0.7601.
+
+The fly's only weak guard on these seeds is `optomotor` at 0.955. Every
+candidate acquires new ones: `restDN` in all four (0.935, 0.879, 0.879, 0.818),
+then `fly`, `restMN9`, `loomSteer`, `memBoth`.
+
+Round 13 found exactly this for brains the search had *selected*: "every
+selected brain beats the original on mean(ratios) and loses more on guards."
+This round finds it for brains drawn **at random**, at perturbations as small as
+8% in gain, with no selection involved at all. That is a considerably stronger
+statement. It is not a pathology of the search, or of any search: **under this
+objective the fly sits where capability cannot be raised without breaking
+something a guard is watching.** Eight percent is enough to start paying.
+
+That reframes the whole project's negative result. Thirteen rounds did not fail
+to find the improvement; there may be no improvement to find in this
+parameterization, because the fly is at a constrained optimum and every
+direction out of it costs more in viability than it returns in capability.
+
+Two caveats, stated rather than buried. Twelve seeds and four candidates is a
+small basis for a claim about a 25-dimensional space, and all four candidates
+came from the tail of a screen, so they are not a random sample of
+perturbations. The claim deserves a proper random sample measured paired - which
+is a round of its own, not a sentence here.
