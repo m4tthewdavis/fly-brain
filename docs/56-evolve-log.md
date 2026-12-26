@@ -4524,3 +4524,66 @@ small basis for a claim about a 25-dimensional space, and all four candidates
 came from the tail of a screen, so they are not a random sample of
 perturbations. The claim deserves a proper random sample measured paired - which
 is a round of its own, not a sentence here.
+
+## Round 18 (2026-12-26) - is the capability/viability tradeoff general?
+
+Branch `claude/daily-round-2026-12-26`, stacked on round 17.
+**Pre-registered before any measurement.**
+
+### The question
+
+Round 17's four candidates all beat the fly on `mean(ratios)` and all lost more
+than that on the guard product, which was read as: under this objective the fly
+sits where capability cannot be raised without breaking something a guard
+watches. That reading was flagged in the same breath with its own defect - **all
+four came from the tail of a screen**, chosen because they scored highest, so
+they are not a random sample of perturbations and cannot carry a claim about the
+space. A tail is exactly where you would expect to find brains that bought
+capability at a price.
+
+This round draws a **fresh random sample** at `sd 0.075` - the one step size with
+meaningful survival - and measures every member of it **paired** against the
+original, with no selection of any kind between the draw and the measurement.
+
+### Method
+
+`scripts/evolve/sample_genomes.mjs`, new in this round, draws 12 genomes from
+`N(0, 0.075)` over all 25 `brainsmell` genes and writes each as a `--rescore`
+input. Its RNG is seeded distinctly from round 17's generator, so this is a
+genuinely new sample, not the same draws re-measured.
+
+- Measured in two calls of 6 candidates, `--seed0 8000 --held 8`. **Seeds
+  8000-8007 are a new family**, never used for anything.
+- Paired: `capability(r, orig[s])`, ratios against the original on the same seed.
+- `CAPABILITY_V=10` on every call.
+- **Every genome drawn is reported.** None is dropped for scoring badly, and the
+  sample is fixed before the first evaluation runs.
+
+Eight seeds give a paired sem around 0.095 per candidate, which cannot resolve a
+small margin - but this round is not trying to. It is asking about the *shape* of
+the tradeoff across a sample, where twelve candidates each contribute a point.
+
+### Expectations
+
+- **G1.** At least 8 of 12 have `mean(ratios)` above the fly's. (Round 17's tail
+  gave 4 of 4; the prediction is that this is general, not a tail artefact.)
+- **G2.** At least 10 of 12 have a guard product below the fly's.
+- **G3.** At most 3 of 12 have a positive paired d, and none clears twice its own
+  sem. This is the replication of round 17's F-series on an unselected sample.
+- **G4.** Across the sample, the correlation between `mean(ratios)` and guard
+  product is **negative**, computed over the brains with no zero guard. This is
+  the actual test of "constrained optimum": if capability and viability trade
+  off, a brain that gains more capability should pay more in guards. A
+  correlation near zero would mean the two move independently and round 17's
+  pairing was coincidence.
+
+**G4 is the round.** G1 and G2 only establish that the tail generalizes; G4 asks
+whether there is a tradeoff at all, or merely two unrelated facts that happened
+to co-occur in four hand-picked brains.
+
+If G4 comes back positive or near zero, round 17's central claim does not
+survive, and I will say so in these terms rather than reinterpreting it.
+
+### Cost
+
+2 calls x 7 entries x 8 seeds = 112 evaluations, about 49 minutes per call.
