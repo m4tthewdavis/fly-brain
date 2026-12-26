@@ -4524,3 +4524,160 @@ small basis for a claim about a 25-dimensional space, and all four candidates
 came from the tail of a screen, so they are not a random sample of
 perturbations. The claim deserves a proper random sample measured paired - which
 is a round of its own, not a sentence here.
+
+## Round 18 (2026-12-26) - is the capability/viability tradeoff general?
+
+Branch `claude/daily-round-2026-12-26`, stacked on round 17.
+**Pre-registered before any measurement.**
+
+### The question
+
+Round 17's four candidates all beat the fly on `mean(ratios)` and all lost more
+than that on the guard product, which was read as: under this objective the fly
+sits where capability cannot be raised without breaking something a guard
+watches. That reading was flagged in the same breath with its own defect - **all
+four came from the tail of a screen**, chosen because they scored highest, so
+they are not a random sample of perturbations and cannot carry a claim about the
+space. A tail is exactly where you would expect to find brains that bought
+capability at a price.
+
+This round draws a **fresh random sample** at `sd 0.075` - the one step size with
+meaningful survival - and measures every member of it **paired** against the
+original, with no selection of any kind between the draw and the measurement.
+
+### Method
+
+`scripts/evolve/sample_genomes.mjs`, new in this round, draws 12 genomes from
+`N(0, 0.075)` over all 25 `brainsmell` genes and writes each as a `--rescore`
+input. Its RNG is seeded distinctly from round 17's generator, so this is a
+genuinely new sample, not the same draws re-measured.
+
+- Measured in two calls of 6 candidates, `--seed0 8000 --held 8`. **Seeds
+  8000-8007 are a new family**, never used for anything.
+- Paired: `capability(r, orig[s])`, ratios against the original on the same seed.
+- `CAPABILITY_V=10` on every call.
+- **Every genome drawn is reported.** None is dropped for scoring badly, and the
+  sample is fixed before the first evaluation runs.
+
+Eight seeds give a paired sem around 0.095 per candidate, which cannot resolve a
+small margin - but this round is not trying to. It is asking about the *shape* of
+the tradeoff across a sample, where twelve candidates each contribute a point.
+
+### Expectations
+
+- **G1.** At least 8 of 12 have `mean(ratios)` above the fly's. (Round 17's tail
+  gave 4 of 4; the prediction is that this is general, not a tail artefact.)
+- **G2.** At least 10 of 12 have a guard product below the fly's.
+- **G3.** At most 3 of 12 have a positive paired d, and none clears twice its own
+  sem. This is the replication of round 17's F-series on an unselected sample.
+- **G4.** Across the sample, the correlation between `mean(ratios)` and guard
+  product is **negative**, computed over the brains with no zero guard. This is
+  the actual test of "constrained optimum": if capability and viability trade
+  off, a brain that gains more capability should pay more in guards. A
+  correlation near zero would mean the two move independently and round 17's
+  pairing was coincidence.
+
+**G4 is the round.** G1 and G2 only establish that the tail generalizes; G4 asks
+whether there is a tradeoff at all, or merely two unrelated facts that happened
+to co-occur in four hand-picked brains.
+
+If G4 comes back positive or near zero, round 17's central claim does not
+survive, and I will say so in these terms rather than reinterpreting it.
+
+### Cost
+
+2 calls x 7 entries x 8 seeds = 112 evaluations, about 49 minutes per call.
+
+### Results
+
+Paired, seeds 8000-8007. Original: `mean(ratios)` 0.8432, guard product 0.9274,
+C 0.7778. All twelve drawn genomes, none dropped:
+
+| | mean(ratios) | guard product | C | paired d | t | zero guards |
+|---|---|---|---|---|---|---|
+| r00 | 0.9534 | 0.0228 | 0.0267 | -0.7512 | -12.07 | loomSteer, memBoth |
+| r01 | 0.8854 | 0.2245 | 0.2026 | -0.5753 | -7.84 | none |
+| r02 | 0.9396 | 0.8450 | 0.8089 | **+0.0311** | +0.56 | none |
+| r03 | 0.6525 | 0.0695 | 0.0453 | -0.7325 | -11.62 | fly |
+| r04 | 0.7920 | 0.4244 | 0.3327 | -0.4452 | -7.95 | none |
+| r05 | 0.7565 | 0.5296 | 0.4050 | -0.3729 | -4.57 | none |
+| r06 | 0.9370 | 0.0000 | 0.0000 | -0.7778 | -13.29 | fly, optomotor, loomSteer, csRetain, memBoth |
+| r07 | 0.9885 | 0.0000 | 0.0000 | -0.7778 | -13.29 | optomotor, csRetain, memBoth |
+| r08 | 0.9236 | 0.1347 | 0.1235 | -0.6543 | -9.99 | none |
+| r09 | **1.0389** | 0.0000 | 0.0000 | -0.7778 | -13.29 | loomSteer, csRetain, memBoth |
+| r10 | 0.9188 | 0.7250 | 0.6655 | -0.1124 | -0.90 | none |
+| r11 | 0.6542 | 0.2216 | 0.1380 | -0.6399 | -8.87 | fly |
+
+- **G1 - met, exactly at the threshold.** 8 of 12 exceed the fly's
+  `mean(ratios)`; the prediction was at least 8.
+- **G2 - met.** 12 of 12 fall below the fly's guard product. Range 0.0000 to
+  0.8450, median 0.1781, against the fly's 0.9274.
+- **G3 - met.** One of twelve has a positive d (r02, +0.0311, t 0.56) and none
+  clears twice its own sem. Round 17's F-series replicates on an unselected
+  sample.
+- **G4 - FAILED.** `corr(mean(ratios), guard product)` is **-0.1193** over all
+  twelve and **+0.1285** over the six with no zero guard. Under the null the sem
+  of a correlation at n = 12 is about 0.33, and at n = 6 about 0.58. Both values
+  are indistinguishable from zero, and they do not even agree in sign.
+
+### Retraction: round 17's tradeoff does not exist
+
+Round 17 concluded that "under this objective the fly sits where capability
+cannot be raised without breaking something a guard is watching," and this round
+pre-registered the test that would falsify it along with the words to use:
+*if G4 comes back positive or near zero, round 17's central claim does not
+survive, and I will say so in these terms rather than reinterpreting it.*
+
+**G4 came back near zero. Round 17's central claim does not survive.**
+
+Capability gain and guard loss both happen - G1 and G2 are met - but they are
+**not coupled**. A brain does not pay for its capability in guards; it gets some
+capability change and, independently, a large guard loss. Round 17 observed two
+true facts in four hand-picked brains and read a mechanism into their
+co-occurrence that twelve random draws do not support. The four-candidate tail
+was the whole basis for the mechanism, exactly as flagged, and the flag was
+right.
+
+### What is true instead, and it is sharper
+
+| | correlation with C | r^2 |
+|---|---|---|
+| guard product | **+0.9923** | **0.985** |
+| mean(ratios) | -0.0286 | 0.001 |
+
+**Across this sample, 98.5% of the variance in C is the guard product. The five
+capability ratios explain 0.1%.**
+
+The objective is, empirically, the guard product with a small multiplier
+attached. The five ratios - odour, escape, feeding, energy, memory, the things
+eighteen rounds have been trying to improve - account for essentially none of the
+variation in the score among perturbed brains. `mean(ratios)` spans 0.6525 to
+1.0389 across the sample, a factor of 1.6; the guard product spans 0.0000 to
+0.8450, and three brains are at exactly zero.
+
+The mechanism is multiplicative compounding, and it needs no tradeoff to explain
+it. Eighteen guards multiply. The fly's own product of 0.9274 implies its guards
+average about 0.9958 each - a very narrow perch. A uniform 5% shortfall across
+eighteen terms gives `0.95^18 = 0.40`. **r01, r04, r05, r08 and r10 have no zero
+guard at all** and still land at 0.22, 0.42, 0.53, 0.13 and 0.73. No single
+failure is needed; broad, mild degradation is sufficient.
+
+So the reason eighteen rounds found nothing is not that the fly is at a
+capability/viability frontier. It is that **the objective barely measures
+capability at all once a brain is perturbed.** Any rewiring moves eighteen
+multiplied guards off their ceiling, and that term swamps everything the search
+is nominally optimizing.
+
+This also retires the "feeding is the only ratio with headroom" framing as a
+*search* explanation. It remains true as a description of the fly's own ratio
+profile, but ratios are not what the score is tracking here, so it cannot be why
+the searches failed.
+
+### Caveats
+
+Twelve genomes at one step size on eight seeds. The r^2 of 0.985 is a statement
+about *this* sample, in which three brains sit at exactly zero and so anchor the
+regression hard; the correlation among the six survivors alone would be a
+stronger test and n = 6 cannot carry it. The honest next step is a larger sample
+of survivors - draw until twenty brains with no zero guard are in hand, and
+recompute both correlations on those.
