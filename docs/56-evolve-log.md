@@ -4681,3 +4681,165 @@ regression hard; the correlation among the six survivors alone would be a
 stronger test and n = 6 cannot carry it. The honest next step is a larger sample
 of survivors - draw until twenty brains with no zero guard are in hand, and
 recompute both correlations on those.
+
+## Round 19 (2026-12-27) - does the guard product still dominate without the zeros?
+
+Branch `claude/daily-round-2026-12-27`, stacked on round 18.
+**Pre-registered before any measurement.**
+
+### First, a check I should have run yesterday
+
+Round 18 retracted round 17's tradeoff because `corr(mean(ratios), guard
+product)` came back at -0.1193, indistinguishable from zero. **Measurement noise
+attenuates correlations toward zero**, so a null can be manufactured by an
+imprecise instrument. I did not check that before publishing the retraction. It
+is checkable for free from round 18's stored per-seed values, and here it is.
+
+Split-half over the eight seeds (even seeds against odd), Spearman-Brown
+corrected:
+
+| quantity | split-half r | reliability at 8 seeds |
+|---|---|---|
+| `mean(ratios)` | 0.9620 | **0.9806** |
+| guard product | 0.9354 | **0.9666** |
+
+Maximum attainable correlation given this noise: `sqrt(0.9806 x 0.9666)` =
+**0.9736**. The observed -0.1193 disattenuates to **-0.1225**.
+
+**Attenuation explains none of it.** Round 18's instrument could have detected a
+correlation up to 0.97 and measured 0.12. The retraction stands, and stands on
+firmer ground than when it was written. Recorded as a check that should have
+preceded the claim rather than followed it.
+
+### The question
+
+Round 18's headline - 98.5% of the variance in C is the guard product, the five
+capability ratios 0.1% - was computed over twelve brains **three of which sat at
+exactly zero**. Three points pinned to the floor anchor a regression hard, and
+the log said so. This round removes them.
+
+40 fresh genomes at `sd 0.075`, RNG seed 19, all measured paired, correlations
+recomputed over the subset with **no zero guard on any seed**. Round 18 and 17
+both saw about half of draws survive (6 of 12, 7 of 12), so 40 draws should
+yield roughly 20 survivors - enough that a correlation has a null sem near 0.24
+instead of 0.58.
+
+### Method
+
+- 40 genomes from `N(0, 0.075)` over all 25 `brainsmell` genes, seeded distinctly
+  from rounds 17 and 18. Written to disk before the first evaluation.
+- Paired, `--seed0 9000 --held 4`. **Seeds 9000-9003 are a new family.**
+- Four seeds, not eight, because the reliability measured above permits it: at
+  four seeds the implied reliabilities are about 0.96 and 0.94, an attenuation
+  ceiling near 0.95. Halving the seeds buys twice the sample, and sample size is
+  what a correlation needs.
+- Four calls of 10 candidates (11 entries x 4 seeds = 44 evaluations each).
+- `CAPABILITY_V=10` throughout. **All 40 reported, none dropped.**
+
+### Expectations
+
+- **H1.** At least 16 of 40 have no zero guard on any of the four seeds.
+- **H2.** Among survivors, `corr(mean(ratios), guard product)` lies within +/-0.3
+  of zero. This is round 18's G4 null, replicated where it can actually be
+  measured.
+- **H3.** Among survivors, `|corr(C, guard product)|` exceeds
+  `|corr(C, mean(ratios))|`. **This is the round.** Round 18's 98.5% was anchored
+  by zeros; if the guard product stops dominating once they are removed, that
+  headline was an artefact of three floor-pinned points and must be withdrawn in
+  those words.
+- **H4.** At most 3 of 40 have a positive paired d, and none clears twice its own
+  sem.
+
+H3 has a weaker form worth stating in advance so it cannot be claimed as a
+success after the fact: the guard product merely *winning* is a low bar when
+guard products range over an order of magnitude and ratios over a factor of 1.6.
+The interesting number is how much of C's variance each explains among
+survivors, and that will be reported as two r^2 values whichever way H3 falls.
+
+### Cost
+
+4 calls x 44 evaluations = 176 evaluations, about 38 minutes per call.
+
+### Results
+
+Forty genomes, paired, seeds 9000-9003. Original: `mean(ratios)` 0.8711, guard
+product **1.0000**, C 0.8711. All forty measured; the full per-genome table is in
+`public/data/evolve/r19/batch{1,2,3,4}.json` and reproducible with
+`scripts/evolve/corr_report.mjs public/data/evolve/r19/batch*.json`.
+
+| | n | corr(mr, gp) | corr(C, gp) | r^2 | corr(C, mr) | r^2 |
+|---|---|---|---|---|---|---|
+| all candidates | 40 | -0.1794 | 0.9900 | 0.980 | -0.1187 | 0.014 |
+| **survivors** | 12 | **+0.7461** | 0.9772 | 0.955 | **+0.8522** | **0.726** |
+
+- **H1 - FAILED.** 12 of 40 survive with no zero guard, against a predicted 16.
+  Survival at `sd 0.075` is about 30%, not the ~50% rounds 17 and 18 suggested.
+- **H2 - FAILED, and in the opposite direction.** Among survivors
+  `corr(mean(ratios), guard product)` is **+0.7461**, with a null sem of 0.333 at
+  n = 12 - about 2.2 sem on the positive side, where the prediction was within
+  +/-0.3 of zero.
+- **H3 - met in its strong form, and the weak form is the honest reading.**
+  `|corr(C, gp)| = 0.9772` does exceed `|corr(C, mr)| = 0.8522`. But the weak
+  form was pre-registered precisely so a bare win could not be claimed as
+  success, and it applies: **among survivors the capability ratios explain 72.6%
+  of C's variance, not 0.1%.**
+- **H4 - met.** 1 of 40 has a positive d (r18, +0.0716, t 0.68); none clears
+  twice its own sem. Nothing beats the fly. 23 of 40 exceed the fly on
+  capability, 40 of 40 fall below it on the guard product.
+
+### Round 18's headline was an artefact, as round 18 suspected
+
+Round 18 reported that 98.5% of C's variance is the guard product and the five
+capability ratios explain 0.1%, and flagged that three brains at exactly zero
+anchored the regression. **They did.** Remove the zero-guard brains and the
+ratios go from explaining 1.4% to **72.6%**. The "the objective barely measures
+capability" claim was a statement about a sample dominated by floor-pinned
+points, not about the objective. Withdrawn.
+
+### What the forty actually show: three regimes, not one
+
+The zero-guard tally over all forty is `memBoth 17, csRetain 13, fly 11,
+loomSteer 4, optomotor 3, kcSparse 2` - and splitting the deaths by cause
+separates two different things that rounds 17 and 18 had merged:
+
+| group | n | mean(ratios) |
+|---|---|---|
+| dies on a memory guard (`csRetain` or `memBoth`) | 17 | **1.0321** |
+| dies on `fly` (viability) | 11 | 0.8244 |
+| survives, no zero guard | 12 | 0.8482 |
+| *the fly itself* | - | *0.8711* |
+
+- **Memory-guard death.** Seventeen brains have `mean(ratios)` averaging 1.0321,
+  well above the fly's 0.8711, and die on memory retention. **This is a real
+  tradeoff, and it is specific: capability against the memory guards**, not
+  capability against viability in general. Round 17 was reaching for something
+  that exists, in one place, and generalized it to all guards.
+- **Viability death.** Eleven brains average 0.8244 - below the fly - and die on
+  `fly`. These are not trading anything; they are simply broken.
+- **Survivors.** Twelve average 0.8482, and within this group capability and
+  guard product move *together* at +0.75. No tradeoff at all here: a brain that
+  holds its guards holds its ratios.
+
+Across dead and living the capability difference is +0.0799 with se 0.0452,
+t 1.77 - not significant on its own. The signal is in the *cause* of death, not
+in death as such, which is why the undifferentiated comparisons of rounds 17 and
+18 found a muddle.
+
+### Also: the fly's guard product is seed-dependent
+
+On seeds 9000-9003 the original's guard product is **1.0000** - all eighteen
+guards perfect on all four seeds - against 0.9274 on round 18's 8000-8007. I
+described that 0.9274 to the owner as a narrow perch with guards averaging
+0.9958 each. That was a seed-specific number read as a constant. On this family
+the perch is not narrow, it is exact, and the inference drawn from it does not
+hold.
+
+### Caveats
+
+Twelve survivors is still a small sample for a correlation, and the +0.7461 rests
+on them. The three-regime split is a post-hoc partition of this sample by cause
+of death - it was not pre-registered, and it is the kind of subgroup analysis
+that has misled this project before. It should be treated as a hypothesis for a
+round that pre-registers it, not as a result. The honest next step is to draw a
+fresh sample and test, in advance, that brains dying on memory guards have higher
+`mean(ratios)` than brains dying on `fly`.
