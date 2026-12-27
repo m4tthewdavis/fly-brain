@@ -4681,3 +4681,81 @@ regression hard; the correlation among the six survivors alone would be a
 stronger test and n = 6 cannot carry it. The honest next step is a larger sample
 of survivors - draw until twenty brains with no zero guard are in hand, and
 recompute both correlations on those.
+
+## Round 19 (2026-12-27) - does the guard product still dominate without the zeros?
+
+Branch `claude/daily-round-2026-12-27`, stacked on round 18.
+**Pre-registered before any measurement.**
+
+### First, a check I should have run yesterday
+
+Round 18 retracted round 17's tradeoff because `corr(mean(ratios), guard
+product)` came back at -0.1193, indistinguishable from zero. **Measurement noise
+attenuates correlations toward zero**, so a null can be manufactured by an
+imprecise instrument. I did not check that before publishing the retraction. It
+is checkable for free from round 18's stored per-seed values, and here it is.
+
+Split-half over the eight seeds (even seeds against odd), Spearman-Brown
+corrected:
+
+| quantity | split-half r | reliability at 8 seeds |
+|---|---|---|
+| `mean(ratios)` | 0.9620 | **0.9806** |
+| guard product | 0.9354 | **0.9666** |
+
+Maximum attainable correlation given this noise: `sqrt(0.9806 x 0.9666)` =
+**0.9736**. The observed -0.1193 disattenuates to **-0.1225**.
+
+**Attenuation explains none of it.** Round 18's instrument could have detected a
+correlation up to 0.97 and measured 0.12. The retraction stands, and stands on
+firmer ground than when it was written. Recorded as a check that should have
+preceded the claim rather than followed it.
+
+### The question
+
+Round 18's headline - 98.5% of the variance in C is the guard product, the five
+capability ratios 0.1% - was computed over twelve brains **three of which sat at
+exactly zero**. Three points pinned to the floor anchor a regression hard, and
+the log said so. This round removes them.
+
+40 fresh genomes at `sd 0.075`, RNG seed 19, all measured paired, correlations
+recomputed over the subset with **no zero guard on any seed**. Round 18 and 17
+both saw about half of draws survive (6 of 12, 7 of 12), so 40 draws should
+yield roughly 20 survivors - enough that a correlation has a null sem near 0.24
+instead of 0.58.
+
+### Method
+
+- 40 genomes from `N(0, 0.075)` over all 25 `brainsmell` genes, seeded distinctly
+  from rounds 17 and 18. Written to disk before the first evaluation.
+- Paired, `--seed0 9000 --held 4`. **Seeds 9000-9003 are a new family.**
+- Four seeds, not eight, because the reliability measured above permits it: at
+  four seeds the implied reliabilities are about 0.96 and 0.94, an attenuation
+  ceiling near 0.95. Halving the seeds buys twice the sample, and sample size is
+  what a correlation needs.
+- Four calls of 10 candidates (11 entries x 4 seeds = 44 evaluations each).
+- `CAPABILITY_V=10` throughout. **All 40 reported, none dropped.**
+
+### Expectations
+
+- **H1.** At least 16 of 40 have no zero guard on any of the four seeds.
+- **H2.** Among survivors, `corr(mean(ratios), guard product)` lies within +/-0.3
+  of zero. This is round 18's G4 null, replicated where it can actually be
+  measured.
+- **H3.** Among survivors, `|corr(C, guard product)|` exceeds
+  `|corr(C, mean(ratios))|`. **This is the round.** Round 18's 98.5% was anchored
+  by zeros; if the guard product stops dominating once they are removed, that
+  headline was an artefact of three floor-pinned points and must be withdrawn in
+  those words.
+- **H4.** At most 3 of 40 have a positive paired d, and none clears twice its own
+  sem.
+
+H3 has a weaker form worth stating in advance so it cannot be claimed as a
+success after the fact: the guard product merely *winning* is a low bar when
+guard products range over an order of magnitude and ratios over a factor of 1.6.
+The interesting number is how much of C's variance each explains among
+survivors, and that will be reported as two r^2 values whichever way H3 falls.
+
+### Cost
+
+4 calls x 44 evaluations = 176 evaluations, about 38 minutes per call.
