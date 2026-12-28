@@ -4843,3 +4843,69 @@ that has misled this project before. It should be treated as a hypothesis for a
 round that pre-registers it, not as a result. The honest next step is to draw a
 fresh sample and test, in advance, that brains dying on memory guards have higher
 `mean(ratios)` than brains dying on `fly`.
+
+## Round 20 (2026-12-28) - pre-registering round 19's post-hoc split
+
+Branch `claude/daily-round-2026-12-28`, stacked on round 19.
+**Pre-registered before any measurement.**
+
+### The question
+
+Round 19 found, after the fact, that the forty perturbed brains fall into three
+groups rather than one:
+
+| group | n | mean(ratios) |
+|---|---|---|
+| dies on a memory guard (`csRetain`/`memBoth`) | 17 | 1.0321 |
+| dies on `fly` (viability) | 11 | 0.8244 |
+| survives, no zero guard | 12 | 0.8482 |
+| *the fly itself* | - | *0.8711* |
+
+Round 19's own log flagged this as **a post-hoc partition of a sample by cause of
+death - not pre-registered, and exactly the kind of subgroup analysis that has
+misled this project before.** Rounds 13, 17 and 18 each produced a finding that
+looked solid and did not survive contact with a fresh sample. This round does the
+only thing that settles it: writes the prediction down first, then draws new
+brains.
+
+The design is **deliberately identical to round 19's** - same step size, same
+sample size, same seed count, same pipeline - so that a difference in outcome is
+a difference in the world and not in the method. Only the RNG seed and the seed
+family change.
+
+### Method
+
+40 genomes from `N(0, 0.075)` over all 25 `brainsmell` genes, RNG seed 20
+(verified to produce a different draw from round 19's seed 19). Paired,
+`--seed0 10000 --held 4`. **Seeds 10000-10003 are a new family.** Four calls of
+ten, `CAPABILITY_V=10`, all forty reported, none dropped. Genomes written to disk
+before the first evaluation.
+
+### Expectations
+
+- **K1 - the round.** Brains dying on a memory guard (`csRetain` or `memBoth`)
+  have a higher group-mean `mean(ratios)` than brains dying on `fly`, by more
+  than +0.15. Round 19 gave +0.2077 (1.0321 against 0.8244). **If the gap is
+  below +0.15, or negative, round 19's three-regime reading was a subgroup
+  artefact and will be withdrawn in those words.**
+- **K2.** The memory-guard group's mean `mean(ratios)` exceeds the fly's own
+  value on this seed family. Round 19: 1.0321 against 0.8711.
+- **K3.** Among survivors, `corr(mean(ratios), guard product)` is positive and
+  above +0.4. Round 19: +0.7461.
+- **K4.** Survivors number between 8 and 18 of 40, i.e. a survival rate of
+  20-45%. Round 19 gave 12 of 40; rounds 17 and 18 suggested nearer 50%, so this
+  band is deliberately wide and a value outside it says the survival rate itself
+  is unstable across seed families.
+- **K5.** At most 3 of 40 have a positive paired d and none clears twice its own
+  sem. This has now held in rounds 17, 18 and 19 and is the project's most
+  reliable expectation; it is listed so that a failure would be visible rather
+  than quietly notable.
+
+Two things I will **not** do with this round's data: split the deaths any
+further than the two causes named in K1, or report a correlation computed on
+fewer than eight survivors as though it carried weight. Both are available as
+post-hoc moves and both are how the previous four rounds went wrong.
+
+### Cost
+
+4 calls x 44 evaluations = 176 evaluations, about 38 minutes per call.
