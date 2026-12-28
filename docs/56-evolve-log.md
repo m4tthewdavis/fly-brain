@@ -4843,3 +4843,166 @@ that has misled this project before. It should be treated as a hypothesis for a
 round that pre-registers it, not as a result. The honest next step is to draw a
 fresh sample and test, in advance, that brains dying on memory guards have higher
 `mean(ratios)` than brains dying on `fly`.
+
+## Round 20 (2026-12-28) - pre-registering round 19's post-hoc split
+
+Branch `claude/daily-round-2026-12-28`, stacked on round 19.
+**Pre-registered before any measurement.**
+
+### The question
+
+Round 19 found, after the fact, that the forty perturbed brains fall into three
+groups rather than one:
+
+| group | n | mean(ratios) |
+|---|---|---|
+| dies on a memory guard (`csRetain`/`memBoth`) | 17 | 1.0321 |
+| dies on `fly` (viability) | 11 | 0.8244 |
+| survives, no zero guard | 12 | 0.8482 |
+| *the fly itself* | - | *0.8711* |
+
+Round 19's own log flagged this as **a post-hoc partition of a sample by cause of
+death - not pre-registered, and exactly the kind of subgroup analysis that has
+misled this project before.** Rounds 13, 17 and 18 each produced a finding that
+looked solid and did not survive contact with a fresh sample. This round does the
+only thing that settles it: writes the prediction down first, then draws new
+brains.
+
+The design is **deliberately identical to round 19's** - same step size, same
+sample size, same seed count, same pipeline - so that a difference in outcome is
+a difference in the world and not in the method. Only the RNG seed and the seed
+family change.
+
+### Method
+
+40 genomes from `N(0, 0.075)` over all 25 `brainsmell` genes, RNG seed 20
+(verified to produce a different draw from round 19's seed 19). Paired,
+`--seed0 10000 --held 4`. **Seeds 10000-10003 are a new family.** Four calls of
+ten, `CAPABILITY_V=10`, all forty reported, none dropped. Genomes written to disk
+before the first evaluation.
+
+### Expectations
+
+- **K1 - the round.** Brains dying on a memory guard (`csRetain` or `memBoth`)
+  have a higher group-mean `mean(ratios)` than brains dying on `fly`, by more
+  than +0.15. Round 19 gave +0.2077 (1.0321 against 0.8244). **If the gap is
+  below +0.15, or negative, round 19's three-regime reading was a subgroup
+  artefact and will be withdrawn in those words.**
+- **K2.** The memory-guard group's mean `mean(ratios)` exceeds the fly's own
+  value on this seed family. Round 19: 1.0321 against 0.8711.
+- **K3.** Among survivors, `corr(mean(ratios), guard product)` is positive and
+  above +0.4. Round 19: +0.7461.
+- **K4.** Survivors number between 8 and 18 of 40, i.e. a survival rate of
+  20-45%. Round 19 gave 12 of 40; rounds 17 and 18 suggested nearer 50%, so this
+  band is deliberately wide and a value outside it says the survival rate itself
+  is unstable across seed families.
+- **K5.** At most 3 of 40 have a positive paired d and none clears twice its own
+  sem. This has now held in rounds 17, 18 and 19 and is the project's most
+  reliable expectation; it is listed so that a failure would be visible rather
+  than quietly notable.
+
+Two things I will **not** do with this round's data: split the deaths any
+further than the two causes named in K1, or report a correlation computed on
+fewer than eight survivors as though it carried weight. Both are available as
+post-hoc moves and both are how the previous four rounds went wrong.
+
+### Cost
+
+4 calls x 44 evaluations = 176 evaluations, about 38 minutes per call.
+
+### Results
+
+Forty genomes, paired, seeds 10000-10003. Original: `mean(ratios)` 0.8676,
+guard product **1.0000**, C 0.8676. All forty measured; scored by
+`scripts/evolve/regime_report.mjs`, committed before any of this round's numbers
+were inspected.
+
+| group (pre-registered, exclusive) | n | mean(ratios) | sd |
+|---|---|---|---|
+| MEM - dies on `csRetain`/`memBoth` | 16 | **1.0798** | 0.1423 |
+| FLY - dies on `fly`, not on a memory guard | 9 | **0.7034** | 0.0435 |
+| SURV - no zero guard | 8 | 0.8098 | 0.0965 |
+| OTHER - zeroes only some other guard | 7 | 0.8116 | 0.1480 |
+| *the fly itself* | - | *0.8676* | - |
+
+| | prediction | outcome |
+|---|---|---|
+| K1 | MEM - FLY on mean(ratios) > +0.15 | **met** - +0.3764, se 0.0384, t 9.79 |
+| K2 | MEM exceeds the fly's own mean(ratios) | **met** - 1.0798 vs 0.8676 |
+| K3 | survivors' corr(mr, gp) > +0.4 | **met** - +0.8104 |
+| K4 | survivors 8-18 of 40 | **met** - 8/40 |
+| K5 | <=3/40 positive d, none clearing 2 sem | **met** - 0/40 and 0/40 |
+
+**Every pre-registered expectation held. That is the first time in this project.**
+Which is exactly why the next section matters more than this one.
+
+### The result is sensitive to a definition I got wrong in advance
+
+Round 19 counted "dies on a memory guard" (17) and "dies on `fly`" (11) as two
+tallies. They summed to 28, the whole dead population, so they did not overlap
+and the question of precedence never arose - **I never noticed I had not
+specified it.** Round 20's pre-registration inherited that unspecified rule, and
+`regime_report.mjs` resolved it by giving MEM precedence. Under this seed family
+**eleven brains zero both** `fly` and a memory guard, so the choice is load-
+bearing here in a way it was not in round 19.
+
+Both readings, with the pre-registered one marked:
+
+| rule | MEM | FLY | gap | se | t | vs threshold +0.15 |
+|---|---|---|---|---|---|---|
+| **exclusive (pre-registered)** | 16 at 1.0798 | 9 at 0.7034 | **+0.3764** | 0.0384 | 9.79 | **MET** |
+| overlapping (round 19's own) | 16 at 1.0798 | 20 at 0.9365 | **+0.1433** | 0.0643 | 2.23 | **below it** |
+
+Under round 19's own definition the gap is +0.1433 - **beneath K1's threshold.**
+The eleven double-death brains are high-capability, and assigning them to FLY
+drags that group from 0.7034 to 0.9365.
+
+So the honest statement is narrower than "K1 met":
+
+- **The direction is robust.** Memory-guard deaths carry more capability than
+  `fly`-guard deaths under both definitions, in both rounds.
+- **The magnitude is not.** It ranges from +0.1433 to +0.3764 depending on a
+  rule that the pre-registration failed to fix, and the lower value does not
+  clear the threshold. **+0.3764 should not be quoted as "the" effect size.**
+- The two rounds' samples differ structurally: 28 of 40 dead with no double
+  deaths in round 19, against 32 of 40 dead with eleven double deaths here. The
+  seed families are not interchangeable.
+
+A pre-registration is only as good as its definitions, and this one had a hole
+in it that the previous sample happened to hide.
+
+### K3 and K4 held, but barely, and I called them wrong mid-round
+
+- **K3** gives survivors' `corr(mean(ratios), guard product)` = **+0.8104**,
+  consistent in sign and rough size with round 19's +0.7461. But n = 8 is exactly
+  the pre-registered floor, the null sem is 0.447, and +0.8104 is about 1.8 of
+  them. It clears the +0.4 threshold, and the threshold was lenient. **Treat the
+  co-degradation finding as supported in direction and still unmeasured in
+  magnitude.**
+- **K4** landed on 8 of 40, the band's lower edge - a 20% survival rate against
+  round 19's 30%.
+- Mid-round, at 20 candidates, I told the owner K4 was "going to fail" and K3
+  was "going to be unanswerable". Both recovered in the next batch. Those were
+  projections from counts far too small to project from, and the right thing to
+  have said was that the counts were unstable, not what they would become.
+
+### What stands after four rounds on this question
+
+- Nothing beats the fly: 0 of 40 positive here, 1 of 40 in round 19, 1 of 12 in
+  round 18, and none has ever cleared twice its sem. **K5 and its predecessors
+  are the only claim in this project that has never failed.**
+- Perturbing this connectome kills most brains: 32 of 40 here, 28 of 40 in
+  round 19.
+- Deaths have at least two distinct characters, and capability differs between
+  them in a consistent direction across two samples and two definitions.
+- Among the few survivors, capability and guard product move together rather
+  than trading off. Supported twice, both times on 8-12 brains.
+
+### Caveats
+
+Eight survivors; one load-bearing definition left unspecified until it mattered;
+two seed families that behave differently enough to change the dead/alive split
+and the double-death structure. The next round on this question should fix the
+group rule explicitly *before* drawing, and should draw enough brains to get
+twenty survivors rather than eight - which at a 20% rate means a hundred genomes,
+four times this round's compute.
