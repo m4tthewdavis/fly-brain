@@ -5080,3 +5080,31 @@ introduced after the data is seen.
 ### Cost
 
 5 calls x 84 evaluations = 420 evaluations, about 73 minutes per call.
+
+### Mid-round, pre-registered before the confirmation is run: candidate r21
+
+At the 40-candidate mark one brain, **r21**, has `mean(ratios)` 1.0571, guard
+product **1.0000** (no guard at zero on any seed), C 1.0571 against the fly's
+0.8813 - **d +0.1946, t 3.95** on four paired seeds.
+
+**K5 has failed, and cannot un-fail.** Its second clause was "none clears twice
+its own sem"; one brain now does, and drawing the remaining sixty cannot restore
+it. That is a logical certainty, not a projection, and the first time K5 or any
+of its predecessors has failed in four rounds.
+
+**The precedent is not encouraging, and it is mine.** B7 looked like this -
++0.1814, apparently clean - and **did not replicate** on fresh seeds. Four paired
+seeds with t 3.95 is a candidate, not a result.
+
+**Threshold fixed now, before any fresh-seed data on r21 exists:**
+
+- **M1.** Re-measured paired on twelve fresh seeds (12000-12011), r21's d stays
+  **positive and above +0.05, with t above 2**. Anything less - a positive that
+  shrinks under the noise, or a sign flip - and r21 joins B7 as a draw that
+  looked like a discovery at four seeds. **A pass makes r21 the first brain in
+  this project to beat the fly on evidence that survived its own replication; it
+  does not make it a better fly**, which would need the held-out and fresh-seed
+  stages too.
+
+The confirmation runs only after all 100 are measured, so the round's own numbers
+are not disturbed by it.
