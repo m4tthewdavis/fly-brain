@@ -26,11 +26,33 @@ for (const f of process.argv.slice(2)) { const j = JSON.parse(fs.readFileSync(f)
     const d = p.C.map((x, i) => x - O.C[i]), m = mean(d), s = sd(d) / Math.sqrt(d.length);
     const mem = p.zeros.includes('csRetain') || p.zeros.includes('memBoth');
     rows.push({ k, mr: mean(p.mr), gp: mean(p.gp), C: mean(p.C), d: m, sem: s, zeros: p.zeros,
+      memZero: mem, flyZero: p.zeros.includes('fly'),
       group: p.zeros.length === 0 ? 'SURV' : mem ? 'MEM' : p.zeros.includes('fly') ? 'FLY' : 'OTHER' }); } }
 rows.sort((a, b) => a.k < b.k ? -1 : 1);
 const OM = mean(O.mr), OG = mean(O.gp), OC = mean(O.C), N = rows.length;
 console.log(`original  mean(ratios) ${OM.toFixed(4)}  guardProduct ${OG.toFixed(4)}  C ${OC.toFixed(4)}   (${N} candidates)`);
 for (const r of rows) console.log(`${r.k}  mr ${r.mr.toFixed(4)}  gp ${r.gp.toFixed(4)}  C ${r.C.toFixed(4)}  d ${(r.d >= 0 ? '+' : '') + r.d.toFixed(4)}  t ${(r.d / r.sem).toFixed(2)}  ${r.group}${r.zeros.length ? ' [' + r.zeros.join(',') + ']' : ''}`);
+// Round 21: the three group rules, all fixed here before any of round 21's data was drawn, and all
+// three reported every time. Round 20's pre-registration left precedence unspecified because round 19's
+// sample happened to have no brain zeroing both fly and a memory guard; round 20's had eleven, and the
+// K1 effect size ran from +0.1433 to +0.3764 depending on which rule was used. Reporting one is how that
+// becomes a choice made after seeing the numbers.
+//   A  exclusive, MEM wins a tie   (round 20's scorer)
+//   B  overlapping tallies          (round 19's own counting)
+//   C  pure groups, doubles dropped (definition-free contrast; round 21's L2 is scored on this)
+const RULES = {
+  A: r => ({ mem: r.memZero, fly: !r.memZero && r.flyZero }),
+  B: r => ({ mem: r.memZero, fly: r.flyZero }),
+  C: r => ({ mem: r.memZero && !r.flyZero, fly: r.flyZero && !r.memZero }) };
+function ruleReport(rows) {
+  for (const [tag, f] of Object.entries(RULES)) {
+    const MEM = rows.filter(r => f(r).mem), FLY = rows.filter(r => f(r).fly);
+    if (MEM.length < 2 || FLY.length < 2) { console.log(`  rule ${tag}: MEM n=${MEM.length} FLY n=${FLY.length} - too few`); continue; }
+    const a = MEM.map(r => r.mr), b = FLY.map(r => r.mr);
+    const gap = mean(a) - mean(b), se = Math.sqrt(sd(a) ** 2 / a.length + sd(b) ** 2 / b.length);
+    console.log(`  rule ${tag}: MEM n=${MEM.length} ${mean(a).toFixed(4)}   FLY n=${FLY.length} ${mean(b).toFixed(4)}   gap ${(gap >= 0 ? '+' : '') + gap.toFixed(4)}  se ${se.toFixed(4)}  t ${(gap / se).toFixed(2)}${tag === 'C' ? `   L2 threshold +0.20 -> ${gap > 0.20 ? 'MET' : 'FAILED'}` : ''}`);
+  }
+}
 const G = g => rows.filter(r => r.group === g);
 const MEM = G('MEM'), FLY = G('FLY'), SURV = G('SURV'), OTH = G('OTHER');
 console.log(`\ngroups: MEM ${MEM.length}  FLY ${FLY.length}  SURV ${SURV.length}  OTHER ${OTH.length}`);
@@ -41,6 +63,8 @@ if (MEM.length > 1 && FLY.length > 1) { const a = MEM.map(r => r.mr), b = FLY.ma
   const gap = mean(a) - mean(b), se = Math.sqrt(sd(a) ** 2 / a.length + sd(b) ** 2 / b.length);
   console.log(`\nK1  MEM - FLY on mean(ratios) = ${(gap >= 0 ? '+' : '') + gap.toFixed(4)}  se ${se.toFixed(4)}  t ${(gap / se).toFixed(2)}   threshold +0.15  ->  ${gap > 0.15 ? 'MET' : 'FAILED'}`);
 } else console.log(`\nK1  not computable: MEM n=${MEM.length}, FLY n=${FLY.length}`);
+console.log('\nL1/L2  memory-guard vs fly-guard capability under all three group rules:');
+ruleReport(rows.filter(r => r.zeros.length));
 // K2
 if (MEM.length) console.log(`K2  MEM mean(ratios) ${mean(MEM.map(r => r.mr)).toFixed(4)} vs fly ${OM.toFixed(4)}  ->  ${mean(MEM.map(r => r.mr)) > OM ? 'MET' : 'FAILED'}`);
 // K3

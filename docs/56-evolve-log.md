@@ -5006,3 +5006,194 @@ and the double-death structure. The next round on this question should fix the
 group rule explicitly *before* drawing, and should draw enough brains to get
 twenty survivors rather than eight - which at a 20% rate means a hundred genomes,
 four times this round's compute.
+
+## Round 21 (2026-12-29) - the group rule fixed, and enough survivors to matter
+
+Branch `claude/daily-round-2026-12-29`, stacked on round 20.
+**Pre-registered before any of this round's data was drawn.**
+
+### What round 20 left undone
+
+Round 20 met all five of its expectations and then showed why that was not the
+headline: K1's effect size ran from **+0.1433 to +0.3764** depending on a group
+rule the pre-registration never fixed. Its own closing caveat named the fix -
+*"fix the group rule explicitly before drawing, and draw enough brains to get
+twenty survivors rather than eight - which at a 20% rate means a hundred
+genomes."* This round does exactly that and nothing else.
+
+### The rule, fixed in code first
+
+`scripts/evolve/regime_report.mjs` now computes and prints **all three** rules on
+every run, so that reporting one of them is no longer a choice available after
+seeing the numbers:
+
+| rule | memory group | fly group |
+|---|---|---|
+| **A** exclusive, MEM wins a tie | zeroes `csRetain`/`memBoth` | zeroes `fly`, not a memory guard |
+| **B** overlapping tallies | zeroes `csRetain`/`memBoth` | zeroes `fly` |
+| **C** pure groups, doubles dropped | memory guard **and not** `fly` | `fly` **and not** a memory guard |
+
+Rule C is the definition-free contrast: brains that die of one cause or the
+other, with the ambiguous double-deaths removed rather than assigned.
+
+Applied to round 20's stored data the three rules give **+0.3764**, **+0.1433**
+and **+0.2720** respectively. Rule C's MEM group there is only n = 5, which is
+the other reason a hundred genomes are needed.
+
+**Stated plainly: L2's threshold below was chosen after computing rule C on round
+20's data.** That is legitimate for a replication - the prediction is the prior
+estimate - but it is not a blind threshold, and calling it one would be false.
+
+### Method
+
+100 genomes from `N(0, 0.075)` over all 25 `brainsmell` genes, RNG seed 21
+(verified to differ from rounds 19 and 20), written to disk before the first
+evaluation. Paired, `--seed0 11000 --held 4`. **Seeds 11000-11003 are a new
+family.** Five calls of 20 candidates (21 entries x 4 seeds = 84 evaluations,
+about 73 minutes each). `CAPABILITY_V=10`. **All 100 reported, none dropped.**
+
+### Expectations
+
+- **L1.** The memory group exceeds the fly group on `mean(ratios)` under **all
+  three** rules. This is the direction claim, and it is the part that has already
+  held across two samples and two definitions.
+- **L2 - the round.** Under **rule C**, the gap exceeds **+0.20**. Round 20's
+  rule-C value was +0.2720 on n = 5 against n = 9. If rule C's gap falls below
+  +0.20 on properly sized groups, the magnitude claim does not replicate and the
+  memory tradeoff is a direction without a size.
+- **L3.** Survivors number at least 20, and their
+  `corr(mean(ratios), guard product)` exceeds +0.4 with a null sem at or below
+  0.24. Round 19 gave +0.7461 on n = 12 and round 20 +0.8104 on n = 8; neither
+  was adequately powered, and this is the first round that can be.
+- **L4.** At most 5 of 100 have a positive paired d, and none clears twice its
+  own sem. The rate so far is 2 of 92 across rounds 18-20.
+- **L5.** Survival falls between 15% and 35%. Observed so far: 50% (round 18, 8
+  seeds), 30% (round 19), 20% (round 20).
+
+### What this round will not do
+
+No further splitting of death causes beyond the three rules fixed above. No
+correlation reported on fewer than 20 survivors - if L3's count is not reached,
+L3 is recorded as untested rather than computed on what arrived. No new subgroup
+introduced after the data is seen.
+
+### Cost
+
+5 calls x 84 evaluations = 420 evaluations, about 73 minutes per call.
+
+### Mid-round, pre-registered before the confirmation is run: candidate r21
+
+At the 40-candidate mark one brain, **r21**, has `mean(ratios)` 1.0571, guard
+product **1.0000** (no guard at zero on any seed), C 1.0571 against the fly's
+0.8813 - **d +0.1946, t 3.95** on four paired seeds.
+
+**K5 has failed, and cannot un-fail.** Its second clause was "none clears twice
+its own sem"; one brain now does, and drawing the remaining sixty cannot restore
+it. That is a logical certainty, not a projection, and the first time K5 or any
+of its predecessors has failed in four rounds.
+
+**The precedent is not encouraging, and it is mine.** B7 looked like this -
++0.1814, apparently clean - and **did not replicate** on fresh seeds. Four paired
+seeds with t 3.95 is a candidate, not a result.
+
+**Threshold fixed now, before any fresh-seed data on r21 exists:**
+
+- **M1.** Re-measured paired on twelve fresh seeds (12000-12011), r21's d stays
+  **positive and above +0.05, with t above 2**. Anything less - a positive that
+  shrinks under the noise, or a sign flip - and r21 joins B7 as a draw that
+  looked like a discovery at four seeds. **A pass makes r21 the first brain in
+  this project to beat the fly on evidence that survived its own replication; it
+  does not make it a better fly**, which would need the held-out and fresh-seed
+  stages too.
+
+The confirmation runs only after all 100 are measured, so the round's own numbers
+are not disturbed by it.
+
+### Results
+
+100 genomes, paired, seeds 11000-11003. Original: `mean(ratios)` 0.8813,
+guard product 1.0000, C 0.8813.
+
+| | prediction | outcome |
+|---|---|---|
+| L1 | memory > fly under **all three** rules | **met** - +0.3771 / +0.1592 / +0.3095 |
+| L2 | rule C gap > +0.20 | **met** - +0.3095, se 0.0439, t 7.05, 18 vs 18 |
+| L3 | >=20 survivors, corr > +0.4, null sem <=0.24 | **met** - 32 survivors, +0.6061, null sem 0.186 |
+| L4 | <=5 positive, none clearing 2 sem | **FAILED** - 3 positive, r21 clears |
+| L5 | survival 15-35% | **met** - 32% |
+
+| rule | MEM | FLY | gap | se | t |
+|---|---|---|---|---|---|
+| A exclusive | 35 at 1.0384 | 18 at 0.6613 | +0.3771 | 0.0358 | 10.54 |
+| B overlapping | 35 at 1.0384 | 35 at 0.8792 | +0.1592 | 0.0560 | 2.84 |
+| **C pure** | 18 at 0.9708 | 18 at 0.6613 | **+0.3095** | 0.0439 | 7.05 |
+
+**Rule C's estimate stopped moving while its precision caught up:** +0.3914,
++0.3314, +0.3226, +0.3113, **+0.3095** across the five batches, with t rising
+3.24 -> 7.05. That is the behaviour of a real effect, and it is the first
+quantity in this project worth stating as a number rather than a direction:
+**brains that die of memory-guard failure carry about +0.31 more
+`mean(ratios)` than brains that die of `fly`-guard failure.**
+
+Rule B ended at **+0.1592** - still beside the +0.15 line round 20's K1 used, so
+round 20's "all five met" keeps its asterisk.
+
+**L3 is the first adequately powered survivors-only correlation here:** +0.6061
+on 32 brains against a null sem of 0.186, about 3.3 sem. Rounds 19 and 20 gave
++0.7461 (n=12) and +0.8104 (n=8); both read high, as small samples do. Among
+survivors, capability and guard product move **together**.
+
+Zero-guard tally over 100: `memBoth` 35, `fly` 32, `csRetain` 24, `optomotor` 23,
+`loomSteer` 15, `kcSparse` 12, `memFloor` 5, `sugarStop` 2, `restDN` 2,
+`dnFloor` 1.
+
+### M1: r21 does not confirm
+
+Fresh seeds 12000-12011, paired, against the threshold committed before any of
+this data existed (d positive, above +0.05, **t above 2**):
+
+| | seeds 11000-11003 | seeds 12000-12011 |
+|---|---|---|
+| `mean(ratios)` | 1.0571 | **1.0933** |
+| guard product | **1.0000** | **0.7722** |
+| C | 1.0571 | 0.8409 |
+| d | +0.1946 | **+0.0866** |
+| t | 3.95 | **1.04** |
+
+**M1 FAILED.** Two of its three clauses passed - d stayed positive and above
++0.05 - and the third did not: t 1.04 is indistinguishable from zero. The rule
+required all three. **r21 joins B7 as a draw that looked like a discovery at four
+seeds.**
+
+Writing the threshold down first is the whole reason this reads as a failure. The
+numbers permit a flattering sentence - *"+0.0866, still positive, still clearing
+the +0.05 bar"* - and without a pre-committed rule that sentence is the one that
+would have been written.
+
+**Why it failed is the more interesting part.** r21's apparent win was never about
+capability: its `mean(ratios)` went **up** on fresh seeds, 1.0571 -> 1.0933, well
+clear of the fly's. What vanished was the **guard product, 1.0000 -> 0.7722.** Its
+clean guard sheet on seeds 11000-11003 was a property of those four seeds, not of
+the brain. So r21 is not an exception to this project's central pattern - **it is
+another instance of it**, caught on seeds where its guard damage happened not to
+show. The one brain in a hundred that looked like it beat the fly turns out to
+have the same shape as the ninety-nine that didn't: ratios up, guards down.
+
+### What stands after five rounds
+
+- **Nothing beats the fly.** 0 of 40, 1 of 40, 1 of 12, and now 3 of 100 with the
+  only significant one withdrawn on replication. Across 232 perturbed brains, no
+  survivor of a fresh-seed confirmation.
+- **Perturbation kills most brains** - 68 of 100 here, consistent with 70% and 80%.
+- **Two death regimes, and the gap between them is now measured:** about +0.31 in
+  `mean(ratios)`, stable across 100 draws under the strictest of three rules.
+- **Among survivors, capability and guard product move together** (+0.6061, n=32,
+  adequately powered at last) - they do not trade off.
+
+### Caveats
+
+One seed family; a 32% survival rate at the top of the pre-registered band; rule
+B's +0.1592 showing the effect still depends on how deaths are grouped. The
+fly's own guard product is 1.0000 on seeds 11000-11003 but 0.8774 on
+12000-12011, so seed families differ in severity for the original too - any
+cross-round comparison of absolute C has to carry that.
