@@ -5197,3 +5197,81 @@ B's +0.1592 showing the effect still depends on how deaths are grouped. The
 fly's own guard product is 1.0000 on seeds 11000-11003 but 0.8774 on
 12000-12011, so seed families differ in severity for the original too - any
 cross-round comparison of absolute C has to carry that.
+
+## Arena: the original and r21 in one world (2026-12-30)
+
+Branch `claude/arena-two-brains`. Not a round, and not a measurement - the owner
+asked to see the two brains running, so this is a demonstration with the controls
+that keep it from being mistaken for a result.
+
+### Setup
+
+The arena already supported this: `arena.js:243` hands fly k the k-th brain
+graph, and `?brains=original,<name>` loads `public/data/evolve/<name>.json`.
+Nothing in the brain pipeline was special-cased. `scripts/arena/two_brains.mjs`
+drives a headless Chromium, records video and samples per-fly state.
+
+`r21_candidate` is round 21's candidate - the only brain in 100 that beat the fly
+at four seeds, and the one that fell to t 1.04 on twelve. It is labelled as a
+candidate, not a super fly, because the project has not produced one.
+
+The page's own fly list confirms the assignment rather than the driver asserting
+it: `♂ fly 0 · original … ♂ fly 1 · r21_candidate`.
+
+### Every run, both seats
+
+Fly 0 starts at the arena centre, fly 1 at radius 1.2 on a different heading, so
+each pairing was run twice with the brains swapped between seats.
+
+| run | seat 0 (centre) | mean energy | seat 1 (offset) | mean energy |
+|---|---|---|---|---|
+| foraging | original | **0.806** | r21_candidate | 0.751 |
+| foraging, swapped | r21_candidate | **0.827** | original | 0.704 |
+| predator | original | 0.407 | r21_candidate | **0.714** |
+| predator, swapped | r21_candidate | **0.763** | original | 0.290 |
+
+**Foraging: the seat wins, not the brain.** The centre seat takes it both times
+(0.806, 0.827) and the offset seat loses both times (0.751, 0.704), whichever
+brain is sitting there. The first run alone said the original was the better
+forager; the swap showed the furniture was doing the work. Averaged over seats
+the brains differ by 0.789 vs 0.755, which two runs cannot resolve.
+
+**Predator: the brain wins, not the seat.** The candidate retains more energy in
+*both* seats - 0.714 against 0.407, then 0.763 against 0.290. The seat effect
+reverses between runs while the brain effect does not.
+
+### Why the predator result is not a win for the candidate
+
+Energy is a proxy, and in a predator zone it rewards *not* responding. Flight
+costs energy; escaping a looming threat costs energy. A fly that ignores the
+threat keeps its energy and would, in a real world, be eaten.
+
+The guards r21 degraded on its twelve fresh seeds name the relevant systems:
+
+| guard | original | r21 |
+|---|---|---|
+| restDN | 1.000 | **0.925** |
+| loomSteer | 1.000 | **0.977** |
+| sugarStop | 0.961 | 0.942 |
+| gfReal | 1.000 | 0.993 |
+| fly | 1.000 | 0.988 |
+| memBoth | 1.000 | 0.988 |
+| optomotor | 0.916 | **0.954** (improved) |
+
+`restDN`, `loomSteer` and `gfReal` are escape machinery, and all three are down.
+That is a tempting explanation for the energy gap - **and the arena's own flight
+counts do not support it.** Airborne samples: run 1 candidate 36 vs original 27
+(candidate flew *more*); run 2 candidate 0 vs original 47 (candidate flew *much
+less*). The flight behaviour is inconsistent across two runs while the energy gap
+is consistent, so the escape story is a hypothesis these runs do not establish.
+It needs a pre-registered test with the looming assay, not an arena.
+
+In the swapped predator run the original's health fell to 0.26 while the
+candidate took none; in the first predator run neither was injured. Also n=2.
+
+### What this is worth
+
+Two flies, one room, ~50 simulated seconds, two runs per environment. It shows
+what these brains *do*. It does not establish which is better, and nothing here
+touches round 21's finding: r21's advantage did not survive replication, and what
+disqualified it was the guard product, not capability.
