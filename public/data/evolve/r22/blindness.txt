@@ -1,0 +1,24 @@
+guard       quantity                 original  threshold  blind band  hurts
+fly         flyRest                    0.7399     0.7027        5.0%  down
+alarm       flowGF                     0.0000     0.0000        0.0%  up
+poison      mixMN9ev                   0.0000     0.0000        0.0%  up
+kcSignal    odourEvoked                0.5898     0.2916       50.6%  down
+restMN9     baseMN9                   29.8958    29.5625        1.1%  up
+restDN:TO   restTO                     6.6667     9.3542       40.3%  up
+restDN:DN   baseDN                     8.3519     9.5330       14.1%  up
+gfReal      loomGF                     2.0000     3.0000       50.0%  up
+dnFloor     baseDN                     8.3519     4.9737       40.4%  down
+kcSparse    kcFrac                     0.2010     0.2164        7.7%  up
+optomotor   optomotor                  2.6210     1.4132       46.1%  down
+loomSteer   loomAway                   4.2103     2.2411       46.8%  down
+memFloor    memNaiveMin               64.8611    20.0000       69.2%  down
+memBoth     min(memRelA,memRelB)       0.0809     0.0300       62.9%  down
+csRetain    memRetain                  0.6545     0.5000       23.6%  down
+sugarStop   walk slowdown on sugar     0.3769     0.2000       46.9%  down
+
+P1  guards with a blind band >= 20%: 10 of 16  [kcSignal, restDN:TO, gfReal, dnFloor, optomotor, loomSteer, memFloor, memBoth, csRetain, sugarStop]
+P2  loomSteer blind band 46.8%
+P3  largest blind band: memFloor at 69.2%
+
+P4  brains with a raw quantity degraded >20% while its guard still reads exactly 1.000: 27 of 100
+    by guard: dnFloor 14, kcSignal 11, memFloor 8, csRetain 1, gfReal 1

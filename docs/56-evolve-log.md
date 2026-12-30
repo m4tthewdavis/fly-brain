@@ -5197,3 +5197,169 @@ B's +0.1592 showing the effect still depends on how deaths are grouped. The
 fly's own guard product is 1.0000 on seeds 11000-11003 but 0.8774 on
 12000-12011, so seed families differ in severity for the original too - any
 cross-round comparison of absolute C has to carry that.
+
+## Round 22 (2026-12-30) - how much damage can the guards not see?
+
+Branch `claude/daily-round-2026-12-30`, stacked on round 21.
+**Pre-registered before any blind band was computed.**
+
+### Where this came from
+
+Yesterday's arena run put the original and r21 in one world. In the predator
+environment r21 held more energy in both seats, and the tempting story -
+"it doesn't react to looming threats" - was contradicted by its own flight
+counts. Checking the raw quantities instead of the guards turned up something
+larger than r21:
+
+| | original | r21 | change |
+|---|---|---|---|
+| raw `loomAway` | 4.2103 | 3.5585 | **-15.5%** |
+| `loomSteer` guard | 1.000 | 0.977 | **-2.3%** |
+
+`loomSteer` is `clamp(r.loomAway / (0.5 * REF.loomAway), 0, 1)` with
+`REF.loomAway` 4.4821. Full credit begins at 2.2411 and the original sits at
+4.2103 - **1.88x the threshold.** The guard is clamped at 1 across that whole
+range, so escape can be degraded by nearly half before the score moves at all.
+
+Most guards in `capability.mjs` have this shape: full credit at some threshold,
+a ramp below it. Wherever the original sits above the threshold, there is a
+**blind band** - a range the raw quantity can move through with no effect on C.
+This round measures every one of them.
+
+### Method
+
+For each of the 18 guards, express its full-credit threshold in the units of the
+raw quantity it reads, take the original's value for that quantity from the
+reference, and report
+
+```
+blind band = |original - threshold| / |original|
+```
+
+the fraction by which the raw quantity can degrade before the guard leaves 1.0.
+Thresholds are transcribed from the formulas with each formula quoted beside it
+in `scripts/evolve/guard_blindness.mjs`, so every row is auditable against the
+source. Then apply it to round 21's 100 genomes: how often is a raw quantity
+materially degraded while its guard still reads exactly 1.000?
+
+### Expectations
+
+- **P1.** At least **6 of the 18** guards have a blind band of **20% or more**.
+- **P2.** `loomSteer`'s blind band is **at least 40%**. *Stated plainly: this one
+  is informed by the `loomAway` numbers above, so it is a calculation I have
+  largely already done, not a blind prediction. It is listed for completeness.*
+- **P3.** The largest blind band belongs to **`memFloor`** (full credit at 20 Hz
+  against an original near 65 Hz).
+- **P4.** Across round 21's 100 genomes, at least **20** brains have at least one
+  raw quantity degraded by more than 20% while its guard reads exactly 1.000.
+- **P5.** r21's paired d, recomputed on the twelve confirmation seeds with each
+  guard replaced by its **uncensored** ratio, is **more negative** than the
+  +0.0866 that was measured.
+
+### What this round does not do
+
+**P5 is a diagnostic, not a proposed objective.** Nothing is scored with it, the
+uncensored form is not adopted, and `capability.mjs` is not modified. The owner
+has been asked across several rounds about changing the objective and has not
+answered; this round measures the instrument and reports, nothing more. If the
+blind bands turn out to be large, that is a finding about every number this
+project has produced, and the decision about what to do belongs to the owner.
+
+### Results
+
+| | prediction | outcome |
+|---|---|---|
+| P1 | >=6 of 18 guards with a blind band >=20% | **met** - **10 of 16** |
+| P2 | `loomSteer` blind band >=40% | **met** - 46.8% |
+| P3 | the largest band is `memFloor` | **met, after a correction to my own table - see below** |
+| P4 | >=20 of round 21's 100 brains sit inside a blind band | **met** - **27 of 100** |
+| P5 | r21's paired d goes more negative uncensored | **NOT ANSWERABLE from the stored data** |
+
+#### The blind bands, measured
+
+The original's operating point is its **measured** value over the twelve
+confirmation seeds; thresholds come from the formulas, which define them in
+terms of `ref.X`.
+
+| guard | quantity | original | threshold | blind band | damage is |
+|---|---|---|---|---|---|
+| memFloor | memNaiveMin | 64.86 | 20.00 | **69.2%** | down |
+| memBoth | min(memRelA,memRelB) | 0.0809 | 0.0300 | **62.9%** | down |
+| kcSignal | odourEvoked | 0.5898 | 0.2916 | **50.6%** | down |
+| gfReal | loomGF | 2.000 | 3.000 | **50.0%** | up |
+| sugarStop | walk slowdown on sugar | 0.3769 | 0.2000 | **46.9%** | down |
+| loomSteer | loomAway | 4.2103 | 2.2411 | **46.8%** | down |
+| optomotor | optomotor | 2.6210 | 1.4132 | **46.1%** | down |
+| dnFloor | baseDN | 8.3519 | 4.9737 | **40.4%** | down |
+| restDN:TO | restTO | 6.6667 | 9.3542 | **40.3%** | up |
+| csRetain | memRetain | 0.6545 | 0.5000 | **23.6%** | down |
+| restDN:DN | baseDN | 8.3519 | 9.5330 | 14.1% | up |
+| kcSparse | kcFrac | 0.2010 | 0.2164 | 7.7% | up |
+| fly | flyRest | 0.7399 | 0.7027 | 5.0% | down |
+| restMN9 | baseMN9 | 29.90 | 29.56 | 1.1% | up |
+| alarm | flowGF | 0.0000 | 0 | 0.0% | up |
+| poison | mixMN9ev | 0.0000 | 0 | 0.0% | up |
+
+**The fly's memory signal can lose 69% of its strength, its escape steering 47%,
+its optomotor response 46%, and C does not move at all.**
+
+#### Two corrections to my own method, both found after seeing a number
+
+1. **`mix41` is excluded as a unit error.** My first table compared
+   `reference.json`'s `mix41` (an evoked rate, -12.60) against the guard's
+   threshold (a ratio, 0.25) and produced a meaningless **102%** band that beat
+   every real one - which is what made P3 read FAILED. The exclusion is checkable
+   by anyone: the two numbers are not in the same units. **But I went looking
+   because P3 failed**, and that is the exact move pre-registration exists to
+   stop. So: **P3 fails with my defective row included and passes with it
+   excluded.** Both readings are above; the reader decides what that is worth.
+2. **The original's operating point must be measured, not taken from `REF`.**
+   For a guard of the form `clamp(x / (0.5 * REF.x))`, using `REF` on both sides
+   gives a blind band of exactly 50% *by construction* - arithmetic, not
+   instrument. Switching to the measured original moved P1 from 11 to 10 and P2
+   from 50.0% down to 46.8%, so this correction cost numbers rather than bought
+   them.
+
+#### P4: the blind bands are occupied
+
+**27 of 100** of round 21's genomes have at least one raw quantity degraded by
+more than 20% while the guard reading it still reports **exactly 1.000**:
+`dnFloor` 14, `kcSignal` 11, `memFloor` 8, `csRetain` 1, `gfReal` 1.
+
+More than a quarter of sampled brains carry real damage the score cannot see.
+
+#### P5: not answerable as written, and what the nearest answer shows
+
+`raw` is persisted as a mean over seeds, not per seed, so the paired d with a t
+that P5 asked for cannot be reconstructed. Recorded as unanswerable - the same
+class of gap as round 16's E4, and again a gap between what I pre-registered and
+what the driver stores.
+
+At the means (`scripts/evolve/uncensor_diag.mjs`, diagnostic only):
+
+| brain | mean(ratios) | guard as scored | guard uncensored | C as scored | C uncensored |
+|---|---|---|---|---|---|
+| original | 0.8633 | 0.8807 | 0.8807 | 0.7603 | 0.7603 |
+| r21 | 1.0933 | 0.7809 | **0.5457** | 0.8538 | **0.5966** |
+
+r21 goes from **+0.0935 above** the fly to **-0.1637 below** it.
+
+**This does not establish that r21 is worse, and the uncensored form is not a
+proposed objective.** It is deliberately harsh: penalising any deviation from the
+original makes the original score 1.0 by definition, so nothing could ever beat
+it on guards, and a search under it would have no gradient to climb. What the
+number does establish is **how much degradation the current guards are not
+seeing** - enough to move r21's margin by 0.26.
+
+### What this means for everything before it
+
+The blind bands are a property of the instrument, not of r21, so they apply to
+every brain this project has scored. A search that climbs C is free to spend any
+quantity down to its guard's threshold at no cost, and 27% of random
+perturbations already do. **That is a plausible mechanism for the project's
+central result** - brains that look fine on guards and are materially damaged -
+though this round does not test that link.
+
+`capability.mjs` is unchanged. No objective change is proposed. The owner has
+been asked about the objective across several rounds and has not answered; this
+round measures and reports.
