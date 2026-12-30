@@ -5197,3 +5197,70 @@ B's +0.1592 showing the effect still depends on how deaths are grouped. The
 fly's own guard product is 1.0000 on seeds 11000-11003 but 0.8774 on
 12000-12011, so seed families differ in severity for the original too - any
 cross-round comparison of absolute C has to carry that.
+
+## Round 22 (2026-12-30) - how much damage can the guards not see?
+
+Branch `claude/daily-round-2026-12-30`, stacked on round 21.
+**Pre-registered before any blind band was computed.**
+
+### Where this came from
+
+Yesterday's arena run put the original and r21 in one world. In the predator
+environment r21 held more energy in both seats, and the tempting story -
+"it doesn't react to looming threats" - was contradicted by its own flight
+counts. Checking the raw quantities instead of the guards turned up something
+larger than r21:
+
+| | original | r21 | change |
+|---|---|---|---|
+| raw `loomAway` | 4.2103 | 3.5585 | **-15.5%** |
+| `loomSteer` guard | 1.000 | 0.977 | **-2.3%** |
+
+`loomSteer` is `clamp(r.loomAway / (0.5 * REF.loomAway), 0, 1)` with
+`REF.loomAway` 4.4821. Full credit begins at 2.2411 and the original sits at
+4.2103 - **1.88x the threshold.** The guard is clamped at 1 across that whole
+range, so escape can be degraded by nearly half before the score moves at all.
+
+Most guards in `capability.mjs` have this shape: full credit at some threshold,
+a ramp below it. Wherever the original sits above the threshold, there is a
+**blind band** - a range the raw quantity can move through with no effect on C.
+This round measures every one of them.
+
+### Method
+
+For each of the 18 guards, express its full-credit threshold in the units of the
+raw quantity it reads, take the original's value for that quantity from the
+reference, and report
+
+```
+blind band = |original - threshold| / |original|
+```
+
+the fraction by which the raw quantity can degrade before the guard leaves 1.0.
+Thresholds are transcribed from the formulas with each formula quoted beside it
+in `scripts/evolve/guard_blindness.mjs`, so every row is auditable against the
+source. Then apply it to round 21's 100 genomes: how often is a raw quantity
+materially degraded while its guard still reads exactly 1.000?
+
+### Expectations
+
+- **P1.** At least **6 of the 18** guards have a blind band of **20% or more**.
+- **P2.** `loomSteer`'s blind band is **at least 40%**. *Stated plainly: this one
+  is informed by the `loomAway` numbers above, so it is a calculation I have
+  largely already done, not a blind prediction. It is listed for completeness.*
+- **P3.** The largest blind band belongs to **`memFloor`** (full credit at 20 Hz
+  against an original near 65 Hz).
+- **P4.** Across round 21's 100 genomes, at least **20** brains have at least one
+  raw quantity degraded by more than 20% while its guard reads exactly 1.000.
+- **P5.** r21's paired d, recomputed on the twelve confirmation seeds with each
+  guard replaced by its **uncensored** ratio, is **more negative** than the
+  +0.0866 that was measured.
+
+### What this round does not do
+
+**P5 is a diagnostic, not a proposed objective.** Nothing is scored with it, the
+uncensored form is not adopted, and `capability.mjs` is not modified. The owner
+has been asked across several rounds about changing the objective and has not
+answered; this round measures the instrument and reports, nothing more. If the
+blind bands turn out to be large, that is a finding about every number this
+project has produced, and the decision about what to do belongs to the owner.
