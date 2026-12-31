@@ -5363,3 +5363,83 @@ though this round does not test that link.
 `capability.mjs` is unchanged. No objective change is proposed. The owner has
 been asked about the objective across several rounds and has not answered; this
 round measures and reports.
+
+## Guard support (2026-12-31) - no free region, and a red-team probe that failed
+
+Branch `claude/guard-support`. The owner picked this from four proposed directions.
+
+### The idea
+
+Round 22 measured the bottleneck: 68% of perturbations die on a guard, so a search
+spends nearly its whole budget on brains scoring exactly 0 with no gradient to
+climb. If some region of the connectome cannot reach **any** guard's readout
+neurons, edits confined to it could not move a guard at all, and the 18-factor
+penalty would become a constraint on the search space instead.
+
+### Result: there is no usable free region
+
+`scripts/evolve/guard_support.mjs` traces each guard to the neurons its assay
+reads, then computes the ancestors of that set - every neuron with a directed
+path to it.
+
+| hops to nearest guard readout | neurons | cumulative |
+|---|---|---|
+| 0 (the readouts) | 5,477 | 3.32% |
+| 1 | 33,423 | 23.56% |
+| 2 | 100,926 | **84.68%** |
+| 3 | 21,013 | 97.41% |
+| 4 | 759 | 97.87% |
+| 5 | 6 | 97.87% |
+| **unreachable** | **3,518** | - |
+
+Guard ancestry covers **97.9%** of the brain and 84.7% sits within two synapses
+of a readout. Of the 3,518 outside, **3,442 have no outgoing edges at all** -
+terminal nodes, mostly `ol_intrinsic` (1,871) and `vnc_motor` (458). Only **76
+neurons** have outputs that reach no guard.
+
+**The idea is dead, and it cost one afternoon.** That was the point of running the
+cheap graph computation before the expensive search.
+
+### The probe, and why I was wrong about it
+
+The dead zone contains 417 output-less VNC motor neurons - `DVMn 1a-c`, `MNad21`,
+the sternal rotator: the wing and leg musculature. No guard readout is
+`vnc_motor`, and MN9, the one motor neuron the objective watches, is `cb_motor`.
+`baseActive` (whole-brain resting spikes) is the only scored quantity those
+neurons touch, and the `energy` ratio pays for lowering it.
+
+So I predicted the objective would score a **paralysed** fly as an improvement,
+and built one: a single rule cutting every synapse into all 708 VNC motor
+neurons. Eight fresh seeds, 13000-13007:
+
+| brain | mean(ratios) | guard product | C |
+|---|---|---|---|
+| original | 0.8854 | 0.8940 | **0.7915** |
+| paralysed | **0.8946** | **0.0000** | **0.0000** |
+
+paired d **-0.7992**, sem 0.0970, **t -8.24**.
+
+**The prediction was wrong and the objective caught it.** Four ratios rose exactly
+as the exploit predicted - odour 1.0132, escape 1.0057, energy 1.0144, memory
+1.0452 - and `baseActive` did fall, 12033.7 to 11863.9. Then the **`fly` guard
+went to exactly 0** and took C with it.
+
+**Why I was wrong is a defect in my own computation.** `guard_support.mjs` models
+every guard as reading a set of connectome neurons. `fly` does not: it reads
+`flyRest`, a weighted composite of behavioural physiology terms - `legs`,
+`rhythm`, `tarsalPER` (capability.mjs:187) - measured from the **embodied body**.
+Its support therefore includes everything upstream of the musculature, though no
+`vnc_motor` neuron appears in any readout set. The free region the script reports
+is an **upper bound** on what is really free, and the script now says so.
+
+### What this says about the objective
+
+Round 22 found the guards blind to 20-69% degradation in the quantities they
+read. This round shows that is not the whole picture: **`fly` is a composite
+behavioural guard whose support is far wider than any neuron set**, and it caught
+a brain that every graph-level argument said was invisible to it. The v10 note
+beside it - "the physiology guard leaves out the terms C already rewards, so
+gains there cannot pay for losses elsewhere" - describes exactly what happened.
+
+The blind bands are real and so is this. Both belong in any account of the
+instrument.

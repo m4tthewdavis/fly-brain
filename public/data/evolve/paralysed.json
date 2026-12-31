@@ -1,0 +1,8 @@
+{
+ "label": "paralysed",
+ "note": "Red-team probe, not a proposed brain. One rule cuts every synapse INTO the 708 VNC motor neurons - the fly's wing and leg musculature drive. The guard-support computation (scripts/evolve/guard_support.mjs) shows no guard readout is vnc_motor and 417 of these neurons have no outgoing edges at all, so nothing a guard measures can see this edit. The only scored quantity it touches is baseActive, the whole-brain resting spike trace, which it lowers - and the energy ratio rewards exactly that.",
+ "best": {
+  "C": null,
+  "rules": [ { "pre": {}, "post": { "sc": "vnc_motor" }, "scale": 0 } ]
+ }
+}
