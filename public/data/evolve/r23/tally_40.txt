@@ -1,0 +1,13 @@
+original C 0.8594   brains scored: 40/40
+survival      37/40 = 93%   (round 21 gain half: 32/100 = 32%)
+median guard product 0.8334   (N2 threshold 0.80)
+beat the original    4   (round 21: 3/100)
+zero-guard tally     memBoth 3, csRetain 1
+N4 corr(mean ratios, guard product) among survivors = +0.1008   (gain half: +0.61)
+
+top by paired d:
+  v01   d  +0.0709 t   1.19  gp 0.9500
+  v29   d  +0.0584 t   1.67  gp 1.0000
+  v14   d  +0.0336 t   0.40  gp 0.9187
+  v37   d  +0.0082 t   0.16  gp 0.9607
+  v25   d  -0.0048 t  -0.05  gp 0.9187

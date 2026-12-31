@@ -5518,3 +5518,67 @@ that leans on it is not evidence about rerouting.
 
 If N1 fails, the structural half behaves like the gain half and the vocabulary
 was never the constraint. Recorded either way.
+
+### Round 23 results: the structural half survives where the gain half dies
+
+Forty genomes, paired against the original on seeds 14000-14003. Original C
+0.8594 on this seed set.
+
+| | round 23 (`moveTo`) | round 21 (`scale`) |
+|---|---|---|
+| survival (nonzero C) | **37/40 = 93%** | 32/100 = 32% |
+| beat the original | 4 | 3/100 |
+| median guard product | 0.8334 | - |
+| `fly` zeroed | **0** | 32/100 |
+| `memBoth` zeroed | 3 | 35/100 |
+| corr(mean ratios, guard product), survivors | +0.1008 | +0.61 |
+
+- **N1 (headline) - MET.** Survival 93%, against the 50% asked for and the gain
+  half's 32%. Not a marginal pass: 37 of 40 reroute genomes score a nonzero C
+  where 68 of 100 matched gain genomes scored exactly zero.
+- **N2 - MET.** Median guard product 0.8334, above the 0.80 asked for. It read
+  0.8801 at ten brains and 0.8077 at twenty, and the batch-2 entry called that a
+  slide; at thirty and forty it was 0.8251 and 0.8334. **The slide was sampling
+  noise and the note calling it a trend was wrong.**
+- **N3 - MET.** Four of forty beat the original paired, against round 21's three
+  of a hundred.
+- **N4 - MET ON THE LETTER, UNINFORMATIVE.** The correlation among survivors is
+  **+0.1008**. It is positive, which is all N4 asked for, but with 37 survivors
+  the standard error is about 0.16, so this is indistinguishable from zero and is
+  nothing like the gain half's +0.61. **N4 was specified badly** - a sign test on
+  a quantity whose interesting property is its magnitude. It is recorded as a
+  pass and as a defect in the pre-registration, and the honest reading is that
+  the ratios/guards coupling the gain half shows is absent here, not reversed.
+- **N5 - MET.** `fly` did not zero once in forty. The three deaths are `memBoth`
+  (3) and `csRetain` (1) - the memory guards, which is where genes 3 and 4 put
+  the mass. Round 21's gain sample zeroed `fly` 32 times in a hundred.
+
+**The mechanism predicted is the mechanism observed.** `moveTo` conserves each
+presynaptic neuron's total release, the physiology guard reads terms driven by
+how hard the brain is driven, and it never fired. The deaths moved to the one
+place rerouting genuinely disturbs: the mushroom-body pathway.
+
+**What this does not show.** Survival is not improvement. The best brain is
++0.0709 at t 1.19 on four seeds. A space where 93% of edits are survivable is a
+space a search can climb, which is the point of the round - but no brain here has
+yet beaten the fly on evidence that survives a fresh-seed test, and 232 brains
+before these did not either.
+
+### Confirmation, threshold fixed before any fresh-seed data
+
+Two candidates go to twelve seeds the sample never used, 15000-15011:
+
+- **v01** - paired +0.0709, t 1.19, guard product 0.9500.
+- **v29** - paired +0.0584, t 1.67, **guard product exactly 1.0000**, with four of
+  five ratios up (odour 1.0000 -> 1.1112, escape -> 1.0805, memory -> 1.0980,
+  feeding 0.2969 -> 0.3076; energy 1.0000 -> 0.9915). Genes retain 0.93-1.00 on
+  every pathway, so it is a small conservative redistribution. **This is the
+  first brain in the project to raise ratios without paying on guards** - every
+  selected brain from V4 to S5 bought ratios and paid more on the guard product.
+
+**A candidate passes only if, on those twelve seeds, paired d is positive,
+exceeds +0.05, AND t exceeds 2.** All three clauses, same threshold round 21 set
+for r21. Round 21's r21 carried a guard product of 1.0000 and d +0.1946 at t 3.95
+into its confirmation and came out at +0.0866, t 1.04 - two clauses passed, the
+third did not, and the clean guard sheet turned out to belong to four seeds
+rather than to the brain. That is the base rate these two are measured against.
