@@ -5582,3 +5582,48 @@ for r21. Round 21's r21 carried a guard product of 1.0000 and d +0.1946 at t 3.9
 into its confirmation and came out at +0.0866, t 1.04 - two clauses passed, the
 third did not, and the clean guard sheet turned out to belong to four seeds
 rather than to the brain. That is the base rate these two are measured against.
+
+### Confirmation: both candidates fail. 234 brains, still no survivor.
+
+Twelve seeds the sample never used, 15000-15011. Threshold was committed in the
+entry above before this ran: d positive, above +0.05, **and** t above 2.
+
+| brain | mean(ratios) | guard product | C | paired d | sem | t |
+|---|---|---|---|---|---|---|
+| original | 0.8583 | 0.8095 | 0.6948 | - | - | - |
+| v01 | 0.8624 | 0.7165 | 0.6179 | **-0.0470** | 0.0817 | **-0.57** |
+| v29 | 0.8925 | 0.7404 | 0.6608 | **+0.0017** | 0.0706 | **0.02** |
+
+- **v01 fails on all three clauses.** Its d is not even positive. On the sample it
+  led the round at +0.0709.
+- **v29 fails on two of three.** d is positive, which is one clause; it is
+  +0.0017 against the +0.05 required, and t is 0.02 against the 2 required.
+
+**v29's clean guard sheet did not survive.** Eighteen guards at exactly 1.0000 on
+the sample; on fresh seeds `restMN9` 0.9708, `restDN` 0.9292, `sugarStop` 0.8208,
+product 0.7404. This is r21's story a second time: the perfect sheet belonged to
+the seeds, not to the brain.
+
+**But read the baseline before blaming the brain.** The original's own guard
+product fell 1.0000 -> 0.8095 and its C fell 0.8594 -> 0.6948 across the same two
+seed sets. **Seeds 14000-14003 were an easy set for everyone.** v29's guard
+product relative to the original went 1.000 -> 0.915, so roughly half of what
+looked like a collapse is the seed set, not the genome.
+
+**What did partly replicate.** v29 still beats the original on mean(ratios),
+0.8925 against 0.8583, with memory 1.000 -> 1.071 and feeding 0.292 -> 0.358. The
+ratio gains are real and repeated on unseen seeds. They are simply cancelled by a
+guard product that falls further than the ratios rise - the project's oldest
+pattern, appearing here in its mildest form yet (0.7404, against S5's 0.032).
+
+**Design lesson, logged for the next round.** A four-seed sample stage is not
+only underpowered, it is **biased toward clean guard sheets**: with four seeds a
+genome needs only four lucky draws to show a guard product of 1.0000, and both
+r21 and v29 were selected on exactly that. The sample stage should either use
+more seeds or stop treating a perfect guard product as a selection signal.
+
+**Tally: 234 perturbed brains across rounds 18-23, no survivor of a fresh-seed
+confirmation.** Round 23's N1-N5 are unaffected - they are claims about how
+survivable the structural half is, not about finding a winner, and 93% against
+32% stands. The space is three times more searchable. Nothing in it has yet
+beaten the fly.
