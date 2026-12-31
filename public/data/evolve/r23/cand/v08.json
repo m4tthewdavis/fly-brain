@@ -1,0 +1,156 @@
+{
+ "genome": "reroute",
+ "label": "v08",
+ "sd": 0.075,
+ "rngseed": 23,
+ "index": 8,
+ "best": {
+  "C": null,
+  "values": [
+   -0.005182568210762261,
+   -0.051894675465411516,
+   -0.059029157196473316,
+   -0.06329281200481492,
+   -0.087041044712025,
+   -0.029208383218642255,
+   -0.021632564829965152,
+   -0.10614838419152361,
+   -0.014380481282515187,
+   -0.03302670017271573
+  ],
+  "retained": [
+   0.9964,
+   0.9647,
+   0.9599,
+   0.9571,
+   0.9415,
+   0.98,
+   0.9851,
+   0.9291,
+   0.9901,
+   0.9774
+  ],
+  "rules": [
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALPN"
+    },
+    "moveTo": {
+     "cls": "ALLN"
+    },
+    "scale": 0.9964
+   },
+   {
+    "pre": {
+     "cls": "olfactory"
+    },
+    "post": {
+     "cls": "ALLN"
+    },
+    "moveTo": {
+     "cls": "ALPN"
+    },
+    "scale": 0.9647
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "cls": "Kenyon_Cell"
+    },
+    "moveTo": {
+     "notCls": "ALPN|ALLN|Kenyon_Cell"
+    },
+    "scale": 0.9599
+   },
+   {
+    "pre": {
+     "cls": "ALPN"
+    },
+    "post": {
+     "notCls": "ALPN|ALLN|Kenyon_Cell"
+    },
+    "moveTo": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.9571
+   },
+   {
+    "pre": {
+     "cls": "Kenyon_Cell"
+    },
+    "post": {
+     "type": "APL"
+    },
+    "moveTo": {
+     "cls": "Kenyon_Cell"
+    },
+    "scale": 0.9415
+   },
+   {
+    "pre": {
+     "type": "LC4"
+    },
+    "post": {
+     "type": "DNp01"
+    },
+    "moveTo": {
+     "type": "DNp02|DNp04|DNp11"
+    },
+    "scale": 0.98
+   },
+   {
+    "pre": {
+     "type": "LPLC2"
+    },
+    "post": {
+     "type": "DNp01"
+    },
+    "moveTo": {
+     "type": "DNp02|DNp04|DNp11"
+    },
+    "scale": 0.9851
+   },
+   {
+    "pre": {
+     "sc": "cb_intrinsic"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "moveTo": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 0.9291
+   },
+   {
+    "pre": {
+     "sc": "visual_projection"
+    },
+    "post": {
+     "sc": "descending_neuron"
+    },
+    "moveTo": {
+     "sc": "cb_intrinsic"
+    },
+    "scale": 0.9901
+   },
+   {
+    "pre": {
+     "sc": "descending_neuron"
+    },
+    "post": {
+     "sc": "vnc_motor"
+    },
+    "moveTo": {
+     "sc": "vnc_intrinsic"
+    },
+    "scale": 0.9774
+   }
+  ]
+ }
+}

@@ -5443,3 +5443,78 @@ gains there cannot pay for losses elsewhere" - describes exactly what happened.
 
 The blind bands are real and so is this. Both belong in any account of the
 instrument.
+
+## Round 23 (2026-12-31) - the structural half of the vocabulary
+
+Branch `claude/daily-round-2026-12-31`, stacked on `claude/guard-support`.
+**Pre-registered before any brain was scored.**
+
+### The question
+
+`src/rewire.js` has always had two verbs. `scale` multiplies a pathway's
+synapses, which changes how much a presynaptic neuron releases **in total**.
+`moveTo` takes the mass off one of a neuron's target classes and redistributes
+it over that **same neuron's** other existing edges, in proportion to their
+present weights - no synapse is created, and wherever a partner exists the
+neuron's total release is conserved. Only the share each target gets changes.
+
+**Every genome from round 1 to round 22 used only `scale`** - 232 perturbed
+brains in rounds 18-21 alone, with no survivor of a fresh-seed confirmation. Half
+the tool has never been searched.
+
+The reason to expect something different: rounds 18-22 kill 68% of perturbations
+on a guard, and the guards that fire are dominated by quantities tied to how hard
+the brain is driven. If conserving release spares those, the structural half may
+sit in a part of the space the gain half cannot reach.
+
+### The genome
+
+`GENOMES.reroute`, ten genes, each a documented routing split rather than an
+arbitrary pair: ORN drive between PNs and LNs (both directions); the
+mushroom-body / lateral-horn split (both directions); KC output between APL
+feedback and lateral KC-KC coupling; LC4 and LPLC2 between the giant fibre and
+the slower takeoff DNs (von Reyn et al. 2014); central and visual drive to the
+descending neurons vs back into the brain; and descending drive straight onto
+motor neurons vs through the cord's interneurons.
+
+A gene is the log2 **fraction retained** on the original target, so 0 is the
+original brain and -1 diverts half the mass. Sample: 40 genomes, sd 0.075,
+rngseed 23, retained fractions 0.89-1.00 - matched in magnitude to round 21's
+gains of 0.91-1.08. Paired against the original on fresh seeds 14000-14003.
+
+**Measured before drawing the sample**, each gene alone at half diversion, as the
+share of freed mass that finds no partner and is lost rather than moved:
+
+| gene | lost |
+|---|---|
+| ORN->PN => LN | 0.4% |
+| ORN->LN => PN | 0.1% |
+| PN->KC => non-AL | 0.0% |
+| **PN->non-AL => KC** | **39.6%** |
+| KC->APL => KC | 8.4% |
+| LC4->GF => takeoff | 0.0% |
+| LPLC2->GF => takeoff | 4.4% |
+| central->DN => central | 0.1% |
+| visual->DN => central | 0.1% |
+| DN->motor => cord | 0.3% |
+
+Nine of ten genes are near-pure redistribution. **Gene 4 is not**: many PNs with
+non-AL targets have no Kenyon-cell partner, so 39.6% of its freed mass is
+deleted. It stays in the genome, but it is a partial deletion gene and any result
+that leans on it is not evidence about rerouting.
+
+### Expectations, fixed now
+
+- **N1 (headline).** Survival - a nonzero C - exceeds round 21's 32%, and reaches
+  at least **50%** of the 40.
+- **N2.** The median guard product across all 40 is at least **0.80**.
+- **N3.** At least one of the 40 beats the original paired on the four seeds
+  (round 21: 3 of 100).
+- **N4.** Among survivors, mean(ratios) and guard product correlate
+  **positively**, as they did for the gain half (+0.61 in rounds 19 and 21).
+- **N5.** `fly` is **not** the most frequent zero-guard. Round 21's tally had
+  `memBoth` 35 and `fly` 32 of 100; `fly` reads physiology terms driven by total
+  release, which rerouting conserves.
+
+If N1 fails, the structural half behaves like the gain half and the vocabulary
+was never the constraint. Recorded either way.

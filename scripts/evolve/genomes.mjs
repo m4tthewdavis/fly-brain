@@ -72,6 +72,41 @@ export const GENOMES = {
 GENOMES.all = [...GENOMES.olfactory, ...GENOMES.escape, ...GENOMES.feeding, ...GENOMES.global];
 // round 4: the whole-brain balances and the smell circuit evolved together (round 3's best pair)
 GENOMES.brainsmell = [...GENOMES.global, ...GENOMES.olfactory];
+// Round 23: the STRUCTURAL half of src/rewire.js's vocabulary, which no search has ever used. Every
+// genome from round 1 to round 22 -- 232 perturbed brains across rounds 18-21 alone -- set only `scale`,
+// which multiplies a pathway's synapses and so changes how much a neuron releases in total. A `moveTo`
+// gene instead takes the mass off one of a presynaptic neuron's target classes and redistributes it over
+// that SAME neuron's existing edges to another class, in proportion to their present weights. No synapse
+// is created and, wherever a moveTo partner exists, each neuron's total release is conserved: only the
+// share each target gets changes. Each gene below is a documented routing split, not an arbitrary pair.
+const LC4 = { type: 'LC4' }, LPLC2 = { type: 'LPLC2' }, DNSC = { sc: 'descending_neuron' };
+const CBI = { sc: 'cb_intrinsic' }, NONAL = { notCls: 'ALPN|ALLN|Kenyon_Cell' };
+GENOMES.reroute = [
+  // antennal lobe: how ORN drive divides between projection neurons and local interneurons
+  ['ORN->PN => LN', { pre: ORN, post: PN, moveTo: LN }],
+  ['ORN->LN => PN', { pre: ORN, post: LN, moveTo: PN }],
+  // the mushroom-body / lateral-horn split: learned pathway vs innate labelled lines
+  ['PN->KC => non-AL', { pre: PN, post: KC, moveTo: NONAL }],
+  ['PN->non-AL => KC', { pre: PN, post: NONAL, moveTo: KC }],
+  // KC output: the APL feedback loop vs lateral KC-KC coupling
+  ['KC->APL => KC', { pre: KC, post: { type: 'APL' }, moveTo: KC }],
+  // the two escape modes (von Reyn et al. 2014): giant fibre vs the slower takeoff DNs
+  ['LC4->GF => takeoff', { pre: LC4, post: GF, moveTo: TO }],
+  ['LPLC2->GF => takeoff', { pre: LPLC2, post: GF, moveTo: TO }],
+  // output routing: central processing to the descending neurons vs back into the brain
+  ['central->DN => central', { pre: CBI, post: DNSC, moveTo: CBI }],
+  ['visual->DN => central', { pre: { sc: 'visual_projection' }, post: DNSC, moveTo: CBI }],
+  // descending drive: straight onto motor neurons vs through the cord's own interneurons
+  ['DN->motor => cord', { pre: DNSC, post: { sc: 'vnc_motor' }, moveTo: { sc: 'vnc_intrinsic' } }],
+];
+/** reroute values -> rules. A gene is the log2 FRACTION RETAINED on the original target, so 0 is the
+ * original brain, -1 diverts half the mass, and at or below CUT the whole pathway's mass is rerouted.
+ * Positive values are meaningless here (rewire only moves mass when gain falls), so the sampler clamps. */
+export function toMoveRules(genes, values) {
+  const out = [];
+  genes.forEach(([, g], k) => { const v = values[k]; if (Math.abs(v) < 1e-3) return; out.push({ ...g, scale: v <= CUT ? 0 : +(2 ** v).toFixed(4) }); });
+  return out;
+}
 /** genome values (log2 gains) -> rewire rules; genes at 0 are omitted, so an all-zero genome is the original brain */
 export function toRules(genes, values) {
   const out = [];
