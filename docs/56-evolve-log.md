@@ -5677,3 +5677,71 @@ would have passed round 23's screen.
 
 If Q1-Q3 fail, the four-seed stage is defensible and round 23's candidate was
 unlucky rather than manufactured. Recorded either way.
+
+### Round 24 results: the screening stage was off by a factor of sixteen
+
+No new compute. Every n-of-12 screen reconstructed exactly from round 23's
+confirmation data. **v01 and v29 are known nulls** - +0.0017 (t 0.02) and -0.0470
+(t -0.57) over twelve seeds - so every subset below that declares them winners is
+a measured false positive.
+
+**v29, the brain round 23 selected:**
+
+| n | subsets | d > +0.05 | guard product >= 0.999 | both | sd(d) |
+|---|---|---|---|---|---|
+| 2 | 66 | 36.4% | 42.4% | 27.3% | 0.1591 |
+| 3 | 220 | 34.1% | 25.5% | 18.6% | 0.1226 |
+| **4** | **495** | **31.9%** | **14.1%** | **11.1%** | 0.0999 |
+| 6 | 924 | 26.6% | 3.0% | 2.8% | 0.0706 |
+| 8 | 495 | 18.0% | 0.2% | 0.2% | 0.0500 |
+
+- **Q1 - MET.** 31.9% of four-seed subsets clear the screen's own +0.05 bar, against
+  the 20% predicted.
+- **Q2 - MET.** 14.1% show a guard product at or above 0.999, against 10% predicted.
+- **Q3 - MET.** 11.1% show both at once, against 5% predicted.
+- **Q4 - MET, with a caveat that matters.** The joint rate drops under 5% at
+  **n = 6** (2.8%). But it drops because a clean guard sheet becomes *rare*, not
+  because the d criterion converges: d alone is still 18.0% false-positive at
+  n = 8. **A perfect guard product is a small-sample artefact at every n and must
+  never be a selection signal.** Round 21 and round 23 both used it as one.
+- **Q5 - MET.** v01 is *negative* over twelve seeds and still clears the d bar in
+  **20.6%** of four-seed subsets.
+
+### What the screen actually needs
+
+Subsets drawn from twelve seeds are sampled without replacement, so their spread
+carries a finite-population correction: var = (s^2/n)((S-n)/(S-1)). Undoing it
+recovers the per-seed sd of the paired difference; the model checks out against
+the observed spread at n = 4 to within 5% for both brains (v29 predicted 0.1043
+vs observed 0.0999; v01 0.1207 vs 0.1157).
+
+| brain | per-seed sd | n for a 5% false-positive rate at d > +0.05 |
+|---|---|---|
+| v29 | 0.2446 | **65** |
+| v01 | 0.2832 | **87** |
+
+**Round 23 screened at four seeds. An honest screen at its own +0.05 bar needs
+roughly 65 to 90.** The stage was off by a factor of sixteen to twenty-two.
+
+Round 13's sixty-seed re-measurement, chosen for unrelated reasons, lands almost
+exactly on this figure. That was the right sample size and nothing since has used
+it.
+
+### What this does and does not say about round 23
+
+It does **not** license the claim that v29 was one of four point four expected
+artefacts. That arithmetic assumes each genome got an independent four-seed draw,
+and round 23 gave all forty genomes the **same** draw, 14000-14003. Shared seeds
+make the artefacts correlated, not binomial, and the count is not recoverable
+this way.
+
+What it does say is narrower and enough: **a four-seed screen has an 11.1% chance
+per genome of manufacturing exactly the v29 signature**, and round 23's particular
+draw was a favourable one - the original itself scored a guard product of 1.0000
+and C 0.8594 there, against 0.8095 and 0.6948 on the confirmation seeds. The
+screen was generous to everything, which is also why 37 of 40 survived it.
+
+**Round 23's N1 is untouched.** Survival of 93% against 32% is a comparison of two
+samples screened the same way at the same seed count, so the bias cancels. The
+structural half is still three times more survivable. What round 23 cannot claim
+is that v29 was ever a candidate.
