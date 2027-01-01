@@ -5627,3 +5627,53 @@ confirmation.** Round 23's N1-N5 are unaffected - they are claims about how
 survivable the structural half is, not about finding a winner, and 93% against
 32% stands. The space is three times more searchable. Nothing in it has yet
 beaten the fly.
+
+## Round 24 (2027-01-01) - how many seeds does the screening stage need?
+
+Branch `claude/daily-round-2027-01-01`, stacked on round 23.
+**Pre-registered before any analysis was run.**
+
+### The question
+
+Round 23 ended with a self-inflicted finding: its four-seed screening stage is
+**biased toward clean guard sheets**, because four lucky draws are all a guard
+product of 1.0000 needs. Both r21 (round 21) and v29 (round 23) were selected on
+exactly that and both evaporated on twelve fresh seeds. Before any search runs in
+the reroute space - the space round 23 showed is three times more survivable -
+the stage that picks its winners has to stop manufacturing them.
+
+This round measures the bias instead of guessing at it, and it needs **no new
+compute**: round 23's confirmation saved `perSeedC` and `perSeedGuard` for the
+original, v01 and v29 over twelve seeds, and the reported guard of a run is
+exactly the mean of its per-seed guards (verified, 18 of 18 guards for both
+brains). So every four-seed screen that *could* have been run on those twelve
+seeds can be reconstructed exactly.
+
+**v01 and v29 are known nulls.** On twelve seeds v29 is +0.0017 (t 0.02) and v01
+is -0.0470 (t -0.57). Any four-seed subset that declares them winners is a
+measured false positive, not a hypothetical one.
+
+### Method
+
+For n in 2, 3, 4, 6, 8, enumerate every n-of-12 subset (C(12,4) = 495 at the
+stage's own size) and compute, for each brain, the paired d against the original
+and the guard product from the subset-mean guards. Then count the subsets that
+would have passed round 23's screen.
+
+### Expectations, fixed now
+
+- **Q1 (headline).** At n = 4, at least **20%** of subsets show v29 with paired
+  d above +0.05 - the screen's own selection bar.
+- **Q2.** At n = 4, at least **10%** of subsets show v29 with a guard product at
+  or above 0.999, the clean sheet that made it the round's candidate.
+- **Q3.** At n = 4, at least **5%** of subsets show **both** at once. At that rate,
+  over 40 genomes, producing at least one v29-shaped artefact is near-certain -
+  which would make round 23's candidate an expected output of the procedure
+  rather than a property of the genome.
+- **Q4.** The joint rate falls below 5% at some n no greater than 12. Report the
+  smallest such n; that is the screening stage's minimum honest size.
+- **Q5.** v01, which is *negative* over twelve seeds, still shows a nonzero rate
+  of four-seed subsets with d above +0.05.
+
+If Q1-Q3 fail, the four-seed stage is defensible and round 23's candidate was
+unlucky rather than manufactured. Recorded either way.
