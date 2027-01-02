@@ -5800,3 +5800,30 @@ will do so at eight times the cost the same answer needs after an assay fix.
 
 The run continues as asked. Logged as the thing to fix before any further round
 spends seeds on this instrument.
+
+### The sugarStop window sweep, pre-registered
+
+The owner chose to fix the assay before spending the 65 seeds. The re-screen was
+stopped at group 1 block A and no results from it are kept.
+
+`scripts/evolve/fwd_window_sweep.mjs` measures sugarStop's per-seed spread at
+windows of 400, 800, 1600 and 3200 ms on eight seeds, 17000-17007, on the
+original brain. **Only the two forward-walking rates are re-measured.** The shared
+400 ms baseline sim that also feeds `baseActive`, `baseMN9`, `baseDN`, `baseKC`,
+`basePN`, `pnHz` and `kcHz` is left untouched, so the sweep moves `sugarStop`
+alone and does not disturb `restMN9`, `restDN`, `dnFloor`, `alarm` or `energy`.
+That is a deliberately narrower blast radius than round 14's optomotor fix.
+
+- **R1 (headline).** sugarStop's per-seed sd at 1600 ms is at most **half** its sd
+  at 400 ms.
+- **R2.** The sd falls monotonically across 400, 800, 1600, 3200.
+- **R3.** The mean sugarStop moves by less than 0.05 across the sweep - the window
+  changes the *precision* of the measurement, not the fly's score. If the mean
+  moves more than that, lengthening the window is not a noise fix but a different
+  measurement, and `REF` would have to be re-measured for it.
+- **R4.** `baseFwd` and `sugarFwd` each move by less than 10% of their 400 ms
+  value across the sweep, for the same reason.
+
+If R1 fails, the 400 ms window is not the noise source and round 25's diagnosis
+is wrong - in which case 65 seeds really is the price, and the re-screen should
+be restarted. Recorded either way.
