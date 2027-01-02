@@ -5745,3 +5745,58 @@ screen was generous to everything, which is also why 37 of 40 survived it.
 samples screened the same way at the same seed count, so the bias cancels. The
 structural half is still three times more survivable. What round 23 cannot claim
 is that v29 was ever a candidate.
+
+## Round 25 (2027-01-02) - re-screening the reroute space at 65 seeds
+
+Branch `claude/daily-round-2027-01-02`, stacked on round 24. The owner asked for
+the reroute space to be re-screened at the 65 seeds round 24 derived. That run is
+under way: 40 genomes on fresh seeds 16000-16064, in groups of five genomes
+across three seed blocks of 22, 22 and 21, so every call ends inside its own
+window. Group 1 block A is scoring now.
+
+### Exploratory first, before the compute is spent
+
+Not pre-registered - this is a decomposition of data already in hand, not a
+hypothesis test, and it is recorded as exploratory. Round 24 derived 65 seeds
+from a per-seed sd of 0.2446 **assuming that spread is irreducible**. It is not.
+
+C is mean(ratios) x product(guards), and both factors are available per seed.
+Freezing one at its mean and letting the other vary splits the spread:
+
+| brain | actual C | ratios only | guards only | n needed: actual / ratios-only |
+|---|---|---|---|---|
+| v29 | 0.2446 | **0.0814** | 0.1916 | 65 / **8** |
+| v01 | 0.2832 | **0.0737** | 0.2619 | 87 / **6** |
+| original (own spread) | 0.2412 | **0.0417** | 0.2948 | - |
+
+**Nearly all the noise is the guard product, not the brain's performance.** The
+ratios - the part of C that measures what the fly does - are three to seven times
+steadier than the guards that gate them.
+
+And it is not eighteen guards. **Only two vary across seeds at all:**
+
+| guard | per-seed sd |
+|---|---|
+| `sugarStop` | **0.282** |
+| `optomotor` | **0.148** |
+| the other sixteen | < 0.01 |
+
+`sugarStop` is `clamp(((baseFwd - sugarFwd) / max(1, baseFwd) + 0.6) / 0.8)`, and
+both `baseFwd` and `sugarFwd` are forward-walking rates measured over **400 ms**
+windows (`calib_eval.mjs:122` and `:132`). A difference of two short-window rates
+divided by one of them is the same noise-amplifying form round 14 found in
+optomotor and loomSteer, whose windows were then lengthened to 4000/8000 steps.
+**`sugarStop` never got that treatment** - it has been on the list as "may share
+the baseline defect optomotor and loomSteer had" since round 14 and was never
+swept. `optomotor` did get it and is still the second-noisiest guard.
+
+### What this means for the 65-seed run
+
+The 65 figure is correct arithmetic on a corrupted input. Sixty-five seeds is
+what it takes to see past `sugarStop`'s 400 ms windows; **eight is what it would
+take if those windows were as long as the ones round 14 already fixed.** The
+re-screen will answer the owner's question, and at roughly 40 hours of compute it
+will do so at eight times the cost the same answer needs after an assay fix.
+
+The run continues as asked. Logged as the thing to fix before any further round
+spends seeds on this instrument.
