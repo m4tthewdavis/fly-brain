@@ -1,0 +1,7 @@
+sugarStop window sweep - 8 seeds from 17000, windows 400, 800, 1600, 3200 ms
+
+window   mean sugarStop      sd     sd vs 400ms   mean baseFwd   mean sugarFwd
+  400ms         0.8160   0.2831          1.000          8.051           6.404
+  800ms         0.8092   0.2785          0.984          8.194           6.389
+ 1600ms         0.8075   0.2738          0.967          8.119           6.257
+ 3200ms         0.8024   0.2831          1.000          8.004           6.145

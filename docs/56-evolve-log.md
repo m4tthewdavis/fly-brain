@@ -5827,3 +5827,66 @@ That is a deliberately narrower blast radius than round 14's optomotor fix.
 If R1 fails, the 400 ms window is not the noise source and round 25's diagnosis
 is wrong - in which case 65 seeds really is the price, and the re-screen should
 be restarted. Recorded either way.
+
+### Sweep results: R1 fails. The window was not the problem, and round 24 was right.
+
+| window | mean sugarStop | sd | sd vs 400 ms | mean baseFwd | mean sugarFwd |
+|---|---|---|---|---|---|
+| 400 ms | 0.8160 | 0.2831 | 1.000 | 8.051 | 6.404 |
+| 800 ms | 0.8092 | 0.2785 | 0.984 | 8.194 | 6.389 |
+| 1600 ms | 0.8075 | 0.2738 | 0.967 | 8.119 | 6.257 |
+| 3200 ms | 0.8024 | 0.2831 | 1.000 | 8.004 | 6.145 |
+
+- **R1 - FAILED.** The sd at 1600 ms is 0.967 of the 400 ms value, not the half
+  predicted. Eight times the window buys a 3% reduction.
+- **R2 - FAILED.** Not monotonic; 3200 ms returns to exactly the 400 ms figure.
+- **R3 - MET.** The mean moves 0.0136 across the sweep, well under 0.05.
+- **R4 - MET.** `baseFwd` moves 0.6%, `sugarFwd` 4.0%, both under 10%.
+
+**The per-seed values say why, and they are unambiguous:**
+
+```
+  400ms  1.000 1.000 1.000 1.000 1.000 0.388 0.779 0.361
+ 3200ms  1.000 1.000 1.000 1.000 1.000 0.450 0.625 0.344
+```
+
+**The same three seeds collapse at every window length.** Five seeds sit pinned at
+1.000 throughout. This is not measurement noise being averaged away badly - there
+is nothing to average. On some seeds the modelled fly genuinely does not slow
+down on sugar, reproducibly, and a longer window measures that fact more
+precisely rather than making it go away.
+
+**My diagnosis was wrong.** I argued `sugarStop` shared the 400 ms baseline defect
+that round 14 found in optomotor and loomSteer. It does not. Its windows are
+fine; the quantity is bimodal across seeds. The pre-registration said what
+follows if R1 failed - *"65 seeds really is the price, and the re-screen should be
+restarted"* - and that is what is happening. **Round 24's arithmetic stands.**
+
+### What the failure turned up instead
+
+Checking whether the collapses cancel under the paired design, per seed on the
+twelve confirmation seeds:
+
+| guard | sd in the original | corr(original, variant) | sd of the paired difference |
+|---|---|---|---|
+| `sugarStop` | 0.2819 | v29 **0.959**, v01 0.719 | v29 **0.0990**, v01 0.2089 |
+| `optomotor` | 0.1476 | - (variants have zero variance) | **0.1476 for both** |
+
+`sugarStop`'s collapses are largely **shared** - when a seed breaks the fly it
+usually breaks the variant too - so pairing already removes about two thirds of
+its spread. The guard that actually hurts is **`optomotor`**, and it hurts in a
+way worth naming: on one of twelve seeds the **original collapses to 0.49 while
+both variants stay at 1.00**. The collapse is unmatched, so pairing cancels
+nothing, and on that seed every variant gets a free advantage over the fly.
+
+`optomotor`'s window was already lengthened to 4000/8000 in round 14 and it still
+does this. So the remaining instrument noise is not short windows anywhere - it
+is rare, reproducible, sometimes **asymmetric** failures of the original brain on
+particular seeds.
+
+**That makes more seeds the right fix after all**, and for a reason round 24 did
+not know: you need enough draws to average over the collapse-prone ones, and a
+screen small enough to miss them is a screen that hands variants a free win. Some
+part of round 23's 37-of-40 survival may be exactly this.
+
+The 65-seed re-screen is restarted.
